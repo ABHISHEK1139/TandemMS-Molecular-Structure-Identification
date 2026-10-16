@@ -211,7 +211,7 @@ class FPNetEnsemble:
 
         for p in checkpoint_paths:
             p_str = str(p)
-            ck = torch.load(p_str, map_location="cpu", weights_only=False)
+            ck = torch.load(p_str, map_location="cpu", weights_only=True)
             nbits = ck["nbits"]
             self.nbits = nbits
             net = FPNet(nbits, d=ck["d"], layers=ck["layers"]).to(self.device).eval()

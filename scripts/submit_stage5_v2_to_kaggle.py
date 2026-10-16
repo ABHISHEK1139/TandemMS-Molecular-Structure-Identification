@@ -60,6 +60,9 @@ def main():
         except Exception as e:
             print(f"  Status check notice: {e}", flush=True)
         time.sleep(15)
+    else:
+        print("ERROR: Dataset did not reach 'ready' state after 40 attempts; aborting before kernel push.")
+        return
 
     # 3. Push Kernel
     print(f"\n[3/5] Pushing Kernel from {kernel_dir} to Kaggle ({kernel_slug})...", flush=True)
@@ -91,6 +94,9 @@ def main():
                 return
         except Exception as e:
             print(f"  Notice during status poll: {e}", flush=True)
+    else:
+        print("ERROR: Kernel did not reach COMPLETE after 60 attempts; aborting before official submission.")
+        return
 
     # 5. Submit Kernel Version as Official Competition Submission
     message = "Submission 11: Stage 5 v2 + Unified 1.38M Evidence + Matched-Peak Scorer (gamma=0.15)"

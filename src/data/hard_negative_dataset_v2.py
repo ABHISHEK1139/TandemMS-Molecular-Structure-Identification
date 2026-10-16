@@ -257,7 +257,7 @@ class HardNegativeDatasetV2(Dataset):
                     neg_morgan = float(DataStructs.TanimotoSimilarity(ref_fp, n_fp))
 
         # Evidence vectors
-        q_adduct = spec_info.get("adduct", "[M+H]+") if isinstance(spec_info, dict) else "[M+H]+"
+        q_adduct = str(s.get("adduct", "[M+H]+"))
         m_neut = neutral_mass(prec_mz, q_adduct)
         if m_neut is None or m_neut <= 0:
             m_neut = prec_mz - 1.007825

@@ -69,12 +69,12 @@ def generate_submission(
     print("Loading models...", flush=True)
     spec_encoder = SpectrumEncoder(embed_dim=256).to(device)
     spec_ckpt = ARTIFACTS_DIR / "stage02/exp2a/checkpoints/best.pt"
-    spec_data = torch.load(spec_ckpt, map_location=device, weights_only=False)
+    spec_data = torch.load(spec_ckpt, map_location=device, weights_only=True)
     spec_encoder.load_state_dict(spec_data.get("model_state_dict", spec_data))
     spec_encoder.eval()
 
     s5_ckpt = ARTIFACTS_DIR / "stage05/exp5a/checkpoints/best.pt"
-    s5_data = torch.load(s5_ckpt, map_location=device, weights_only=False)
+    s5_data = torch.load(s5_ckpt, map_location=device, weights_only=True)
 
     mol_encoder = MoleculeGNN(embed_dim=256).to(device)
     mol_encoder.load_state_dict(s5_data["mol_encoder_state_dict"])

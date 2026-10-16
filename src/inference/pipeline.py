@@ -26,7 +26,7 @@ from src.core.spectral_search import fast_mutual_cosine, CompactSpectralLibrary
 MZ_BIN_MIN = 20.0
 MZ_BIN_MAX = 1500.0
 COARSE_BIN_WIDTH = 1.0
-COARSE_N_BINS = int(round((MZ_BIN_MAX - MZ_BIN_MIN) / COARSE_BIN_WIDTH))  # 1480
+COARSE_N_BINS = round((MZ_BIN_MAX - MZ_BIN_MIN) / COARSE_BIN_WIDTH)  # 1480
 
 
 # ── Authoritative Preprocessing ──────────────────────────────────────────────
@@ -96,30 +96,6 @@ def spectrum_to_coarse_bins(mz: np.ndarray, intensity: np.ndarray) -> np.ndarray
     if norm > 0:
         bins /= norm
     return bins
-
-
-def compute_morgan_tanimoto_numpy(
-    fps_bytes: np.ndarray,
-    cand_indices: np.ndarray,
-    top_ref_idx: int | None,
-) -> np.ndarray:
-    """Fast bit-level Tanimoto similarity over precomputed uint8 Morgan bitvectors."""
-    n_cands = len(cand_indices)
-    if top_ref_idx is None or top_ref_idx < 0:
-        return np.zeros(n_cands, dtype=np.float32)
-
-    ref_bits = fps_bytes[top_ref_idx]
-    cand_bits = fps_bytes[cand_indices]
-
-    inter_bytes = np.bitwise_and(cand_bits, ref_bits[None, :])
-    union_bytes = np.bitwise_or(cand_bits, ref_bits[None, :])
-
-    inter_cnt = np.unpackbits(inter_bytes, axis=1).sum(axis=1)
-    union_cnt = np.unpackbits(union_bytes, axis=1).sum(axis=1)
-
-    with np.errstate(divide="ignore", invalid="ignore"):
-        sims = np.where(union_cnt > 0, inter_cnt / union_cnt, 0.0)
-    return sims.astype(np.float32)
 
 
 # ── Canonical Inference Pipeline ─────────────────────────────────────────────
@@ -268,14 +244,11 @@ class CanonicalInferencePipeline:
             q_list, m_neutral, cand_smis_set, excluded_smiles=excluded_smiles
         )
 
-        top_ref_local_idx = None
         scores_evidence = []
         ev_vectors = []
 
-        for i_local, ci in enumerate(cands_idx):
+        for ci in cands_idx:
             c_smi = self.cand_smiles[ci]
-            if c_smi == top_ref_smi:
-                top_ref_local_idx = i_local
 
             ppm_err = abs(self.cand_masses[ci] - m_neutral) / m_neutral * 1e6
             s_mass = 1.50 * np.exp(-ppm_err / 10.0) * tier_w
