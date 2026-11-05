@@ -19,6 +19,14 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 
+try:
+    from rdkit import Chem
+    from rdkit.Chem import AllChem, DataStructs
+except ImportError:
+    Chem = None
+    AllChem = None
+    DataStructs = None
+
 from src.core.adducts import neutral_mass
 from src.core.spectral_search import fast_mutual_cosine, CompactSpectralLibrary
 
@@ -98,6 +106,30 @@ def spectrum_to_coarse_bins(mz: np.ndarray, intensity: np.ndarray) -> np.ndarray
     return bins
 
 
+def compute_morgan_tanimoto_numpy(
+    fps_bytes: np.ndarray,
+    cand_indices: np.ndarray,
+    top_ref_idx: int | None,
+) -> np.ndarray:
+    """Fast bit-level Tanimoto similarity over precomputed uint8 Morgan bitvectors."""
+    n_cands = len(cand_indices)
+    if top_ref_idx is None or top_ref_idx < 0:
+        return np.zeros(n_cands, dtype=np.float32)
+
+    ref_bits = fps_bytes[top_ref_idx]
+    cand_bits = fps_bytes[cand_indices]
+
+    inter_bytes = np.bitwise_and(cand_bits, ref_bits[None, :])
+    union_bytes = np.bitwise_or(cand_bits, ref_bits[None, :])
+
+    inter_cnt = np.unpackbits(inter_bytes, axis=1).sum(axis=1)
+    union_cnt = np.unpackbits(union_bytes, axis=1).sum(axis=1)
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        sims = np.where(union_cnt > 0, inter_cnt / union_cnt, 0.0)
+    return sims.astype(np.float32)
+
+
 # ── Canonical Inference Pipeline ─────────────────────────────────────────────
 class CanonicalInferencePipeline:
     """Single authoritative inference pipeline used across validation, benchmark, and Kaggle."""
@@ -113,6 +145,9 @@ class CanonicalInferencePipeline:
         device: torch.device | str = "cpu",
         gamma: float = 0.15,
         default_smiles: str = "CCO",
+        use_reranker_v21: bool = False,
+        reranker_lam: float = 0.50,
+        reranker_top_n: int = 60,
     ):
         self.cand_df = candidate_df
         self.cand_smiles = candidate_df["normalized_smiles"].to_numpy()
@@ -121,11 +156,14 @@ class CanonicalInferencePipeline:
         self.cand_embs = candidate_embs
         self.cand_fps = candidate_fps
         self.ref_library = ref_library
-        self.spec_encoder = spec_encoder.to(device).eval()
-        self.reranker = reranker.to(device).eval()
+        self.spec_encoder = spec_encoder.to(device).eval() if spec_encoder is not None else None
+        self.reranker = reranker.to(device).eval() if reranker is not None else None
         self.device = torch.device(device)
         self.gamma = gamma
         self.default_smiles = default_smiles
+        self.use_reranker_v21 = bool(use_reranker_v21)
+        self.reranker_lam = float(reranker_lam)
+        self.reranker_top_n = int(reranker_top_n)
 
         # Fast SMILES to index lookup
         self.smi_to_idx = {smi: i for i, smi in enumerate(self.cand_smiles)}
@@ -328,7 +366,98 @@ class CanonicalInferencePipeline:
         final_scores = dot_scores + mass_scores + direct_bonus + lib_bonus
 
         # 4. Strict deduplication and stable sort
-        order = np.argsort(-final_scores, kind="mergesort")
+        # 3b. Gated CrossModalRerankerV2.1 Same-Formula Slot-Preserving Rescoring
+        if getattr(self, "use_reranker_v21", False) and self.reranker is not None and len(cands_idx) > 1:
+            try:
+                top_n = min(getattr(self, "reranker_top_n", 60), len(cands_idx))
+                # Initial candidate ordering by final_scores
+                pre_order = np.argsort(-final_scores, kind="mergesort")
+                top_indices = pre_order[:top_n].copy()
+
+                # Compute Morgan similarities to top_ref_smi if available
+                morgan_sims = np.zeros(top_n, dtype=np.float32)
+                if top_ref_smi:
+                    if hasattr(self, "smi_to_idx") and top_ref_smi in self.smi_to_idx and getattr(self, "cand_fps", None) is not None:
+                        ref_idx = self.smi_to_idx[top_ref_smi]
+                        ref_fp = self.cand_fps[ref_idx]
+                        top_cand_fps = self.cand_fps[cands_idx[top_indices]]
+                        # Bitwise Tanimoto if packed uint8
+                        if isinstance(ref_fp, np.ndarray) and ref_fp.dtype == np.uint8 and top_cand_fps.ndim == 2:
+                            lut = np.array([bin(i).count("1") for i in range(256)], dtype=np.uint8)
+                            inter = np.bitwise_and(ref_fp, top_cand_fps)
+                            inter_c = lut[inter].sum(axis=-1)
+                            q_c = lut[ref_fp].sum()
+                            t_c = lut[top_cand_fps].sum(axis=-1)
+                            u_c = q_c + t_c - inter_c
+                            morgan_sims = np.where(u_c > 0, inter_c / u_c, 0.0).astype(np.float32)
+                    elif Chem is not None and AllChem is not None and DataStructs is not None:
+                        try:
+                            ref_mol = Chem.MolFromSmiles(top_ref_smi)
+                            if ref_mol is not None:
+                                ref_fp = AllChem.GetMorganFingerprintAsBitVect(ref_mol, 2, nBits=1024)
+                                for k_loc, idx_cand in enumerate(top_indices):
+                                    c_mol = Chem.MolFromSmiles(cand_smis[idx_cand])
+                                    if c_mol is not None:
+                                        c_fp = AllChem.GetMorganFingerprintAsBitVect(c_mol, 2, nBits=1024)
+                                        morgan_sims[k_loc] = float(DataStructs.TanimotoSimilarity(ref_fp, c_fp))
+                        except Exception:
+                            pass
+
+                # Evidence feature vectors for top_n
+                sub_ev = np.asarray([ev_vectors[idx] for idx in top_indices], dtype=np.float32)
+
+                # Neural forward pass
+                z_mol_sub = sub_z_mols[top_indices]
+                morgan_t = torch.from_numpy(morgan_sims).to(self.device)
+                ev_t = torch.from_numpy(sub_ev).to(self.device)
+
+                with torch.no_grad():
+                    rerank_scores = self.reranker(z_spec, z_mol_sub, morgan_t, ev_t).cpu().numpy()
+
+                if np.all(np.isfinite(rerank_scores)):
+                    # Formula slot-preserving rescoring
+                    lam = getattr(self, "reranker_lam", 0.50)
+                    if self.cand_formulas is not None:
+                        top_formulas = [self.cand_formulas[cands_idx[idx]] for idx in top_indices]
+                    else:
+                        top_formulas = ["UNKNOWN"] * top_n
+
+                    # Group by formula
+                    formula_groups: dict[str, list[int]] = {}
+                    for pos_in_top, form in enumerate(top_formulas):
+                        if form and form != "UNKNOWN":
+                            formula_groups.setdefault(form, []).append(pos_in_top)
+
+                    # For each multi-candidate formula group, apply slot-preserving rerank
+                    for form, group_positions in formula_groups.items():
+                        if len(group_positions) >= 2:
+                            g_cand_indices = [top_indices[p] for p in group_positions]
+                            base_scores_g = final_scores[g_cand_indices]
+                            rerank_scores_g = rerank_scores[group_positions]
+
+                            # Standardize within group (std floor guard)
+                            std_b = float(np.std(base_scores_g))
+                            std_r = float(np.std(rerank_scores_g))
+                            z_b = (base_scores_g - float(np.mean(base_scores_g))) / std_b if std_b > 1e-6 else np.zeros_like(base_scores_g)
+                            z_r = (rerank_scores_g - float(np.mean(rerank_scores_g))) / std_r if std_r > 1e-6 else np.zeros_like(rerank_scores_g)
+
+                            fused_g = z_b + lam * z_r
+                            # Sort group internally
+                            rel_order = np.argsort(-fused_g, kind="mergesort")
+                            reordered_indices = [g_cand_indices[k] for k in rel_order]
+                            for pos, new_idx in zip(group_positions, reordered_indices):
+                                top_indices[pos] = new_idx
+
+                    # Reconstruct order: re-ranked top_n followed by untouched tail
+                    tail_indices = pre_order[top_n:]
+                    order = np.concatenate([top_indices, tail_indices])
+                else:
+                    order = np.argsort(-final_scores, kind="mergesort")
+            except Exception:
+                # Null-safety: any failure cleanly falls back to unadjusted order
+                order = np.argsort(-final_scores, kind="mergesort")
+        else:
+            order = np.argsort(-final_scores, kind="mergesort")
         seen: set[str] = set()
         dedup_ranked = []
         for idx in order:
