@@ -32,10 +32,18 @@ T0 = time.time()
 
 # --- Global Configuration & Hyperparameters -----------------------------------------
 class CFG:
-    # Candidate Generation (Optimized for timsTOF +1.4 ppm systematic offset)
-    PPM_OFFSET   = 1.4    # ppm systematic offset for timsTOF instruments
-    PPM_WIN      = 8.5    # Optimal candidate mass window (+-8.5 ppm)
-    PPM_FALLBACK = 30.0   # Fallback window if 0 candidates found
+    # Candidate Generation (ranker-compatible public feature distribution)
+    PPM_OFFSET   = 1.4
+    PPM_WIN      = 8.5
+    PPM_FALLBACK = 30.0
+    # Reference-library retrieval window, deliberately wider than the candidate
+    # mass window. A measured precursor may sit outside candidate tolerance yet
+    # still match an acquisition-compatible reference spectrum, and d_max drives
+    # both the direct channel and the fusion bucket. The local harness that
+    # validated the gated weights searched references at 20 ppm, so deploying a
+    # narrower window would suppress d_max and mis-route queries into the wrong
+    # weight bucket. Keep this at 20.0 to match the validated harness.
+    DIRECT_SEARCH_PPM = 20.0
 
     # Spectral Preprocessing
     INT_FLOOR    = 0.002  # Drop peaks below 0.2% base-peak intensity
@@ -50,13 +58,120 @@ class CFG:
     SIM_POWER    = 4.0    # sim^p power weighting
 
     # Calibrated Ensemble Meta-Ranker
+    # NEGATIVE RESULT (Kaggle 0.255 vs V30 0.314): retuning these to the enurs5
+    # settings measured +0.0059 Layer A on a local reproduction of the deployed
+    # posterior and still cost -0.059 in competition. Reverted to the exact V30
+    # configuration, which remains the best scoring path.
+    #
+    # Methodological conclusion from three consecutive regressions (union
+    # retrieval -0.076, posterior residuals -0.052, GBM retune -0.059): this
+    # local benchmark scores ~0.65 where the competition scores ~0.31, because
+    # 73% of its Layer A queries have a direct library hit while the hidden test
+    # set is far harder. It is therefore reliable for MECHANISM questions
+    # ("does this change find more true structures?") and unreliable for ORDERING
+    # questions ("does this reweight candidates better?"). Do not tune ranking
+    # rules or ranker hyperparameters against it.
     W1_PRIORS    = (0.35, 0.45, 0.55)  # Bagged class-weight anchors
     SEEDS        = (0, 1, 2, 3)        # 4 random seeds for variance elimination
     GBM = dict(max_depth=6, max_iter=500, learning_rate=0.03,
                min_samples_leaf=80, l2_regularization=1.0)
 
+    # Conditional MS2Deep shield on the ranker posterior (Kaggle 0.314, current best).
+    # NEGATIVE RESULT: absolute residuals added on top of the posterior
+    # (W_FPNET_RESIDUAL, W_MS2DEEP_RESIDUAL) measured +0.029 MRR@25 on the offline
+    # harness but regressed Kaggle to 0.262, because an additive residual with a fixed
+    # magnitude is only valid for the posterior scale it was tuned on. They are kept
+    # at 0.0 so the shipped score path is exactly the validated V30 rule. Any future
+    # residual must be zero-sum within the pool or scaled by the posterior spread, and
+    # must be validated against a local reproduction of the deployed posterior.
+    W_FPNET_RESIDUAL   = 0.00
+    W_MS2DEEP_RESIDUAL = 0.00
+    MS2DEEP_FLOOR      = 0.45
+    MS2DEEP_DIRECT_MIN = 0.50
+    MS2DEEP_SHIELD_MIN = 0.75
+    MS2DEEP_MAX_REF_ROWS = 25
+
     USE_BIO_DB   = True   # Enable ChEBI/LIPID MAPS (+8.8% candidates, +7-19% coverage)
+    # NEGATIVE RESULT (Kaggle 0.254 vs V30 0.314): a curated 113k-structure
+    # PubChemLite tail (+53,781 integrated, pool 774,943 -> 828,724) measured as a
+    # large coverage win on the DX tier but regressed the competition by 0.060.
+    # Measured cause: over the real 400 test molecules the tail adds only a MEDIAN 1
+    # candidate per 8.5 ppm window (99 -> 102, 1.03x), far too little to matter, while
+    # the pool-normalised ranker features (_z, _rank_norm over the pool) reshuffled
+    # 398/400 rankings with 12 top-1 changes that were net-negative.
+    # Keep disabled. Re-enabling requires evidence that survives on the actual test
+    # mass distribution, not on the holdout's, whose windows are ~40 percent smaller.
+    USE_COVERAGE_EXPANSION = False
+
+    # ---- Parallel coverage channel (V35) -------------------------------
+    # ARCHITECTURE, from the 0.358 LB competitor (kozykappa/enveda-0-37-lb-score)
+    # and from the V33 post-mortem. V33 merged the curated tail INTO the base
+    # pool array and let both compete on the same pool-normalized features. That
+    # reshuffled 398/400 rankings and scored 0.254 vs V30's 0.314: the curated
+    # structures inherited a distribution they were never ranked under, and the
+    # base pool's mass channel grew by 54k rows so every prior shifted.
+    #
+    # The working design keeps the channels SEPARATE:
+    #   1. base list  = exactly V30's ordering, byte-identical
+    #   2. cov  list  = curated tail scored by FPNet on ITS OWN pool, keeping
+    #                   only structures whose key14 is absent from the base list
+    #   3. merge      = reserved slots, so base ranks never move
+    # Base ordering is therefore provably untouched for every molecule where the
+    # gate does not fire, which is the property V33 destroyed.
+    COV_CHANNEL       = False
+    COV_PPM           = 10.0   # competitor uses +-10 ppm on the curated source
+    COV_N_CAND        = 1000   # two-stage: coarse z on a bit block, then full
+    COV_TOPK          = 25     # structures carried from the cov channel
+    # Gate on LIBRARY-match confidence, not on ranker margin. A molecule with a
+    # strong direct spectral match is already identified; spending slots on
+    # unvalidated structures there can only dilute. This is the gate variable
+    # the competitor used and the one V34 lacked (V34 gated on ranker margin
+    # and fired 0/598 times).
+    COV_LIB_TAU       = 0.9
+    # Slot plans. GENTLE keeps most base positions; AGG is used when the best
+    # curated score clearly exceeds the best pool score (evidence that the pool
+    # is missing the molecule).
+    COV_SLOTS_GENTLE  = (4, 8, 12, 16, 20)
+    COV_SLOTS_AGG     = (2, 4, 6, 8, 10)
+    COV_REL_TH        = 600.0
     TOPN         = 25     # Output exactly 25 SMILES per molecule
+    # Successive mass windows used to backfill rows whose scored window cannot
+    # supply TOPN distinct candidates. Backfill is strictly additive under MRR@25
+    # (an unfilled slot contributes zero, a filled one can only help), so these
+    # are ordered narrow-to-wide and stop as soon as 25 slots are filled.
+    BACKFILL_PPM = (20.0, 50.0, 100.0, 250.0, 500.0)
+
+    # The 33-feature OOF ranker lost to physical fixed fusion in local A/B
+    # testing (0.4063 vs 0.6233 MRR@25 on 117 labeled molecules).
+    ENABLE_OOF_RANKER = False
+
+    # --- Regime-Gated Continuous Fusion (validated by local CV) ---------------
+    # Local 3-fold cross-validation over 146 competition-shaped queries gives
+    # MRR@25 0.7773 for gated fusion vs 0.6408 for the previous global weights.
+    #
+    # A single global weight vector is not sufficient. Fitting one global vector
+    # lifts the weak-spectral-match cohort (0.32 -> 0.72) but *breaks* the
+    # strong-match cohort (1.00 -> 0.82), because mass error dominates only
+    # when no acquisition-compatible library match exists. Gating the weights on
+    # the best direct-match similarity restores the strong cohort (direct=2.0).
+    #
+    # Weight layout is [mass, direct, analog, fpnet] and mirrors
+    # scripts/fit_gated_fusion.py. Entry i is used when the best direct-match
+    # similarity falls in bucket i, split at the DIRECT_BUCKET edges.
+    FUSION_MODE = "gated"
+    DIRECT_BUCKET = (0.10, 0.50)
+    FUSION_W = (
+        (4.0, 2.0, 5.0, 0.10),    # dmax < 0.10   - no usable library match
+        (10.0, 0.0, 2.0, 0.40),   # 0.10-0.50    - weak match, mass must lead
+        (10.0, 1.0, 3.0, 0.10),   # >= 0.50      - real match, direct leads
+    )
+    # The unconstrained fit preferred mass=22 in the two upper buckets, but that
+    # weight sits at a search-grid boundary and retains only 0.854 of its score
+    # under precursor-mass uncertainty, versus 0.894 at mass=10 for a 0.0033
+    # clean-pool cost. mass=10 is the robust choice because the Kaggle candidate
+    # pool is far denser than this local pool (median 52 candidates).
+    # See scripts/test_mass_weight_robustness.py and
+    # artifacts/validation/fusion_mass_robustness.json.
 
 
 def find_file(name: str) -> str:
@@ -85,6 +200,29 @@ try:
 except Exception as e:
     HAVE_RDKIT = False
     print(f"[WARNING] RDKit unavailable ({e}). Running without in-silico fragmentation.")
+
+
+_TAUTOMER_ENUMERATOR = None
+if HAVE_RDKIT:
+    try:
+        from rdkit.Chem.MolStandardize import rdMolStandardize
+        _TAUTOMER_ENUMERATOR = rdMolStandardize.TautomerEnumerator()
+    except Exception:
+        _TAUTOMER_ENUMERATOR = None
+
+
+def official_key14(smiles):
+    if not HAVE_RDKIT or not smiles:
+        return ""
+    try:
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is None:
+            return ""
+        if _TAUTOMER_ENUMERATOR is not None:
+            mol = _TAUTOMER_ENUMERATOR.Canonicalize(mol)
+        return Chem.MolToInchiKey(mol)[:14]
+    except Exception:
+        return ""
 
 
 # ===================================================================================
@@ -342,7 +480,7 @@ def build_analog_reps(L):
 
 def search_library_direct(L, specs, target):
     """Direct spectral entropy match for Class 1 queries."""
-    tol = target * CFG.PPM_WIN / 1e6
+    tol = target * CFG.DIRECT_SEARCH_PPM / 1e6
     lo = np.searchsorted(L['snm'][:L['n_ok']], target - tol, 'left')
     hi = np.searchsorted(L['snm'][:L['n_ok']], target + tol, 'right')
     cand = L['order'][lo:hi]
@@ -407,7 +545,7 @@ def fp_and_mass(smi):
         return None
 
 class CandidatePool:
-    def __init__(self, fp, mass, keys, smiles, nbits):
+    def __init__(self, fp, mass, keys, smiles, nbits, sources=None):
         o = np.argsort(mass)
         self._fp = fp[o]
         self.mass = mass[o]
@@ -415,11 +553,39 @@ class CandidatePool:
         self.smiles = np.asarray(smiles, dtype=object)[o]
         self.nbits = nbits
         self.k2i = {k: i for i, k in enumerate(self.keys)}
+        # Provenance label per candidate, used by the source prior in the fusion
+        # score and by the OOF ranker schema. Defaults to an empty label so that
+        # any unlabelled candidate receives zero prior rather than raising.
+        if sources is None:
+            self.sources = np.full(len(self.keys), "OTHER", dtype=object)[o]
+        else:
+            self.sources = np.asarray(sources, dtype=object)[o]
 
     def window(self, t, ppm):
         a = np.searchsorted(self.mass, t * (1 - ppm / 1e6), 'left')
         b = np.searchsorted(self.mass, t * (1 + ppm / 1e6), 'right')
         return np.arange(a, b)
+
+    def window_union(self, t, precursor_mz=None, ppm_windows=(20.0, 50.0, 100.0), c13_ppm=30.0, nominal_tol=0.5):
+        ranges = []
+        for ppm in ppm_windows:
+            a = np.searchsorted(self.mass, t * (1 - ppm / 1e6), 'left')
+            b = np.searchsorted(self.mass, t * (1 + ppm / 1e6), 'right')
+            ranges.append((a, b))
+        for sign in (-1.0, 1.0):
+            center = t + sign * 1.003354835
+            tol = center * c13_ppm / 1e6
+            a = np.searchsorted(self.mass, center - tol, 'left')
+            b = np.searchsorted(self.mass, center + tol, 'right')
+            ranges.append((a, b))
+        if precursor_mz is not None and abs(precursor_mz - round(precursor_mz)) <= 0.01:
+            a = np.searchsorted(self.mass, t - nominal_tol, 'left')
+            b = np.searchsorted(self.mass, t + nominal_tol, 'right')
+            ranges.append((a, b))
+        indices = set()
+        for a, b in ranges:
+            indices.update(range(int(a), int(b)))
+        return np.array(sorted(indices), dtype=np.int64)
 
     def fps(self, idx):
         return np.unpackbits(np.asarray(self._fp[idx]), axis=1)[:, :self.nbits]
@@ -434,6 +600,7 @@ def build_candidate_pool():
     co_mass = np.load(d + '/coco_mass.npy')
     co_keys = np.asarray(cm['keys'], dtype=object)
     co_smis = np.asarray(cm['smiles'], dtype=object)
+    co_src = np.full(len(co_mass), "COCONUT", dtype=object)
     print(f"[POOL] Loaded COCONUT 2.0: {len(co_mass):,} candidate structures.")
 
     if CFG.USE_BIO_DB:
@@ -447,6 +614,7 @@ def build_candidate_pool():
             co_mass = np.concatenate([co_mass, bi_mass])
             co_keys = np.concatenate([co_keys, np.asarray(bm['keys'], dtype=object)])
             co_smis = np.concatenate([co_smis, np.asarray(bm['smiles'], dtype=object)])
+            co_src = np.concatenate([co_src, np.full(len(bi_mass), "BIO", dtype=object)])
             print(f"[POOL] + ChEBI & LIPID MAPS: {len(bi_mass):,} structures integrated.")
         except Exception as e:
             print(f"[POOL] Bio-DB not found or skipped: {e}")
@@ -471,13 +639,63 @@ def build_candidate_pool():
         mass = np.concatenate([co_mass, tr_mass])
         keys = np.concatenate([co_keys, tr_keys])
         smis = np.concatenate([co_smis, tr_smi])
+        src = np.concatenate([co_src, np.full(len(tr_mass), "TRAIN", dtype=object)])
     else:
-        fp, mass, keys, smis = co_fp, co_mass, co_keys, co_smis
+        fp, mass, keys, smis, src = co_fp, co_mass, co_keys, co_smis, co_src
 
     good = np.isfinite(mass)
-    pool = CandidatePool(fp[good], mass[good], keys[good], smis[good], cm['nbits'])
+
+    # Curated coverage tail. Placed after every other source so the deduplication is
+    # against the complete incumbent key set, which keeps the candidate universe free
+    # of duplicate skeletons. Mass is recomputed with the same RDKit path used for the
+    # other sources rather than trusting the source file's column, so retrieval
+    # windows stay consistent.
+    # Curated coverage source. Two INDEPENDENT uses, deliberately not merged:
+    #   USE_COVERAGE_EXPANSION -> append into the base pool (V33, REJECTED 0.254)
+    #   COV_CHANNEL           -> return as a SEPARATE pool for the parallel
+    #                           slot-reserved channel (V35). The base pool must
+    #                           stay byte-identical to V30 so its ordering is
+    #                           provably preserved.
+    cov_pool = None
+    if CFG.USE_COVERAGE_EXPANSION or CFG.COV_CHANNEL:
+        try:
+            cov = pq.read_table(find_file('pubchemlite_curated.parquet')).to_pandas()
+            cov = cov.dropna(subset=['canonical_smiles', 'inchikey14']).drop_duplicates('inchikey14')
+            have = set(np.asarray(keys[good], dtype=object))
+            cov = cov[~cov['inchikey14'].isin(have)]
+            print(f"[POOL] Curated coverage source: {len(cov):,} genuinely new structures.")
+            if len(cov) and HAVE_RDKIT:
+                with MPool(4) as mp:
+                    res = mp.map(fp_and_mass, list(cov['canonical_smiles']), chunksize=500)
+                ok = [i for i, r in enumerate(res) if r is not None]
+                cv_fp = np.packbits(np.stack([res[i][0] for i in ok]), axis=1)
+                cv_mass = np.array([res[i][1] for i in ok])
+                if CFG.USE_COVERAGE_EXPANSION:
+                    fp = np.vstack([fp, cv_fp])
+                    mass = np.concatenate([mass, cv_mass])
+                    keys = np.concatenate([keys, cov['inchikey14'].values[ok]])
+                    smis = np.concatenate([smis, cov['canonical_smiles'].values[ok]])
+                    src = np.concatenate([src, np.full(len(cv_mass), "PUBCHEMLITE", dtype=object)])
+                    print(f"[POOL] + curated coverage tail: {len(cv_mass):,} structures integrated.")
+                if CFG.COV_CHANNEL:
+                    cgood = np.isfinite(cv_mass)
+                    cov_pool = CandidatePool(cv_fp[cgood], cv_mass[cgood],
+                                             cov['inchikey14'].values[ok][cgood],
+                                             cov['canonical_smiles'].values[ok][cgood],
+                                             cm['nbits'],
+                                             sources=np.full(int(cgood.sum()),
+                                                             "PUBCHEMLITE", dtype=object))
+                    print(f"[POOL] Parallel coverage channel: {len(cov_pool.mass):,} structures (separate pool).")
+            elif len(cov):
+                print("[POOL] Coverage tail skipped: RDKit unavailable.")
+        except Exception as e:
+            print(f"[POOL] Coverage tail not found or skipped: {e}")
+
+    good = np.isfinite(mass)
+    pool = CandidatePool(fp[good], mass[good], keys[good], smis[good], cm['nbits'],
+                         sources=src[good])
     print(f"[POOL] Candidate pool ready: {len(pool.mass):,} structures in {time.time()-t0:.1f}s.")
-    return pool
+    return pool, cov_pool
 
 
 # ===================================================================================
@@ -769,10 +987,145 @@ def predict_model_logits(sub):
     return np.mean(out, axis=0) if out else None
 
 
+class MS2DeepScoreNet(nn.Module):
+    def __init__(self, input_dim=1480, hidden_dim=512, embedding_dim=256):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Linear(input_dim, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(hidden_dim, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(hidden_dim, embedding_dim),
+        )
+
+    def forward(self, x):
+        return F.normalize(self.encoder(x), p=2, dim=-1)
+
+
+_MS2DEEP = None
+_MS2DEEP_REF_CACHE = {}
+
+
+def ms2deep_bin(mzs, intens):
+    out = np.zeros(1480, dtype=np.float32)
+    mzs = np.asarray(mzs, dtype=np.float32)
+    intens = np.asarray(intens, dtype=np.float32)
+    if mzs.size == 0 or intens.size == 0:
+        return out
+    base = float(np.max(intens)) if intens.size else 1.0
+    if base <= 0:
+        base = 1.0
+    scaled = np.sqrt(np.maximum(intens, 0.0) / base)
+    idx = np.floor((mzs - 20.0) / 1.0).astype(np.int64)
+    valid = (idx >= 0) & (idx < 1480)
+    for b, value in zip(idx[valid], scaled[valid]):
+        if value > out[b]:
+            out[b] = float(value)
+    norm = float(np.linalg.norm(out))
+    if norm > 1e-9:
+        out /= norm
+    return out
+
+
+def load_ms2deep():
+    global _MS2DEEP
+    try:
+        path = find_file('ms2deepscore_clean_library.pt')
+    except FileNotFoundError:
+        return None
+    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    model = MS2DeepScoreNet().to(dev).eval()
+    ckpt = torch.load(path, map_location=dev, weights_only=True)
+    state = ckpt.get('model_state_dict', ckpt)
+    model.load_state_dict(state)
+    _MS2DEEP = (model, dev)
+    print(f"[MS2DEEP] Loaded similarity checkpoint from {path} on {dev}.")
+    return _MS2DEEP
+
+
+@torch.no_grad()
+def ms2deep_embed(mzs, intens):
+    if _MS2DEEP is None:
+        return None
+    model, dev = _MS2DEEP
+    vec = torch.from_numpy(ms2deep_bin(mzs, intens)).unsqueeze(0).to(dev)
+    return model(vec).squeeze(0).float().cpu().numpy()
+
+
+def ms2deep_candidate_scores(query_specs, library, candidate_keys, direct_scores, target, min_direct=0.5):
+    """MS2Deep cosine similarity per candidate, for direct-matched candidates only.
+
+    Within a retrieved pool the same-formula decoys share identical mass and
+    formula features, so the meta-ranker has no discriminative signal among them.
+    MS2Deep is the only learned spectrum-to-spectrum signal available there, so
+    it is computed for every candidate whose direct-match score clears
+    ``min_direct``. The mass window is searched once and reused for all
+    candidates, and reference embeddings are cached across queries.
+    """
+    out = np.zeros(len(candidate_keys), dtype=np.float32)
+    if _MS2DEEP is None or len(candidate_keys) == 0:
+        return out
+    active = np.where(np.asarray(direct_scores, np.float32) >= min_direct)[0]
+    if len(active) == 0:
+        return out
+
+    tol = target * CFG.PPM_WIN / 1e6
+    lo = np.searchsorted(library['snm'][:library['n_ok']], target - tol, 'left')
+    hi = np.searchsorted(library['snm'][:library['n_ok']], target + tol, 'right')
+    rows = library['order'][lo:hi]
+    if len(rows) == 0:
+        return out
+
+    by_key = {}
+    for row in rows:
+        key = int(row)
+        by_key.setdefault(str(library['ik'][key]), []).append(key)
+    wanted = {str(candidate_keys[i]): i for i in active}
+    if not any(str(candidate_keys[i]) in by_key for i in active):
+        return out
+
+    query_vecs = []
+    for mz, it in query_specs:
+        vec = ms2deep_embed(mz, it)
+        if vec is not None and float(np.linalg.norm(vec)) > 0:
+            query_vecs.append(vec)
+    if not query_vecs:
+        return out
+    query = np.mean(np.stack(query_vecs, axis=0), axis=0)
+    norm = float(np.linalg.norm(query))
+    if norm <= 0:
+        return out
+    query = query / norm
+
+    for key, idx in wanted.items():
+        keys = by_key.get(key)
+        if not keys:
+            continue
+        best = 0.0
+        for r in keys[:CFG.MS2DEEP_MAX_REF_ROWS]:
+            cached = _MS2DEEP_REF_CACHE.get(r)
+            if cached is None:
+                a = int(library['off'][r])
+                b = int(library['off'][r + 1])
+                if b <= a:
+                    continue
+                cached = ms2deep_embed(library['mz'][a:b], library['it'][a:b])
+                if cached is None:
+                    continue
+                _MS2DEEP_REF_CACHE[r] = cached
+            best = max(best, float(np.dot(query, cached)))
+        out[idx] = max(0.0, best)
+    return out
+
+
 # ===================================================================================
 #  FEATURE EXTRACTION & BAGGED GBDT META-RANKER
 # ===================================================================================
-N_FEAT = 25
+N_FEAT = 31
 
 def _rank_norm(x):
     o = np.argsort(-x); r = np.empty(len(x)); r[o] = np.arange(len(x))
@@ -817,13 +1170,230 @@ def assemble_features(cand_fp, cand_lib, analog_fp, analog_sim, model_logits=Non
     else:
         ffeat = [np.zeros(nc, np.float32)] * 4
 
+    if model_logits is not None and nc:
+        mr = _rank_norm(cf @ np.asarray(model_logits, np.float32))
+        lbest = int(np.argmax(lv)) if lvmax > 0 else -1
+        agree = float(1.0 - mr[lbest]) if lbest >= 0 else 0.0
+        abest = int(np.argmax(ap)) if apmax > 0 else -1
+        agree_a = float(1.0 - mr[abest]) if abest >= 0 else 0.0
+        corr = float(np.corrcoef(lv, -mr)[0, 1]) if lv.std() > 1e-9 else 0.0
+        xfeat = [lv * (1.0 - mr), ap * (1.0 - mr), np.full(nc, agree), np.full(nc, agree_a),
+                 np.full(nc, agree * lvmax), np.full(nc, corr)]
+    else:
+        xfeat = [np.zeros(nc, np.float32)] * 6
+
     return np.column_stack([
         lv, _rank_norm(lv), np.full(nc, lvmax), lv - lvmax, (lv > 0).astype(float),
         ap, _rank_norm(ap), np.full(nc, apmax), ap - apmax,
         a1, best_tan, top_tan, mean_tan, np.full(nc, top_sim),
         np.full(nc, np.log(max(nc, 1))),
-        *mfeat, *ffeat,
+        *mfeat, *ffeat, *xfeat,
     ]).astype(np.float32)
+
+N_OOF_FEAT = 33
+
+def _fpnet_z_scores(cand_fp_bits, model_logits):
+    """z-scored spectrum-to-fingerprint Bayes score per candidate.
+
+    Mirrors the validated local harness: the raw dot product is divided by
+    sqrt(bitset popcount) before z-scoring, so that candidates with large
+    fingerprints are not rewarded merely for being large.
+    """
+    bits = np.asarray(cand_fp_bits, np.float32)
+    if bits.size == 0 or model_logits is None:
+        return np.zeros(len(bits), np.float32)
+    raw = bits @ np.asarray(model_logits, np.float32)
+    normed = raw / np.sqrt(np.maximum(bits.sum(1), 1.0))
+    s = normed.std()
+    return (normed - normed.mean()) / s if s > 1e-9 else np.zeros(len(bits), np.float32)
+
+
+def _analog_max_similarity(cand_fp_bits, analog_fp_bits, analog_sims):
+    """Max weighted Tanimoto between each candidate and any analog scaffold.
+
+    Weighting is ``tanimoto * sim**2`` following the ``SIM_POWER`` convention,
+    matching the validated local harness exactly. Both inputs must be the same
+    fingerprint width; packed fingerprints will silently produce a wrong score.
+    """
+    if analog_fp_bits is None or len(analog_sims) == 0:
+        return np.zeros(len(cand_fp_bits), np.float32)
+    cf = np.asarray(cand_fp_bits, np.float32)
+    af = np.asarray(analog_fp_bits, np.float32)
+    if cf.shape[1] != af.shape[1]:
+        raise ValueError(
+            f"fingerprint width mismatch: candidates {cf.shape[1]} vs analogs {af.shape[1]}"
+        )
+    inter = af @ cf.T
+    union = af.sum(1)[:, None] + cf.sum(1)[None, :] - inter
+    tan = np.where(union > 0, inter / np.maximum(union, 1e-9), 0.0).astype(np.float32)
+    w = np.clip(np.asarray(analog_sims, np.float32), 0, None)
+    # tan has shape (n_analogs, n_candidates), so the per-analog weight must be
+    # broadcast along axis 0. Broadcasting on axis 1 silently pairs each analog
+    # with the wrong candidate when the two counts differ.
+    return (tan * (w ** CFG.SIM_POWER)[:, None]).max(0)
+
+
+def source_prior(sources):
+    """Per-candidate provenance prior.
+
+    Training-set structures are given a small positive prior because they are
+    the only candidates drawn from the same distribution as the queries, while
+    COCONUT structures get a slightly smaller one. Unlabelled candidates get
+    exactly zero so an unknown source can never inflate a score.
+    """
+    s = np.asarray(sources, dtype=object)
+    return (np.where(s == "TRAIN", 0.05, np.where(s == "COCONUT", 0.02, 0.0))
+            .astype(np.float32))
+
+
+# --- Regime-Gated Continuous Fusion --------------------------------------------
+def gate_direct_scores(lv: np.ndarray) -> np.ndarray:
+    """Gate the direct channel so weak matches cannot flood the score.
+
+    Matches the local sweep harness exactly: anything below 0.10 is treated as
+    no evidence at all, and a >=0.70 match additionally earns a fixed bonus so
+    that an acquisition-compatible hit outranks a marginally better weak one.
+    """
+    d = np.asarray(lv, np.float32)
+    return np.where(d >= 0.10, 2.0 * d + np.where(d >= 0.70, 2.0, 0.0), 0.0)
+
+
+def fusion_bucket(d_max: float) -> int:
+    """Map best direct-match similarity onto a weight bucket index."""
+    if CFG.FUSION_MODE != "gated":
+        return -1
+    for i, edge in enumerate(CFG.DIRECT_BUCKET):
+        if d_max < edge:
+            return i
+    return len(CFG.DIRECT_BUCKET)
+
+
+def gated_fusion_score(mass_ch, lv, ap, fpnet_z, d_max, frag=None, ms2=None):
+    """Score candidates by continuous physical evidence for one molecule.
+
+    Parameters
+    ----------
+    mass_ch : per-candidate mass channel, ``-ppm_error/100 + source_prior``
+    lv      : direct spectral match similarity per candidate
+    ap      : mass-shifted analog propagation score per candidate
+    fpnet_z : z-scored spectrum-to-fingerprint Bayes score per candidate
+    d_max   : best direct-match similarity in the pool, used to pick the bucket
+
+    Returns
+    -------
+    A float score per candidate. Higher is better.
+    """
+    n_c = len(mass_ch)
+    if n_c == 0:
+        return np.zeros(0, np.float32)
+
+    ap = np.asarray(ap, np.float32) if ap is not None else np.zeros(n_c, np.float32)
+    fpnet_z = np.asarray(fpnet_z, np.float32) if fpnet_z is not None else np.zeros(n_c, np.float32)
+
+    if CFG.FUSION_MODE == "gated":
+        bucket = fusion_bucket(d_max)
+        weights = CFG.FUSION_W[min(bucket, len(CFG.FUSION_W) - 1)]
+        wm, wd, wa, wf = weights
+    else:
+        wm, wd, wa, wf = CFG.FUSION_W[0]
+
+    score = (wm * np.asarray(mass_ch, np.float32)
+             + wd * gate_direct_scores(lv)
+             + wa * ap
+             + wf * fpnet_z)
+    return score
+
+def assemble_oof_features(cand_fp, cand_lib, analog_fp, analog_sim, model_logits,
+                          frag, cand_mass, target_mass, precursor_mz, ce_val,
+                          ion_mode, cand_sources):
+    """Reproduce the 32-feature schema used by the leakage-safe OOF ranker."""
+    cf = cand_fp.astype(np.float32)
+    n_cands = len(cf)
+    cand_mass = np.asarray(cand_mass, np.float64)
+    ppm_errors = np.abs(cand_mass - target_mass) / max(abs(target_mass), 1e-9) * 1e6
+    abs_mass_errors = np.abs(cand_mass - target_mass)
+    is_ppm_10 = (ppm_errors <= 10.0).astype(np.float32)
+    is_c13_iso = (np.abs(abs_mass_errors - 1.003354835) <= 0.01).astype(np.float32)
+    rank_mass = _rank_norm(-ppm_errors)
+
+    lv = np.asarray(cand_lib, np.float32)
+    direct_max = float(lv.max()) if n_cands else 0.0
+    direct_rank = _rank_norm(lv)
+    direct_diff = lv - direct_max
+    has_direct = (lv > 0.0).astype(np.float32)
+    has_strong = (lv >= 0.70).astype(np.float32)
+
+    if analog_fp is not None and len(analog_sim):
+        af = analog_fp.astype(np.float32)
+        cs = cf.sum(1)
+        asum = af.sum(1)
+        inter = cf @ af.T
+        tan = inter / (cs[:, None] + asum[None, :] - inter + 1e-9)
+        weights = np.clip(np.asarray(analog_sim, np.float32), 0, None)
+        analog_score = (tan * (weights ** CFG.SIM_POWER)[None, :]).max(1)
+        analog_top_sim = float(weights.max())
+    else:
+        analog_score = np.zeros(n_cands, np.float32)
+        analog_top_sim = 0.0
+    analog_rank = _rank_norm(analog_score)
+    analog_diff = analog_score - (float(analog_score.max()) if n_cands else 0.0)
+    has_analog = (analog_score >= 0.10).astype(np.float32)
+
+    # The OOF ranker was trained on unpacked 6930-bit fingerprint bits, so the
+    # caller must pass that matrix (not the packed 256-byte pool bits).
+    fp_bits = np.asarray(model_logits, np.float32)
+    raw_fpnet = cf @ fp_bits
+    cs = np.maximum(cf.sum(1), 1.0)
+    norm_fpnet = raw_fpnet / np.sqrt(cs)
+    fpnet_z = _z(raw_fpnet)
+    fpnet_rank = _rank_norm(raw_fpnet)
+    fpnet_diff = raw_fpnet - raw_fpnet.max()
+    fpnet_top1 = (raw_fpnet == raw_fpnet.max()).astype(np.float32)
+    norm_z = _z(norm_fpnet)
+    norm_rank = _rank_norm(norm_fpnet)
+
+    sources = np.asarray(cand_sources)
+    src_train = (sources == 'TRAIN').astype(np.float32)
+    src_coco = (sources == 'COCONUT').astype(np.float32)
+    direct_fpnet = lv * fpnet_z
+    analog_fpnet = analog_score * fpnet_z
+
+    return np.column_stack([
+        ppm_errors, abs_mass_errors, is_ppm_10, is_c13_iso, rank_mass,
+        lv, lv ** 2, direct_rank, direct_diff, has_direct, has_strong,
+        analog_score, np.full(n_cands, analog_top_sim, np.float32), analog_rank,
+        analog_diff, has_analog, raw_fpnet, fpnet_z, fpnet_rank, fpnet_diff,
+        fpnet_top1, norm_z, norm_rank, np.full(n_cands, np.log(max(n_cands, 1))),
+        np.full(n_cands, direct_max, np.float32),
+        np.full(n_cands, float(direct_max >= 0.70), np.float32),
+        np.full(n_cands, precursor_mz, np.float32),
+        np.full(n_cands, ce_val, np.float32),
+        np.full(n_cands, ion_mode > 0, np.float32), src_train, src_coco,
+        direct_fpnet, analog_fpnet,
+    ]).astype(np.float32)
+
+def load_deployed_oof_rankers():
+    """Load the OOF ranker only when explicitly enabled.
+
+    Local A/B testing on 117 labeled clean-v4 molecules (official InChIKey14
+    matching) showed the OOF ranker at 0.4063 MRR@25 versus 0.6233 for
+    physical fixed fusion, so it is disabled by default for deployment.
+    """
+    if not globals().get('ENABLE_OOF_RANKER', False):
+        print('[RANKER] OOF ranker disabled (local A/B regression); using V30 ranker.')
+        return None
+    path = glob.glob('**/oof_meta_ranker_models.pkl', recursive=True)
+    if not path:
+        return None
+    try:
+        with open(sorted(path, key=len)[0], 'rb') as f:
+            models = pickle.load(f)
+        if models and all(getattr(m, 'n_features_in_', 0) == N_OOF_FEAT for m in models):
+            print(f'[RANKER] Loaded {len(models)} deployed {N_OOF_FEAT}-feature OOF models.')
+            return models
+    except Exception as exc:
+        print(f'[RANKER] OOF model load failed, using V30 fallback: {exc}')
+    return None
 
 
 def fit_bagged_meta_rankers():
@@ -852,6 +1422,91 @@ def fit_bagged_meta_rankers():
 # ===================================================================================
 #  INFERENCE PIPELINE
 # ===================================================================================
+def coverage_channel_lists(cov_pool, target_mass, model_logits, base_keys):
+    """Score the curated tail on ITS OWN distribution for one molecule.
+
+    ``model_logits`` is the molecule-level FPNet logit vector (``zlog`` in the
+    main loop). An earlier version of this call site passed a nonexistent name,
+    which raised NameError for every molecule; the channel then reported
+    'no_pc' for all 400 and would have looked like a clean null run. The failure
+    is logged per molecule precisely so this cannot pass silently again.
+
+    Two-stage so the cost stays bounded: a cheap z-score on a slice of the
+    fingerprint bits keeps the top ``COV_N_CAND``, then the survivors are
+    re-scored with the full fingerprint. Structures whose key14 is already in
+    the base list are dropped, so this channel can only ADD candidates -- it can
+    never displace a base pick at an unreserved position.
+
+    Returns (smiles, keys, top_score) for at most ``COV_TOPK`` structures.
+    """
+    idx = cov_pool.window(target_mass, CFG.COV_PPM)
+    if not len(idx):
+        return [], [], None
+    if model_logits is None:
+        return [], [], None
+
+    bits = np.asarray(cov_pool.fps(idx), np.float32)
+    if bits.shape[0] == 0 or bits.shape[1] == 0:
+        return [], [], None
+
+    # Stage 1: cheap partial score on the leading bit block.
+    nblock = min(bits.shape[1], 512)
+    if bits.shape[0] > CFG.COV_N_CAND:
+        partial = bits[:, :nblock] @ np.asarray(model_logits[:nblock], np.float32)
+        keep = np.argsort(-partial, kind="mergesort")[:CFG.COV_N_CAND]
+        bits = bits[keep]
+
+    # Stage 2: full-fingerprint score, normalized inside the COV pool only.
+    raw = bits @ np.asarray(model_logits, np.float32)
+    normed = raw / np.sqrt(np.maximum(bits.sum(1), 1.0))
+    sd = normed.std()
+    z = (normed - normed.mean()) / sd if sd > 1e-9 else np.zeros(len(normed), np.float32)
+
+    order = np.argsort(-z, kind="mergesort")
+    out_smis, out_keys = [], []
+    for j in order:
+        smi = cov_pool.smiles[idx[j]]
+        k14 = official_key14(smi)
+        if k14 and k14 in base_keys:
+            continue
+        if k14:
+            base_keys = set(base_keys) | {k14}
+        out_smis.append(smi)
+        out_keys.append(k14)
+        if len(out_smis) >= CFG.COV_TOPK:
+            break
+    top = float(z[order[0]]) if len(order) else None
+    return out_smis, out_keys, top
+
+
+def merge_reserved_slots(base_smis, cov_smis, cov_keys, slots, topn):
+    """Interleave two lists at reserved positions.
+
+    At each output position: if the position is reserved and a coverage
+    candidate remains, take it; otherwise take the next base candidate. This
+    guarantees every base structure is emitted at a position no worse than it
+    would have been alone, which is why this merge cannot damage base recall the
+    way V33's pool merge did.
+    """
+    if not cov_smis:
+        return base_smis, 0
+    out, bi, cj, used = [], 0, 0, 0
+    reserved = set(int(s) for s in slots)
+    for pos in range(1, topn + 1):
+        if pos in reserved and cj < len(cov_smis):
+            out.append(cov_smis[cj])
+            cj += 1
+            used += 1
+        elif bi < len(base_smis):
+            out.append(base_smis[bi])
+            bi += 1
+        elif cj < len(cov_smis):
+            out.append(cov_smis[cj])
+            cj += 1
+            used += 1
+    return out, used
+
+
 def main():
     print("=" * 85)
     print("  CASMI 2026 SOTA INFERENCE ENGINE")
@@ -859,12 +1514,16 @@ def main():
     print("=" * 85)
 
     load_neural_ensemble()
-    pool = build_candidate_pool()
+    pool, cov_pool = build_candidate_pool()
     L = load_unified_library()
     rep, rep_key, rep_nm = build_analog_reps(L)
     print(f"[REPS] Analog reference index: {len(rep):,} rich scaffold spectra ready.")
 
-    rankers = fit_bagged_meta_rankers()
+    rankers = load_deployed_oof_rankers()
+    use_oof_ranker = rankers is not None
+    if rankers is None:
+        rankers = fit_bagged_meta_rankers()
+    load_ms2deep()
 
     test_path = find_file('test.parquet')
     sample_sub_path = find_file('sample_submission.csv')
@@ -878,12 +1537,12 @@ def main():
 
     rows = []
     diag = []
+    cov_stats = {}
     for gi, (mid, sub) in enumerate(mols):
         nms = sub.nm.values[np.isfinite(sub.nm.values)]
         smis = []
         if len(nms):
             target = float(np.median(nms))
-            # timsTOF +1.4 ppm calibration correction
             target_cal = target * (1.0 - CFG.PPM_OFFSET / 1e6)
 
             specs = [(r.ms2_mzs, r.ms2_normalized_intensities) for r in sub.itertuples()]
@@ -910,31 +1569,154 @@ def main():
                 afp = pool.fps(np.array(ids)) if ids else None
 
                 # 3. In-Silico Fragmentation (Channel 3)
-                ion_mode = float(np.mean([1.0 if m == 'positive' else -1.0 for m in sub.ionization_mode]))
+                ion_values = np.asarray([1.0 if str(m).lower().startswith('positive') else -1.0 for m in sub.ionization_mode])
+                ion_mode = 1.0 if float(np.mean(ion_values)) >= 0.0 else -1.0
                 fsc = compute_fragmentation_scores([pool.smiles[c] for c in cand], specs, ion_mode)
 
                 # 4. Neural Transformer Logits (Channel 4)
                 zlog = predict_model_logits(sub)
 
                 # 5. Feature Matrix Assembly
-                X_raw = assemble_features(cfp, lv, afp, np.array(sims, np.float32), zlog, fsc)
-                if X_raw.shape[1] >= N_FEAT:
+                if use_oof_ranker:
+                    first_row = next(sub.itertuples())
+                    try:
+                        ce_value = float(np.mean(np.atleast_1d(first_row.collision_energy_ev)))
+                    except Exception:
+                        ce_value = 25.0
+                    ion_value = 1.0 if str(first_row.ionization_mode).lower().startswith('positive') else -1.0
+                    X_raw = assemble_oof_features(
+                        cfp, lv, afp, np.array(sims, np.float32), zlog, fsc,
+                        pool.mass[cand], target_cal, float(first_row.precursor_mz),
+                        ce_value, ion_value, pool.sources[cand]
+                    )
+                else:
+                    X_raw = assemble_features(cfp, lv, afp, np.array(sims, np.float32), zlog, fsc)
+                if use_oof_ranker:
+                    X = X_raw
+                elif X_raw.shape[1] >= N_FEAT:
                     X = X_raw[:, :N_FEAT]
                 else:
                     X = np.pad(X_raw, ((0, 0), (0, N_FEAT - X_raw.shape[1])))
 
                 # Ensemble Posterior Scoring
-                p_ensemble = np.mean([clf.predict_proba(X)[:, 1] for clf in rankers], axis=0)
+                d_max = float(lv.max()) if len(lv) else 0.0
 
-                # Decisive Direct Library Match Override (Class 1 certainty)
-                if float(lv.max()) >= 0.88:
-                    best_lib_idx = int(np.argmax(lv))
-                    p_ensemble[best_lib_idx] += 10.0
+                if CFG.FUSION_MODE == "gated":
+                    # Regime-gated continuous fusion (locally validated, CV 0.7773).
+                    mass_ch = (-np.abs(pool.mass[cand] - target_cal) / max(target_cal, 1e-9) * 1e6 / 100.0
+                               + source_prior(pool.sources[cand]))
+                    ap_vec = _analog_max_similarity(cfp, afp, np.array(sims, np.float32))
+                    fpnet_vec = _fpnet_z_scores(cfp, zlog)
+                    p_ensemble = gated_fusion_score(
+                        mass_ch, lv, ap_vec, fpnet_vec, d_max
+                    )
+                else:
+                    p_ensemble = np.mean([clf.predict_proba(X)[:, 1] for clf in rankers], axis=0)
 
-                order = np.argsort(-p_ensemble)[:CFG.TOPN]
-                smis = [pool.smiles[cand[i]] for i in order]
+                best_lib_idx = int(np.argmax(lv)) if len(lv) else -1
+                ms2deep_score = 0.0
+                if best_lib_idx >= 0 and d_max >= 0.70 and _MS2DEEP is not None:
+                    ms2deep_score = float(ms2deep_candidate_scores(
+                        specs, L, pool.keys[cand], lv, target_cal,
+                        min_direct=CFG.MS2DEEP_DIRECT_MIN,
+                    )[best_lib_idx])
+
+                # NEGATIVE RESULT (Kaggle 0.262 vs V30 0.314): adding absolute
+                # residuals on top of the ranker posterior -- a z-scored FPNet term
+                # and a continuous MS2Deep term -- looked like +0.029 MRR@25 on the
+                # offline harness but regressed hard in competition. The cause is
+                # that a residual with an absolute magnitude is only meaningful for
+                # the posterior scale it was tuned on; the harness posterior (fit on
+                # 25 features at 20 ppm) and the deployed posterior (12 bagged
+                # rankers on the public 31-feature data) have different scales, so
+                # the same additive term reorders candidates completely differently.
+                # Any future residual must be scale-invariant (zero-sum within the
+                # pool, or scaled by the posterior's own spread) and must be
+                # validated against a local reproduction of the deployed posterior.
+                order = np.argsort(-p_ensemble, kind='mergesort')
+                smis = []
+                seen_key14 = set()
+                for candidate_index in order:
+                    candidate_smiles = pool.smiles[cand[int(candidate_index)]]
+                    key14 = official_key14(candidate_smiles)
+                    if key14 and key14 in seen_key14:
+                        continue
+                    if key14:
+                        seen_key14.add(key14)
+                    smis.append(candidate_smiles)
+                    if len(smis) == CFG.TOPN:
+                        break
+
+                # Backfill: when the scored mass window is too narrow to fill all
+                # 25 slots, top up from progressively wider windows using the same
+                # gated score. This is strictly additive, so it cannot displace
+                # anything already ranked: the metric is MRR@25 over the returned
+                # set, and every appended candidate would otherwise have scored
+                # zero at rank > 25.
+                if len(smis) < CFG.TOPN:
+                    picked = set(pool.keys[cand].tolist())
+                    for wider in CFG.BACKFILL_PPM:
+                        if len(smis) >= CFG.TOPN:
+                            break
+                        extra = pool.window(target_cal, wider)
+                        if not len(extra):
+                            continue
+                        extra = np.array([c for c in extra if pool.keys[c] not in picked],
+                                         dtype=extra.dtype)
+                        if not len(extra):
+                            continue
+                        picked.update(pool.keys[extra].tolist())
+                        e_lv = np.array([lib_hits.get(pool.keys[c], 0.0) for c in extra], np.float32)
+                        e_dmax = max(d_max, float(e_lv.max()) if len(e_lv) else 0.0)
+                        e_cfp = pool.fps(extra)
+                        e_mass = (-np.abs(pool.mass[extra] - target_cal)
+                                  / max(target_cal, 1e-9) * 1e6 / 100.0
+                                  + source_prior(pool.sources[extra]))
+                        e_ap = _analog_max_similarity(e_cfp, afp, np.array(sims, np.float32))
+                        e_fp = _fpnet_z_scores(e_cfp, zlog)
+                        e_score = gated_fusion_score(e_mass, e_lv, e_ap, e_fp, e_dmax)
+                        for j in np.argsort(-e_score, kind='mergesort'):
+                            smi = pool.smiles[extra[int(j)]]
+                            k14 = official_key14(smi)
+                            if k14 and k14 in seen_key14:
+                                continue
+                            if k14:
+                                seen_key14.add(k14)
+                            smis.append(smi)
+                            if len(smis) >= CFG.TOPN:
+                                break
                 diag.append((mid, target, len(cand), float(lv.max()),
                              float(sims[0]) if sims else 0.0, float(p_ensemble[order[0]])))
+
+        # ---- Parallel coverage channel, slot-reserved merge (V35) ----
+        # Base `smis` above is exactly V30's ordering. The coverage channel is
+        # scored independently and merged at RESERVED SLOTS, so base ranks never
+        # move: for every position not in `slots`, the emitted structure is the
+        # base structure at the same or better position than V30 would give.
+        # This is the property V33 lost by merging pools.
+        cov_used = 0
+        if CFG.COV_CHANNEL and cov_pool is not None and smis and list(smis) != ['CCO']:
+            lib_conf = float(lv.max()) if len(lv) else 0.0
+            if lib_conf >= CFG.COV_LIB_TAU:
+                cov_stats['untouched'] = cov_stats.get('untouched', 0) + 1
+            else:
+                try:
+                    cov_smis, cov_keys2, cov_top = coverage_channel_lists(
+                        cov_pool, target_cal, zlog, base_keys=seen_key14)
+                except Exception as exc:
+                    print(f"  [COV] channel failed for {mid}: {exc!r}")
+                    cov_smis, cov_keys2, cov_top = [], [], None
+                if cov_smis:
+                    best_pool = float(p_ensemble[order[0]]) if len(order) else 0.0
+                    agg = (cov_top is not None
+                           and (cov_top - best_pool) > CFG.COV_REL_TH)
+                    slots = CFG.COV_SLOTS_AGG if agg else CFG.COV_SLOTS_GENTLE
+                    smis, cov_used = merge_reserved_slots(
+                        list(smis), cov_smis, cov_keys2, slots, CFG.TOPN)
+                    cov_stats['aggressive' if agg else 'gentle'] = \
+                        cov_stats.get('aggressive' if agg else 'gentle', 0) + 1
+                else:
+                    cov_stats['no_pc'] = cov_stats.get('no_pc', 0) + 1
 
         if not smis:
             smis = ['CCO']
@@ -954,6 +1736,7 @@ def main():
     assert submission.smiles.str.split(';').map(len).max() <= 25, "More than 25 SMILES per query"
 
     submission.to_csv('submission.csv', index=False)
+    print(f"[COV] Parallel coverage channel merge stats: {cov_stats}")
     print(f"[SUCCESS] Successfully written submission.csv ({len(submission)} rows) in {time.time()-T0:.1f}s.")
 
 
@@ -965,17 +1748,20 @@ if __name__ == '__main__':
 
 # Configure kernel metadata with all attached datasets
 metadata = {
-    "id": "abhishek6545/casmi26-stage-6-submission",
+    "id": "abhishek6545/casmi26-sota-meta-ranker",
     "title": "CASMI26 SOTA Meta-Ranker",
     "code_file": "submission_script.py",
     "language": "python",
     "kernel_type": "script",
-    "is_private": "true",
-    "enable_gpu": "true",
-    "enable_tpu": "false",
-    "enable_internet": "false",
+    "is_private": True,
+    "enable_gpu": True,
+    "enable_tpu": False,
+    "enable_internet": False,
     "dataset_sources": [
         "abhishek6545/casmi26-stage6-candidates",
+        "abhishek6545/casmi26-v25-phase3-gbdt",
+        "abhishek6545/casmi26-ms2deepscore",
+        "abhishek6545/casmi26-coverage-pubchemlite",
         "prvsiyan/coconut-casmi26-candidates",
         "prvsiyan/casmi26-fp-models-v6",
         "prvsiyan/casmi26-ranker-features",

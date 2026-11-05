@@ -276,16 +276,17 @@ def run_5way_ablation(output_dir: str | Path | None = None):
     out_dir = _resolve_out_dir(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     print("=" * 80)
-    print("5-WAY ABLATION: Mass vs Direct vs Analog vs FPNet vs Full Ensemble")
+    print("5-WAY ABLATION: Mass vs Direct vs Analog vs FPNet vs Full Ensemble (official InChIKey14 ranking)")
     print("=" * 80)
 
     print("[1/5] Loading Candidate Catalog...", flush=True)
     cand_path = out_dir / "candidate_union.parquet"
     cand_df = pq.read_table(
-        cand_path, columns=["inchikey", "exact_mass", "source", "canonical_smiles"]
+        cand_path, columns=["inchikey", "inchikey14", "exact_mass", "source", "canonical_smiles"]
     ).to_pandas()
     cand_masses = cand_df["exact_mass"].to_numpy(dtype=np.float64)
     cand_iks = cand_df["inchikey"].astype(str).to_numpy()
+    cand_ik14s = cand_df["inchikey14"].astype(str).to_numpy()
     cand_smiles = cand_df["canonical_smiles"].to_numpy()
     cand_sources = cand_df["source"].to_numpy()
     cand_k2i = {}
@@ -389,6 +390,7 @@ def run_5way_ablation(output_dir: str | Path | None = None):
     for q_idx, row in bqs_df.iterrows():
         grp = row["group"]
         true_ik = row["true_inchikey"]
+        true_ik14 = str(true_ik)[:14]
         prec_mz = float(row["observed_precursor_mz"])
         adduct = str(row["observed_adduct"])
         ce_val = float(row["observed_collision_energy"]) if row["observed_collision_energy"] is not None else 25.0
@@ -416,7 +418,8 @@ def run_5way_ablation(output_dir: str | Path | None = None):
 
         # Candidate recall tracking
         pool_iks = cand_iks[cands_idx]
-        found = true_ik in set(pool_iks)
+        pool_ik14s = cand_ik14s[cands_idx]
+        found = true_ik14 in set(pool_ik14s)
         hits_recall["overall"].append(1.0 if found else 0.0)
         hits_recall[grp].append(1.0 if found else 0.0)
 
@@ -431,8 +434,6 @@ def run_5way_ablation(output_dir: str | Path | None = None):
                 hit25[cfg]["overall"].append(0.0)
                 hit25[cfg][grp].append(0.0)
             continue
-
-        true_pos = np.where(pool_iks == true_ik)[0][0]
 
         # Clean query spectrum for Numba searches
         qm, qp = _clean_numba(q_mzs, q_ints, 0.002, 128)
@@ -565,9 +566,19 @@ def run_5way_ablation(output_dir: str | Path | None = None):
         }
 
         for cfg, sc in all_scores.items():
-            true_score = sc[true_pos]
-            rank = int(np.sum(sc > true_score)) + 1
-            rr = 1.0 / rank if rank <= 25 else 0.0
+            ranked_indices = []
+            seen_key14 = set()
+            for index in np.argsort(-sc, kind="mergesort"):
+                key14 = str(pool_ik14s[index])
+                if key14 in seen_key14:
+                    continue
+                seen_key14.add(key14)
+                ranked_indices.append(int(index))
+                if len(ranked_indices) == 25:
+                    break
+            ranked_key14s = [str(pool_ik14s[index]) for index in ranked_indices]
+            rank = ranked_key14s.index(true_ik14) + 1 if true_ik14 in ranked_key14s else 0
+            rr = 1.0 / rank if 1 <= rank <= 25 else 0.0
             reciprocal_ranks[cfg]["overall"].append(rr)
             reciprocal_ranks[cfg][grp].append(rr)
             hit1[cfg]["overall"].append(1.0 if rank == 1 else 0.0)
@@ -625,7 +636,8 @@ def run_5way_ablation(output_dir: str | Path | None = None):
     res_payload = {
         "summary": summary_rows,
         "candidate_recall": {grp: _mean(hits_recall[grp]) for grp in ["C1", "C2", "C3", "overall"]},
-        "molecule_key": "inchikey",
+        "molecule_key": "inchikey14",
+        "audit_key": "inchikey",
         "retrieval_parameters": RETRIEVAL_PARAMETERS,
         "provenance": provenance,
         "split_sha256": provenance["split"].get("sha256", ""),

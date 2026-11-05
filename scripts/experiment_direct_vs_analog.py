@@ -245,7 +245,7 @@ def search_shift_numba(qmz, qp, cand, off, allmz, allin, shift, tol=0.015, floor
 def main(output_dir: str | Path | None = None):
     print("=" * 85)
     print("  EXPERIMENT: MASS VS DIRECT VS DIRECT + ANALOG PROPAGATION")
-    print("  Quarantine: Clean v4 Benchmark (full InChIKey identity)")
+    print("  Clean v4 Benchmark (official InChIKey14 ranking; full-key audit)")
     print("=" * 85, flush=True)
 
     out_dir = _resolve_out_dir(output_dir)
@@ -254,9 +254,10 @@ def main(output_dir: str | Path | None = None):
     fps_npy = out_dir / "candidate_fps.npy"
 
     print(f"Loading candidate catalog from {cand_pq}...", flush=True)
-    df_cand = pq.read_table(cand_pq, columns=["inchikey", "canonical_smiles", "exact_mass", "source"]).to_pandas()
+    df_cand = pq.read_table(cand_pq, columns=["inchikey", "inchikey14", "canonical_smiles", "exact_mass", "source"]).to_pandas()
     cand_masses = df_cand["exact_mass"].to_numpy(dtype=np.float64)
     cand_iks = df_cand["inchikey"].astype(str).to_numpy()
+    cand_ik14s = df_cand["inchikey14"].astype(str).to_numpy()
     cand_sources = df_cand["source"].to_numpy()
     cand_fps = np.load(fps_npy)
     cand_ik_to_idx = {}
@@ -338,6 +339,7 @@ def main(output_dir: str | Path | None = None):
         row = df_queries.iloc[qi]
         grp = row["group"]
         true_ik = row["true_inchikey"]
+        true_ik14 = str(true_ik)[:14]
 
         prec_mz = float(row["observed_precursor_mz"])
         adduct = str(row["observed_adduct"])
@@ -364,7 +366,8 @@ def main(output_dir: str | Path | None = None):
 
         # Candidate recall tracking
         pool_iks = cand_iks[cands_idx]
-        found = true_ik in set(pool_iks)
+        pool_ik14s = cand_ik14s[cands_idx]
+        found = true_ik in set(pool_iks) or true_ik14 in set(pool_ik14s)
         hits_recall.append(1.0 if found else 0.0)
         hits_recall_grp[grp].append(1.0 if found else 0.0)
 
@@ -387,8 +390,8 @@ def main(output_dir: str | Path | None = None):
         cand_sub_sources = cand_sources[cands_idx]
 
         ppm_errs = np.abs(cand_sub_masses - m0) / m0 * 1e6
-        s_mass = np.exp(-ppm_errs / 25.0).astype(np.float32)
-        s_prior = np.where(np.isin(cand_sub_sources, ["TRAIN", "COCONUT"]), 0.20, 0.10).astype(np.float32)
+        s_mass = (-ppm_errs / 100.0).astype(np.float32)
+        s_prior = np.where(cand_sub_sources == "TRAIN", 0.05, np.where(cand_sub_sources == "COCONUT", 0.02, 0.0)).astype(np.float32)
         score_a = s_mass + s_prior
 
         # -------------------------------------------------------------
@@ -467,9 +470,18 @@ def main(output_dir: str | Path | None = None):
         # Rank and Accumulate Metrics
         # -------------------------------------------------------------
         for cfg, sc in [("A_MassPrior", score_a), ("B_MassDirect", score_b), ("C_MassDirectAnalog", score_c)]:
-            ranked_indices = np.argsort(-sc)[:25]
-            ranked_iks = [pool_iks[idx] for idx in ranked_indices]
-            rank = ranked_iks.index(true_ik) + 1 if true_ik in ranked_iks else 0
+            ranked_indices = []
+            seen_key14 = set()
+            for index in np.argsort(-sc, kind="mergesort"):
+                key14 = str(pool_ik14s[index])
+                if key14 in seen_key14:
+                    continue
+                seen_key14.add(key14)
+                ranked_indices.append(int(index))
+                if len(ranked_indices) == 25:
+                    break
+            ranked_ik14s = [pool_ik14s[index] for index in ranked_indices]
+            rank = ranked_ik14s.index(true_ik14) + 1 if true_ik14 in ranked_ik14s else 0
             rr = 1.0 / rank if 1 <= rank <= 25 else 0.0
 
             recips[cfg].append(rr)
@@ -540,7 +552,8 @@ def main(output_dir: str | Path | None = None):
     print("=" * 95)
 
     out_json = out_dir / "experiment_direct_vs_analog_results.json"
-    report_data["molecule_key"] = "inchikey"
+    report_data["molecule_key"] = "inchikey14"
+    report_data["audit_key"] = "inchikey"
     report_data["retrieval_parameters"] = RETRIEVAL_PARAMETERS
     provenance = _provenance(out_dir)
     report_data["provenance"] = provenance

@@ -120,9 +120,10 @@ Rather than relying on unverified estimates (e.g. theoretical 35% ceilings), we 
 | **End-to-End Structure Recall**| Candidate engine retrieves correct structure | **47.02%** (12,590 / 26,773) |
 | **Retrieval Conditional Recall** | Retrieval recall given presence & mass match | **99.64%** (12,590 / 12,636) |
 
-### Key Scientific Insights:
-1. **The Real De Novo Boundary:** In curated natural product repositories, **only 3.66% of compounds are completely absent from the unified candidate catalog** (COCONUT 2.0 + PubChem + ChEBI). Thus, the candidate retrieval ceiling is ~96.3%, not 65%.
-2. **The True Bottleneck is Adduct Attribution:** The primary factor limiting candidate retrieval recall is precursor ionization adduct ambiguity (e.g. $[M+\text{Na}]^+$, $[M+\text{K}]^+$, $[M+\text{NH}_4]^+$, in-source water loss) rather than missing catalog structures. When the precursor adduct is correctly assigned, candidate retrieval recall is **99.64%**.
+### Key Scientific Insights & Critical Caveats:
+1. **Catalog Presence vs. Retrieval Efficiency:** In curated natural product repositories like GNPS, 96.34% of compounds exist in the candidate catalog. However, **hidden candidate-universe coverage on the CASMI 2026 test set remains unknown**. We must not conflate high conditional retrieval recall with guaranteed candidate presence in unobserved cohorts.
+2. **The Conditional Nature of 99.64% Recall:** The 99.64% retrieval recall is strictly conditional: **given that the true molecule already exists in the 776k candidate catalog AND the primary adduct is correctly assigned**, the multi-window mass retrieval retrieves the true candidate 99.64% of the time. 
+3. **Adduct Attribution in Curated vs. Raw Data:** While raw repository dumps (like uncurated GNPS) suffer from frequent metadata adduct misassignments, CASMI 2026 test spectra provide verified, high-confidence adduct labels (100% valid, 0 missing). Thus, primary adduct calculations are trustworthy, but candidate-universe presence remains the fundamental ceiling to empirically test.
 
 ---
 

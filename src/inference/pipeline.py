@@ -270,6 +270,7 @@ class CanonicalInferencePipeline:
 
         top_ref_local_idx = None
         scores_evidence = []
+        direct_scores = []
         ev_vectors = []
 
         for i_local, ci in enumerate(cands_idx):
@@ -298,6 +299,7 @@ class CanonicalInferencePipeline:
                 cos_val, p_norm, p_ratio, ce_agree, multi_n, src_c = 0.0, 0.0, 0.0, 0.60, 0.0, 0.0
 
             scores_evidence.append(s_mass + s_ev)
+            direct_scores.append(s_ev)
 
             # Clean inference feature vector: NO oracle label leakage!
             # Instead of comparing to unknown ground truth, compare to the primary window mass-center
@@ -331,7 +333,9 @@ class CanonicalInferencePipeline:
 
         with torch.no_grad():
             sub_z_mols = torch.from_numpy(self.cand_embs[cands_idx].astype(np.float32)).to(self.device)
-            # Contrastive cross-modal cosine similarity
+            # Contrastive cross-modal cosine remains the deployed neural score;
+            # the available reranker checkpoint is not used by this production
+            # path because its strict clean-benchmark transfer is inferior.
             dot_scores = (sub_z_mols * z_spec).sum(dim=-1).cpu().numpy()
 
         ppm_errs = abs(self.cand_masses[cands_idx] - m_neutral) / m_neutral * 1e6
@@ -346,7 +350,9 @@ class CanonicalInferencePipeline:
             if hit and hit["cos"] >= 0.70 and hit["n_peaks"] >= 4:
                 lib_bonus[i_local] = 1.0 + 2.0 * float(hit["cos"])
 
-        final_scores = dot_scores + mass_scores + lib_bonus
+        direct_scores = np.asarray(direct_scores, dtype=np.float32)
+        direct_bonus = 0.50 * direct_scores
+        final_scores = dot_scores + mass_scores + direct_bonus + lib_bonus
 
         # 4. Strict deduplication and stable sort
         order = np.argsort(-final_scores, kind="mergesort")

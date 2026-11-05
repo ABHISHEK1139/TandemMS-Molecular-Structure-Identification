@@ -17,7 +17,7 @@ import sys
 import time
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -26,11 +26,12 @@ if str(ROOT) not in sys.path:
 import numpy as np
 import pandas as pd
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from rdkit import Chem
 
 from src.core.candidate_retrieval import C13_DIFF, retrieve_candidates_union
-from src.core.preprocessing_v3 import neutral_mass, preprocess_spectrum
+from src.core.preprocessing_v3 import ELECTRON_MASS, neutral_mass, parse_adduct, preprocess_spectrum
 
 DEFAULT_OUT_DIR = ROOT / "artifacts" / "v4_clean"
 OUT_DIR = DEFAULT_OUT_DIR
@@ -44,7 +45,12 @@ RETRIEVAL_PARAMETERS = {
 }
 FULL_KEY_PATTERN = re.compile(r"^[A-Z0-9]{14}-[A-Z0-9]{10}-[A-Z0-9]$")
 STREAM_BATCH_SIZE = 8192
+METADATA_BATCH_SIZE = 65536
 STREAM_PROGRESS_ROWS = 100000
+# Mirrors the unit-resolution detector inside retrieve_candidates_union.
+NOMINAL_PRECURSOR_TOL = 0.01
+# Rows sampled to prove the vectorized retrieval gate matches retrieve_candidates_union.
+GATE_VERIFICATION_ROWS = 512
 
 
 def is_valid_full_inchikey(value: Any) -> bool:
@@ -148,6 +154,93 @@ def _as_ce(value: Any) -> float:
         return float("nan")
 
 
+def _float_array(column: pa.Array) -> np.ndarray:
+    """Coerce a parquet column to a finite-or-NaN float64 numpy array."""
+    try:
+        values = np.asarray(pc.cast(column, pa.float64()).to_numpy(zero_copy_only=False), dtype=np.float64)
+    except (pa.ArrowInvalid, pa.ArrowNotImplementedError, pa.ArrowTypeError):
+        values = pd.to_numeric(pd.Series(column.to_pylist()), errors="coerce").to_numpy(dtype=np.float64)
+    return values
+
+
+def _as_ce_array(column: pa.Array) -> np.ndarray:
+    """Vectorized :func:`_as_ce` for one parquet column, keeping first-element semantics."""
+    if pa.types.is_floating(column.type) or pa.types.is_integer(column.type):
+        values = _float_array(column)
+        return np.where(np.isfinite(values), values, np.nan)
+    if pa.types.is_list(column.type) or pa.types.is_large_list(column.type):
+        offsets = np.asarray(column.offsets.to_numpy(zero_copy_only=False), dtype=np.int64)
+        lengths = offsets[1:] - offsets[:-1]
+        has_value = lengths > 0
+        child = column.values
+        if has_value.any():
+            flat = _float_array(child)
+            starts = np.where(has_value, offsets[:-1], 0)
+            starts = np.minimum(starts, max(flat.size - 1, 0))
+            values = np.where(has_value, flat[starts], np.nan)
+        else:
+            values = np.full(offsets.size - 1, np.nan, dtype=np.float64)
+        return np.where(np.isfinite(values), values, np.nan)
+    return np.asarray([_as_ce(value) for value in column.to_pylist()], dtype=np.float64)
+
+
+def _resolve_full_keys(
+    smiles_values: list[str],
+    key_cache: dict[str, str],
+    label: str,
+) -> tuple[list[str], list[str]]:
+    """Map structures to full InChIKeys, deriving only the ones the cache lacks.
+
+    Returns the keys (an empty string where RDKit cannot produce a full key) plus
+    the unresolvable structures seen in this batch. A handful of source structures
+    (for example heme/iron coordination complexes) are not sanitizable SMILES, and
+    they must be reported and excluded rather than silently keyed.
+    """
+    keys: list[str] = []
+    missing: dict[str, None] = {}
+    for smiles_value in smiles_values:
+        key = key_cache.get(smiles_value, "")
+        if not is_valid_full_inchikey(key):
+            missing[smiles_value] = None
+            keys.append("")
+        else:
+            keys.append(key)
+    if not missing:
+        return keys, []
+    unresolvable: list[str] = []
+    unresolvable_set: set[str] = set()
+    for smiles_value in missing:
+        key = derive_full_inchikey(smiles_value)
+        if not key:
+            unresolvable.append(smiles_value)
+            unresolvable_set.add(smiles_value)
+            continue
+        key_cache[smiles_value] = key
+    for position, smiles_value in enumerate(smiles_values):
+        if not keys[position] and smiles_value not in unresolvable_set:
+            keys[position] = key_cache[smiles_value]
+    return keys, unresolvable
+
+
+def _observed_masses(precursor_mz: np.ndarray, adducts: Iterable[str]) -> np.ndarray:
+    """Vectorized :func:`neutral_mass` using the identical scalar arithmetic."""
+    masses = np.full(precursor_mz.shape, np.nan, dtype=np.float64)
+    if precursor_mz.size == 0:
+        return masses
+    codes, uniques = pd.factorize(np.asarray(list(adducts), dtype=object))
+    for code, adduct in enumerate(uniques):
+        spec = parse_adduct(str(adduct))
+        if spec is None:
+            continue
+        mask = codes == code
+        block = precursor_mz[mask]
+        signed = spec.charge * block
+        electron = spec.charge * ELECTRON_MASS
+        ion = (signed + electron) if spec.positive else (signed - electron)
+        masses[mask] = (ion - spec.adds_mass + spec.losses_mass) / spec.n_m
+    return masses
+
+
 def _arrays_equivalent(left_mzs: Any, left_intensities: Any, right_mzs: Any, right_intensities: Any) -> bool:
     left_mz = np.asarray(left_mzs, dtype=np.float64).reshape(-1)
     left_int = np.asarray(left_intensities, dtype=np.float64).reshape(-1)
@@ -231,7 +324,14 @@ def purge_reference_rows(
             "c3_reference_full_key_overlap": 0,
             "validation_reference_full_key_overlap": 0,
             "c1_retained_sibling_spectra": 0,
-            "purged": {"prohibited_full_key_spectra": 0, "c1_exact_query_spectra": 0, "c1_near_ce_spectra": 0},
+            "purged": {
+                "prohibited_full_key_spectra": 0,
+                "c1_exact_query_spectra": 0,
+                "c1_near_ce_spectra": 0,
+                "unresolved_structure_spectra": 0,
+            },
+            "unresolved_reference_structures": [],
+            "unresolved_reference_structure_count": 0,
             "audit_status": "PASSED_EMPTY_REFERENCE",
             "leakage_audit_status": "PASSED_EMPTY_REFERENCE",
             "c2_target_reference_count": 0,
@@ -305,7 +405,10 @@ def purge_reference_rows(
             "prohibited_full_key_spectra": int(prohibited_mask.sum()),
             "c1_exact_query_spectra": int(exact_mask.sum()),
             "c1_near_ce_spectra": int(near_mask.sum()),
+            "unresolved_structure_spectra": 0,
         },
+        "unresolved_reference_structures": [],
+        "unresolved_reference_structure_count": 0,
         "near_ce_tolerance_ev": float(near_ce_tolerance),
         "molecule_key": "inchikey",
     }
@@ -319,31 +422,68 @@ def purge_reference_rows(
     return filtered, audit
 
 
-def _load_candidate_catalog(path: Path) -> tuple[pd.DataFrame, bool]:
-    frame = pq.read_table(path).to_pandas()
-    if "canonical_smiles" not in frame.columns or "exact_mass" not in frame.columns:
+class _CandidateCatalog(NamedTuple):
+    smiles: list[str]
+    keys: np.ndarray
+    masses: np.ndarray
+    smiles_to_key: dict[str, str]
+    keys_rederived: bool
+
+
+def _load_candidate_catalog(path: Path) -> _CandidateCatalog:
+    """Stream the candidate union catalog and keep only full keys plus exact masses."""
+    parquet_file = pq.ParquetFile(path)
+    available = set(parquet_file.schema_arrow.names)
+    if "canonical_smiles" not in available or "exact_mass" not in available:
         raise KeyError(f"Candidate catalog is missing canonical_smiles/exact_mass: {path}")
-    smiles = frame["canonical_smiles"].astype(str).tolist()
-    initial: dict[str, str] = {}
-    key_column = None
-    for name in ("inchikey", "full_inchikey"):
-        if name in frame.columns:
-            key_column = name
-            for smi, value in zip(smiles, frame[name].tolist()):
-                if is_valid_full_inchikey(value):
-                    initial[smi] = str(value)
-            break
-    key_map = _key_map_for_smiles(smiles, initial)
-    derived = key_column is None
-    if key_column is not None:
-        derived = any(not is_valid_full_inchikey(value) for value in frame[key_column].tolist())
-    frame["inchikey"] = [key_map[smi] for smi in smiles]
-    frame["exact_mass"] = pd.to_numeric(frame["exact_mass"], errors="coerce")
-    if frame["exact_mass"].isna().any() or not frame["exact_mass"].is_monotonic_increasing:
+    key_column = next((name for name in ("inchikey", "full_inchikey") if name in available), None)
+    read_columns = ["canonical_smiles", "exact_mass"] + ([key_column] if key_column is not None else [])
+    n_rows = parquet_file.metadata.num_rows
+    print(f"Streaming candidate catalog: {path} ({n_rows:,} rows)...", flush=True)
+    smiles: list[str] = []
+    mass_chunks: list[np.ndarray] = []
+    source_keys: list[Any] = []
+    processed = 0
+    for batch in parquet_file.iter_batches(columns=read_columns, batch_size=METADATA_BATCH_SIZE, use_threads=True):
+        smiles.extend(str(value) for value in batch.column(0).to_pylist())
+        mass_chunks.append(_float_array(batch.column(1)))
+        if key_column is not None:
+            source_keys.extend(batch.column(2).to_pylist())
+        processed += batch.num_rows
+        del batch
+    if processed != n_rows:
+        raise RuntimeError(f"Candidate catalog row count mismatch: {processed} != {n_rows}")
+    masses = np.concatenate(mass_chunks) if mass_chunks else np.empty(0, dtype=np.float64)
+    mass_chunks.clear()
+    if masses.size != n_rows or not np.isfinite(masses).all() or bool(np.any(np.diff(masses) < 0.0)):
         raise ValueError("Candidate catalog must have finite, monotonically sorted exact_mass")
-    if not all(is_valid_full_inchikey(value) for value in frame["inchikey"]):
+    initial: dict[str, str] = {}
+    keys_rederived = key_column is None
+    if source_keys:
+        all_valid = True
+        for smiles_value, key_value in zip(smiles, source_keys):
+            if is_valid_full_inchikey(key_value):
+                initial[smiles_value] = str(key_value)
+            else:
+                all_valid = False
+        source_keys = []
+        keys_rederived = not all_valid
+    key_map = _key_map_for_smiles(smiles, initial)
+    if not all(is_valid_full_inchikey(key) for key in key_map.values()):
         raise ValueError("Candidate catalog contains an invalid full InChIKey")
-    return frame, bool(derived)
+    keys = np.asarray([key_map[smiles_value] for smiles_value in smiles], dtype=object)
+    print(
+        f"  candidate catalog streamed: {len(smiles):,} rows, {len(key_map):,} full keys, "
+        f"full-key rederived={keys_rederived}",
+        flush=True,
+    )
+    return _CandidateCatalog(
+        smiles=smiles,
+        keys=keys,
+        masses=masses,
+        smiles_to_key={smiles_value: str(keys[index]) for index, smiles_value in enumerate(smiles)},
+        keys_rederived=bool(keys_rederived),
+    )
 
 
 def _mass_is_retrievable(
@@ -392,64 +532,358 @@ def _observed_mass(precursor_mz: Any, adduct: Any) -> float:
         return float("nan")
 
 
+class _FullKeyRetrievalGate:
+    """Vectorized full-key retrieval gate for multi-million row metadata passes.
+
+    :func:`retrieve_candidates_union` materialises and sorts a candidate index array
+    per query (~0.3 ms), which is affordable for a few hundred benchmark queries but
+    dominates a 2.5M row train pass. This class groups the candidate masses by full
+    key and evaluates the very same windows (concentric ppm union, +-13C isotope
+    shifts, unit-resolution nominal fallback) over that expansion, so a whole batch
+    costs milliseconds. :meth:`verify` proves the agreement against the reference
+    implementation on a sample before the fast path is trusted.
+    """
+
+    def __init__(self, candidate_masses: np.ndarray, candidate_keys: np.ndarray) -> None:
+        self.candidate_masses = np.asarray(candidate_masses, dtype=np.float64)
+        self.candidate_keys = np.asarray(candidate_keys, dtype=object)
+        codes, uniques = pd.factorize(self.candidate_keys, sort=False)
+        order = np.argsort(codes, kind="stable")
+        self._grouped_masses = self.candidate_masses[order]
+        counts = np.bincount(codes, minlength=len(uniques)) if len(uniques) else np.zeros(0, dtype=np.int64)
+        self._offsets = np.zeros(len(uniques) + 1, dtype=np.int64)
+        np.cumsum(counts, out=self._offsets[1:])
+        self._counts = counts.astype(np.int64)
+        self._key_index = pd.Index(np.asarray([str(value) for value in uniques], dtype=object))
+        self.n_keys = int(len(uniques))
+
+    def _codes_for(self, keys: Iterable[Any]) -> np.ndarray:
+        values = np.asarray([str(value) for value in keys], dtype=object)
+        if self.n_keys == 0:
+            return np.full(values.size, -1, dtype=np.int64)
+        return self._key_index.get_indexer(values).astype(np.int64, copy=False)
+
+    def _window_hits(self, slot_mass: np.ndarray, observed_mass: np.ndarray, precursor_mz: np.ndarray) -> np.ndarray:
+        """Mirror the searchsorted ranges of :func:`retrieve_candidates_union` as direct bounds."""
+        hits = np.zeros(slot_mass.size, dtype=bool)
+        main_tolerance = observed_mass * (max(RETRIEVAL_PARAMETERS["ppm_windows"]) / 1e6)
+        np.logical_or(
+            hits,
+            (slot_mass >= observed_mass - main_tolerance) & (slot_mass <= observed_mass + main_tolerance),
+            out=hits,
+        )
+        if RETRIEVAL_PARAMETERS["use_c13_isotopes"]:
+            for sign in (1.0, -1.0):
+                iso_mass = observed_mass + sign * C13_DIFF
+                iso_tolerance = iso_mass * (RETRIEVAL_PARAMETERS["c13_ppm"] / 1e6)
+                np.logical_or(
+                    hits,
+                    (iso_mass > 0.0)
+                    & (slot_mass >= iso_mass - iso_tolerance)
+                    & (slot_mass <= iso_mass + iso_tolerance),
+                    out=hits,
+                )
+        nominal_tol = RETRIEVAL_PARAMETERS["nominal_tol"]
+        nominal = np.abs(precursor_mz - np.round(precursor_mz)) <= NOMINAL_PRECURSOR_TOL
+        np.logical_or(
+            hits,
+            nominal & (slot_mass >= observed_mass - nominal_tol) & (slot_mass <= observed_mass + nominal_tol),
+            out=hits,
+        )
+        return hits
+
+    def contains_catalog_keys(self, keys: Iterable[Any]) -> np.ndarray:
+        """True where the full key is present in the candidate catalog."""
+        return self._codes_for(keys) >= 0
+
+    def contains_keys(self, keys: Iterable[Any], observed_mass: np.ndarray, precursor_mz: np.ndarray) -> np.ndarray:
+        """True where the row's full key is inside the union retrieved for that row."""
+        mass_values = np.asarray(observed_mass, dtype=np.float64)
+        precursor_values = np.asarray(precursor_mz, dtype=np.float64)
+        n_rows = mass_values.size
+        usable = np.isfinite(mass_values) & (mass_values > 0.0) & (self.candidate_masses.size > 0)
+        result = np.zeros(n_rows, dtype=bool)
+        if n_rows == 0 or self.n_keys == 0 or not usable.any():
+            return result
+        codes = self._codes_for(keys)
+        known = codes >= 0
+        counts = np.where(known, self._counts[np.where(known, codes, 0)], 0)
+        counts = np.where(usable, counts, 0)
+        row_starts = np.zeros(n_rows + 1, dtype=np.int64)
+        np.cumsum(counts, out=row_starts[1:])
+        rows = np.repeat(np.arange(n_rows, dtype=np.int64), counts)
+        if rows.size == 0:
+            return result
+        groups = np.repeat(np.where(known, codes, 0), counts)
+        group_start = self._offsets[groups]
+        within = np.arange(rows.size, dtype=np.int64) - row_starts[rows]
+        slot_mass = self._grouped_masses[group_start + within]
+        hits = self._window_hits(slot_mass, mass_values[rows], precursor_values[rows])
+        result = np.bincount(rows, weights=hits.astype(np.float64), minlength=n_rows) > 0.0
+        return result & usable
+
+    def verify(
+        self,
+        keys: Iterable[Any],
+        observed_mass: np.ndarray,
+        precursor_mz: np.ndarray,
+        label: str,
+        sample: int = GATE_VERIFICATION_ROWS,
+    ) -> None:
+        """Assert the vectorized gate matches :func:`_retrieval_contains_key` on a sample."""
+        key_values = [str(value) for value in keys]
+        mass_values = np.asarray(observed_mass, dtype=np.float64)
+        precursor_values = np.asarray(precursor_mz, dtype=np.float64)
+        if mass_values.size == 0:
+            return
+        count = min(sample, mass_values.size)
+        positions = np.linspace(0, mass_values.size - 1, count).astype(np.int64)
+        fast = self.contains_keys([key_values[position] for position in positions], mass_values[positions], precursor_values[positions])
+        for slot, position in enumerate(positions):
+            expected = _retrieval_contains_key(
+                float(mass_values[position]),
+                float(precursor_values[position]),
+                self.candidate_masses,
+                self.candidate_keys,
+                key_values[position],
+            )
+            if bool(expected) != bool(fast[slot]):
+                raise AssertionError(
+                    f"Vectorized retrieval gate disagrees with retrieve_candidates_union at "
+                    f"{label} row {int(position)} (key={key_values[position]}, mass={float(mass_values[position])!r})"
+                )
+        print(f"  retrieval gate verified against retrieve_candidates_union on {count:,} {label} rows", flush=True)
+
+
+class _StringCodeBook:
+    """Per-row integer codes plus the unique strings behind them."""
+
+    __slots__ = ("n_rows", "values", "codes", "_lookup")
+
+    def __init__(self, n_rows: int) -> None:
+        self.n_rows = int(n_rows)
+        self.values: list[str] = []
+        self.codes = np.empty(self.n_rows, dtype=np.int32)
+        self._lookup: dict[str, int] = {}
+
+    def encode(self, values: list[str], start: int) -> None:
+        lookup = self._lookup
+        store = self.values
+        block = self.codes[start:start + len(values)]
+        for position, value in enumerate(values):
+            code = lookup.get(value, -1)
+            if code < 0:
+                code = len(store)
+                lookup[value] = code
+                store.append(value)
+            block[position] = code
+
+    def value(self, index: int) -> str:
+        return self.values[int(self.codes[index])]
+
+    def count_non_empty(self) -> int:
+        return sum(1 for value in self.values if value)
+
+
+class _TrainMetadata:
+    """Bounded-memory columnar view of the train metadata used by the build.
+
+    Only a few hundred train rows are ever needed downstream, so the streaming pass
+    keeps numpy codes plus the unique strings of the categorical columns instead of
+    a 2.5M row pandas frame of Python objects (~840 MB).
+    """
+
+    __slots__ = (
+        "n_rows",
+        "has_ionization_mode",
+        "precursor_mz",
+        "collision_energy_ev",
+        "smiles",
+        "adduct",
+        "ionization",
+    )
+
+    def __init__(self, n_rows: int, has_ionization_mode: bool) -> None:
+        self.n_rows = int(n_rows)
+        self.has_ionization_mode = bool(has_ionization_mode)
+        self.precursor_mz = np.empty(self.n_rows, dtype=np.float64)
+        self.collision_energy_ev = np.full(self.n_rows, np.nan, dtype=np.float64)
+        self.smiles = _StringCodeBook(self.n_rows)
+        self.adduct = _StringCodeBook(self.n_rows)
+        self.ionization = _StringCodeBook(self.n_rows)
+
+    def __len__(self) -> int:
+        return self.n_rows
+
+    @property
+    def n_structures(self) -> int:
+        """Unique non-empty structures, matching the :func:`_key_map_for_smiles` filter."""
+        return self.smiles.count_non_empty()
+
+    def extend(
+        self,
+        start: int,
+        smiles: list[str],
+        precursor_mz: np.ndarray,
+        collision_energy: np.ndarray,
+        adducts: list[str],
+        ionization_modes: list[str],
+    ) -> None:
+        stop = start + len(smiles)
+        self.precursor_mz[start:stop] = precursor_mz
+        self.collision_energy_ev[start:stop] = collision_energy
+        self.smiles.encode(smiles, start)
+        self.adduct.encode(adducts, start)
+        self.ionization.encode(ionization_modes, start)
+
+    def collision_energy(self, index: int) -> float:
+        value = float(self.collision_energy_ev[index])
+        return value if np.isfinite(value) else float("nan")
+
+    def ionization_mode(self, index: int) -> str:
+        if not self.has_ionization_mode:
+            return "positive"
+        return self.ionization.value(index)
+
+    def row(self, index: int) -> dict[str, Any]:
+        return {
+            "normalized_smiles": self.smiles.value(index),
+            "precursor_mz": float(self.precursor_mz[index]),
+            "adduct": self.adduct.value(index),
+            "collision_energy_ev": self.collision_energy(index),
+            "ionization_mode": self.ionization_mode(index),
+        }
+
+
 def _load_train_metadata(
     train_path: Path,
     candidate_smiles_to_key: dict[str, str],
-    candidate_masses: np.ndarray,
-    candidate_keys: np.ndarray,
-) -> tuple[pd.DataFrame, dict[str, list[int]], set[str], int]:
-    available = set(pq.ParquetFile(train_path).schema_arrow.names)
+    retrieval_gate: _FullKeyRetrievalGate,
+) -> tuple[_TrainMetadata, dict[str, list[int]], set[str], int]:
+    """Stream train metadata and keep only the full keys the cohort selection needs."""
+    parquet_file = pq.ParquetFile(train_path)
+    available = set(parquet_file.schema_arrow.names)
     required = ["normalized_smiles", "precursor_mz", "adduct", "collision_energy_ev"]
     missing = [name for name in required if name not in available]
     if missing:
         raise KeyError(f"Train metadata is missing columns: {missing}")
     optional = [name for name in ("ionization_mode", "num_peaks") if name in available]
-    frame = pq.read_table(train_path, columns=required + optional).to_pandas()
-    key_map = _key_map_for_smiles(frame["normalized_smiles"].tolist(), candidate_smiles_to_key)
-    frame["_full_inchikey"] = [key_map[str(smi)] for smi in frame["normalized_smiles"].tolist()]
-    frame["_observed_neutral_mass"] = np.asarray(
-        [_observed_mass(precursor, adduct) for precursor, adduct in zip(frame["precursor_mz"], frame["adduct"])],
-        dtype=np.float64,
-    )
-    if "num_peaks" in frame.columns:
-        enough_peaks = pd.to_numeric(frame["num_peaks"], errors="coerce").fillna(0).to_numpy() >= 3
-    else:
-        enough_peaks = np.ones(len(frame), dtype=bool)
-    valid = np.asarray([
-        bool(
-            np.isfinite(mass)
-            and mass > 0
-            and _retrieval_contains_key(mass, float(precursor), candidate_masses, candidate_keys, str(key))
-        )
-        for key, mass, precursor in zip(frame["_full_inchikey"], frame["_observed_neutral_mass"], frame["precursor_mz"])
-    ], dtype=bool)
-    valid &= enough_peaks
+    read_columns = required + optional
+    column_index = {name: read_columns.index(name) for name in read_columns}
+    n_rows = parquet_file.metadata.num_rows
+    store = _TrainMetadata(n_rows, "ionization_mode" in available)
+    key_cache = candidate_smiles_to_key
     groups: dict[str, list[int]] = defaultdict(list)
-    key_values = frame["_full_inchikey"].astype(str).to_numpy()
-    for index in np.flatnonzero(valid):
-        groups[str(key_values[index])].append(int(index))
-    return frame, groups, set(frame["_full_inchikey"].astype(str)), len(key_map)
+    train_keys: set[str] = set()
+    unresolved_structures: set[str] = set()
+    unresolved_rows = 0
+    offset = 0
+    last_progress = 0
+    print(f"Streaming train metadata: {n_rows:,} rows (batches of {METADATA_BATCH_SIZE:,})...", flush=True)
+    for batch_number, batch in enumerate(
+        parquet_file.iter_batches(columns=read_columns, batch_size=METADATA_BATCH_SIZE, use_threads=True)
+    ):
+        n_batch = batch.num_rows
+        smiles = [str(value) for value in batch.column(column_index["normalized_smiles"]).to_pylist()]
+        keys, unresolvable = _resolve_full_keys(smiles, key_cache, "train")
+        if unresolvable:
+            unresolved_structures.update(unresolvable)
+            unresolved_rows += int(sum(1 for key in keys if not key))
+        adducts = [str(value) if value is not None else "" for value in batch.column(column_index["adduct"]).to_pylist()]
+        ionization_modes = (
+            [str(value) if value is not None else "positive" for value in batch.column(column_index["ionization_mode"]).to_pylist()]
+            if "ionization_mode" in column_index
+            else ["positive"] * n_batch
+        )
+        precursor_mz = _float_array(batch.column(column_index["precursor_mz"]))
+        collision_energy = _as_ce_array(batch.column(column_index["collision_energy_ev"]))
+        observed_mass = _observed_masses(precursor_mz, adducts)
+        if "num_peaks" in column_index:
+            num_peaks = np.nan_to_num(_float_array(batch.column(column_index["num_peaks"])), nan=0.0)
+            enough_peaks = num_peaks >= 3.0
+        else:
+            enough_peaks = np.ones(n_batch, dtype=bool)
+        if batch_number == 0:
+            retrieval_gate.verify(keys, observed_mass, precursor_mz, "train")
+            _verify_observed_masses(observed_mass, precursor_mz, adducts, "train")
+        keyable = np.fromiter((1 if key else 0 for key in keys), dtype=bool, count=n_batch)
+        valid = retrieval_gate.contains_keys(keys, observed_mass, precursor_mz) & enough_peaks & keyable
+        store.extend(offset, smiles, precursor_mz, collision_energy, adducts, ionization_modes)
+        train_keys.update(key for key in keys if key)
+        for local_index in np.flatnonzero(valid):
+            groups[str(keys[int(local_index)])].append(offset + int(local_index))
+        offset += n_batch
+        if offset - last_progress >= STREAM_PROGRESS_ROWS or offset == n_rows:
+            print(f"  train metadata: {offset:,}/{n_rows:,} rows, {len(groups):,} retrievable full keys", flush=True)
+            last_progress = offset
+        del batch, smiles, keys, adducts, ionization_modes, precursor_mz, collision_energy, observed_mass, valid, keyable
+        if batch_number % 64 == 0:
+            gc.collect()
+    if offset != n_rows:
+        raise RuntimeError(f"Train metadata row count mismatch: {offset} != {n_rows}")
+    n_structures = store.n_structures
+    if unresolved_structures:
+        print(
+            f"  WARNING: {unresolved_rows:,} train rows across {len(unresolved_structures):,} unresolvable "
+            f"structures were excluded from the cohorts",
+            flush=True,
+        )
+    print(
+        f"  train metadata streamed: {n_rows:,} rows, {len(train_keys):,} full keys, {n_structures:,} structures",
+        flush=True,
+    )
+    return store, dict(groups), train_keys, n_structures
+
+
+def _verify_observed_masses(
+    observed_mass: np.ndarray,
+    precursor_mz: np.ndarray,
+    adducts: list[str],
+    label: str,
+    sample: int = GATE_VERIFICATION_ROWS,
+) -> None:
+    """Assert the vectorized neutral mass matches the scalar :func:`_observed_mass`."""
+    if observed_mass.size == 0:
+        return
+    count = min(sample, observed_mass.size)
+    positions = np.linspace(0, observed_mass.size - 1, count).astype(np.int64)
+    for position in positions:
+        expected = _observed_mass(precursor_mz[int(position)], adducts[int(position)])
+        actual = float(observed_mass[int(position)])
+        if not (expected == actual or (np.isnan(expected) and np.isnan(actual))):
+            raise AssertionError(
+                f"Vectorized neutral mass disagrees with the scalar implementation at {label} "
+                f"row {int(position)} (adduct={adducts[int(position)]!r})"
+            )
+    print(f"  vectorized neutral mass verified on {count:,} {label} rows", flush=True)
 
 
 def _read_train_rows(train_path: Path, row_indices: Iterable[int], columns: list[str]) -> pd.DataFrame:
+    """Fetch selected train rows in bounded batches instead of whole row groups."""
     indices = sorted({int(index) for index in row_indices})
     if not indices:
         return pd.DataFrame(columns=columns + ["_row_index"])
     parquet_file = pq.ParquetFile(train_path)
     available = set(parquet_file.schema_arrow.names)
     read_columns = [column for column in columns if column in available]
-    tables = []
-    start = 0
-    for row_group in range(parquet_file.num_row_groups):
-        length = parquet_file.metadata.row_group(row_group).num_rows
-        end = start + length
-        local = [index - start for index in indices if start <= index < end]
-        if local:
-            table = parquet_file.read_row_group(row_group, columns=read_columns)
-            table = table.take(pa.array(local, type=pa.int64()))
-            table = table.append_column("_row_index", pa.array([index for index in indices if start <= index < end], type=pa.int64()))
+    wanted = np.asarray(indices, dtype=np.int64)
+    tables: list[pa.Table] = []
+    position = 0
+    cursor = 0
+    for batch in parquet_file.iter_batches(columns=read_columns, batch_size=STREAM_BATCH_SIZE, use_threads=True):
+        end = position + batch.num_rows
+        stop = int(np.searchsorted(wanted, end, side="left"))
+        block = wanted[cursor:stop]
+        if block.size:
+            table = pa.Table.from_batches([batch])
+            table = table.take(pa.array(block - position, type=pa.int64()))
+            table = table.append_column("_row_index", pa.array(block, type=pa.int64()))
             tables.append(table)
-        start = end
+        cursor = stop
+        position = end
+        del batch
+        if cursor >= wanted.size:
+            break
     if not tables:
         return pd.DataFrame(columns=read_columns + ["_row_index"])
     return pa.concat_tables(tables).to_pandas()
@@ -527,37 +961,56 @@ def _index_keyed_reference(
     n_rows = parquet_file.metadata.num_rows
     source_keys = np.empty(n_rows, dtype=object)
     source_ce = np.full(n_rows, np.nan, dtype=np.float64)
+    keyable = np.ones(n_rows, dtype=bool)
     key_cache = candidate_smiles_to_key
+    has_ce = "collision_energy" in metadata_name_to_index
+    unresolved_structures: set[str] = set()
     offset = 0
     last_progress = 0
-    print(f"Indexing unified reference metadata: {n_rows:,} rows (batches of {STREAM_BATCH_SIZE:,})...", flush=True)
+    derived_structures = 0
+    unresolved_rows = 0
+    print(f"Indexing unified reference metadata: {n_rows:,} rows (batches of {METADATA_BATCH_SIZE:,})...", flush=True)
     for batch_number, batch in enumerate(
-        parquet_file.iter_batches(columns=metadata_names, batch_size=STREAM_BATCH_SIZE, use_threads=True)
+        parquet_file.iter_batches(columns=metadata_names, batch_size=METADATA_BATCH_SIZE, use_threads=True)
     ):
         n_batch = batch.num_rows
-        smiles_values = batch.column(metadata_name_to_index[smiles_column]).to_pylist()
-        ce_values = batch.column(metadata_name_to_index["collision_energy"]).to_pylist() if "collision_energy" in metadata_name_to_index else [np.nan] * n_batch
-        for local_index in range(n_batch):
-            smiles = str(smiles_values[local_index])
-            key = key_cache.get(smiles, "")
-            if not is_valid_full_inchikey(key):
-                key = derive_full_inchikey(smiles)
-                if key:
-                    key_cache[smiles] = key
-            if not is_valid_full_inchikey(key):
-                raise ValueError(f"RDKit failed to derive a full InChIKey for unified reference structure {smiles!r}")
-            row_index = offset + local_index
-            source_keys[row_index] = key
-            source_ce[row_index] = _as_ce(ce_values[local_index])
+        cached_before = len(key_cache)
+        batch_keys, unresolvable = _resolve_full_keys(
+            [str(value) for value in batch.column(metadata_name_to_index[smiles_column]).to_pylist()],
+            key_cache,
+            "unified reference",
+        )
+        derived_structures += len(key_cache) - cached_before
+        if unresolvable:
+            unresolved_structures.update(unresolvable)
+            block = keyable[offset:offset + n_batch]
+            for local_index, key in enumerate(batch_keys):
+                if not key:
+                    block[local_index] = False
+                    unresolved_rows += 1
+        source_keys[offset:offset + n_batch] = batch_keys
+        if has_ce:
+            source_ce[offset:offset + n_batch] = _as_ce_array(batch.column(metadata_name_to_index["collision_energy"]))
         offset += n_batch
         if offset - last_progress >= STREAM_PROGRESS_ROWS or offset == n_rows:
-            print(f"  reference metadata: {offset:,}/{n_rows:,} rows", flush=True)
+            print(
+                f"  reference metadata: {offset:,}/{n_rows:,} rows, {len(key_cache):,} known structures",
+                flush=True,
+            )
             last_progress = offset
-        del batch, smiles_values, ce_values
-        if batch_number % 64 == 0:
+        del batch, batch_keys
+        if batch_number % 16 == 0:
             gc.collect()
     if offset != n_rows:
         raise RuntimeError(f"Unified reference metadata row count mismatch: {offset} != {n_rows}")
+    if derived_structures:
+        print(f"  derived {derived_structures:,} new full InChIKeys with RDKit", flush=True)
+    if unresolved_structures:
+        print(
+            f"  WARNING: {unresolved_rows:,} reference spectra across {len(unresolved_structures):,} unresolvable "
+            f"structures cannot carry a full key and will be purged",
+            flush=True,
+        )
     return {
         "path": path,
         "parquet_schema": parquet_file.schema_arrow,
@@ -568,6 +1021,9 @@ def _index_keyed_reference(
         "intensity_column": intensity_column,
         "source_keys": source_keys,
         "source_ce": source_ce,
+        "keyable": keyable,
+        "unresolved_structures": sorted(unresolved_structures),
+        "unresolved_rows": unresolved_rows,
         "n_rows": n_rows,
     }
 
@@ -575,7 +1031,7 @@ def _index_keyed_reference(
 def _build_c1_query_matchers(
     pairs: list[dict[str, Any]],
     prelim_rows: pd.DataFrame,
-    train: pd.DataFrame,
+    train: _TrainMetadata,
 ) -> dict[str, list[dict[str, Any]]]:
     matchers: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for pair in pairs:
@@ -590,7 +1046,7 @@ def _build_c1_query_matchers(
             "query_peak_fingerprints": sorted(set(_spectrum_fingerprints(mzs, intensities) + _spectrum_fingerprints(clean_mzs, clean_intensities))),
             "query_peak_mzs": mzs,
             "query_peak_intensities": intensities,
-            "observed_collision_energy_raw": _as_ce(train.iloc[row_index]["collision_energy_ev"]),
+            "observed_collision_energy_raw": train.collision_energy(row_index),
         })
     return matchers
 
@@ -622,41 +1078,59 @@ def _scan_c1_reference_peaks(
     sibling_keys: set[str] = set()
     peak_columns = [reference_index["mz_column"], reference_index["intensity_column"]]
     peak_name_to_index = {name: index for index, name in enumerate(peak_columns)}
+    mz_column_index = peak_name_to_index[reference_index["mz_column"]]
+    intensity_column_index = peak_name_to_index[reference_index["intensity_column"]]
+    query_keys = np.asarray(sorted(query_matchers), dtype=object)
     offset = 0
     last_progress = 0
     total_rows = reference_index["n_rows"]
+    matched_rows = 0
     print(f"Scanning unified reference peaks for C1 fingerprints: {total_rows:,} rows...", flush=True)
     for batch_number, batch in enumerate(
         parquet_file.iter_batches(columns=peak_columns, batch_size=STREAM_BATCH_SIZE, use_threads=True)
     ):
         n_batch = batch.num_rows
-        for local_index in range(n_batch):
-            row_index = offset + local_index
-            key = str(source_keys[row_index])
-            queries = query_matchers.get(key)
-            if not queries:
-                continue
-            source_indices[key].append(row_index)
-            mzs = batch.column(peak_name_to_index[reference_index["mz_column"]])[local_index].as_py()
-            intensities = batch.column(peak_name_to_index[reference_index["intensity_column"]])[local_index].as_py()
-            for query in queries:
-                is_exact = _fingerprint_match_arrays(mzs, intensities, query)
-                is_near = _same_or_near_ce(query.get("observed_collision_energy_raw"), source_ce[row_index], near_ce_tolerance)
-                if is_exact:
-                    exact_rows[key].add(row_index)
-                elif is_near:
-                    near_rows[key].add(row_index)
-                elif not (
-                    np.isfinite(_as_ce(query.get("observed_collision_energy_raw")))
-                    and not np.isfinite(source_ce[row_index])
-                ):
-                    sibling_keys.add(key)
-            del mzs, intensities
+        batch_keys = source_keys[offset:offset + n_batch]
+        if query_keys.size:
+            positions = np.flatnonzero(np.isin(batch_keys, query_keys))
+        else:
+            positions = np.empty(0, dtype=np.int64)
+        if positions.size:
+            mz_values = batch.column(mz_column_index)
+            intensity_values = batch.column(intensity_column_index)
+            for local_index in positions.tolist():
+                row_index = offset + local_index
+                key = str(batch_keys[local_index])
+                queries = query_matchers.get(key)
+                if not queries:
+                    continue
+                source_indices[key].append(row_index)
+                mzs = mz_values[local_index].as_py()
+                intensities = intensity_values[local_index].as_py()
+                for query in queries:
+                    is_exact = _fingerprint_match_arrays(mzs, intensities, query)
+                    is_near = _same_or_near_ce(query.get("observed_collision_energy_raw"), source_ce[row_index], near_ce_tolerance)
+                    if is_exact:
+                        exact_rows[key].add(row_index)
+                    elif is_near:
+                        near_rows[key].add(row_index)
+                    elif not (
+                        np.isfinite(_as_ce(query.get("observed_collision_energy_raw")))
+                        and not np.isfinite(source_ce[row_index])
+                    ):
+                        sibling_keys.add(key)
+                del mzs, intensities
+            matched_rows += int(positions.size)
+            del mz_values, intensity_values
         offset += n_batch
         if offset - last_progress >= STREAM_PROGRESS_ROWS or offset == total_rows:
-            print(f"  C1 peak scan: {offset:,}/{total_rows:,} rows", flush=True)
+            print(
+                f"  C1 peak scan: {offset:,}/{total_rows:,} rows, {matched_rows:,} C1 candidate rows, "
+                f"{len(sibling_keys):,} verified sibling keys",
+                flush=True,
+            )
             last_progress = offset
-        del batch
+        del batch, batch_keys
         if batch_number % 64 == 0:
             gc.collect()
     if offset != total_rows:
@@ -676,9 +1150,11 @@ def _prepare_reference_drop_state(
 ) -> tuple[np.ndarray, dict[str, Any]]:
     source_keys = reference_index["source_keys"]
     prohibited = c2_keys | c3_keys | validation_keys
+    keyable = reference_index["keyable"]
     drop_mask = np.isin(source_keys, list(prohibited))
     reason = np.zeros(reference_index["n_rows"], dtype=np.uint8)
     reason[drop_mask] = 1
+    reason[(~keyable) & (reason == 0)] = 4
     for key in c1_keys:
         for row_index in source_indices.get(key, []):
             if row_index in exact_rows.get(key, set()):
@@ -702,7 +1178,10 @@ def _prepare_reference_drop_state(
             "prohibited_full_key_spectra": int((reason == 1).sum()),
             "c1_exact_query_spectra": exact_count,
             "c1_near_ce_spectra": near_count,
+            "unresolved_structure_spectra": int((reason == 4).sum()),
         },
+        "unresolved_reference_structures": list(reference_index["unresolved_structures"]),
+        "unresolved_reference_structure_count": len(reference_index["unresolved_structures"]),
         "near_ce_tolerance_ev": 5.0,
         "molecule_key": "inchikey",
     }
@@ -750,18 +1229,19 @@ def _write_filtered_reference(
     retained_c1_keys: set[str] = set()
     retained_forbidden = 0
     last_progress = 0
-    c1_array = np.fromiter(c1_keys, dtype=object) if c1_keys else np.empty(0, dtype=object)
-    prohibited_array = np.fromiter(prohibited_keys, dtype=object) if prohibited_keys else np.empty(0, dtype=object)
+    c1_array = np.asarray(sorted(c1_keys), dtype=object) if c1_keys else np.empty(0, dtype=object)
+    prohibited_array = np.asarray(sorted(prohibited_keys), dtype=object) if prohibited_keys else np.empty(0, dtype=object)
     print(f"Writing filtered reference with ParquetWriter: {total_rows:,} source rows...", flush=True)
     with pq.ParquetWriter(output_path, output_schema, compression="zstd") as writer:
         for batch_number, batch in enumerate(
             parquet_file.iter_batches(columns=source_names, batch_size=STREAM_BATCH_SIZE, use_threads=True)
         ):
             n_batch = batch.num_rows
-            local_keep = np.flatnonzero(~drop_mask[offset:offset + n_batch])
+            keep_mask = ~drop_mask[offset:offset + n_batch]
+            local_keep = np.flatnonzero(keep_mask)
             if local_keep.size:
                 global_indices = local_keep + offset
-                filtered = batch.filter(pa.array(~drop_mask[offset:offset + n_batch], type=pa.bool_()))
+                filtered = batch.filter(pa.array(keep_mask, type=pa.bool_()))
                 arrays = []
                 for field in output_schema:
                     if field.name == "normalized_smiles":
@@ -777,12 +1257,14 @@ def _write_filtered_reference(
                 retained += len(global_indices)
                 retained_keys = source_keys[global_indices]
                 if c1_array.size:
-                    retained_c1 += int(np.isin(retained_keys, c1_array).sum())
-                    for key in retained_keys:
-                        key_text = str(key)
-                        if key_text in c1_keys:
-                            retained_c1_by_key[key_text] += 1
-                    retained_c1_keys.update(str(key) for key in retained_keys if str(key) in c1_keys)
+                    c1_mask = np.isin(retained_keys, c1_array)
+                    retained_c1 += int(c1_mask.sum())
+                    if c1_mask.any():
+                        block_keys, block_counts = np.unique(retained_keys[c1_mask], return_counts=True)
+                        for key_text, count in zip(block_keys.tolist(), block_counts.tolist()):
+                            key_value = str(key_text)
+                            retained_c1_by_key[key_value] += int(count)
+                            retained_c1_keys.add(key_value)
                 if prohibited_array.size:
                     retained_forbidden += int(np.isin(retained_keys, prohibited_array).sum())
                 del filtered, arrays, output_batch, retained_keys, global_indices
@@ -790,11 +1272,15 @@ def _write_filtered_reference(
             if offset - last_progress >= STREAM_PROGRESS_ROWS or offset == total_rows:
                 print(f"  filtered reference: {offset:,}/{total_rows:,} scanned, {retained:,} retained", flush=True)
                 last_progress = offset
-            del batch, local_keep
+            del batch, local_keep, keep_mask
             if batch_number % 64 == 0:
                 gc.collect()
     if offset != total_rows:
         raise RuntimeError(f"Filtered reference row count mismatch: {offset} != {total_rows}")
+    written_rows = pq.ParquetFile(output_path).metadata.num_rows
+    if written_rows != retained:
+        raise RuntimeError(f"Filtered reference on-disk row count mismatch: {written_rows} != {retained}")
+    print(f"  filtered reference written: {output_path} ({retained:,} rows, {total_rows - retained:,} purged)", flush=True)
     return {
         "source_spectra": total_rows,
         "retained_spectra": retained,
@@ -808,7 +1294,7 @@ def _write_filtered_reference(
 
 def _select_external_queries(
     external_path: Path,
-    candidate_frame: pd.DataFrame,
+    retrieval_gate: _FullKeyRetrievalGate,
     candidate_smiles_to_key: dict[str, str],
     train_keys: set[str],
     rng: random.Random,
@@ -823,6 +1309,8 @@ def _select_external_queries(
             "limitation": "artifacts/external/external_spectra.parquet is unavailable",
             "novel_external_keys": 0,
             "no_candidate_external_keys": 0,
+            "unresolved_structure_rows": 0,
+            "unresolved_structure_count": 0,
         }
     parquet_file = pq.ParquetFile(external_path)
     source_names = list(parquet_file.schema_arrow.names)
@@ -841,75 +1329,75 @@ def _select_external_queries(
             "limitation": f"Missing external columns: {sorted(set(missing))}",
             "novel_external_keys": 0,
             "no_candidate_external_keys": 0,
+            "unresolved_structure_rows": 0,
+            "unresolved_structure_count": 0,
         }
     optional = [name for name in ("spectrum_id", "source_library", "collision_energy", "ion_mode") if name in source_names]
     metadata_names = required_metadata + optional
     metadata_index = {name: metadata_names.index(name) for name in metadata_names}
-    candidate_key_values = candidate_frame["inchikey"].astype(str).to_numpy()
-    candidate_mass_values = candidate_frame["exact_mass"].to_numpy(dtype=np.float64)
-    candidate_keys = set(candidate_key_values)
     key_cache = candidate_smiles_to_key
     eligible_by_key: dict[str, dict[str, Any]] = {}
     novel_keys: set[str] = set()
     no_candidate_keys: set[str] = set()
+    unresolved_structures: set[str] = set()
+    unresolved_rows = 0
     offset = 0
     last_progress = 0
     total_rows = parquet_file.metadata.num_rows
     print(f"Indexing external metadata: {total_rows:,} rows...", flush=True)
     for batch_number, batch in enumerate(
-        parquet_file.iter_batches(columns=metadata_names, batch_size=STREAM_BATCH_SIZE, use_threads=True)
+        parquet_file.iter_batches(columns=metadata_names, batch_size=METADATA_BATCH_SIZE, use_threads=True)
     ):
         n_batch = batch.num_rows
-        smiles_values = batch.column(metadata_index["canonical_smiles"]).to_pylist()
-        precursor_values = batch.column(metadata_index["precursor_mz"]).to_pylist()
-        adduct_values = batch.column(metadata_index["precursor_type"]).to_pylist()
+        smiles_values = [str(value) for value in batch.column(metadata_index["canonical_smiles"]).to_pylist()]
+        keys, unresolvable = _resolve_full_keys(smiles_values, key_cache, "external")
+        if unresolvable:
+            unresolved_structures.update(unresolvable)
+            unresolved_rows += int(sum(1 for key in keys if not key))
+        adduct_values = [str(value) if value is not None else "" for value in batch.column(metadata_index["precursor_type"]).to_pylist()]
+        precursor_mz = _float_array(batch.column(metadata_index["precursor_mz"]))
         spectrum_ids = batch.column(metadata_index["spectrum_id"]).to_pylist() if "spectrum_id" in metadata_index else [""] * n_batch
         source_libraries = batch.column(metadata_index["source_library"]).to_pylist() if "source_library" in metadata_index else ["external"] * n_batch
-        collision_energies = batch.column(metadata_index["collision_energy"]).to_pylist() if "collision_energy" in metadata_index else [np.nan] * n_batch
+        collision_energies = _as_ce_array(batch.column(metadata_index["collision_energy"])) if "collision_energy" in metadata_index else np.full(n_batch, np.nan, dtype=np.float64)
         ion_modes = batch.column(metadata_index["ion_mode"]).to_pylist() if "ion_mode" in metadata_index else ["positive"] * n_batch
+        observed_mass = _observed_masses(precursor_mz, adduct_values)
+        in_catalog = retrieval_gate.contains_catalog_keys(keys)
+        if batch_number == 0:
+            retrieval_gate.verify(keys, observed_mass, precursor_mz, "external")
+            _verify_observed_masses(observed_mass, precursor_mz, adduct_values, "external")
+        retrieved = retrieval_gate.contains_keys(keys, observed_mass, precursor_mz) & in_catalog
         for local_index in range(n_batch):
-            row_index = offset + local_index
-            smiles = str(smiles_values[local_index])
-            key = key_cache.get(smiles, "")
-            if not is_valid_full_inchikey(key):
-                key = derive_full_inchikey(smiles)
-                if key:
-                    key_cache[smiles] = key
-            if not is_valid_full_inchikey(key):
-                raise ValueError(f"RDKit failed to derive a full InChIKey for external structure {smiles!r}")
+            key = keys[local_index]
+            if not key:
+                continue
             if key not in train_keys:
                 novel_keys.add(key)
-            if key not in candidate_keys:
+            if not in_catalog[local_index]:
                 no_candidate_keys.add(key)
                 continue
-            mass = _observed_mass(precursor_values[local_index], adduct_values[local_index])
-            if not _retrieval_contains_key(
-                mass,
-                float(precursor_values[local_index]),
-                candidate_mass_values,
-                candidate_key_values,
-                key,
-            ):
+            if key in train_keys or not retrieved[local_index] or key in eligible_by_key:
                 continue
-            if key in eligible_by_key:
-                continue
+            row_index = offset + local_index
             eligible_by_key[key] = {
                 "source_row_index": row_index,
                 "spectrum_id": str(spectrum_ids[local_index] or f"external_row_{row_index}"),
                 "true_inchikey": key,
-                "true_smiles": smiles,
-                "precursor_mz": float(precursor_values[local_index]),
+                "true_smiles": smiles_values[local_index],
+                "precursor_mz": float(precursor_mz[local_index]),
                 "adduct": str(adduct_values[local_index]),
-                "collision_energy": _as_ce(collision_energies[local_index]),
+                "collision_energy": float(collision_energies[local_index]),
                 "ionization_mode": _ionization_mode(ion_modes[local_index]),
                 "source_library": str(source_libraries[local_index] or "external"),
             }
         offset += n_batch
         if offset - last_progress >= STREAM_PROGRESS_ROWS or offset == total_rows:
-            print(f"  external metadata: {offset:,}/{total_rows:,} rows", flush=True)
+            print(
+                f"  external metadata: {offset:,}/{total_rows:,} rows, {len(eligible_by_key):,} eligible full keys",
+                flush=True,
+            )
             last_progress = offset
-        del batch, smiles_values, precursor_values, adduct_values, spectrum_ids, source_libraries, collision_energies, ion_modes
-        if batch_number % 64 == 0:
+        del batch, smiles_values, keys, adduct_values, precursor_mz, spectrum_ids, source_libraries, collision_energies, ion_modes, observed_mass, in_catalog, retrieved
+        if batch_number % 16 == 0:
             gc.collect()
     if offset != total_rows:
         raise RuntimeError(f"External metadata row count mismatch: {offset} != {total_rows}")
@@ -953,6 +1441,12 @@ def _select_external_queries(
         limitation = ""
     del eligible_by_key, eligible, key_cache
     gc.collect()
+    if unresolved_structures:
+        print(
+            f"  WARNING: {unresolved_rows:,} external rows across {len(unresolved_structures):,} unresolvable "
+            f"structures cannot be keyed and were skipped",
+            flush=True,
+        )
     return selected, {
         "requested": limit,
         "selected": len(selected),
@@ -961,6 +1455,8 @@ def _select_external_queries(
         "limitation": limitation,
         "novel_external_keys": novel_count,
         "no_candidate_external_keys": no_candidate_count,
+        "unresolved_structure_rows": unresolved_rows,
+        "unresolved_structure_count": len(unresolved_structures),
     }
 
 
@@ -1082,19 +1578,26 @@ def build_clean_v4_benchmark(
         raise FileNotFoundError("A candidate_union.parquet with full InChIKeys is required")
 
     started = time.time()
-    candidate, candidate_keys_rederived = _load_candidate_catalog(candidate_file)
-    candidate_smiles_to_key = dict(zip(candidate["canonical_smiles"].astype(str), candidate["inchikey"].astype(str)))
-    candidate_masses = candidate["exact_mass"].to_numpy(dtype=np.float64)
-    candidate_keys = candidate["inchikey"].astype(str).to_numpy()
-    print(f"Loaded candidate catalog: {candidate_file} ({len(candidate):,} rows, full-key rederived={candidate_keys_rederived})")
+    catalog = _load_candidate_catalog(candidate_file)
+    candidate_smiles_to_key = catalog.smiles_to_key
+    candidate_masses = catalog.masses
+    candidate_keys = catalog.keys
+    catalog_keys_rederived = catalog.keys_rederived
+    retrieval_gate = _FullKeyRetrievalGate(candidate_masses, candidate_keys)
+    print(
+        f"Loaded candidate catalog: {candidate_file} ({len(candidate_keys):,} rows, "
+        f"{retrieval_gate.n_keys:,} full keys, full-key rederived={catalog_keys_rederived})",
+        flush=True,
+    )
+    del catalog
+    gc.collect()
 
     train, train_groups, train_key_set, n_train_structures = _load_train_metadata(
         train_path,
         candidate_smiles_to_key,
-        candidate_masses,
-        candidate_keys,
+        retrieval_gate,
     )
-    print(f"Train query candidates: {len(train_groups):,} full keys, {n_train_structures:,} structures")
+    print(f"Train query candidates: {len(train_groups):,} full keys, {n_train_structures:,} structures", flush=True)
 
     reference_index = _index_keyed_reference(unified_path, candidate_smiles_to_key)
     print(
@@ -1107,6 +1610,7 @@ def build_clean_v4_benchmark(
     prelim_limit = max(n_per_group * 5, n_per_group + 100)
     prelim_c1 = _choose_c1_pairs(train_groups, rng, prelim_limit)
     prelim_indices = [pair["query_row_index"] for pair in prelim_c1]
+    print(f"Reading {len(prelim_indices):,} prelim C1 query spectra from {train_path.name}...", flush=True)
     prelim_rows = _read_train_rows(
         train_path,
         prelim_indices,
@@ -1141,11 +1645,11 @@ def build_clean_v4_benchmark(
     train_partition_keys = set(remaining_keys[1000:])
     if c1_keys & c2_keys or c1_keys & validation_keys or c2_keys & validation_keys:
         raise AssertionError("C1, C2, and validation full-key cohorts overlap")
-    print(f"C2 train cohorts: {len(c2_pairs):,}; validation keys: {len(validation_keys):,}")
+    print(f"C2 train cohorts: {len(c2_pairs):,}; validation keys: {len(validation_keys):,}", flush=True)
 
     external_records, c3_stats = _select_external_queries(
         external_path,
-        candidate,
+        retrieval_gate,
         candidate_smiles_to_key,
         train_key_set,
         rng,
@@ -1156,9 +1660,10 @@ def build_clean_v4_benchmark(
         raise AssertionError("C3 contains a full key present in train")
     if c3_keys & (c1_keys | c2_keys | validation_keys):
         raise AssertionError("C3 full keys overlap train-derived benchmark or validation keys")
-    print(f"C3 external cohorts: {len(external_records):,} ({c3_stats['status']})")
+    print(f"C3 external cohorts: {len(external_records):,} ({c3_stats['status']})", flush=True)
 
     final_train_indices = [pair["query_row_index"] for pair in c1_pairs + c2_pairs]
+    print(f"Reading {len(final_train_indices):,} final train query spectra from {train_path.name}...", flush=True)
     train_query_rows = _read_train_rows(
         train_path,
         final_train_indices,
@@ -1168,7 +1673,6 @@ def build_clean_v4_benchmark(
     c1_query_ids = []
     for number, pair in enumerate(c1_pairs):
         row_index = pair["query_row_index"]
-        row = train.iloc[row_index]
         raw = train_query_rows.loc[row_index]
         query_id = f"c1_train_{number:04d}"
         c1_query_ids.append(query_id)
@@ -1176,11 +1680,11 @@ def build_clean_v4_benchmark(
             query_id,
             "C1",
             pair["true_inchikey"],
-            str(row["normalized_smiles"]),
-            float(row["precursor_mz"]),
-            str(row["adduct"]),
-            _as_ce(row["collision_energy_ev"]),
-            _ionization_mode(row.get("ionization_mode", "positive")),
+            train.smiles.value(row_index),
+            float(train.precursor_mz[row_index]),
+            train.adduct.value(row_index),
+            train.collision_energy(row_index),
+            _ionization_mode(train.ionization_mode(row_index)),
             raw["ms2_mzs"],
             raw["ms2_normalized_intensities"],
             "train",
@@ -1191,7 +1695,6 @@ def build_clean_v4_benchmark(
     c2_query_ids = []
     for number, pair in enumerate(c2_pairs):
         row_index = pair["query_row_index"]
-        row = train.iloc[row_index]
         raw = train_query_rows.loc[row_index]
         query_id = f"c2_train_{number:04d}"
         c2_query_ids.append(query_id)
@@ -1199,11 +1702,11 @@ def build_clean_v4_benchmark(
             query_id,
             "C2",
             pair["true_inchikey"],
-            str(row["normalized_smiles"]),
-            float(row["precursor_mz"]),
-            str(row["adduct"]),
-            _as_ce(row["collision_energy_ev"]),
-            _ionization_mode(row.get("ionization_mode", "positive")),
+            train.smiles.value(row_index),
+            float(train.precursor_mz[row_index]),
+            train.adduct.value(row_index),
+            train.collision_energy(row_index),
+            _ionization_mode(train.ionization_mode(row_index)),
             raw["ms2_mzs"],
             raw["ms2_normalized_intensities"],
             "train",
@@ -1249,7 +1752,9 @@ def build_clean_v4_benchmark(
     query_frame = pd.DataFrame(query_records)
     query_path = out_dir / "benchmark_v4_queries.parquet"
     reference_path = out_dir / "clean_v4_reference_library.parquet"
+    print(f"Writing query benchmark: {query_path} ({len(query_frame):,} queries)...", flush=True)
     query_frame.to_parquet(query_path, index=False, engine="pyarrow", compression="zstd")
+    print(f"Writing cleaned reference library: {reference_path}...", flush=True)
     stream_stats = _write_filtered_reference(
         reference_index,
         drop_mask,
@@ -1281,7 +1786,7 @@ def build_clean_v4_benchmark(
     query_frame = pd.DataFrame(query_records)
     query_frame.to_parquet(query_path, index=False, engine="pyarrow", compression="zstd")
 
-
+    print("Hashing build artifacts and sources...", flush=True)
     query_sha = _sha256_file(query_path)
     reference_sha = _sha256_file(reference_path)
     candidate_sha = _sha256_file(candidate_file)
@@ -1330,7 +1835,7 @@ def build_clean_v4_benchmark(
             "path": str(candidate_file),
             "sha256": candidate_sha,
             "manifest_sha256": candidate_manifest_sha,
-            "full_keys_rederived_for_benchmark": candidate_keys_rederived,
+            "full_keys_rederived_for_benchmark": bool(catalog_keys_rederived),
         },
         "source_hashes": {
             "unified_reference_library": unified_sha,
@@ -1400,13 +1905,19 @@ def build_clean_v4_benchmark(
 
     del train
     del reference_index, drop_mask, source_indices, exact_rows, near_rows, sibling_keys
+    del candidate_smiles_to_key, candidate_masses, candidate_keys, retrieval_gate
     gc.collect()
-    print(f"Saved {query_path}")
-    print(f"Saved {reference_path}")
-    print(f"Split SHA-256: {split_sha}")
-    print(f"Reference manifest: {manifest_path}")
-    print(f"Audit: {audit['status']}")
-    print(f"Completed in {time.time() - started:.1f}s")
+    print(f"Saved {query_path}", flush=True)
+    print(f"Saved {reference_path}", flush=True)
+    print(
+        f"Retained {int(stream_stats['retained_spectra']):,}/{int(stream_stats['source_spectra']):,} source spectra "
+        f"({int(stream_stats['purged_spectra']):,} purged)",
+        flush=True,
+    )
+    print(f"Split SHA-256: {split_sha}", flush=True)
+    print(f"Reference manifest: {manifest_path}", flush=True)
+    print(f"Audit: {audit['status']}", flush=True)
+    print(f"Completed in {time.time() - started:.1f}s", flush=True)
     return {
         "output_dir": str(out_dir),
         "split_path": str(split_path),

@@ -57,6 +57,16 @@ kaggle.json
 dataset/
 external_candidates/
 kaggle_dataset/
+benchmark/
+vendor/
+temp_meta/
+tmp_input/
+.agents/
+kaggle_v*_kernel/
+kaggle_v*_control/
+kaggle_b423_kernel/
+kaggle_submission_kernel/
+kaggle_output/
 *.parquet
 *.sdf
 *.msp

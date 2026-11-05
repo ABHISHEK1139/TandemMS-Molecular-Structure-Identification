@@ -1,0 +1,12 @@
+PubChem Database Usage Notification
+===================================
+Notification Date: 2026-10-02T23:21:30+05:30
+Source: PubChem (National Center for Biotechnology Information / NLM / NIH)
+Citation Guidelines: https://pubchem.ncbi.nlm.nih.gov/docs/citation-guidelines
+API Terms & Usage (PUG-REST): https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
+
+User Notification:
+Please check the PubChem terms of service and citation guidelines at:
+- https://pubchem.ncbi.nlm.nih.gov/docs/citation-guidelines
+- https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
+Rate limits (max 5 requests/sec, dynamically throttled) and data usage guidelines must be respected.

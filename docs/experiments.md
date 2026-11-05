@@ -138,3 +138,101 @@ $$\text{Score}(c) = \text{Score}_{\text{Mass}}(c) + \text{Prior}(c) + \mathbf{1}
 
 ### Outcome
 Continuous physical fusion achieved **0.6580 MRR and 98.0% Top-25 retrieval accuracy** on zero-overlap external GNPS molecules, proving its reliability as a production-grade molecular identification engine.
+
+---
+
+## 7. Regime-Gated Fusion Weights
+
+Section 6 established that *continuous physical fusion* beats the learned tree ranker. This section records how the fusion **weights** were set, which turned out to matter more than the choice of channels.
+
+### 7.1 Why a Single Global Weight Vector Is Insufficient
+
+Fitting one global weight vector by MRR@25 hill climbing on 146 cached competition-shaped queries reached **MRR 0.7507** (up from 0.6408 for the hand-tuned production weights). Decomposing that gain by cohort exposed a serious defect:
+
+| Cohort (best direct match) | n | production | global fit |
+|---|---|---|---|
+| no match (<0.10) | 56 | 0.8414 | 0.8564 |
+| weak (0.10-0.50) | 47 | 0.3153 | **0.7224** |
+| moderate (0.50-0.85) | 35 | 0.6750 | 0.5868 |
+| strong (>=0.85) | 8 | **1.0000** | 0.8229 |
+
+The fit bought a huge gain in the weak cohort by **breaking the strong cohort**. That is physically wrong: when a genuine acquisition-compatible library match exists, precursor-mass precision should not outrank direct spectral evidence. The strong-cohort failures included cases falling from rank 1 to ranks 50-80.
+
+### 7.2 The Gated Solution
+
+Gating the weight vector on the best direct-match similarity `dmax` splits the problem into the two regimes that actually exist:
+
+- `dmax < 0.10` — no acquisition-compatible match exists; the direct channel is pure noise and mass must lead.
+- `dmax >= 0.50` — a real match exists; direct evidence must lead.
+
+Weights are `[mass, direct, analog, fpnet]`:
+
+| Bucket | mass | direct | analog | fpnet |
+|---|---|---|---|---|
+| `dmax < 0.10` | 4.0 | 2.0 | 5.0 | 0.10 |
+| `0.10 <= dmax < 0.50` | 10.0 | 0.0 | 2.0 | 0.40 |
+| `dmax >= 0.50` | 10.0 | 1.0 | 3.0 | 0.10 |
+
+**Cross-validated MRR@25 = 0.7773** (3-fold, weights fitted on train folds only), versus 0.7507 global and 0.6408 production. In-sample: H1 71.2%, H5 92.5%, H25 97.9%. The high-`dmax` bucket regains `direct > 0`, restoring the strong cohort to 1.0000.
+
+### 7.3 Selecting the Mass Weight: Plateau, Not Peak
+
+The unconstrained fit chose `mass = 22` in the two upper buckets, but that value sits exactly on the search-grid boundary. The response is a broad plateau rather than a spike:
+
+| w_mass | 4 | 10 | 22 | 34 | 50 |
+|---|---|---|---|---|---|
+| MRR | 0.7820 | 0.7858 | 0.7891 | 0.7848 | 0.7834 |
+
+Because the plateau hides the risk, the weight was also scored under injected precursor-mass uncertainty, which emulates the far denser Kaggle candidate pool (local median pool size is only 52):
+
+| w_mass | clean | mean under noise | retention |
+|---|---|---|---|
+| 4 | 0.7820 | 0.7171 | 0.917 |
+| 10 | 0.7858 | 0.7022 | 0.894 |
+| 22 | 0.7891 | 0.6739 | 0.854 |
+| 34 | 0.7848 | 0.6509 | 0.829 |
+
+Retention degrades monotonically with the weight, so **mass = 10** was deployed: it costs 0.0033 MRR on the clean pool but is far more robust to pool density. The general lesson generalizes beyond this competition: when a validation pool is much sparser than the deployment pool, prefer the interior of a plateau over its argmax.
+
+### 7.4 Four Deployment Bugs Caught by Verification
+
+Both were found by local testing rather than by burning a Kaggle submission:
+
+1. **Retrieval window mismatch.** The harness that validated the weights searched the reference library at +/-20 ppm, but the kernel reused `PPM_WIN` (8.5 ppm). Since `dmax` drives both the direct channel *and* the bucket assignment, narrowing that window suppresses `dmax` and mis-routes queries into the wrong regime. Fixed by introducing a separate `DIRECT_SEARCH_PPM = 20.0`; the candidate mass window correctly stays at 8.5 ppm because these are two different windows.
+2. **Analog weight broadcast axis.** The new `_analog_max_similarity` helper computed `(w ** SIM_POWER)[None, :]`, but the Tanimoto matrix is shaped `(n_analogs, n_candidates)`, so the weight must broadcast as `[:, None]`. The pre-existing `assemble_features` transposes and legitimately uses `[None, :]`; copying that line without checking orientation silently paired every analog with the wrong candidate.
+
+A fingerprint-width assertion was added to `_analog_max_similarity`, because a previous attempt had mixed packed 256-byte fingerprints with 6930-bit vectors, which fails silently instead of raising.
+
+3. **Missing `CandidatePool.sources` attribute.** The gated fusion applies a small provenance prior (`TRAIN` 0.05, `COCONUT` 0.02) to the mass channel, mirroring the validation harness. `CandidatePool` had never tracked candidate provenance, so every run raised `AttributeError: 'CandidatePool' object has no attribute 'sources'` on the *first molecule* — after roughly 13 minutes spent building the 774,943-structure pool, loading the 1.38M reference library, and fitting the bagged meta-rankers. Because the failure occurs so late, it would have cost a full Kaggle run each time. Fixed by threading a `sources` array through `CandidatePool.__init__` (labelling `COCONUT` / `BIO` / `TRAIN`) and applying the same `np.argsort(mass)` permutation used for every other pool array, then routing the prior through a single `source_prior()` helper so it cannot drift between call sites.
+
+   A related process lesson: the initial diagnosis of this failure was wrong. A truncated log tail made it look like the run had been OOM-killed (the machine has 15.7 GB RAM and was down to 0.8 GB free during library load). Reading the complete log revealed a plain `AttributeError` instead. Long-running steps should always have their log tail checked in full before a cause is assigned.
+
+### 7.5 TopN Backfill: Turning Empty Slots Into Score
+
+An end-to-end run on all 400 competition molecules revealed that **38 rows emitted fewer than 25 candidates** (minimum 2, median 25). These were not deduplication artifacts — the InChIKey14 values within each short row are all distinct — so the 8.5 ppm mass window simply holds too few structures for those queries.
+
+Every unfilled slot contributes exactly zero to MRR@25. Since the metric is computed over the *returned set*, appending extra candidates to a short row is strictly non-negative: a candidate that would have ranked below 25 and scored zero now occupies a real rank. The kernel therefore backfills any unfilled slots from progressively wider mass windows (20, 50, 100, 250, 500 ppm), scored with the same gated function and deduplicated by InChIKey14.
+
+The safety argument is simple but was verified rather than assumed, in `scripts/test_backfill_is_safe.py`:
+
+- Selection order, uniqueness, and the 25-slot cap are preserved in 300/300 trials.
+- Across 2000 trials with a known truth, backfill improved 554 queries, left 1446 unchanged, and **regressed 0**.
+- A truth candidate present only in a wide window becomes reachable in 470/500 trials (the shortfall is the 25-slot cap, as expected).
+
+This is the one change in this section that requires no validation-set tuning: it cannot hurt, and it converts guaranteed zeros into possible gains.
+
+### 7.6 Verification
+
+`scripts/test_fusion_kernel_parity.py` scores all 146 cached queries with both the kernel implementation and the validation harness and asserts identical ranking order (max score difference 0.000e+00, 0 mismatches). Any future drift between the two implementations becomes a local test failure instead of a lost submission slot.
+
+Three supporting suites cover the individual pieces:
+
+- `scripts/test_fusion_helpers.py` — gated scoring, bucket routing, the gating curve, fpnet normalization, analog weighting, the fingerprint-width guard, and the `CandidatePool.sources` regression.
+- `scripts/test_backfill_is_safe.py` — proves backfill cannot reduce MRR@25.
+- `scripts/test_mass_weight_robustness.py` — the plateau-versus-spike analysis from 7.3.
+
+### 7.7 Caveat
+
+MRR 0.7773 is measured on a 146-query local pool whose median size (52) is far smaller than the competition pool, so it should not be read as a prediction of the leaderboard score. The transferable result is the relative ordering: gated > global > production.
+
+The backfill change in 7.5 is the exception to that caveat: because it is provably non-negative under MRR@25, it does not depend on the local pool resembling the competition pool.

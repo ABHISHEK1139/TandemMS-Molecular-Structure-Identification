@@ -6,7 +6,7 @@ Uses the validated Fixed Linear Fusion architecture:
   - 6-Model Neural FPNet Ensemble
   - Mass + Source Prior (-ppm/100 + 0.05*TRAIN + 0.02*COCONUT)
   - Gated Direct Similarity (threshold >= 0.10, +2.0 boost for >= 0.70)
-  - Linear Fusion: score = MassPrior + GatedDirect + 1.5*Analog + 1.2*z_FPNet
+    - Linear Fusion: score = MassPrior + GatedDirect + 1.5*Analog + 0.1*z_FPNet
   - High-confidence direct override (if direct >= 0.85 -> top rank)
   - MetFrag CPU fragmentation removed for 2x faster GPU execution (~15-18m vs ~40m)
 """
@@ -57,7 +57,7 @@ class CFG:
     SIM_POWER    = 2.0    # sim^2 power weighting
 
     W_ANALOG     = 1.5    # Calibrated analog evidence weight
-    W_FPNET      = 1.2    # Calibrated FPNet z-score weight
+    W_FPNET      = 0.1    # External-holdout calibrated FPNet z-score weight
     USE_BIO_DB   = True   # ChEBI/LIPID MAPS candidate universe expansion
     TOPN         = 25     # Output exactly 25 SMILES per molecule
 
