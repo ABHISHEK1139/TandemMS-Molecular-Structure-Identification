@@ -45,16 +45,16 @@ fleet = {
         "type": "kernel",
         "slug": "abhishek6545/casmi26-apex-v72-pure-v2-482",
         "desc": "Apex SOTA v72: Pure V2 Consensus Leader Order + Sovereign Match Shield (lib_max >= 0.90) + CUSTOM (0.25/0.75) Ranks 2-25",
-        "status": "RUNNING",
-        "sub_ref": None,
+        "status": "SUBMITTED",
+        "sub_ref": 58007525,
         "score": None,
     },
     "v73": {
         "type": "kernel",
         "slug": "abhishek6545/casmi26-apex-v73-481-physical-merge",
         "desc": "Apex SOTA v73: Variant M Physical Leader Merge with Hedged Leader Pinning [p[0], v[0]] + Sovereign Match Shield (lib_max >= 0.90)",
-        "status": "RUNNING",
-        "sub_ref": None,
+        "status": "SUBMITTED",
+        "sub_ref": 58007514,
         "score": None,
     },
 }
@@ -99,6 +99,8 @@ def main():
                     log(f"❌ [{tag}] Submission failed: {sub_obj.error_description}")
                     item["status"] = "ERROR"
                     item["score"] = -1.0
+                else:
+                    item["status"] = "PENDING"
 
             # Kernel monitoring and automated submission dispatch
             elif item["type"] == "kernel" and item["sub_ref"] is None:
@@ -148,6 +150,9 @@ def main():
         # Save progress
         RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
         RESULTS_FILE.write_text(json.dumps(fleet, indent=2), encoding="utf-8")
+
+        summary_str = " | ".join(f"{tag}: {item['status']}" + (f" ({item['score']:.4f})" if item['score'] is not None else "") for tag, item in fleet.items())
+        log(f"Fleet Status: {summary_str}")
 
         if all_done:
             log("=== ALL FLEET SUBMISSIONS COMPLETE AND SCORED! ===")
