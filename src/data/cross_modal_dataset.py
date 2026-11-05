@@ -24,18 +24,6 @@ from src.data.mol_graph import smiles_to_graph
 
 
 class CrossModalDataset(Dataset):
-    """Dataset yielding (spectrum_tensor, molecule_graph, inchikey) tuples.
-
-    Args:
-        train_path: Path to parquet dataset.
-        subset_size: Number of unique molecules to load (None = all).
-        split: "train" or "val".
-        val_frac: Fraction of molecules held out for validation (molecule-disjoint).
-        seed: Random seed for split partitioning.
-        max_row_groups: Limit number of row groups to read.
-    """
-
-class CrossModalDataset(Dataset):
     """Dataset yielding (spectrum_tensor, molecule_graph, inchikey) tuples."""
 
     def __init__(

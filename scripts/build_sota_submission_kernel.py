@@ -16,7 +16,7 @@ submission_code = '''# =========================================================
 #  Channel 4: 6-Model Neural Spectrum-to-Fingerprint Transformer Ensemble (FPNet)
 #  Ranker:    12-Fold Bagged Multi-Prior HistGradientBoosting Meta-Ranker
 # ===================================================================================
-import os, sys, glob, time, pickle, math, subprocess
+import os, sys, glob, time, pickle, math, subprocess, json
 from multiprocessing import Pool as MPool
 import numpy as np
 import pandas as pd
@@ -184,6 +184,24 @@ def find_file(name: str) -> str:
     return sorted(hits, key=len)[0]
 
 
+def _load_meta_json_or_pkl(d, stem):
+    """Load dataset metadata, preferring the JSON sidecar over untrusted pickle.
+
+    Third-party Kaggle dataset bundles are untrusted: pickle.load() on them is
+    arbitrary code execution. JSON is safe; the pickle fallback stays only for
+    legacy assets and logs a loud warning.
+    """
+    jp = os.path.join(d, stem + '.json')
+    if os.path.exists(jp):
+        with open(jp, encoding='utf-8') as f:
+            return json.load(f)
+    pp = os.path.join(d, stem + '.pkl')
+    print(f"[WARNING] {jp} not found; falling back to pickle {pp} "
+          f"(treat third-party datasets as untrusted).")
+    with open(pp, 'rb') as f:
+        return pickle.load(f)
+
+
 # Bootstrap offline RDKit wheel if available
 rdkit_whls = glob.glob('/kaggle/input/**/rdkit-*.whl', recursive=True)
 if rdkit_whls:
@@ -198,8 +216,10 @@ try:
     HAVE_RDKIT = True
     print("[SUCCESS] RDKit 2026.3.3 is active and verified.")
 except Exception as e:
-    HAVE_RDKIT = False
-    print(f"[WARNING] RDKit unavailable ({e}). Running without in-silico fragmentation.")
+    # FAIL LOUD: without RDKit the kernel silently drops the whole TRAIN fingerprint
+    # universe and zeroes the in-silico fragmentation channel, then still submits a
+    # degraded score. Never submit a degraded kernel; burn no daily submissions.
+    raise SystemExit(f"[FATAL] RDKit bootstrap failed: {e}. Aborting to avoid a degraded submission.")
 
 
 _TAUTOMER_ENUMERATOR = None
@@ -325,7 +345,10 @@ def _clean(mz, it, floor, topk, power, ent_weight):
             for i in range(c): oi[i] = oi[i] ** w; s2 += oi[i]
             if s2 > 0:
                 for i in range(c): oi[i] /= s2
-    return om, oi
+    # Sort by m/z ascending: entropy_sim's two-pointer merge requires sorted inputs,
+    # and parquet list-column order is not guaranteed ascending.
+    o = np.argsort(om)
+    return om[o], oi[o]
 
 
 @njit(cache=True, fastmath=True)
@@ -595,7 +618,7 @@ def build_candidate_pool():
     t0 = time.time()
     coco_fp_path = find_file('coco_fp.npy')
     d = os.path.dirname(coco_fp_path)
-    cm = pickle.load(open(d + '/coco_meta.pkl', 'rb'))
+    cm = _load_meta_json_or_pkl(d, 'coco_meta')
     co_fp = np.load(coco_fp_path)
     co_mass = np.load(d + '/coco_mass.npy')
     co_keys = np.asarray(cm['keys'], dtype=object)
@@ -607,7 +630,7 @@ def build_candidate_pool():
         try:
             bio_fp_path = find_file('bio_fp.npy')
             bd = os.path.dirname(bio_fp_path)
-            bm = pickle.load(open(bd + '/bio_meta.pkl', 'rb'))
+            bm = _load_meta_json_or_pkl(bd, 'bio_meta')
             bi_fp = np.load(bio_fp_path)
             bi_mass = np.load(bd + '/bio_mass.npy')
             co_fp = np.vstack([co_fp, bi_fp])
@@ -630,6 +653,10 @@ def build_candidate_pool():
         with MPool(4) as mp:
             res = mp.map(fp_and_mass, list(tr.normalized_smiles), chunksize=500)
         ok = [i for i, r in enumerate(res) if r is not None]
+        # Single visible number: Tier 2/3 fallback fraction of TRAIN structures that
+        # could not be fingerprinted. Degraded runs are obvious from this line alone.
+        print(f"[POOL] Tier2/3 fallback fraction: {(len(tr) - len(ok)) / max(len(tr), 1):.4f} "
+              f"({len(ok):,}/{len(tr):,} TRAIN structures fingerprinted)")
         tr_fp = np.packbits(np.stack([res[i][0] for i in ok]), axis=1)
         tr_mass = np.array([res[i][1] for i in ok])
         tr_keys = tr.inchikey14.values[ok]
@@ -913,7 +940,7 @@ def load_neural_ensemble():
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     single_nets, merged_nets = [], []
     for pth in paths:
-        ck = torch.load(pth, map_location='cpu', weights_only=False)
+        ck = torch.load(pth, map_location='cpu', weights_only=True)
         net = FPNet(ck['nbits'], d=ck['d'], layers=ck['layers']).to(dev).eval()
         net.load_state_dict(ck['model'])
         if 'merged' in os.path.basename(pth):
@@ -945,12 +972,14 @@ def predict_model_logits(sub):
     out = []
     if single:
         rows = list(sub.itertuples())
-        P = [prep_peaks(r.ms2_mzs, r.ms2_normalized_intensities, float(r.precursor_mz)) for r in rows]
-        P = [(a, b) for a, b in P if len(a)]
+        # Keep each row paired with its peaks: metadata below must be built from the
+        # surviving (non-empty) peak rows, not from rows[:B].
+        P = [(r, prep_peaks(r.ms2_mzs, r.ms2_normalized_intensities, float(r.precursor_mz))) for r in rows]
+        P = [(r, a, b) for r, (a, b) in P if len(a)]
         if P:
-            B = len(P); N = max(len(a) for a, _ in P)
+            B = len(P); N = max(len(a) for _, a, _ in P)
             mz = np.zeros((B, N), np.float32); it = np.zeros((B, N), np.float32); pad = np.ones((B, N), bool)
-            for i, (a, b) in enumerate(P):
+            for i, (r, a, b) in enumerate(P):
                 mz[i, :len(a)] = a; it[i, :len(b)] = b; pad[i, :len(a)] = False
             def ce_of(r):
                 v = r.collision_energy_ev
@@ -958,11 +987,11 @@ def predict_model_logits(sub):
                 except Exception: return 25.0
             T = lambda x: torch.as_tensor(x, device=dev)
             args = (T(mz), T(it), T(pad),
-                    T(np.array([float(r.precursor_mz) for r in rows[:B]], np.float32)),
-                    T(np.array([ADDUCT_IX.get(r.adduct, ADDUCT_IX['<unk>']) for r in rows[:B]])),
-                    T(np.array([instr_family(r.instrument_type) for r in rows[:B]])),
-                    T(np.array([ce_of(r) for r in rows[:B]], np.float32)),
-                    T(np.array([1.0 if r.ionization_mode == 'positive' else -1.0 for r in rows[:B]], np.float32)))
+                    T(np.array([float(r.precursor_mz) for r, _, _ in P], np.float32)),
+                    T(np.array([ADDUCT_IX.get(r.adduct, ADDUCT_IX['<unk>']) for r, _, _ in P])),
+                    T(np.array([instr_family(r.instrument_type) for r, _, _ in P])),
+                    T(np.array([ce_of(r) for r, _, _ in P], np.float32)),
+                    T(np.array([1.0 if r.ionization_mode == 'positive' else -1.0 for r, _, _ in P], np.float32)))
             za = np.mean([n(*args).float().mean(0).cpu().numpy() for n in single], axis=0)
             out.append(za)
     if merged:

@@ -60,7 +60,7 @@ DEFAULT_PRECURSOR_TOL_DA = 0.5
 BIN_WIDTH = 0.01
 MZ_BIN_MIN = 20.0
 MZ_BIN_MAX = 1500.0
-N_BINS = int(round((MZ_BIN_MAX - MZ_BIN_MIN) / BIN_WIDTH))
+N_BINS = round((MZ_BIN_MAX - MZ_BIN_MIN) / BIN_WIDTH)
 COARSE_BIN_WIDTH = 1.0
 
 # ── Plausible precursor window ────────────────────────────────────────────
