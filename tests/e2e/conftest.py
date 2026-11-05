@@ -24,6 +24,10 @@ CASMI_CODE_DIR = PROJECT_ROOT / "artifacts" / "ref_datasets" / "v4b" / "code"
 if str(CASMI_CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CASMI_CODE_DIR))
 
+ARCHIVE_DIR = PROJECT_ROOT / "scratch" / "root_debug_archive"
+if str(ARCHIVE_DIR) not in sys.path:
+    sys.path.insert(0, str(ARCHIVE_DIR))
+
 # Core imports
 from artifacts.ref_casmi26 import metric
 import evaluate_benchmark
