@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-04",
+  "arms": [
+    {
+      "tag": "v72",
+      "kernel": "abhishek6545/casmi26-apex-v72-pure-v2-482",
+      "title": "CASMI26 Apex V72 Pure V2 482",
+      "hypothesis": "The strongest public pure leader-safe V2 order transfers better than our 0.75 secondary-rank fusion."
+    },
+    {
+      "tag": "v73",
+      "kernel": "abhishek6545/casmi26-apex-v73-481-physical-merge",
+      "title": "CASMI26 Apex V73 481 Physical Merge",
+      "hypothesis": "The 0.481 public Variant-M physical-leader merge improves rank 1 without changing the candidate universe."
+    },
+    {
+      "tag": "v74",
+      "kernel": "abhishek6545/casmi26-apex-v74-np-library-conditional",
+      "title": "CASMI26 Apex V74 NP Library Conditional",
+      "hypothesis": "The public conditional NP/library ranking and MSI-level library promotion add discriminative evidence absent from v70."
+    },
+    {
+      "tag": "v75",
+      "kernel": "abhishek6545/casmi26-apex-v75-class3-conditional",
+      "title": "CASMI26 Apex V75 Class3 Conditional",
+      "hypothesis": "The public Class-3 conditional policy improves the no-direct-library regime while retaining protected library leaders."
+    }
+  ]
+}

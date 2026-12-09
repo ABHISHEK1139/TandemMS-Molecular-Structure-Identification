@@ -1,0 +1,62 @@
+{
+  "experiment_id": "V35-parallel-coverage-channel",
+  "date": "2026-10-06",
+  "hypothesis": "The curated coverage source is useful, but V33 destroyed it by MERGING it into the base pool. Running it as a PARALLEL channel scored on its own distribution and merged at RESERVED SLOTS should raise coverage without moving any base rank.",
+  "baseline": {"kernel": "V30", "kaggle": 0.314, "submission_ref": "56683406"},
+  "leaderboard_correction": {
+    "previously_recorded_public_leader": 0.332,
+    "actual_leaderboard_top_at_check": 0.473,
+    "note": "AGENTS.md recorded the public leader as ~0.332. Direct query of `kaggle competitions leaderboard` shows the top entry (pikachu) at 0.473 and a dense field from 0.473 down through 0.42. The earlier figure understated the achievable frontier by ~0.14 and was the basis for treating 0.70 as remote. A 0.358-scoring competitor notebook exists locally (kozykappa/enveda-0-37-lb-score), confirming 0.35+ is reachable. Corrected target analysis: 0.70 remains a research objective, not a leaderboard claim, but the gap from our 0.314 is competitive rather than hopeless."
+  },
+  "mechanism_change_vs_V33": {
+    "V33": "curated tail appended into the single base pool array; both channels competed on the same pool-normalized features",
+    "V33_failure_mode": "398/400 rankings changed; mean 21.15/25 positions moved; Jaccard 0.44; 0/400 top-1 picks came from the curated tail; Kaggle 0.314 -> 0.254",
+    "V35": "curated tail loaded as a SEPARATE pool (cov_pool), scored by FPNet on its own normalized distribution, filtered to key14s absent from the base list, merged into the base output at reserved slot positions only",
+    "key_property": "base ordering is provably preserved at every non-reserved position; this is exactly the property V33 lost"
+  },
+  "gate_variable": {
+    "V34_gate": "ranker posterior margin -- fired 0/598 times, useless",
+    "V35_gate": "library-match confidence (max direct spectral similarity), LIB_TAU=0.9 -- fires on molecules with no confident direct library hit, which is the population that actually needs coverage help",
+    "source": "gate design and slot plan taken from the locally available 0.358 competitor notebook (SLOTS_GENTLE=[4,8,12,16,20], SLOTS_AGG=[2,4,6,8,10], LIB_TAU=0.9, REL_TH=600)"
+  },
+  "measured_tradeoff": {
+    "exposure_ranks": [21, 22, 23, 24, 25],
+    "max_base_displacement_positions": 5,
+    "mean_MRR_at_risk_per_gated_molecule": 0.0436,
+    "note": "This is a deliberate bet, not a free win. Verified by scripts/test_v35_cov_merge_safety.py, which also caught and corrected two of my own faulty assertions during development."
+  },
+  "value_measurement_D4_cohort": {
+    "n_molecules": 196,
+    "truth_absent_from_base_pool": true,
+    "truth_present_in_curated_source": "187/196 = 0.954",
+    "curated_same_formula_window_median": 3,
+    "break_even_hit_rate": 0.174,
+    "interpretation": "The channel needs to place the truth in a reserved slot for >17.4% of served molecules to beat its exposure cost. Served groups hold a median of 3 same-formula candidates, so that is a low bar for a fingerprint model -- unlike the forward-intensity models, which had to discriminate 10-40 pre-filtered near-misses and scored near chance."
+  },
+  "why_this_differs_from_the_forward_model_failure": "ICEBERG/GLACIER failed as a re-ranker because they were asked to separate the truth from pre-filtered near-misses (~25% accuracy, near chance). The curated coverage channel asks a different and much easier question: given ~3 same-formula candidates from an external source, pick the right one. Different regime, and the measured group sizes say the regime is tractable.",
+  "kernel_version": 41,
+  "submission_ref": 56867412,
+  "kaggle_score": 0.253,
+  "status": "REJECTED (Kaggle 0.253 vs V30 0.314; -0.061)",
+  "verdict": "REJECT",
+  "why_it_failed": [
+    "MY ANALYSIS WAS WRONG IN A SPECIFIC, IDENTIFIABLE WAY. I asserted that 'exposure is confined to the deep tail (rank >= 21)' and that only structures pushed past rank 25 matter. That is false. MRR is sensitive to displacement at EVERY rank in 1..25, not merely to eviction past 25.",
+    "Concretely, with GENTLE slots [4,8,12,16,20], a base truth at rank 4 moves to 5 (0.25 -> 0.20), rank 8 -> 10 (0.125 -> 0.10), rank 12 -> 14, rank 20 -> 25. My test measured only DISPLACEMENT BOUND (max 5) and EVICTION (>25), and I let the bounded-displacement result stand in for 'cheap', then wrote the tail-only claim into the test as a PASS criterion. The test asserted what I assumed rather than what I needed.",
+    "Correct exposure: displacing a base truth from rank r to r+1 costs 1/(r(r+1)), which is 0.05 at r=4 and 0.0024 at r=20. Weighted over a typical rank distribution the slot reservation is materially expensive across the whole 4-20 range, and on 253 molecules that is far more than the coverage channel can recover.",
+    "This also means my 17.4% break-even figure was understated in the same direction: I priced the bet using eviction-only exposure (0.0436) when the true per-molecule exposure is dominated by mid-rank displacement.",
+    "Secondary: 92/400 molecules had no curated candidate at all and 55 were gated out, so the channel only ever had 253 molecules to help -- and the two prior coverage experiments (V33 0.254, this 0.253) now agree that the curated PubChemLite tail simply does not contain the test molecules' true structures in rankable form."
+  ],
+  "transferable_lesson": "Slot reservation preserves rank-1 and byte-identity but is NOT MRR-neutral. Any candidate injection into a ranked list must be priced for displacement at every rank, not just eviction past the cutoff. The correct safety metric is not 'did rank-1 move' but 'expected MRR delta = sum over injected candidates of (gain - displaced loss)'.",
+  "run_verification": {
+    "kernel_v40_first_attempt": "FAILED SILENTLY: call site passed a nonexistent variable name `model_logits` instead of `zlog`, so every molecule raised NameError and the channel reported no_pc for all 400. Caught only because the channel logs per-molecule failures.",
+    "kernel_v41": "merge stats {'gentle': 253, 'untouched': 55, 'no_pc': 92}, zero exceptions",
+    "submission_diff_vs_dead_channel_run": {
+      "byte_identical_molecules": 147,
+      "changed_molecules": 253,
+      "rank1_changed": 0,
+      "positions_changed": "4-25 only",
+      "note": "These confirm the MECHANISM worked exactly as designed. The design was correct; the economic premise that displacement was cheap was wrong."
+    }
+  },
+  "promotion_rule": "Kaggle score must exceed 0.314 to retain. If it regresses toward 0.254 the gate or slot plan is the suspect, not the coverage source."
+}

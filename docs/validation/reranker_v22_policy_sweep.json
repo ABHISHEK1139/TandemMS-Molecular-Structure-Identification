@@ -1,0 +1,605 @@
+{
+  "baseline_mrr25": 0.6027,
+  "arms": [
+    {
+      "prior": "rrf3",
+      "lambda": 0.75,
+      "margin_gate": 1.0,
+      "mrr25": 0.6074,
+      "delta": 0.0047,
+      "c2_mrr25": 0.6079,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.75,
+      "margin_gate": 1.0,
+      "mrr25": 0.6067,
+      "delta": 0.004,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.75,
+      "margin_gate": 0.5,
+      "mrr25": 0.6067,
+      "delta": 0.004,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.75,
+      "margin_gate": 0.25,
+      "mrr25": 0.6067,
+      "delta": 0.004,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.75,
+      "margin_gate": 0.0,
+      "mrr25": 0.6067,
+      "delta": 0.004,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.35,
+      "margin_gate": 1.0,
+      "mrr25": 0.6063,
+      "delta": 0.0036,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.35,
+      "margin_gate": 0.5,
+      "mrr25": 0.6063,
+      "delta": 0.0036,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.35,
+      "margin_gate": 0.25,
+      "mrr25": 0.6063,
+      "delta": 0.0036,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.35,
+      "margin_gate": 0.0,
+      "mrr25": 0.6063,
+      "delta": 0.0036,
+      "c2_mrr25": 0.6073,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.75,
+      "margin_gate": 1.0,
+      "mrr25": 0.606,
+      "delta": 0.0033,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.75,
+      "margin_gate": 0.5,
+      "mrr25": 0.606,
+      "delta": 0.0033,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.75,
+      "margin_gate": 0.25,
+      "mrr25": 0.606,
+      "delta": 0.0033,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.75,
+      "margin_gate": 0.0,
+      "mrr25": 0.606,
+      "delta": 0.0033,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.35,
+      "margin_gate": 1.0,
+      "mrr25": 0.6056,
+      "delta": 0.0029,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.35,
+      "margin_gate": 0.5,
+      "mrr25": 0.6056,
+      "delta": 0.0029,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.35,
+      "margin_gate": 0.25,
+      "mrr25": 0.6056,
+      "delta": 0.0029,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.35,
+      "margin_gate": 0.0,
+      "mrr25": 0.6056,
+      "delta": 0.0029,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.5,
+      "margin_gate": 1.0,
+      "mrr25": 0.6055,
+      "delta": 0.0028,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.5,
+      "margin_gate": 0.5,
+      "mrr25": 0.6055,
+      "delta": 0.0028,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.5,
+      "margin_gate": 0.25,
+      "mrr25": 0.6055,
+      "delta": 0.0028,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "logrank",
+      "lambda": 0.5,
+      "margin_gate": 0.0,
+      "mrr25": 0.6055,
+      "delta": 0.0028,
+      "c2_mrr25": 0.6065,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.5,
+      "margin_gate": 1.0,
+      "mrr25": 0.6052,
+      "delta": 0.0025,
+      "c2_mrr25": 0.6061,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.5,
+      "margin_gate": 0.5,
+      "mrr25": 0.6052,
+      "delta": 0.0025,
+      "c2_mrr25": 0.6061,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.5,
+      "margin_gate": 0.25,
+      "mrr25": 0.6052,
+      "delta": 0.0025,
+      "c2_mrr25": 0.6061,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 0.5,
+      "margin_gate": 0.0,
+      "mrr25": 0.6052,
+      "delta": 0.0025,
+      "c2_mrr25": 0.6061,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.5,
+      "margin_gate": 1.0,
+      "mrr25": 0.6051,
+      "delta": 0.0024,
+      "c2_mrr25": 0.606,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.5,
+      "margin_gate": 0.5,
+      "mrr25": 0.6051,
+      "delta": 0.0024,
+      "c2_mrr25": 0.606,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.35,
+      "margin_gate": 1.0,
+      "mrr25": 0.6045,
+      "delta": 0.0017,
+      "c2_mrr25": 0.6054,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.35,
+      "margin_gate": 0.5,
+      "mrr25": 0.6045,
+      "delta": 0.0017,
+      "c2_mrr25": 0.6054,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.35,
+      "margin_gate": 0.25,
+      "mrr25": 0.6045,
+      "delta": 0.0017,
+      "c2_mrr25": 0.6054,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.35,
+      "margin_gate": 0.0,
+      "mrr25": 0.6045,
+      "delta": 0.0017,
+      "c2_mrr25": 0.6054,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.5,
+      "margin_gate": 0.25,
+      "mrr25": 0.6038,
+      "delta": 0.0011,
+      "c2_mrr25": 0.6048,
+      "rescues_1": 0,
+      "damages_1": 1
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.0,
+      "margin_gate": 1.0,
+      "mrr25": 0.6029,
+      "delta": 0.0002,
+      "c2_mrr25": 0.6035,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.0,
+      "margin_gate": 1.0,
+      "mrr25": 0.6023,
+      "delta": -0.0005,
+      "c2_mrr25": 0.6028,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.0,
+      "margin_gate": 0.5,
+      "mrr25": 0.6023,
+      "delta": -0.0005,
+      "c2_mrr25": 0.6028,
+      "rescues_1": 0,
+      "damages_1": 0
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.5,
+      "margin_gate": 0.0,
+      "mrr25": 0.6013,
+      "delta": -0.0014,
+      "c2_mrr25": 0.6023,
+      "rescues_1": 0,
+      "damages_1": 3
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.75,
+      "margin_gate": 0.5,
+      "mrr25": 0.6011,
+      "delta": -0.0016,
+      "c2_mrr25": 0.6016,
+      "rescues_1": 0,
+      "damages_1": 5
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.0,
+      "margin_gate": 0.25,
+      "mrr25": 0.601,
+      "delta": -0.0017,
+      "c2_mrr25": 0.6015,
+      "rescues_1": 0,
+      "damages_1": 1
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.0,
+      "margin_gate": 0.5,
+      "mrr25": 0.6004,
+      "delta": -0.0023,
+      "c2_mrr25": 0.6009,
+      "rescues_1": 0,
+      "damages_1": 2
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.25,
+      "margin_gate": 1.0,
+      "mrr25": 0.5992,
+      "delta": -0.0035,
+      "c2_mrr25": 0.5997,
+      "rescues_1": 0,
+      "damages_1": 2
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.0,
+      "margin_gate": 0.25,
+      "mrr25": 0.5992,
+      "delta": -0.0035,
+      "c2_mrr25": 0.5997,
+      "rescues_1": 0,
+      "damages_1": 3
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.0,
+      "margin_gate": 0.0,
+      "mrr25": 0.5985,
+      "delta": -0.0042,
+      "c2_mrr25": 0.599,
+      "rescues_1": 0,
+      "damages_1": 3
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.25,
+      "margin_gate": 1.0,
+      "mrr25": 0.5963,
+      "delta": -0.0064,
+      "c2_mrr25": 0.5968,
+      "rescues_1": 0,
+      "damages_1": 4
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.0,
+      "margin_gate": 0.0,
+      "mrr25": 0.5942,
+      "delta": -0.0085,
+      "c2_mrr25": 0.5947,
+      "rescues_1": 0,
+      "damages_1": 7
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.0,
+      "margin_gate": 1.0,
+      "mrr25": 0.5939,
+      "delta": -0.0088,
+      "c2_mrr25": 0.5944,
+      "rescues_1": 0,
+      "damages_1": 7
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.25,
+      "margin_gate": 0.5,
+      "mrr25": 0.5935,
+      "delta": -0.0093,
+      "c2_mrr25": 0.5939,
+      "rescues_1": 0,
+      "damages_1": 6
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.75,
+      "margin_gate": 0.25,
+      "mrr25": 0.5916,
+      "delta": -0.0112,
+      "c2_mrr25": 0.592,
+      "rescues_1": 0,
+      "damages_1": 12
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.25,
+      "margin_gate": 0.5,
+      "mrr25": 0.5852,
+      "delta": -0.0176,
+      "c2_mrr25": 0.5856,
+      "rescues_1": 0,
+      "damages_1": 12
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.25,
+      "margin_gate": 0.25,
+      "mrr25": 0.5841,
+      "delta": -0.0186,
+      "c2_mrr25": 0.5845,
+      "rescues_1": 0,
+      "damages_1": 13
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 0.75,
+      "margin_gate": 0.0,
+      "mrr25": 0.5828,
+      "delta": -0.0199,
+      "c2_mrr25": 0.5832,
+      "rescues_1": 0,
+      "damages_1": 19
+    },
+    {
+      "prior": "recip",
+      "lambda": 1.25,
+      "margin_gate": 0.0,
+      "mrr25": 0.5816,
+      "delta": -0.0211,
+      "c2_mrr25": 0.582,
+      "rescues_1": 0,
+      "damages_1": 15
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.25,
+      "margin_gate": 0.25,
+      "mrr25": 0.5814,
+      "delta": -0.0213,
+      "c2_mrr25": 0.5818,
+      "rescues_1": 0,
+      "damages_1": 15
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.0,
+      "margin_gate": 0.5,
+      "mrr25": 0.5779,
+      "delta": -0.0248,
+      "c2_mrr25": 0.5783,
+      "rescues_1": 0,
+      "damages_1": 19
+    },
+    {
+      "prior": "logrank",
+      "lambda": 1.25,
+      "margin_gate": 0.0,
+      "mrr25": 0.5727,
+      "delta": -0.0301,
+      "c2_mrr25": 0.573,
+      "rescues_1": 0,
+      "damages_1": 22
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.25,
+      "margin_gate": 1.0,
+      "mrr25": 0.5674,
+      "delta": -0.0353,
+      "c2_mrr25": 0.5677,
+      "rescues_1": 0,
+      "damages_1": 23
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.0,
+      "margin_gate": 0.25,
+      "mrr25": 0.5633,
+      "delta": -0.0394,
+      "c2_mrr25": 0.5636,
+      "rescues_1": 0,
+      "damages_1": 30
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.25,
+      "margin_gate": 0.5,
+      "mrr25": 0.5491,
+      "delta": -0.0536,
+      "c2_mrr25": 0.5494,
+      "rescues_1": 0,
+      "damages_1": 36
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.0,
+      "margin_gate": 0.0,
+      "mrr25": 0.5479,
+      "delta": -0.0548,
+      "c2_mrr25": 0.5481,
+      "rescues_1": 0,
+      "damages_1": 42
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.25,
+      "margin_gate": 0.25,
+      "mrr25": 0.5296,
+      "delta": -0.0731,
+      "c2_mrr25": 0.5298,
+      "rescues_1": 0,
+      "damages_1": 49
+    },
+    {
+      "prior": "rrf3",
+      "lambda": 1.25,
+      "margin_gate": 0.0,
+      "mrr25": 0.5155,
+      "delta": -0.0872,
+      "c2_mrr25": 0.5156,
+      "rescues_1": 0,
+      "damages_1": 60
+    }
+  ]
+}

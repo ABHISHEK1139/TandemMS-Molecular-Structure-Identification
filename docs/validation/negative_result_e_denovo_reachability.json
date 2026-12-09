@@ -1,0 +1,38 @@
+{
+  "experiment_id": "E-denovo-reachability",
+  "date": "2026-10-06",
+  "hypothesis": "A recombination generator (fragment assembly / scaffold decoration) could reconstruct D4 truths from same-formula seeds if seeds share the truth scaffold and cover its BRICS fragments.",
+  "baseline": {"tier": "D4", "n_probed": 30, "MRR": 0.0},
+  "leakage_controls": [
+    "truth inchikey14 removed from its own formula-group seed set before any counting",
+    "truth structure used only as an answer key for scaffold/fragment comparison, never as a candidate",
+    "an earlier pilot reported 'truth present in formula group 20/20' -- that was circular (D4 removes the truth by construction) and was DISCARDED, not banked as a win"
+  ],
+  "bugs_found_and_fixed": [
+    "GetMurckoDecomposition does not exist in RDKit 2026.03.5; it was called inside a bare `except Exception`, so every scaffold silently became None and the first run reported a fake 0.000 median scaffold support.",
+    "BRICS fragments carry [*] attachment labels; matching them verbatim required the seed to contain those dummy atoms, so BRICS coverage was 0 by construction in the first run. Dummies are now stripped before building the query."
+  ],
+  "corrected_results": {
+    "n_probed": 30,
+    "same_formula_seeds_median": 22,
+    "scaffold_support_frac_median": 0.004,
+    "scaffold_support_frac_mean": 0.152,
+    "molecules_with_any_shared_scaffold": "15/30",
+    "brics_coverage_median": 0.854,
+    "brics_coverage_mean": 0.718,
+    "brics_coverage_eq_1.0": "14/30",
+    "brics_coverage_ge_0.8": "18/30",
+    "brics_coverage_ge_0.5": "25/30",
+    "generatable_rate_coverage_ge_0.5": 0.833
+  },
+  "interpretation": [
+    "Fragment coverage is HIGH (median 0.85, 25/30 at >=0.5), so recombination-based generation is chemically plausible: the building blocks for 83% of D4 truths already exist in the library.",
+    "Scaffold sharing is LOW (median 0.004, only 15/30 share any scaffold). Seeds are mostly unrelated same-formula molecules, not close analogs. So the generator cannot rely on scaffold decoration; it must do genuine multi-fragment assembly guided by spectra.",
+    "The 5 zero-coverage cases are an ARTIFACT, not a limit: each is a single-fragment molecule (n_brics_frags=1, one rigid core, no BRICS cleavage site). BRICS returns one fragment only when it cannot break the molecule. These are exactly the rigid-polycyclic cases that are HARDEST for a cleavage-based generator but easiest for assembly-based ones. Do not read them as evidence against generation."
+  ],
+  "decision": "PROCEED (go/no-go satisfied, with a design constraint)",
+  "design_constraint_learned": "Build a fragment ASSEMBLY generator, not a scaffold decorator, and evaluate separately on single-fragment (rigid) molecules where cleavage-based approaches structurally cannot help.",
+  "next": "Measure the generator's own recall, not the seed space: implement BRICS/RECAP fragment recombination from same-formula seeds under formula+mass constraints, and measure what fraction of D4 truths are actually reconstructed within a bounded candidate budget.",
+  "artifacts": ["artifacts/validation/denovo_enumeration_space.json", "artifacts/validation/denovo_reachability.json"],
+  "note": "Space size is necessary but not sufficient; the decisive number is generator recall on the next step. Do not report the seed-space statistics as generatability."
+}

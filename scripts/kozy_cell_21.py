@@ -1,0 +1,3 @@
+# NPX (added): learned natural-product likeness
+
+E180X (next cell) handles candidates that are listed in the train file. NPX handles the rest: a LightGBM model of p(natural product | structure), trained on natural_products.parquet (COCONUT / LOTUS / NPAtlas) against the enveda-180 synthetic library. It reorders ranks 2-25. It moves rank 1 only when the leader looks clearly synthetic (p < 0.02, in no NP table) and a table natural product with p > 0.6 sits on ranks 2-5. It is gated on the 250 enveda-np-examples answers (median p >= 0.6) and a held-out AUC >= 0.9; if either fails, nothing changes.

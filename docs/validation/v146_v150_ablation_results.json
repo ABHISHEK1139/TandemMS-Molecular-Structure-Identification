@@ -1,0 +1,84 @@
+{
+  "experiment": "v146_to_v150_isolated_ablation_and_synergy",
+  "date_utc": "2026-12-02",
+  "baseline": {
+    "name": "v140 (v136-v140 0.509 Apex SOTA / goodpjw2008 lineage)",
+    "sub_ref": "58961923",
+    "kaggle_mrr25": 0.509,
+    "architecture": {
+      "main_neural": "0.5*z(casmi-spectrum-model-v1) + 0.5*z(casmi-scorer-train-v80)",
+      "pubchem_pc_runner": "fpnet.ModelBank([fpnet_0, fpnet_1, fpnet_fold0]) * 1.5",
+      "vt_runner": "fpnet.ModelBank([fpnet_0, fpnet_1, fpnet_fold0]), neural_rerank=[scorer_v2(0.125), scorer_x1full(0.375)]"
+    }
+  },
+  "leaderboard_context_20261202": {
+    "rank1": {"score": 0.573, "team": "pjmathematician"},
+    "rank2": {"score": 0.570, "team": "Shehab Alshehabi"},
+    "rank3": {"score": 0.551, "team": "Legends"},
+    "top20_cutoff": 0.533
+  },
+  "arms": [
+    {
+      "id": "v146",
+      "slug": "abhishek6545/casmi26-sota-v146-vt-d2-s2m-isolated",
+      "kernel_version": 1,
+      "sub_ref": "59238609",
+      "change": "Isolated VT upgrade only: UnifiedLogitBank(w_base=1.0, w_dreams=0.538, drop_fold0=False, calibrate_scale=True, cal_factor=1.0) + w_s2m_ct=0.20 in vt_runner neural_rerank; Main v1+v80 and PC untouched",
+      "commit_verified": "COMPLETE (UnifiedLogitBank active: dev=cuda d2=True s2m_fp=False s2m_ct=0.2; vt_runner done 12 failed 0)",
+      "kaggle_mrr25": 0.502,
+      "delta_vs_baseline": -0.007,
+      "verdict": "REJECT"
+    },
+    {
+      "id": "v147",
+      "slug": "abhishek6545/casmi26-sota-v147-main-contrastive-only",
+      "kernel_version": 1,
+      "sub_ref": "59238622",
+      "change": "Isolated Main pure-contrastive only: 0.55*(v1+v80) + 0.25*x1full + 0.20*s2m_ct (zero D2/FPA); PC and VT untouched",
+      "commit_verified": "COMPLETE (Spec2Mol + DreamsFP self-test clean)",
+      "kaggle_mrr25": 0.497,
+      "delta_vs_baseline": -0.012,
+      "verdict": "REJECT"
+    },
+    {
+      "id": "v148",
+      "slug": "abhishek6545/casmi26-sota-v148-main-contrastive-d2cal",
+      "kernel_version": 1,
+      "sub_ref": "59239072",
+      "change": "Isolated Main contrastive + calibrated D2 only: 0.50*(v1+v80) + 0.20*x1full + 0.15*s2m_ct + 0.20*(0.5*D2_tan + 0.5*D2_cos); PC and VT untouched",
+      "commit_verified": "COMPLETE (Spec2Mol + DreamsFP self-test clean)",
+      "kaggle_mrr25": 0.498,
+      "delta_vs_baseline": -0.011,
+      "verdict": "REJECT"
+    },
+    {
+      "id": "v149",
+      "slug": "abhishek6545/casmi26-sota-v149-pc-scalelocked-d2",
+      "kernel_version": 1,
+      "sub_ref": "59239128",
+      "change": "Isolated PubChem pc_runner only: UnifiedLogitBank(drop_fold0=False, w_base=1.0, w_dreams=0.538, calibrate_scale=True, cal_factor=0.91); Main and VT untouched",
+      "commit_verified": "COMPLETE",
+      "kaggle_mrr25": 0.482,
+      "delta_vs_baseline": -0.027,
+      "verdict": "REJECT"
+    },
+    {
+      "id": "v150",
+      "slug": "abhishek6545/casmi26-sota-v150-clean-synergy-s2m-d2",
+      "kernel_version": 1,
+      "sub_ref": "59239537",
+      "change": "Synergy of v146 VT + v148 Main + v149 PC on 0.509 base",
+      "commit_verified": "COMPLETE (UnifiedLogitBank active: dev=cuda d2=True s2m_fp=False s2m_ct=0.2; vt_runner done 12 failed 0)",
+      "kaggle_mrr25": 0.468,
+      "delta_vs_baseline": -0.041,
+      "verdict": "REJECT"
+    }
+  ],
+  "local_diagnostic_findings": {
+    "additivity_check": "Sum of isolated deltas (-0.007 - 0.011 - 0.027 = -0.045) matches v150 observed delta (-0.041) within 0.004, confirming all three modifications independently hurt 0.509.",
+    "s2m_ct_weakness": "In fp_scorer_benchmark_v2.json on enveda_np_examples_250 (n=250), spec2mol_ct scored 0.4092 (top1=0.2640) vs fpnet_A 0.6351 and scorer_x1full 0.4926; adding s2m_ct to D2+0.5A+0.3x1 monotonically reduced NP250 MRR (0.6954 -> 0.6887 at 0.15 -> 0.6655 at 0.60).",
+    "dreams_d2_negative_mode_and_pc_gate": "On timstoof_disjoint_all348 (n=348), dreams_d2 scored 0.9368 (neg_mrr25=0.9143) vs fpnet_A 0.9497 (neg=0.9571) and fpnet_fold0 0.9630 (neg=0.9571). In UnifiedLogitBank pc_runner smoke with cal_factor=0.91, z_unified std/z_base std = 0.9100 and ECFP4 pass-1 corr = 0.9707, shrinking rel = fz_top - best_pool_fz gating headroom against fixed REL_TH=600 / promote 150 while diluting the 3-model fpnet_0+fpnet_1+fpnet_fold0 PubChem bank.",
+    "main_v1_v80_dilution": "Diluting 0.5*z(v1)+0.5*z(v80) down to 0.50-0.55 weight in favor of x1full (refit_full=False) + s2m_ct cost -0.011 to -0.012. v148 (+0.10 D2_tan + 0.10 D2_cos) beat v147 by +0.001."
+  },
+  "conclusion": "REJECT all 5 arms (v146-v150). Revert to exact 0.509 base (v140) without Spec2Mol-NP in Main/VT, without UnifiedLogitBank in pc_runner, and without diluting v1+v80. Next research cycle should investigate high-leverage orthogonal signals observed in frontier architectures without copy-paste: e.g., biosynthetic Natural-Product Family priors (NPF ranks 2-25), fp_mass-guided OOD derivative enumeration (ENABLE_ENUM), and full ranker / model diversity that does not degrade v1+v80 or PubChem gates."
+}

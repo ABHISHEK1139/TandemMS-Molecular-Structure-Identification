@@ -1,0 +1,114 @@
+{
+  "experiment_id": "denovo_enumeration_space",
+  "date": "2026-10-06",
+  "hypothesis": "Class-3 reduces to formula + same-formula isomer enumeration; the search space excluding the truth is small enough to enumerate exhaustively.",
+  "leakage_control": "truth inchikey14 removed from its formula group before counting; the earlier 20/20 \"truth present\" figure was circular (D4 removes the truth by construction) and is discarded, not counted as a win.",
+  "n_probed": 20,
+  "group_size_excl_truth_median": 22.0,
+  "group_size_excl_truth_max": 230,
+  "groups_le_50_seeds": 16,
+  "rows": [
+    {
+      "key14": "AAEVYOVXGOFMJO",
+      "formula": "C10H19N5S",
+      "n_same_formula_excl_truth": 1
+    },
+    {
+      "key14": "AAWZDTNXLSGCEK",
+      "formula": "C7H12O6",
+      "n_same_formula_excl_truth": 9
+    },
+    {
+      "key14": "ACNHBCIZLNNLRS",
+      "formula": "C27H33NO4",
+      "n_same_formula_excl_truth": 22
+    },
+    {
+      "key14": "ACWBQPMHZXGDFX",
+      "formula": "C24H29N5O3",
+      "n_same_formula_excl_truth": 22
+    },
+    {
+      "key14": "ADEBPBSSDYVVLD",
+      "formula": "C24H29NO3",
+      "n_same_formula_excl_truth": 22
+    },
+    {
+      "key14": "AGOYDEPGAOXOCK",
+      "formula": "C38H69NO13",
+      "n_same_formula_excl_truth": 1
+    },
+    {
+      "key14": "AHOUBRCZNHFOSL",
+      "formula": "C19H20FNO3",
+      "n_same_formula_excl_truth": 31
+    },
+    {
+      "key14": "AIONOLUJZLIMTK",
+      "formula": "C16H14O6",
+      "n_same_formula_excl_truth": 230
+    },
+    {
+      "key14": "ALEXXDVDDISNDU",
+      "formula": "C23H32O6",
+      "n_same_formula_excl_truth": 130
+    },
+    {
+      "key14": "AMOGMTLMADGEOQ",
+      "formula": "C20H24O11",
+      "n_same_formula_excl_truth": 12
+    },
+    {
+      "key14": "AMRQXHFXNZFDCH",
+      "formula": "C12H16N2O3",
+      "n_same_formula_excl_truth": 39
+    },
+    {
+      "key14": "ANJTVLIZGCUXLD",
+      "formula": "C11H14N2O",
+      "n_same_formula_excl_truth": 29
+    },
+    {
+      "key14": "APAJFZPFBHMFQR",
+      "formula": "C14H8O4",
+      "n_same_formula_excl_truth": 15
+    },
+    {
+      "key14": "AQCHWTWZEMGIFD",
+      "formula": "C16H16ClN3O3S",
+      "n_same_formula_excl_truth": 7
+    },
+    {
+      "key14": "AQOKCDNYWBIDND",
+      "formula": "C25H37NO4",
+      "n_same_formula_excl_truth": 21
+    },
+    {
+      "key14": "ASUTZQLVASHGKV",
+      "formula": "C17H21NO3",
+      "n_same_formula_excl_truth": 166
+    },
+    {
+      "key14": "ATBZZQPALSPNMF",
+      "formula": "C16H15NO4",
+      "n_same_formula_excl_truth": 85
+    },
+    {
+      "key14": "AUVVAXYIELKVAI",
+      "formula": "C29H40N2O4",
+      "n_same_formula_excl_truth": 12
+    },
+    {
+      "key14": "AUYYCJSJGJYCDS",
+      "formula": "C15H12I3NO4",
+      "n_same_formula_excl_truth": 1
+    },
+    {
+      "key14": "AYXYPKUFHZROOJ",
+      "formula": "C8H17NO2",
+      "n_same_formula_excl_truth": 38
+    }
+  ],
+  "verdict": "PROBE ONLY -- space size established; reachability (can a generator actually reconstruct the truth?) not yet tested.",
+  "not_a_result": "This measures search-space size, NOT generatability. A small space is necessary but not sufficient: the truth must be reachable by graph edits from the seeds."
+}

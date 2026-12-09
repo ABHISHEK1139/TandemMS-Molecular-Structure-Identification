@@ -1,0 +1,39 @@
+{
+  "id": "abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer",
+  "title": "CASMI26 Apex SOTA v118 RR3 Isomer Transformer",
+  "code_file": "casmi26-apex-sota-v118-rr3-isomer-transformer.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu",
+    "chemistry"
+  ],
+  "dataset_sources": [
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "sanpier/casmi-spectrum-model-v1",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "takumuhata/casmi26-extlib",
+    "metric/rdkit-2026-3-3-wheel",
+    "hoowoo/casmi26-rr-v3",
+    "ahmedberatozer/casmi26-v4b-models",
+    "hoowoo/casmi26-joint-ranker",
+    "hoowoo/casmi26-analyticon-megx",
+    "hoowoo/casmi26-m5-v2d",
+    "hoowoo/casmi26-frigid-e1"
+  ],
+  "kernel_sources": [
+    "popwenman/casmi26-scorer-train-v80"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": []
+}

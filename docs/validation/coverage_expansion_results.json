@@ -1,0 +1,85 @@
+{
+  "headline": "Candidate coverage, not ranking, is the binding constraint. A curated 113k-structure PubChemLite tail raises natural-product coverage from 0.472 to 0.950 while costing only -0.022 in dilution.",
+
+  "why_this_is_the_lever": {
+    "observation": "In the coverage-calibrated tier DC, Recall@25 (0.462) already equals pool coverage (0.472) and Recall@500 does not exceed it. Every molecule is either already in the top 25 or entirely absent from the candidate universe.",
+    "implication": "MRR@25 is bounded by pool coverage, so ranking rules, ranker hyperparameters and new scoring channels have almost no headroom. This is why two changes measuring +0.029 and +0.006 offline each lost about 0.05 on the leaderboard.",
+    "ceiling_note": "Because coverage bounds the score, it also bounds the 0.70 research target. Reaching 0.70 requires roughly 70 percent of unseen natural-product structures to be retrievable or generatable."
+  },
+
+  "curated_source": {
+    "dataset": "PubChemLite for Exposomics + CCSbase, 2026-08-28",
+    "doi": "https://doi.org/10.5281/zenodo.22143470",
+    "file": "PubChemLite_CCSbase_20260828.csv",
+    "bytes": 224829130,
+    "md5": "1dff8bab775b29b4fb5a51239c72a80c",
+    "md5_verified": true,
+    "source_rows": 468694,
+    "curated_rows": 113323,
+    "survived_pct": 24.18,
+    "curation_rules": "AnnoTypeCount >= 2, single component, 100-1300 Da, deduplicated on first InChIKey block",
+    "output": "artifacts/coverage/pubchemlite_curated.parquet (5.0 MB)",
+    "genuinely_new_to_pool": 53786,
+    "already_in_pool": 59537
+  },
+
+  "measurements": {
+    "DX_tier": {
+      "meaning": "reference-blind, truth removed from COCONUT/TRAIN/ChEBI but the curated source is free to supply it",
+      "n": 199,
+      "MRR@25": 0.6976,
+      "Recall@1": 0.583,
+      "Recall@5": 0.839,
+      "Recall@25": 0.940,
+      "pool_coverage": 0.950,
+      "reading": "The expansion recovers 95 percent of natural-product molecules absent from the curated chemical-space databases, and ranks them as well as the reference-blind baseline (D2 MRR 0.698). The gain is coverage, not a lucky reorder."
+    },
+    "dilution_cost": {
+      "meaning": "same expansion, deduplicated against the base pool, measured on the D2 tier",
+      "D2_baseline": 0.698,
+      "D2_expanded": 0.6757,
+      "delta": -0.0223,
+      "median_candidates_per_8_5ppm_window": {"before": 60.0, "after": 63.5}
+    },
+    "rejected_first_attempt": {
+      "problem": "The first A/B added the curated source and re-ran DC, which appeared to show a regression from 0.3151 to 0.2976.",
+      "root_cause": "DC drops the truth from the pool by key14 across the whole pool, so it also deleted the PubChemLite entries and was structurally incapable of showing the expansion's benefit. The coverage column staying flat at 0.467 was the tell.",
+      "fix": "Added the DX tier, which drops the truth only from the base sources and leaves the coverage source free to supply it."
+    },
+    "caveat_on_extrapolation": [
+      "DX measures recovery for natural products that ARE in PubChem. Competition Class-3 molecules are by definition absent from PubChem, so the expansion cannot help them.",
+      "The net competition gain therefore depends on the Class-2 versus Class-3 mix, which cannot be measured locally. If most unreachable test molecules are genuinely novel, the gain is small.",
+      "The DX conditional MRR of 0.698 is measured on 199 natural products and carries ordinary sampling error."
+    ]
+  },
+
+  "tier_definitions": {
+    "D1": "reference-visible; guards the strong Class-1 regime. Degenerate for these molecules because their own spectra sit in the retrieval library.",
+    "D2": "all reference spectra of the truth removed from the library",
+    "D3": "D2 plus every same-formula isomer blinded",
+    "D4": "D3 plus the truth removed from the pool; measures the de-novo ceiling, exactly 0 by construction",
+    "DC": "D2 plus the truth dropped from the pool for a deterministic 55 percent of molecules; calibrated to land at the competition's level (0.3151 against Kaggle 0.314)",
+    "DX": "D2 plus the truth removed from base sources only, so a curated coverage source can supply it; measures the value of pool expansion"
+  },
+
+  "verification": {
+    "masking_works": "D1 direct-hit rate is 0.615 and falls to exactly 0.000 in every blinded tier, and analog-hit likewise, so evidence removal is real rather than nominal.",
+    "calibration": "DC MRR@25 0.3151 against a competition score of 0.314.",
+    "tests": "417 tests pass, including guards that assert the analog block is populated, that the fast AnalogIndex matches the reference implementation, and that the reverted residual and GBM configuration stay reverted."
+  },
+
+  "bugs_found_while_building": {
+    "tier_dispatch": "Tier DX initially fell into the DC else-branch and inherited its coverage-based truth dropping for 106 of 198 molecules.",
+    "dedup_deleted_the_subject": "load_pool_with_coverage dropped curated rows whose key already existed in the base pool, which is exactly the row the DX tier needs. Fixed with keep_all_curated=True.",
+    "analog_block_zeroed": "assemble_features(analog_fp=None) zeroes eight of the 31 ranker inputs, so earlier benchmarks fed the ranker a distribution it never saw. Fixed via build_features.",
+    "analog_index_overlap": "The optimised AnalogIndex allocated K columns per library row rather than per structure, so structures overwrote each other. Caught by cross-checking against the reference implementation."
+  },
+
+  "current_best": {
+    "kernel_version": 30,
+    "submission_ref": 56683406,
+    "kaggle_public_mrr_at_25": 0.314,
+    "packaged_kernel_matches_best": true,
+    "note": "The coverage expansion is validated but NOT yet shipped. Promoting it requires a DC run that improves while D1 does not regress, and the DC tier cannot express the benefit, so the promotion decision needs the DX-weighted projection above rather than a naive DC delta."
+  }
+}

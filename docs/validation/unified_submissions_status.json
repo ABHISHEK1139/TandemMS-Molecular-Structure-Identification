@@ -1,0 +1,51 @@
+{
+  "updated_at_utc": "2026-11-01T04:13:17Z",
+  "all_completed": true,
+  "submissions": {
+    "57845909": {
+      "ref": "57845909",
+      "version": "v51",
+      "title": "v51: Sovereign Dedup + DocPrior",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": 0.476,
+      "error": null,
+      "completed": true
+    },
+    "57846424": {
+      "ref": "57846424",
+      "version": "v52",
+      "title": "v52: Multi-Engine Consensus (~0.517 target)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": 0.475,
+      "error": null,
+      "completed": true
+    },
+    "57846420": {
+      "ref": "57846420",
+      "version": "v54",
+      "title": "v54: Multi-Spectrum Forward Verification",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": 0.473,
+      "error": null,
+      "completed": true
+    },
+    "57847184": {
+      "ref": "57847184",
+      "version": "v55",
+      "title": "v55: Orthogonal Rank-Fusion Ensemble",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": 0.478,
+      "error": null,
+      "completed": true
+    },
+    "57847334": {
+      "ref": "57847334",
+      "version": "v53",
+      "title": "v53: Class-2 Adduct-Shifted Analog",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": 0.475,
+      "error": null,
+      "completed": true
+    }
+  }
+}

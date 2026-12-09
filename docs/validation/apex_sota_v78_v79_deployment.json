@@ -1,0 +1,16 @@
+{
+  "v78": {
+    "slug": "abhishek6545/casmi26-apex-v78-reranker-v2-1-sota",
+    "desc": "Apex SOTA v78: Authentic CrossModalRerankerV2.1 + Soft-Rank MRR + Sovereign Match Shield + Canonical Tautomer Dedup",
+    "submitted": true,
+    "ref": 58088887,
+    "status": "SUBMITTED"
+  },
+  "v79": {
+    "slug": "abhishek6545/casmi26-apex-v79-frontier-synergy-sota",
+    "desc": "Apex SOTA v79: Frontier Three-Way Synergy (CrossModalRerankerV2.1 + Substructure Neutral Loss + Diagnostic Fragment Tournament)",
+    "submitted": true,
+    "ref": 58089242,
+    "status": "SUBMITTED"
+  }
+}

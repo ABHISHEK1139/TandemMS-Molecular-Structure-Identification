@@ -1,0 +1,61 @@
+{
+  "experiment": "v151_to_v155_local_cv_and_architecture_validation",
+  "date_utc": "2026-12-03",
+  "baseline_kaggle": {
+    "name": "v140 (v136-v140 0.509 baseline)",
+    "sub_ref": "58961923",
+    "kaggle_mrr25": 0.509
+  },
+  "benchmarks": {
+    "vt_top40_clean_no_s2m": {
+      "cohort": "TD348 (n=348), TD_f0 (fold_identity==0, n=74), NP250 (enveda-np-examples, n=250)",
+      "stage1_base": "FPNet_A + fpnet_fold0 (untouched window logits d['s'])",
+      "arms": {
+        "v140_VT (0.125 v2 + 0.375 x1)": {"TD348": 0.9502, "TD_f0": 0.9302, "NP250": 0.6501, "NP250_R1": 0.5080},
+        "VT_add_D2tancos (0.125 v2 + 0.375 x1 + 0.125 D2_tan + 0.125 D2_cos)": {"TD348": 0.9555, "TD_f0": 0.9459, "NP250": 0.6768, "NP250_R1": 0.5280},
+        "v151 VT_swap_v2_D2 (0.375 x1 + 0.15 D2_tan + 0.15 D2_cos)": {"TD348": 0.9631, "TD_f0": 0.9595, "NP250": 0.6760, "NP250_R1": 0.5240},
+        "VT_high (0.50 x1 + 0.20 D2_tan + 0.20 D2_cos)": {"TD348": 0.9574, "TD_f0": 0.9527, "NP250": 0.6803, "NP250_R1": 0.5320}
+      },
+      "verdict": "KEEP v151 VT_swap_v2_D2 (strictly dominant across TD348 +0.0129, TD_f0 +0.0293, NP250 +0.0259)"
+    },
+    "main_native_rrf_no_s2m": {
+      "cohort": "TD348, TD_f0, NP250 (RRF w_top=0.25, w_mid=0.75)",
+      "arms": {
+        "v140 (0.50 v1 + 0.50 v80)": {"TD348": 0.9452, "TD_f0": 0.9099, "NP250": 0.6250, "NP250_R1": 0.4880},
+        "3way (0.33 v1 + 0.33 v80 + 0.34 x1)": {"TD348": 0.9458, "TD_f0": 0.9122, "NP250": 0.6336, "NP250_R1": 0.4880},
+        "v152 3way+D2 (0.35 v1 + 0.35 v80 + 0.15 x1 + 0.075 D2_tan + 0.075 D2_cos)": {"TD348": 0.9462, "TD_f0": 0.9122, "NP250": 0.6385, "NP250_R1": 0.4920}
+      },
+      "verdict": "KEEP v152 scale-locked 3way+D2 with per-row neural_ok masking & zero s2m_ct"
+    },
+    "trainret_monotonic_np250": {
+      "cohort": "NP250 base top25 (MRR@25=0.6678, R1=0.5120), Class-1/Class-2 0.16/0.84 weighting",
+      "arms": {
+        "gloria_raw (97/90/80, mp>=3)": {"dC1": 0.0277, "dC2": -0.0027, "C2_FP": 75, "C2_dmg": 4, "NET_016_084": 0.00220},
+        "mp4 baseline (97/90/80, mp>=4, excl_e180)": {"dC1": 0.0281, "dC2": -0.0003, "C2_FP": 67, "C2_dmg": 2, "NET_016_084": 0.00421},
+        "v153 mp4 tighter t4 (97/90/85, mp>=4, excl_e180)": {"dC1": 0.0275, "dC2": -0.0003, "C2_FP": 49, "C2_dmg": 2, "NET_016_084": 0.00412}
+      },
+      "verdict": "KEEP v153 mp>=4 (97/90/85, monotonic never-demote, excl_e180) with 27% fewer C2 FPs than 97/90/80"
+    },
+    "rr8_same_formula_isomers_np250": {
+      "cohort": "NP250 base top25 (MRR@25=0.6678, R1=0.5120)",
+      "arms": {
+        "public_disabled (lock1=False, alpha=1.00)": {"MRR25": 0.6584, "delta": -0.0094, "R1": 0.5120, "rescues": 33, "damages": 52},
+        "lock1=False, alpha=0.50": {"MRR25": 0.6688, "delta": 0.0009, "R1": 0.5120, "rescues": 25, "damages": 26},
+        "v154 lock1=True, alpha=0.50": {"MRR25": 0.6705, "delta": 0.0026, "R1": 0.5120, "rescues": 20, "damages": 20}
+      },
+      "verdict": "KEEP v154 RR8 with lock1=True and calibrated alpha=0.50"
+    },
+    "rejected_directions": {
+      "npf_biosynthetic_prior_5fold_oof": {
+        "cohort": "NP250 (MRR@25=0.6678)",
+        "result": "ALL 9 NPF / hierarchical / npatlas variants lost -0.0001 to -0.0008 (npf_pathway_lam0.35: -0.0002, 0 rescues / 3 damages)",
+        "verdict": "REJECT"
+      },
+      "ood_1step_enum_probe": {
+        "cohort": "100 masked-out NP250 truths",
+        "result": "42/100 OOD recovered (39/42 in top-4 by D2 fp), withheld pending non-displacing Class-3-only gate because 93.9% timsTOF truths are in-pool",
+        "verdict": "DEFER"
+      }
+    }
+  }
+}

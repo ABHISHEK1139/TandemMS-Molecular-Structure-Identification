@@ -1,0 +1,57 @@
+{
+  "v117": {
+    "id": "v117",
+    "name": "Apex SOTA v117 MEGx Secondary Metabolite Prior",
+    "slug": "abhishek6545/casmi26-apex-sota-v117-megx-natural-product-prior",
+    "message": "Apex SOTA v117: MEGx Secondary Metabolite Prior (analyticon_megx.parquet beta=5.0 + Sovereign Shield + N-1c Network)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58536938,
+    "submission_status": "SubmissionStatus.PENDING",
+    "public_score": null,
+    "submission_date": null
+  },
+  "v118": {
+    "id": "v118",
+    "name": "Apex SOTA v118 RR3 Isomer Graph Transformer",
+    "slug": "abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer",
+    "message": "Apex SOTA v118: RR3 Graph-Transformer Isomer Reranker (casmi26-rr-v3 + training-structure correction + Sovereign Shield)",
+    "kernel_status": "FAILED: ",
+    "submission_ref": null,
+    "submission_status": null,
+    "public_score": null,
+    "submission_date": null
+  },
+  "v119": {
+    "id": "v119",
+    "name": "Apex SOTA v119 FRIGID Class-3 De-Novo Generation",
+    "slug": "abhishek6545/casmi26-apex-sota-v119-frigid-denovo-class3",
+    "message": "Apex SOTA v119: FRIGID De-Novo Class-3 Engine (E1 predicted fingerprints, Rank-2 hedge for lib_max<0.90)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58536967,
+    "submission_status": "SubmissionStatus.PENDING",
+    "public_score": null,
+    "submission_date": null
+  },
+  "v120": {
+    "id": "v120",
+    "name": "Apex SOTA v120 Grand Frontier Apex",
+    "slug": "abhishek6545/casmi26-apex-sota-v120-grand-frontier-apex",
+    "message": "Apex SOTA v120: Grand Frontier Apex (MEGx NP Prior + FRIGID De-Novo Rank-2 Hedge + Sovereign Shield + N-1c Network)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58537164,
+    "submission_status": "SubmissionStatus.PENDING",
+    "public_score": null,
+    "submission_date": null
+  },
+  "v121": {
+    "id": "v121",
+    "name": "Apex SOTA v121 Calibrated Synergy",
+    "slug": "abhishek6545/casmi26-apex-sota-v121-calibrated-synergy",
+    "message": "Apex SOTA v121: Calibrated Synergy (Sovereign Shield 0.85 + MEGx NP Prior + Calibrated FRIGID min_sim=0.65 + N-1c Network)",
+    "kernel_status": "RUNNING",
+    "submission_ref": null,
+    "submission_status": null,
+    "public_score": null,
+    "submission_date": null
+  }
+}

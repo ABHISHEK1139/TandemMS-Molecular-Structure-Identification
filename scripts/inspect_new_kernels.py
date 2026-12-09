@@ -1,24 +1,24 @@
 import json
-import sys
+from pathlib import Path
 
-sys.stdout.reconfigure(encoding='utf-8')
+kernels = [
+    'artifacts/ref_kernels/kchuang_casmi26-e276-smax045-noguard',
+    'artifacts/ref_kernels/kchuang_casmi26-e270b-smax3-rerank',
+    'artifacts/ref_kernels/cheek2005_g496-receipt',
+    'artifacts/ref_kernels/jnliang_casmi-e063-follow-0498'
+]
 
-for name, path in [
-    ('ahmedberatozer_v13', 'temp_meta/ahmedberatozer_v13/casmi26-v13-chebi-lmsd.ipynb'),
-    ('omniverse', 'temp_meta/omniverse/omniverse-enveda-casmi-molecule-id-sota.ipynb'),
-]:
-    print('=' * 60)
-    print(name)
-    with open(path, encoding='utf-8') as f:
-        nb = json.load(f)
-    print(f"Total cells: {len(nb['cells'])}")
-    for i, c in enumerate(nb['cells'][:6]):
-        if c['cell_type'] == 'markdown':
-            src = ''.join(c['source']).strip()
-            print(f"Cell {i} (MD): {src[:200]}")
-    # Also check if there are any special cells at the end
-    for i in range(max(0, len(nb['cells']) - 5), len(nb['cells'])):
-        c = nb['cells'][i]
-        src = ''.join(c['source']).strip()
-        first_line = src.splitlines()[0] if src else ''
-        print(f"Cell {i} ({c['cell_type']}): {first_line[:80]}")
+for k in kernels:
+    ipynbs = list(Path(k).glob('*.ipynb'))
+    if not ipynbs:
+        continue
+    nb_path = ipynbs[0]
+    print(f"\n=================== {nb_path.name} ===================")
+    nb = json.load(open(nb_path, encoding='utf-8'))
+    for c in nb.get('cells', []):
+        if c.get('cell_type') == 'markdown':
+            text = ''.join(c.get('source', []))
+            if any(term in text.lower() for term in ['lb', '0.4', '0.5', 'score', 'what this is', 'smax', 'guard', 'receipt']):
+                lines = [l for l in text.splitlines() if l.strip()]
+                print("\n".join(lines[:12]))
+                print("---")

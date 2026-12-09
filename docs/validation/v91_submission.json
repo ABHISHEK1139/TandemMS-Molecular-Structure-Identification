@@ -1,0 +1,33 @@
+{
+  "variation_id": "v91",
+  "name": "Apex SOTA v91 Spectral Coherence",
+  "kernel_slug": "abhishek6545/casmi26-apex-sota-v91-spectral-coherence",
+  "kernel_id": 144269113,
+  "kernel_dir": "kaggle_v91_kernel",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "message": "Apex SOTA v91: Multi-Spectrum Coherence (-1.5 ppm timsTOF Centering, Multi-CE Diagnostic Boost, TAU 0.825, Dual Outsider 0.65/0.35)",
+  "pushed": true,
+  "push_timestamp": "2026-11-11T02:04:40Z",
+  "kernel_status": "KernelWorkerStatus.COMPLETE",
+  "kernel_completed": true,
+  "kernel_completed_timestamp": "2026-11-11T02:26:00Z",
+  "submission_ref": 58222063,
+  "submission_status": "SubmissionStatus.PENDING",
+  "submission_date": "2026-11-11 02:26:23.330000",
+  "public_score": null,
+  "output_dir": "artifacts/kernel_out_v91",
+  "output_submission_csv": "artifacts/kernel_out_v91/submission.csv",
+  "kernel_log": "artifacts/kernel_out_v91/casmi26-apex-sota-v91-spectral-coherence.log",
+  "submission_rows": 400,
+  "smiles_per_row": 25,
+  "key_parameters": {
+    "TAU_GOLD": 0.825,
+    "K_PEAKS": 4,
+    "LIB_TAU": 0.825,
+    "precursor_shift_ppm": -1.5,
+    "multi_ce_boost": 1.25,
+    "dual_outsider": [0.65, 0.35],
+    "sovereign_match_shield": true
+  },
+  "hypothesis": "Multi-Spectrum Coherence with -1.5 ppm timsTOF centering, multi-CE boost, and calibrated 0.825 thresholds drives identification power into the 0.488-0.492 range."
+}

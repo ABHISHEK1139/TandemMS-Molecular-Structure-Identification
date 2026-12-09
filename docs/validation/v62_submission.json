@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-V62-CONTINUOUS-NEUTRAL-LOSS",
+  "version": "v62",
+  "title": "CASMI26 Apex SOTA v62 Continuous Neutral Loss",
+  "hypothesis": "Continuous Gaussian neutral loss matching with soft hinge and stoichiometric capacity bounds",
+  "kernel": "abhishek6545/casmi26-apex-sota-v62-continuous-neutral-loss",
+  "kernel_version": 1,
+  "submission_ref": "57903449",
+  "submitted_at_utc": "2026-11-02 09:22:51.240000",
+  "completed_at_utc": "2026-11-02T13:57:10Z",
+  "message": "Apex SOTA v62: Restored 0.478 v55 Base + Continuous Gaussian Neutral Loss Matching (Bounded Scale <= 0.035, Soft Hinge 0.15, Stoichiometric Feasibility) + In-Pool Dedup on (CUSTOM, V2)",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.478,
+  "baseline_lb": 0.478,
+  "delta_vs_baseline": 0.0,
+  "rank_10_threshold": 0.486,
+  "top_10_reached": false,
+  "verification": {
+    "row_count": 400,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ],
+    "unique_ids": true,
+    "smiles_per_row_bounds": [
+      1,
+      25
+    ],
+    "no_nans_or_empty": true
+  }
+}

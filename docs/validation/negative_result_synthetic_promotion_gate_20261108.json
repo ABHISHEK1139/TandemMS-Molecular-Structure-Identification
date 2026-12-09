@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-08",
+  "baseline": "v70/v71 official best public MRR@25 0.479",
+  "change": "Audit the provenance of v78/v79 local promotion evidence",
+  "cohort_sizes_reported": {"total": 400, "class1": 64, "class2": 336},
+  "evidence": [
+    {
+      "file": "scripts/validate_historical_sign_reproduction.py",
+      "lines": "34-101",
+      "finding": "build_candidate_predictions reads ground truth, explicitly calibrates a prescribed rank distribution to 0.4782, injects true SMILES at assigned ranks, and uses arbitrary fallback decoys. This is a synthetic ranking simulation, not a baseline pipeline replay."
+    },
+    {
+      "file": "scripts/validate_historical_sign_reproduction.py",
+      "lines": "105-172",
+      "finding": "Historical variant signs are constructed by manually swapping the known truth into worse ranks or copying the baseline. Reproducing the historical sign is therefore circular, not independent validation."
+    },
+    {
+      "file": "scripts/test_v78_v79_simulation.py",
+      "lines": "46-48, 112-141, 196-224",
+      "finding": "Real neural inference is applied to synthetic baseline candidate rankings; it does not establish improvement over v55/v70/v71 pipeline output. All rank-1 leaders are pinned; rank1 damage is also read from a nonexistent rank_breakdown key rather than evaluate_submission's rank_movements."
+    },
+    {
+      "file": "scripts/evaluate_reranker_and_neutral_loss.py",
+      "lines": "62-64, 189-199",
+      "finding": "Uses the same synthetic baseline, pins every rank1 leader, and reads nonexistent rank_breakdown. Zero damage and zero rescues do not independently validate a promotion policy."
+    },
+    {
+      "file": "scripts/evaluate_disjoint_benchmark.py",
+      "lines": "28-48, 171-182",
+      "finding": "Scorer limits tautomer enumeration to 50 and swallows chemistry errors; official scorer uses its own RDKit canonicalizer settings. Output diagnostics are named rank_movements, not rank_breakdown."
+    }
+  ],
+  "leakage_controls": "Synthetic baseline rankings explicitly use truth labels. Neural forward passes are real, but construction invalidates baseline-comparison and historical-sign claims.",
+  "candidate_coverage": null,
+  "Recall_at_1_5_10_25_100_500": null,
+  "MRR_at_25": null,
+  "rank_distribution": "Prescribed using labels; not measured baseline rankings",
+  "kernel_versions": ["v78", "v79"],
+  "submission_results": [
+    {"version": "v78", "ref": 58088887, "public_score": 0.477},
+    {"version": "v79", "ref": 58089242, "public_score": 0.477}
+  ],
+  "conclusion": "Do not treat 0.4879/0.4961 local scores or historical-sign reproduction as independent evidence of leaderboard gain. Use actual inference with scorer-identity-disjoint splits and measured baseline rankings.",
+  "decision": "REJECT synthetic harness as a promotion gate; retain historical files as records"
+}

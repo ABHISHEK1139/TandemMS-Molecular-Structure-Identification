@@ -1,0 +1,39 @@
+{
+ "generated_utc": "2026-10-18T05:55:26.385323+00:00",
+ "type": "observation",
+ "finding": "kaggle dataset mounts are LIVE: the default candidate-pool sources changed under us between 2026-10-17 and 2026-10-18",
+ "pool_versions": {
+  "v32_v35b_line": {
+   "coconut_base": 436389,
+   "chebi_lipid_maps_added": 62744,
+   "novel_training": 275810,
+   "total": 774943
+  },
+  "v33_scored": {
+   "note": "coverage-expansion ON plus SpectraForge overlay",
+   "total": 828724
+  },
+  "v36_v40_and_saddamaditya_today": {
+   "coconut_base": 534822,
+   "chebi_lipid_maps_added": 98433,
+   "novel_training": 253767,
+   "total": 788589
+  }
+ },
+ "evidence": {
+  "our_v36_v40_logs": "artifacts/ref_logs/our_v*.log each show pool 788,589 structures",
+  "saddamaditya_today_log": "artifacts/ref_logs/saddamaditya_017.log shows same 788,589 pool",
+  "v32_log": "artifacts/kernel_out_v32 log shows 774,943",
+  "local_forensics": "artifacts/cache/pool.npz (774,943) contains 62,744 of the current 98,433-row sergiomalv BIO bank; the remaining 35,689 rows have never been in any pool we ran; prvsiyan bank (62,744) is fully contained in pool; flexonafft BIO-union experiment therefore adds ~0 rows to this pipeline"
+ },
+ "implications": [
+  "v36/v37/v38/v40 pending scores are on the refreshed pool (788,589); comparing them to 0.451 is confounded by the pool shift",
+  "v41-pure control (byte-identical v32 recipe, fresh push) submitted to measure the shift directly",
+  "future pushes cannot pin dataset versions; every rerun rides the current public pool state"
+ ],
+ "v41_control": {
+  "kernel": "abhishek6545/casmi26-apex-v41-control",
+  "pushed_utc": "2026-10-18T05:55:26.385323+00:00"
+ },
+ "status": "control submitted when batch completes"
+}

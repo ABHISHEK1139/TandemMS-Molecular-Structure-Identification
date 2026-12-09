@@ -1,0 +1,123 @@
+{
+  "benchmark": "artifacts/timstoof_holdout",
+  "checkpoint": "artifacts\\stage05\\v22_timstof_mrr\\checkpoints\\best.pt",
+  "total_molecules": 400,
+  "candidate_pool_coverage": 1.0,
+  "baseline": {
+    "overall_mrr25": 0.6027,
+    "class1_mrr25": 0.35,
+    "class2_mrr25": 0.604
+  },
+  "best_configuration": {
+    "lambda": 0.35,
+    "overall_mrr25": 0.6063,
+    "delta_mrr25": 0.0036,
+    "class1_mrr25": 0.4167,
+    "class2_mrr25": 0.6073,
+    "recall_1": 0.545,
+    "recall_5": 0.6625,
+    "recall_10": 0.7325,
+    "recall_25": 0.8275,
+    "rescues_to_1": 0,
+    "damages_from_1": 0
+  },
+  "results_grid": [
+    {
+      "lambda": 0.05,
+      "overall_mrr25": 0.6034,
+      "delta_mrr25": 0.0007,
+      "class1_mrr25": 0.35,
+      "class2_mrr25": 0.6047,
+      "recall_1": 0.545,
+      "recall_5": 0.6525,
+      "recall_10": 0.7225,
+      "recall_25": 0.8275,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.1,
+      "overall_mrr25": 0.6039,
+      "delta_mrr25": 0.0012,
+      "class1_mrr25": 0.35,
+      "class2_mrr25": 0.6052,
+      "recall_1": 0.545,
+      "recall_5": 0.655,
+      "recall_10": 0.725,
+      "recall_25": 0.8275,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.15,
+      "overall_mrr25": 0.6047,
+      "delta_mrr25": 0.002,
+      "class1_mrr25": 0.375,
+      "class2_mrr25": 0.6059,
+      "recall_1": 0.545,
+      "recall_5": 0.6575,
+      "recall_10": 0.7225,
+      "recall_25": 0.8275,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.25,
+      "overall_mrr25": 0.6058,
+      "delta_mrr25": 0.003,
+      "class1_mrr25": 0.4167,
+      "class2_mrr25": 0.6067,
+      "recall_1": 0.545,
+      "recall_5": 0.6625,
+      "recall_10": 0.73,
+      "recall_25": 0.8275,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.35,
+      "overall_mrr25": 0.6063,
+      "delta_mrr25": 0.0036,
+      "class1_mrr25": 0.4167,
+      "class2_mrr25": 0.6073,
+      "recall_1": 0.545,
+      "recall_5": 0.6625,
+      "recall_10": 0.7325,
+      "recall_25": 0.8275,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.5,
+      "overall_mrr25": 0.6052,
+      "delta_mrr25": 0.0025,
+      "class1_mrr25": 0.4167,
+      "class2_mrr25": 0.6061,
+      "recall_1": 0.545,
+      "recall_5": 0.6575,
+      "recall_10": 0.7375,
+      "recall_25": 0.8275,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.65,
+      "overall_mrr25": 0.6052,
+      "delta_mrr25": 0.0025,
+      "class1_mrr25": 0.5,
+      "class2_mrr25": 0.6057,
+      "recall_1": 0.545,
+      "recall_5": 0.665,
+      "recall_10": 0.7375,
+      "recall_25": 0.8275,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    }
+  ],
+  "sovereign_shield_invariant": {
+    "threshold": 0.825,
+    "pinned_rank1": true,
+    "shielded_damages_from_1": 0
+  },
+  "timestamp": "2026-11-12T09:10:05Z"
+}

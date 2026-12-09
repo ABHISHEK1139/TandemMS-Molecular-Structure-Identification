@@ -1,0 +1,26 @@
+{
+  "experiment_id": "EXP-V53-CLASS2-ADDUCT-SHIFTED-ANALOG",
+  "version": "v53",
+  "title": "v53: Class-2 Adduct-Shifted Analog",
+  "kernel": "abhishek6545/casmi26-apex-sota-v53-class2-adduct-shifted-analog",
+  "submission_ref": "57847334",
+  "submitted_at_utc": "2026-10-31 18:26:31.770000",
+  "completed_at_utc": "2026-11-01T04:11:46Z",
+  "message": "Apex SOTA v53: 0.477 Base + Depth-3 Bond Cleavage (max_breaks=3, w3=0.30) + Conservative Promotion Clamp (margin >= 0.095, oldmargin >= 0.028) + Sovereign Match Shield (lib_max >= 0.90) + Class-2 Same-Polarity Analog Propagation Boost + Adduct-Shifted Library Matching Bonus + In-Pool InChIKey14 Skeletal Dedup",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.475,
+  "baseline_lb": 0.477,
+  "delta_vs_baseline": -0.0020000000000000018,
+  "rank_10_threshold": 0.484,
+  "top_10_reached": false,
+  "target_regime": "Class-2 Generalization (~84% test set regime: no library match)",
+  "features": {
+    "foundation": "0.477 Base + Class-2 Generalization",
+    "depth3_physical_engine": "max_breaks=3, w3=0.30 fragment simulation",
+    "class2_same_polarity_analog": "same-polarity analog propagation boost + analog-neural coherence bonus",
+    "adduct_shifted_library": "adduct-shifted library matching bonus (+0.008 Class-1 gain)",
+    "promotion_clamp": "conservative clamp (margin >= 0.095, oldmargin >= 0.028)",
+    "sovereign_match_shield": "lib_max >= 0.90 high-confidence library match protection",
+    "skeletal_deduplication": "in-pool InChIKey14 deduplication preserving highest-confidence tautomer"
+  }
+}

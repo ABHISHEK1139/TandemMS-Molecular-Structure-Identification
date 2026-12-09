@@ -1,0 +1,31 @@
+{
+  "variation_id": "v92",
+  "name": "Apex SOTA v92 Frontier Consensus",
+  "kernel_slug": "abhishek6545/casmi26-apex-sota-v92-frontier-consensus",
+  "kernel_id": 144269125,
+  "kernel_dir": "kaggle_v92_kernel",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "message": "Apex SOTA v92: Frontier Consensus Apex (Sovereign Apex Lock, Multi-Track RRF, RDKit 2026.03.3 Tautomer Canonical Deduplication)",
+  "pushed": true,
+  "push_timestamp": "2026-11-11T02:23:58Z",
+  "kernel_status": "KernelWorkerStatus.COMPLETE",
+  "kernel_completed": true,
+  "kernel_completed_timestamp": "2026-11-11T02:27:40Z",
+  "submission_ref": 58222092,
+  "submission_status": "SubmissionStatus.PENDING",
+  "submission_date": "2026-11-11 02:27:58.500000",
+  "public_score": null,
+  "output_dir": "artifacts/kernel_out_v92",
+  "output_submission_csv": "artifacts/kernel_out_v92/submission.csv",
+  "kernel_log": "artifacts/kernel_out_v92/casmi26-apex-sota-v92-frontier-consensus.log",
+  "submission_rows": 400,
+  "smiles_per_row": 25,
+  "key_parameters": {
+    "sovereign_apex_lock": true,
+    "lib_max_threshold": 0.825,
+    "multi_track_rrf": true,
+    "tautomer_canonical_dedup": "RDKit 2026.03.3 TautomerEnumerator().Canonicalize()",
+    "dedup_ranks": "2-25"
+  },
+  "hypothesis": "Frontier Consensus Apex combining Sovereign Apex Lock, multi-track RRF, and official 2026.03.3 tautomer deduplication targets >= 0.492 - 0.496+ leaderboard frontier."
+}

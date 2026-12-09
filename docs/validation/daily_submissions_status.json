@@ -1,0 +1,37 @@
+{
+  "58536938": {
+    "ref": 58536938,
+    "status": "SubmissionStatus.PENDING",
+    "score": null,
+    "description": "Test submit v117",
+    "date": "2026-11-19 02:34:17.677000"
+  },
+  "58536967": {
+    "ref": 58536967,
+    "status": "SubmissionStatus.PENDING",
+    "score": null,
+    "description": "Apex SOTA v119: FRIGID De-Novo Class-3 Engine (E1 predicted fingerprints, Rank-2 hedge for lib_max<0.90)",
+    "date": "2026-11-19 02:34:55.570000"
+  },
+  "58537164": {
+    "ref": 58537164,
+    "status": "SubmissionStatus.PENDING",
+    "score": null,
+    "description": "Apex SOTA v120: Grand Frontier Apex (MEGx NP Prior + FRIGID De-Novo Rank-2 Hedge + Sovereign Shield + N-1c Network)",
+    "date": "2026-11-19 02:40:24.510000"
+  },
+  "58537439": {
+    "ref": 58537439,
+    "status": "SubmissionStatus.PENDING",
+    "score": null,
+    "description": "Apex SOTA v121: Calibrated Synergy (Sovereign Shield 0.85 + MEGx NP Prior + Calibrated FRIGID min_sim=0.65 + N-1c Network)",
+    "date": "2026-11-19 02:48:41.570000"
+  },
+  "58537524": {
+    "ref": 58537524,
+    "status": "SubmissionStatus.COMPLETE",
+    "score": null,
+    "description": "Apex SOTA v118: RR3 Graph-Transformer Isomer Reranker (casmi26-rr-v3 + training-structure correction + FRIGID GPU1 + Sovereign Shield)",
+    "date": "2026-11-19 02:51:32.177000"
+  }
+}

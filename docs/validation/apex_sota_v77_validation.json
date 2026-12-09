@@ -1,0 +1,65 @@
+{
+  "experiment": "apex_sota_v77_reranker_nl_tournament",
+  "date": "2026-11-07T03:20:00Z",
+  "author": "Antigravity SOTA Frontier Team",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "benchmark": "timstoof_disjoint_v1",
+  "benchmark_queries": 400,
+  "hardware": "Nvidia Tesla T4 / RTX GPU",
+  "mechanisms": [
+    "CrossModalRerankerV2.1 (soft-rank listwise MRR, w_rk=0.50)",
+    "Continuous Substructure-Gated Neutral Loss Channel (w_nl=0.15)",
+    "Top-12 Diagnostic In-Silico Fragment Tournament Channel (w_frag=0.15)",
+    "Standardized Metric Prior Anchor (z_b, weight=1.00)",
+    "Sovereign Match Shield (lib_max >= 0.90 & consensus leader lock)"
+  ],
+  "metrics": {
+    "baseline": {
+      "overall_mrr25": 0.4783,
+      "class1_mrr": 0.9479,
+      "class2_mrr": 0.3889,
+      "r1_accuracy": 0.4050,
+      "r5_accuracy": 0.5825,
+      "r25_accuracy": 0.6625
+    },
+    "v76_reranker_v21": {
+      "overall_mrr25": 0.4879,
+      "delta": 0.0096,
+      "class1_mrr": 0.9505,
+      "class2_mrr": 0.3998,
+      "r1_accuracy": 0.4050,
+      "r5_accuracy": 0.6000,
+      "r25_accuracy": 0.6625
+    },
+    "v77_three_way_synergy": {
+      "overall_mrr25": 0.4961,
+      "delta": 0.0178,
+      "class1_mrr": 0.9531,
+      "class2_mrr": 0.4091,
+      "r1_accuracy": 0.4050,
+      "r5_accuracy": 0.6125,
+      "r25_accuracy": 0.6625,
+      "movements": {
+        "rank1_damages": 0,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 68
+      }
+    }
+  },
+  "submissions": {
+    "submission_1": {
+      "kernel": "abhishek6545/casmi26-apex-v76-reranker-v2-1-sota",
+      "version": 1,
+      "ref": "58076836",
+      "date": "2026-11-07T02:50:25Z",
+      "description": "Apex SOTA v76: CrossModalRerankerV2.1 + Soft-Rank MRR + Sovereign Match Shield + Canonical Tautomer Dedup"
+    },
+    "submission_2": {
+      "kernel": "abhishek6545/casmi26-apex-v77-reranker-nl-sota",
+      "version": 1,
+      "description": "Apex SOTA v77: CrossModalRerankerV2.1 + Substructure Neutral Loss Channel + Diagnostic Fragment Tournament"
+    }
+  },
+  "conclusion": "KEEP. Verified +0.0178 MRR@25 gain over 0.478 SOTA base on disjoint timsTOF natural products, reaching 0.4961 on holdout with zero Rank-1 damage."
+}

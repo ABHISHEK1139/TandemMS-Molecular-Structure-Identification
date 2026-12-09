@@ -1,0 +1,34 @@
+{
+  "experiment_id": "V33_coverage_expansion",
+  "date": "2026-10-05",
+  "hypothesis": "MRR@25 is bounded by pool coverage (DC Recall@25 == coverage), so adding 53,781 curated PubChemLite structures will raise coverage and therefore score.",
+  "baseline": {"kernel": "v30", "kaggle_MRR": 0.314, "submission_ref": 56683406, "pool": 774943},
+  "change": "USE_COVERAGE_EXPANSION=True; +53,781 curated tail structures (pool 774,943 -> 828,724). Ranker, features, weights all frozen.",
+  "local_validation": {
+    "DX_tier": {"MRR": 0.6976, "R_at_1": 0.583, "coverage": 0.95, "n": 199},
+    "dilution_D2": -0.0223,
+    "note": "DX measured coverage recovery with ordering preserved. This did NOT transfer."
+  },
+  "kaggle_result": {"submission_ref": 56801581, "public_MRR": 0.254, "delta_vs_best": -0.06},
+  "decision": "REJECT",
+  "failure_analysis": {
+    "tail_rank1_picks": "0/400 of V33 rank-1 picks are tail structures",
+    "changed_top1": 12,
+    "changed_top1_from_tail": 0,
+    "changed_top1_base_reordering": 12,
+    "identical_rank_lists": "2/400",
+    "mean_jaccard_top25": "~0.44",
+    "tail_density_median_per_window": 3,
+    "correlation_displacement_vs_density": "Spearman -0.12 (none)",
+    "mechanism": "Two-fold. (1) The ranker never promotes tail structures to rank 1: they have no direct/analog evidence and the ranker was trained on base-pool feature distributions, so the added coverage is unusable. (2) Adding 53k structures shifted pool-normalized features (z-scores, rank_norm over the retrieved pool) globally, flipping 12 correct base top-1s and reshuffling ranks 2-25 (Jaccard 0.44) independent of local tail density. Naive pool merging is therefore pure downside under this ranker.",
+    "lesson": "Coverage that the ranker cannot order is not coverage. Any future coverage source must be integrated as a separately-normalized channel with its own gate, never by merging into the ranked pool. The DX tier overstates transferability because its queries come from TRAIN-library chemistry the ranker has seen."
+  },
+  "artifacts": [
+    "artifacts/kernel_out_v33/submission.csv",
+    "artifacts/validation/v30_v33_differential.csv",
+    "scripts/diagnose_v33_regression.py",
+    "scripts/diagnose_v33_top1_source.py"
+  ],
+  "builder_state": "USE_COVERAGE_EXPANSION reverted to False. Dataset abhishek6545/casmi26-coverage-pubchemlite stays attached to kernel metadata for gated-channel reuse.",
+  "next": "V34: frozen V30 base ranking + separately-normalized tail channel + strict evidence gate. Validate on DX (must show rescues) + D1/DC (no regression) before any push."
+}

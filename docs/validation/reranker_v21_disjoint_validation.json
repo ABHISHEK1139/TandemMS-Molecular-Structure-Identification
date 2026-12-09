@@ -1,0 +1,71 @@
+{
+  "benchmark": "timstoof_disjoint_v1",
+  "baseline_mrr": 0.4783,
+  "best_lambda": 0.5,
+  "best_mrr": 0.4879,
+  "results_grid": [
+    {
+      "lambda": 0.0,
+      "overall_mrr25": 0.4783,
+      "delta": 0.0,
+      "class1_mrr": 0.9479,
+      "class2_mrr": 0.3889,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.05,
+      "overall_mrr25": 0.4788,
+      "delta": 0.0005000000000000004,
+      "class1_mrr": 0.9479,
+      "class2_mrr": 0.3894,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.1,
+      "overall_mrr25": 0.4799,
+      "delta": 0.0015999999999999903,
+      "class1_mrr": 0.9479,
+      "class2_mrr": 0.3907,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.15,
+      "overall_mrr25": 0.4809,
+      "delta": 0.002599999999999991,
+      "class1_mrr": 0.9479,
+      "class2_mrr": 0.3919,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.25,
+      "overall_mrr25": 0.4834,
+      "delta": 0.005099999999999993,
+      "class1_mrr": 0.9505,
+      "class2_mrr": 0.3944,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.35,
+      "overall_mrr25": 0.4843,
+      "delta": 0.006000000000000005,
+      "class1_mrr": 0.9505,
+      "class2_mrr": 0.3955,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    },
+    {
+      "lambda": 0.5,
+      "overall_mrr25": 0.4879,
+      "delta": 0.009599999999999997,
+      "class1_mrr": 0.9505,
+      "class2_mrr": 0.3998,
+      "rescues_to_1": 0,
+      "damages_from_1": 0
+    }
+  ]
+}

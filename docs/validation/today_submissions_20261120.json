@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-20",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "fleet": [
+    {
+      "id": "v118b",
+      "ref": "58590016",
+      "name": "Apex SOTA v118b: RR3 Graph-Transformer Isomer Reranker",
+      "status": "SubmissionStatus.COMPLETE",
+      "score": 0.407
+    },
+    {
+      "id": "v122",
+      "ref": "58590927",
+      "name": "Apex SOTA v122: 20 Train Anchors Spectral Network",
+      "status": "SubmissionStatus.COMPLETE",
+      "score": 0.491
+    },
+    {
+      "id": "v123",
+      "ref": "58590952",
+      "name": "Apex SOTA v123: FR 3-25 Learned Fragment Re-Ranker",
+      "status": "SubmissionStatus.COMPLETE",
+      "score": 0.492
+    },
+    {
+      "id": "v124",
+      "ref": "58591117",
+      "name": "Apex SOTA v124: UNIQ Test-Set Dispute Resolution Overlay",
+      "status": "SubmissionStatus.COMPLETE",
+      "score": 0.492
+    },
+    {
+      "id": "v125",
+      "ref": "58591145",
+      "name": "Apex SOTA v125: Grand SOTA Zenith (20 Anchors + FR 3-25 + UNIQ + Calibrated MEGx)",
+      "status": "SubmissionStatus.COMPLETE",
+      "score": 0.492
+    }
+  ],
+  "updated_at": "2026-11-21T06:31:12.716034+00:00"
+}

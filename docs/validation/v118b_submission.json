@@ -1,0 +1,9 @@
+{
+  "ref": "58590016",
+  "date": "2026-11-20 02:14:39.360000",
+  "status": "SubmissionStatus.PENDING",
+  "description": "Apex SOTA v118b: RR3 Graph-Transformer Isomer Reranker (fixed bundle fallback)",
+  "kernel_slug": "abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer",
+  "kernel_version": 5,
+  "submitted_at": "2026-11-20T02:14:37.367409+00:00"
+}

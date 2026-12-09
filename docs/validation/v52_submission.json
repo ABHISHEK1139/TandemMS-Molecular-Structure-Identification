@@ -1,0 +1,25 @@
+{
+  "experiment_id": "EXP-V52-TOP-COMPETITOR-CONSENSUS",
+  "version": "v52",
+  "title": "v52: Multi-Engine Consensus (~0.517 target)",
+  "kernel": "abhishek6545/casmi26-apex-sota-v52-top-competitor-consensus",
+  "submission_ref": "57846424",
+  "submitted_at_utc": "2026-10-31 17:48:10.490000",
+  "completed_at_utc": "2026-11-01T04:11:46Z",
+  "message": "Apex SOTA v52: Top-Competitor Consensus (0.477 Base + Depth-3 Bond Cleavage + Conservative Promotion Clamp + Sovereign Match Shield + Formula-Gated Isomers + In-Pool InChIKey14 Skeletal Dedup)",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.475,
+  "baseline_lb": 0.477,
+  "delta_vs_baseline": -0.0020000000000000018,
+  "rank_10_threshold": 0.484,
+  "top_10_reached": false,
+  "target_regime": "Direct Top-1 Competitor Consensus Ensemble (~0.517 LB)",
+  "features": {
+    "foundation": "0.477 Base + Top-Competitor Multi-Engine Consensus",
+    "depth3_physical_engine": "max_breaks=3, w3=0.30 fragment simulation",
+    "promotion_clamp": "conservative clamp (margin >= 0.095, oldmargin >= 0.028)",
+    "sovereign_match_shield": "lib_max >= 0.90 high-confidence library match protection",
+    "formula_gated_isomers": "tight formula-gated isomer consensus ranking",
+    "skeletal_deduplication": "in-pool InChIKey14 deduplication preserving highest-confidence tautomer"
+  }
+}

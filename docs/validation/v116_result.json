@@ -1,0 +1,11 @@
+{
+  "id": "v116",
+  "name": "Apex SOTA v116 Train-Spectrum Retrieval Frontier",
+  "slug": "abhishek6545/casmi26-apex-sota-v116-train-retrieval-frontier",
+  "message": "Apex SOTA v116: Train-Spectrum Retrieval Frontier (1.15M train spectra cosine>=0.97 + Sovereign Shield + N-1c Network)",
+  "kernel_status": "COMPLETE",
+  "submission_ref": 58461916,
+  "submission_status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.492,
+  "submission_date": "2026-11-17 08:06:44.940000"
+}

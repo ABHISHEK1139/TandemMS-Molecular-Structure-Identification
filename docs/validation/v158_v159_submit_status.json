@@ -1,0 +1,16 @@
+{
+  "abhishek6545/casmi26-v158-strat-prean2": {
+    "submitted": false,
+    "ref": null,
+    "message": "v158: STRAT weak-group revert to pre-AN2 snapshot (keep formula-consensus overlay, drop AN2+ICE/GL)",
+    "status": "RUNNING",
+    "checked_at": "2026-12-08T04:35:43+00:00"
+  },
+  "abhishek6545/casmi26-v159-strat-preicegl2": {
+    "submitted": false,
+    "ref": null,
+    "message": "v159: STRAT weak-group revert to pre-ICE/GL snapshot (keep overlay+AN2, drop ICE/GL)",
+    "status": "QUEUED",
+    "checked_at": "2026-12-08T04:35:45+00:00"
+  }
+}

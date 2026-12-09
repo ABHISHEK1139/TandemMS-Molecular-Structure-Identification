@@ -1,0 +1,110 @@
+{
+  "experiment_id": "denovo_generator_recall",
+  "date": "2026-10-06",
+  "method": "BRICS fragment vocabulary from same-formula seeds (truth excluded); exhaustive pairwise/triple/quadruple head-to-tail coupling filtered to exact heavy-atom and mass match; reconstruction judged by InChIKey14 equality with truth.",
+  "leakage_control": "truth excluded from seed set; truth key14 used only for scoring, never as a candidate",
+  "n_probed": 8,
+  "n_evaluated": 8,
+  "budget_per_molecule": 1500,
+  "reconstructed": 0,
+  "generator_recall": 0.0,
+  "rows": [
+    {
+      "key14": "AAEVYOVXGOFMJO",
+      "formula": "C10H19N5S",
+      "n_seeds": 1,
+      "n_seed_parsed": 1,
+      "n_vocab_frag": 2,
+      "truth_mass": 241.364,
+      "truth_heavy": 16,
+      "truth_brics_frags": 4,
+      "n_combos_tried": 1,
+      "reconstructed": false
+    },
+    {
+      "key14": "AAWZDTNXLSGCEK",
+      "formula": "C7H12O6",
+      "n_seeds": 9,
+      "n_seed_parsed": 9,
+      "n_vocab_frag": 12,
+      "truth_mass": 192.167,
+      "truth_heavy": 13,
+      "truth_brics_frags": 2,
+      "n_combos_tried": 41,
+      "reconstructed": false
+    },
+    {
+      "key14": "ACNHBCIZLNNLRS",
+      "formula": "C27H33NO4",
+      "n_seeds": 22,
+      "n_seed_parsed": 22,
+      "n_vocab_frag": 45,
+      "truth_mass": 435.56400000000014,
+      "truth_heavy": 32,
+      "truth_brics_frags": 2,
+      "n_combos_tried": 1502,
+      "reconstructed": false
+    },
+    {
+      "key14": "ACWBQPMHZXGDFX",
+      "formula": "C24H29N5O3",
+      "n_seeds": 22,
+      "n_seed_parsed": 22,
+      "n_vocab_frag": 54,
+      "truth_mass": 435.52800000000013,
+      "truth_heavy": 32,
+      "truth_brics_frags": 7,
+      "n_combos_tried": 1502,
+      "reconstructed": false
+    },
+    {
+      "key14": "ADEBPBSSDYVVLD",
+      "formula": "C24H29NO3",
+      "n_seeds": 22,
+      "n_seed_parsed": 22,
+      "n_vocab_frag": 47,
+      "truth_mass": 379.50000000000017,
+      "truth_heavy": 28,
+      "truth_brics_frags": 6,
+      "n_combos_tried": 1502,
+      "reconstructed": false
+    },
+    {
+      "key14": "AGOYDEPGAOXOCK",
+      "formula": "C38H69NO13",
+      "n_seeds": 1,
+      "n_seed_parsed": 1,
+      "n_vocab_frag": 7,
+      "truth_mass": 747.9640000000002,
+      "truth_heavy": 52,
+      "truth_brics_frags": 9,
+      "n_combos_tried": 80,
+      "reconstructed": false
+    },
+    {
+      "key14": "AHOUBRCZNHFOSL",
+      "formula": "C19H20FNO3",
+      "n_seeds": 31,
+      "n_seed_parsed": 31,
+      "n_vocab_frag": 42,
+      "truth_mass": 329.3710000000001,
+      "truth_heavy": 24,
+      "truth_brics_frags": 5,
+      "n_combos_tried": 1502,
+      "reconstructed": false
+    },
+    {
+      "key14": "AIONOLUJZLIMTK",
+      "formula": "C16H14O6",
+      "n_seeds": 230,
+      "n_seed_parsed": 230,
+      "n_vocab_frag": 258,
+      "truth_mass": 302.28200000000004,
+      "truth_heavy": 22,
+      "truth_brics_frags": 3,
+      "n_combos_tried": 1503,
+      "reconstructed": false
+    }
+  ],
+  "verdict": "REJECT assembly-by-naive-coupling"
+}

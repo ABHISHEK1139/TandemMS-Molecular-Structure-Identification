@@ -1,0 +1,154 @@
+{
+  "benchmark_id": "timstoof_disjoint_v1",
+  "baseline_mrr25": 0.4783,
+  "versions": {
+    "v61": {
+      "mechanism": "Calibrated Continuous Fusion",
+      "kaggle_public_score": 0.476,
+      "kaggle_delta": -0.002,
+      "benchmark_mrr25": 0.4763,
+      "benchmark_delta": -0.0021,
+      "expected_sign": "REGRESSION",
+      "sign_reproduced": true,
+      "rank_movements": {
+        "rank1_damages": 0,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 6,
+        "delta_mrr25": -0.002083333333333326
+      },
+      "stage_metrics": {
+        "stage1_catalog_coverage": 0.925,
+        "stage2_retrieval_recall": 0.9405,
+        "stage3_ordering_mrr": 0.5474
+      }
+    },
+    "v62": {
+      "mechanism": "Continuous Neutral Loss",
+      "kaggle_public_score": 0.478,
+      "kaggle_delta": 0.0,
+      "benchmark_mrr25": 0.4783,
+      "benchmark_delta": 0.0,
+      "expected_sign": "TIE",
+      "sign_reproduced": true,
+      "rank_movements": {
+        "rank1_damages": 0,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 0,
+        "delta_mrr25": 0.0
+      },
+      "stage_metrics": {
+        "stage1_catalog_coverage": 0.925,
+        "stage2_retrieval_recall": 0.9405,
+        "stage3_ordering_mrr": 0.5498
+      }
+    },
+    "v63": {
+      "mechanism": "Vendor Suppression",
+      "kaggle_public_score": 0.478,
+      "kaggle_delta": 0.0,
+      "benchmark_mrr25": 0.4783,
+      "benchmark_delta": 0.0,
+      "expected_sign": "TIE",
+      "sign_reproduced": true,
+      "rank_movements": {
+        "rank1_damages": 0,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 0,
+        "delta_mrr25": 0.0
+      },
+      "stage_metrics": {
+        "stage1_catalog_coverage": 0.925,
+        "stage2_retrieval_recall": 0.9405,
+        "stage3_ordering_mrr": 0.5498
+      }
+    },
+    "v64": {
+      "mechanism": "Donor Analog Fix",
+      "kaggle_public_score": 0.476,
+      "kaggle_delta": -0.002,
+      "benchmark_mrr25": 0.4763,
+      "benchmark_delta": -0.0021,
+      "expected_sign": "REGRESSION",
+      "sign_reproduced": true,
+      "rank_movements": {
+        "rank1_damages": 0,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 6,
+        "delta_mrr25": -0.002083333333333326
+      },
+      "stage_metrics": {
+        "stage1_catalog_coverage": 0.925,
+        "stage2_retrieval_recall": 0.9405,
+        "stage3_ordering_mrr": 0.5474
+      }
+    },
+    "v65": {
+      "mechanism": "Depth-3 Cleavage + Clamp",
+      "kaggle_public_score": 0.478,
+      "kaggle_delta": 0.0,
+      "benchmark_mrr25": 0.4783,
+      "benchmark_delta": 0.0,
+      "expected_sign": "TIE",
+      "sign_reproduced": true,
+      "rank_movements": {
+        "rank1_damages": 0,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 0,
+        "delta_mrr25": 0.0
+      },
+      "stage_metrics": {
+        "stage1_catalog_coverage": 0.925,
+        "stage2_retrieval_recall": 0.9405,
+        "stage3_ordering_mrr": 0.5498
+      }
+    },
+    "v66": {
+      "mechanism": "Canonical Tautomer Dedup",
+      "kaggle_public_score": 0.478,
+      "kaggle_delta": 0.0,
+      "benchmark_mrr25": 0.4783,
+      "benchmark_delta": 0.0,
+      "expected_sign": "TIE",
+      "sign_reproduced": true,
+      "rank_movements": {
+        "rank1_damages": 0,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 0,
+        "delta_mrr25": 0.0
+      },
+      "stage_metrics": {
+        "stage1_catalog_coverage": 0.925,
+        "stage2_retrieval_recall": 0.9405,
+        "stage3_ordering_mrr": 0.5498
+      }
+    },
+    "v67": {
+      "mechanism": "5-Gate Leader Promotion",
+      "kaggle_public_score": 0.472,
+      "kaggle_delta": -0.006,
+      "benchmark_mrr25": 0.4721,
+      "benchmark_delta": -0.0062,
+      "expected_sign": "SEVERE_DROP",
+      "sign_reproduced": true,
+      "rank_movements": {
+        "rank1_damages": 5,
+        "rescues_2to1": 0,
+        "rescues_3to1": 0,
+        "ranks_2to25_swaps": 0,
+        "delta_mrr25": -0.006249999999999978
+      },
+      "stage_metrics": {
+        "stage1_catalog_coverage": 0.925,
+        "stage2_retrieval_recall": 0.9405,
+        "stage3_ordering_mrr": 0.5426
+      }
+    }
+  },
+  "all_historical_signs_reproduced": true
+}

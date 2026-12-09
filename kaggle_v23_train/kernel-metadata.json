@@ -1,0 +1,24 @@
+{
+  "id": "abhishek6545/casmi26-v23-peak-graph-train",
+  "title": "CASMI26 v23 Peak Graph Train",
+  "code_file": "train_v23_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu",
+    "chemistry"
+  ],
+  "dataset_sources": [
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": []
+}

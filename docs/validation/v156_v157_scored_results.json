@@ -1,0 +1,39 @@
+{
+  "experiment": "v156/v157 public-frontier replay, scored",
+  "date": "2026-12-06",
+  "baseline": {
+    "name": "v155 clean synergy v2",
+    "kaggle_score": 0.497,
+    "prior_best": {"name": "v140 apex", "kaggle_score": 0.509}
+  },
+  "change": "Fork the public frontier lineage (V66AG 0.517 base) instead of continuing to tune the v140 stack. v156 = omer 0.524 recipe (formula-consensus overlay + AN2 + guarded ICEBERG/GLACIER isomer fusion + STRAT weak-group revert). v157 = mohit 0.530 superset (+ NLC + C1 + FCLC + SDR).",
+  "cohort": "hidden competition test set (Kaggle scored rerun)",
+  "leakage_controls": "public notebook, internet disabled, no external data added, no local CV used for selection",
+  "kernels": {
+    "v156": "abhishek6545/casmi26-v156-frontier-0-524-replay",
+    "v157": "abhishek6545/casmi26-v157-frontier-530-fclc-sdr"
+  },
+  "submission_refs": {
+    "v156": [59421298, 59421303],
+    "v157": [59421300, 59421304]
+  },
+  "kaggle_scores": {
+    "v156": 0.524,
+    "v157": 0.508
+  },
+  "leaderboard": {
+    "rank_at_0.524": 568,
+    "teams_scored": 6996,
+    "top": 0.575,
+    "teams_ge_0.55": 10,
+    "teams_ge_0.57": 2
+  },
+  "conclusions": [
+    "v156 reproduces the public frontier claim EXACTLY (0.524 vs claimed 0.524). Replay is faithful and transferable: +0.015 over the previous best 0.509.",
+    "v157 (the advertised 0.530 superset) scores 0.508, i.e. -0.016 vs v156. The extra stages (NLC, C1, FCLC, SDR) are NET HARMFUL. The '0.530' in the title is not reproducible; it is inflated.",
+    "This is the first locally-negative / LB-negative agreement in ten submissions: the plateau at 0.509 was a stack limitation, not a validation artefact. Swapping lineage was the correct move.",
+    "Remaining gap to first place is 0.575 - 0.524 = 0.051 and cannot be closed by public-frontier variants: the whole public cluster sits in 0.522-0.532 and its highest claims do not reproduce."
+  ],
+  "decision": "KEEP v156 as the new champion (0.524). REJECT v157. Stop replaying frontier variants; they are saturated. Next work must target isomer ordering directly.",
+  "quota_note": "4 of 5 daily submissions consumed on 2026-12-06 for 2 unique kernel versions (auto-submitter fired at 03:55 after machine wake, then manual duplicate submit). No score harmed; quota wasted."
+}

@@ -1,0 +1,55 @@
+{
+  "v111": {
+    "id": "v111",
+    "name": "Apex SOTA v111 Bipartite Network (Test + Reference Scaffold Voting)",
+    "slug": "abhishek6545/casmi26-apex-sota-v111-bipartite-network",
+    "message": "Apex SOTA v111: Bipartite Network (N-1c LAM=0.35, ExtLib Reference Scaffold Consensus BETA=0.45, Shielded R1)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58425238,
+    "submission_status": "SubmissionStatus.COMPLETE",
+    "public_score": 0.492,
+    "submission_date": "2026-11-16 09:33:03.490000"
+  },
+  "v112": {
+    "id": "v112",
+    "name": "Apex SOTA v112 Dual Spectrum Model Ensemble",
+    "slug": "abhishek6545/casmi26-apex-sota-v112-dual-spectrum-model",
+    "message": "Apex SOTA v112: Dual Spectrum Model Ensemble (Saner v1 + Ahmed Berat Long-Schedule 40x2000, LAM=0.35)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58435745,
+    "submission_status": "SubmissionStatus.COMPLETE",
+    "public_score": 0.492
+  },
+  "v113": {
+    "id": "v113",
+    "name": "Apex SOTA v113 Hub-Damped Density-Calibrated Network",
+    "slug": "abhishek6545/casmi26-apex-sota-v113-hub-damped-network",
+    "message": "Apex SOTA v113: Hub-Damped Network (K_max=8 neighbors, p=3.5, LAM=0.38, Sovereign Shielded R1)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58436081,
+    "submission_status": "SubmissionStatus.COMPLETE",
+    "public_score": 0.49,
+    "submission_date": "2026-11-16 15:47:10.720000"
+  },
+  "v114": {
+    "id": "v114",
+    "name": "Apex SOTA v114 Neutral Loss Fragment Consistency Verification",
+    "slug": "abhishek6545/casmi26-apex-sota-v114-frag-consistency",
+    "message": "Apex SOTA v114: Fragment Consistency Verification (Major Neutral Losses H2O/CO/CO2/Hexose on R2-25)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58436137,
+    "submission_status": "SubmissionStatus.COMPLETE",
+    "public_score": 0.492,
+    "submission_date": "2026-11-16 15:48:08.550000"
+  },
+  "v115": {
+    "id": "v115",
+    "name": "Apex SOTA v115 Grand Synergy Frontier",
+    "slug": "abhishek6545/casmi26-apex-sota-v115-apex-grand-synergy",
+    "message": "Apex SOTA v115: Grand Synergy (Bipartite Network + Hub Damping + timsTOF -1.5ppm Mass Offset + Sovereign Shield)",
+    "kernel_status": "COMPLETE",
+    "submission_ref": 58435818,
+    "submission_status": "SubmissionStatus.COMPLETE",
+    "public_score": 0.492
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "experiment_id": "V34_gated_tail_rescue",
+  "date": "2026-10-05/06",
+  "hypothesis": "A separately-normalized tail channel with a strict gate (frozen base ranking + single best tail candidate by absolute FPNet Bayes, inserted at rank 5 only when no shield fired and base top-1 posterior is weak) can recover coverage gains without V33's renormalization damage.",
+  "baseline": {"kernel": "v30", "kaggle_MRR": 0.314},
+  "change": "No kernel change; validation-only rule evaluated on the NP holdout (DX/D1/DC, 200 molecules each, curated pool, mass-agreement-filtered population).",
+  "gate_definition": {
+    "tail_eligibility": "key14 absent from every remaining base-source candidate",
+    "shield_condition": "d_max < 0.70 (no direct shield fired)",
+    "uncertainty_condition": "base top-1 posterior < T, primary T=0.5",
+    "strength_condition_primary": "tail FPNet Bayes strictly greater than base top-1 FPNet Bayes",
+    "insert_rank_primary": 5,
+    "sensitivity_grid": "T in {0.3,0.5,0.7} x INSERT in {3,5,10} x MARGIN in {0.0, none}"
+  },
+  "result": {
+    "primary_T0.5_I5_M0.0": {"DX_delta": 0.0, "D1_delta": 0.0, "DC_delta": 0.0, "fired": "0/598"},
+    "relaxed_no_margin_best": {"DX_delta": 0.0043, "config": "T0.3_I3_MNEG", "D1_damage": 0, "DC_damage": 0},
+    "DX_block_reasons_n199": {
+      "tail-fpnet-not-stronger": 63, "no-tail-candidate": 50, "base-confident": 33,
+      "tail-duplicates-base-only": 30, "direct-shield-active": 21, "already-above-insert": 2
+    }
+  },
+  "decision": "REJECT",
+  "failure_analysis": {
+    "mechanism": "The base top-1 is usually already the FPNet-max candidate because the ranker leans on the FPNet channel (load-bearing, per the two-ranker-blend negative result). Requiring tail FPNet to strictly beat it therefore almost never fires (0/598). Dropping the margin requirement lets the gate fire 21-44 times on DX but nets only +0.0043: without a strength condition the insertions are noise, rescues roughly equal damage.",
+    "lesson": "Post-hoc tail rescue on top of this ranker has no headroom. The ranker already exploits FPNet fully; there is no residual FPNet signal to gate on. Coverage must be integrated at ranking time (frozen-normalization dual scoring) so the ranker itself orders tail candidates with all 31 features, not bolted on after. Even then, expected Kaggle gain is small (+0.01-0.02) given V33's 0/400 tail rank-1s on the real test set.",
+    "what_this_does_not_show": "DX coverage here was only 0.226 (vs 0.950 in the archived run) because the mass-agreement filter plus first-200 sampling selected a population whose truths are mostly absent from the curated tail. The gate was tested where signal existed (45 molecules with truth present) and still found nothing."
+  },
+  "artifacts": ["artifacts/np_holdout/np_holdout_metrics.json (rescue_by_tier, rescue_sensitivity_grid)"],
+  "next": "Phase 4.2 ICEBERG/GLACIER top-5 forward-intensity rerank: genuinely new signal class (predicted spectra), bounded blast radius (top-5, slot-preserving), explicit audit first."
+}

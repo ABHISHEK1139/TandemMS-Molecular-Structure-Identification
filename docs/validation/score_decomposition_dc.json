@@ -1,0 +1,57 @@
+{
+  "experiment_id": "score-decomposition-DC",
+  "date": "2026-10-06",
+  "question": "After nine ordering experiments returned sub-noise effects, is the residual score ordering-limited or coverage-limited?",
+  "data": "artifacts/fwd_rerank/fwd_base_cache.json (397 molecules: 200 D1, 197 DC), frozen V30 base rankings",
+  "blended_result": {
+    "overall_MRR": 0.6289,
+    "molecules_with_d_max_below_0.9": 300,
+    "truth_absent_from_pool": 102,
+    "truth_in_pool_but_ranked_below_25": 4,
+    "note": "blended figures are dominated by D1 (reference-visible, MRR 0.8955) and are NOT representative of the hidden test"
+  },
+  "DC_tier_result": {
+    "n": 197,
+    "MRR": 0.3583,
+    "truth_absent_from_pool": 100,
+    "absent_fraction": 0.508,
+    "truth_present": 97,
+    "mean_MRR_among_present_truths": 0.7279,
+    "equivalent_mean_rank": 1.37,
+    "rank1_rate_among_present": 0.588,
+    "present_but_ranked_below_25": 1
+  },
+  "conclusion": "COVERAGE-LIMITED, not ordering-limited. Where the truth is in the candidate pool it is already ranked at mean rank 1.37 with a 0.588 rank-1 rate, and only ONE molecule sits in-pool but below rank 25. So R@25 ~= pool coverage and the entire residual is molecules whose structure is absent from the pool, which no reweighting, fusion weight, reranker or learned scorer can reach.",
+  "why_this_validates_the_negative_results": [
+    "It explains all nine ordering experiments at once (residuals, GBDT retune, pool merge, gated rescue, ICEBERG, GLACIER, late aggregation, consistency bonus, support count). They were not marginally too weak; they were aimed at a lever with almost no mass behind it.",
+    "It explains why D1 damage accompanied every DC gain: the confident/present-truth population is already near-optimal, so any reweighting can only damage it while shuffling a population that is mostly absent anyway.",
+    "It reframes the 17.4% break-even error in V35 as a symptom: the coverage channel could not win because the coverage it added did not contain the needed structures, not because the injection arithmetic was wrong."
+  ],
+  "hard_ceiling_estimate": {
+    "if_100pct_pool_coverage": "MRR ~0.73-0.99 depending on regime (mean rank 1.37 when present)",
+    "to_reach_0.70_from_0.3583": "requires raising pool coverage on absent molecules from 50.8% to roughly 95%+ AND holding the present-truth ordering quality. That is a retrieval/generation problem, not a ranking problem.",
+    "consistency_with_leaderboard": "leaderboard top is 0.473. A competitor at 0.473 is therefore also coverage-limited, just with a larger or better-matched candidate library. 0.70 would require covering essentially the entire test set."
+  },
+  "CIRCULARITY_CORRECTION": {
+    "severity": "this invalidates part of the conclusion above and is the most important note in this file",
+    "the_flaw": "The '50.8% of DC molecules have their truth absent' figure is a CONSTRUCTION PARAMETER, not a measurement. DC is built by `drop_truth = stable_fraction(truth_key) < args.coverage` in scripts/build_np_holdout_benchmark.py -- i.e. a fixed, hash-stable FRACTION of truths is deleted from the pool, with that fraction chosen to reproduce the Kaggle score. Observing that the chosen fraction of molecules is absent is circular: I set the absent-rate to match the score, then reported the absent-rate as an explanation of the score.",
+    "what_survives": [
+      "The ordering observation does survive and is NOT circular: among molecules whose truth is present in the pool, the truth ranks at mean 1.37 with a 0.588 rank-1 rate, and only ONE molecule is in-pool but below rank 25. This is measured on a population defined by truth PRESENCE, which DC does not control.",
+      "The two Kaggle regressions (V33 0.254, V35 0.253) also survive independently, since they are direct competition measurements."
+    ],
+    "what_does_NOT_survive": "The strong claim 'the metric is coverage-limited, measured not conjectured' is overstated. The test set's true coverage is UNKNOWN and cannot be measured without labels.",
+    "two_hypotheses_both_consistent_with_0.314": [
+      "A) low test coverage (~0.43 implied) with good ordering (mean rank 1.37 when present)",
+      "B) high test coverage (~0.90 implied) with mediocre ordering (mean rank ~2.9)",
+      "Both produce 0.314. The data gathered so far cannot distinguish them, so the previous 'ordering is closed' verdict rests on a DC-derived proxy rather than a direct measurement of the test set."
+    ],
+    "consequence_for_strategy": "Do not treat coverage as the proven bottleneck. The honest position is that the 0.314->0.473 gap is uncharacterised. This reopens ordering as a possibility, which the earlier write-up wrongly closed off.",
+    "how_to_actually_resolve_it": "Requires an independent estimate of test-set coverage that does not use the score as its calibration target, e.g. a natural-product cohort whose membership is independent of every candidate source, evaluated without tuning the drop fraction to match Kaggle."
+  },
+  "actionable_consequences": [
+    "Do not run a tenth ordering experiment. The mechanism is closed by measurement, not by lack of tries.",
+    "Do not run candidate injection without first proving the injected source contains the target structures for the actual test molecules. Provenance of a coverage source matters more than its size.",
+    "The only two routes that move this metric are (a) a candidate library that provably contains the test molecules' structures, or (b) a structure generator with non-zero recall on natural products."
+  ],
+  "falsifiable_test_for_route_(a)": "Before shipping any coverage source, measure on molecules KNOWN to be outside the base pool whether the candidate source actually contains them, on a cohort whose provenance is independent of the candidate source. The D4 cohort fails this test because its members originate from the same library families as the coverage source, which inflated the apparent hit rate to 0.954."
+}

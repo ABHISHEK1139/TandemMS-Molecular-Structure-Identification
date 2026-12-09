@@ -1,0 +1,46 @@
+{
+  "experiment": "v158/v159 — decompose the STRAT weak-group revert (which late reranker causes the +0.003?)",
+  "date": "2026-12-07",
+  "baseline": {
+    "name": "v156 frontier 0.524 replay",
+    "kaggle_score": 0.524,
+    "rank": 568,
+    "teams": 6996,
+    "note": "base pipeline with all three late rerankers applied to every molecule scored 0.521; undoing all three on the weak group scored 0.524"
+  },
+  "motivation": "The 0.524 notebook's own author states: 'I have not yet checked which of the three rerankers causes the gain, because this arm undoes all three at once.' That is an un-decomposed 3-way interaction, and it is the only demonstrated source of gain in the lineage.",
+  "late_stage_chain": [
+    "snapshot submission_pre_overlay.csv  (written before all three)",
+    "stage 1: formula-consensus overlay  (documentation prior; CAN change rank 1)",
+    "stage 2: AN2 analog rank-2 insert   (CANNOT change rank 1, pushes ranks 2+ down one)",
+    "snapshot submission_pre_an2.csv     (written only when IS_RERUN)",
+    "stage 3: ICE+GL isomer fusion       (simulated spectra; CAN change rank 1)",
+    "snapshot submission_pre_icegl2.csv"
+  ],
+  "arms": {
+    "v158": {
+      "kernel": "abhishek6545/casmi26-v158-strat-prean2",
+      "snapshot": "submission_pre_an2.csv",
+      "effect": "weak molecules keep the formula-consensus overlay, lose AN2 and ICE+GL",
+      "isolates": "overlay contribution"
+    },
+    "v159": {
+      "kernel": "abhishek6545/casmi26-v159-strat-preicegl2",
+      "snapshot": "submission_pre_icegl2.csv",
+      "effect": "weak molecules keep overlay + AN2, lose ICE+GL",
+      "isolates": "ICE+GL contribution"
+    }
+  },
+  "hypothesis": "For the weak group (270/400 visible molecules: no library cosine >= 0.825, positive mode, extlib left rank 1 alone) the only usable evidence is documentation prior, so the overlay should HELP and AN2/ICE+GL should HURT. Prediction: v158 >= 0.524 > v159 >= 0.521.",
+  "mechanism_reasoning": {
+    "overlay": "PubChem citations / LOTUS references / formula frequency / mass error — a documentation prior, which is exactly what survives when there is no library spectrum.",
+    "AN2": "inserts a generated analog at rank 2 and shifts ranks 2+ down. In the weak group the truth is at rank 1 or absent, and when present at rank 2 this costs -0.167 MRR. Asymmetric damage, no upside.",
+    "ICE_GL": "re-scores same-formula isomers from ICEBERG/GLACIER simulated spectra. The virtual tier using this evidence 'scored 0.000' inside this group per the notebook, i.e. the simulated spectra are not informative for library-unmatched natural products."
+  },
+  "cohort": "hidden competition test set; visible test = 400 molecules, 270 weak (67.5%)",
+  "leakage_controls": "no new data, no training, no local CV used for selection; identical code to v156 apart from one configuration line",
+  "confounds": "the public LB has ~125 molecules, so 1 molecule moving 2->1 is worth ~0.004 and a 0.001 difference is rounding. Any single-arm delta below 0.004 is not distinguishable from noise.",
+  "status": "kernels pushed, awaiting commit run; auto-submitter scripts/auto_submit_v158_v159.py owns the submit action",
+  "kaggle_scores": {"v158": null, "v159": null},
+  "decision": "PENDING"
+}

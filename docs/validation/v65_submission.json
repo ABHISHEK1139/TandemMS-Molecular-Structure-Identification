@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-V65-DEPTH3-CONTINUOUS-FUSION",
+  "version": "v65",
+  "title": "CASMI26 Apex SOTA v65 Depth3 Continuous Fusion",
+  "hypothesis": "Depth-3 physical cleavage combined with continuous forward physics, neural confidence modulation, and continuous E2 RRF",
+  "kernel": "abhishek6545/casmi26-apex-sota-v65-depth3-continuous-fusion",
+  "kernel_version": 1,
+  "submission_ref": "57904253",
+  "submitted_at_utc": "2026-11-02 09:52:01.587000",
+  "completed_at_utc": "2026-11-02T14:35:00Z",
+  "message": "Apex SOTA v65: Restored 0.478 v55 Base + Clean Depth-3 Physical Cleavage & Continuous Fusion Refinement (w_fwd=0.03, tanh neural confidence w_nz=0.02, continuous E2 RRF w_e2=0.08) + In-Pool Dedup on (CUSTOM, V2)",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.478,
+  "baseline_lb": 0.478,
+  "delta_vs_baseline": 0.0,
+  "rank_10_threshold": 0.486,
+  "top_10_reached": false,
+  "verification": {
+    "row_count": 400,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ],
+    "unique_ids": true,
+    "smiles_per_row_bounds": [
+      1,
+      25
+    ],
+    "no_nans_or_empty": true
+  }
+}

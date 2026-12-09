@@ -1,0 +1,46 @@
+{
+  "v72": {
+    "status": "RUNNING",
+    "slug": "abhishek6545/casmi26-apex-v72-pure-v2-482",
+    "push_attempts": 1,
+    "pushed_at": "2026-11-04T18:25:55.613949+00:00",
+    "completed_at": null,
+    "submission_ref": null,
+    "public_score": null,
+    "error": null,
+    "note": "Detected running"
+  },
+  "v73": {
+    "status": "RUNNING",
+    "slug": "abhishek6545/casmi26-apex-v73-481-physical-merge",
+    "push_attempts": 1,
+    "pushed_at": "2026-11-04T18:25:56.714065+00:00",
+    "completed_at": null,
+    "submission_ref": null,
+    "public_score": null,
+    "error": null,
+    "note": "Detected running"
+  },
+  "v74": {
+    "status": "UNPUSHED",
+    "slug": "abhishek6545/casmi26-apex-v74-np-library-conditional",
+    "push_attempts": 27,
+    "pushed_at": null,
+    "completed_at": null,
+    "submission_ref": null,
+    "public_score": null,
+    "error": null,
+    "note": "Queued: Waiting for GPU slot"
+  },
+  "v75": {
+    "status": "UNPUSHED",
+    "slug": "abhishek6545/casmi26-apex-v75-class3-conditional",
+    "push_attempts": 27,
+    "pushed_at": null,
+    "completed_at": null,
+    "submission_ref": null,
+    "public_score": null,
+    "error": null,
+    "note": "Queued: Waiting for GPU slot"
+  }
+}

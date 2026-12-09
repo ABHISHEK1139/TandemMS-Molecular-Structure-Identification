@@ -1,0 +1,35 @@
+{
+  "experiment_id": "EXP-V66-CANONICAL-TAUTOMER-DEDUP",
+  "version": "v66",
+  "title": "CASMI26 Apex SOTA v66 Canonical Tautomer Dedup",
+  "hypothesis": "Canonical Tautomer-Skeletal Deduplication with official competition scorer identity eliminates redundant tautomers and reclaims slots with formula-consistent candidates",
+  "kernel": "abhishek6545/casmi26-apex-sota-v66-canonical-tautomer-dedup",
+  "kernel_version": 1,
+  "submission_ref": "57933072",
+  "submitted_at_utc": "2026-11-03 04:43:21.697000",
+  "completed_at_utc": "2026-11-03T14:19:41Z",
+  "message": "Apex SOTA v66: Canonical Tautomer-Skeletal Deduplication (TautomerEnumerator().Canonicalize + RemoveStereochemistry) + Formula-Consistent Slot Reclaim on (CUSTOM, V2) + Golden Prior Balance (w_phys=0.20, w_pop=0.14, w_spec=0.05, w_np=0.03, w_e2=0.06)",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.478,
+  "baseline_lb": 0.478,
+  "delta_vs_baseline": 0.0,
+  "rank_10_threshold": 0.486,
+  "top_10_reached": false,
+  "verification": {
+    "row_count": 400,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ],
+    "unique_ids": true,
+    "smiles_per_row_bounds": [
+      1,
+      25
+    ],
+    "no_nans_or_empty": true,
+    "golden_invariants_preserved": {
+      "cell1_custom_balance": true,
+      "cell15_sovereign_shield": true
+    }
+  }
+}

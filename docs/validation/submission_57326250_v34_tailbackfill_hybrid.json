@@ -1,0 +1,55 @@
+{
+  "experiment_id": "EXP-V34-TAILBACKFILL-HYBRID",
+  "date": "2026-10-17",
+  "submission_ref": 57326250,
+  "submitted_at_utc": "2026-10-17 21:19:54",
+  "kernel": "abhishek6545/casmi26-apex-sota-v34",
+  "kernel_version": 1,
+  "baseline": {
+    "submission_ref": 57276548,
+    "score": 0.451,
+    "note": "v32 = byte-identical verified replay of saddamaditya 0.451. v33 (57324435) was the direct parent at 0.447 using the same bundle minus the cell-25 mechanisms."
+  },
+  "parent": {
+    "ref": 57324435,
+    "score": 0.447,
+    "changes_vs_parent": "cell 25 rewrite: consensus tail backfill (fuse2, ALPHA=0.6, KRR=3.0, CELL19_ICE=False) + partial-GL hybrid co-rerank; header '[Target 0.465+ Top 10]'. Built by the overnight session via scripts/build_v34_kernel.py (2026-10-17 ~20:55 UTC)."
+  },
+  "cohort_sizes": {
+    "hidden_test_molecules": 400,
+    "smoke_molecules": 12
+  },
+  "leakage_controls": {
+    "local_holdout_used": false,
+    "note": "Kaggle-scored only. Batch push ran smoke mode (IS_RERUN=False, smoke_comp, 12 train-overlapping molecules); the scored run is the platform rerun."
+  },
+  "smoke_run_audit": {
+    "source": "temp_meta/v34_out/{casmi26-apex-sota-v34.log,e2r2_stats.json,experiment_audit.json}",
+    "is_rerun": false,
+    "ice_scored_molecules": 11,
+    "ice_scored_candidates": 754,
+    "glacier_scored_molecules": 11,
+    "ice_rerank_changed": 0,
+    "gl_rerank_changed": 0,
+    "merge_stats": {"untouched": 12, "promoted": 0, "no_pc": 0},
+    "tail_stage": {"experiment": "V1.1 metric-safe tail", "changed_molecules": 1, "ranked_candidates_added": 2},
+    "e2r2_stats": {
+      "runner_up_inserted": 6,
+      "already_rank2": 6,
+      "sovereign_shielded": 1,
+      "changed_rows": 7,
+      "moved_from": {"2": 6, "3": 1, "4": 2, "7": 1, "11": 1, "14": 1}
+    },
+    "base_sha256": "2b32bc61bdac0fb608b0c01d119cb02eb02873fd88b9779c8172cd6fa7271b34",
+    "final_sha256": "c88b6877808dcff5b4b8c6b9c11b49c1757a0acdc520d737ba10a9b479c1ec45"
+  },
+  "metrics": {
+    "kaggle_score": 0.447,
+    "status": "COMPLETE",
+    "baseline_lb": 0.451,
+    "delta_vs_baseline": -0.004,
+    "delta_vs_parent_v33": 0.000
+  },
+  "conclusion": "REJECT. Identical 3-decimal score to v33 (0.447): the added cell-25 mechanisms (consensus tail backfill + partial-GL hybrid co-rerank) net ~0 within rounding on this base. Combined with v33, the entire SpectraForge overlay bundle costs -0.004 vs the verified 0.451 base. Decomposition (v36 shield-only / v37 hedge-only / v38 dual-gate-only) dispatched 2026-10-18 to attribute the loss.",
+  "decision": "REJECT"
+}

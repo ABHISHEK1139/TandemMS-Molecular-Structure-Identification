@@ -1,0 +1,85 @@
+{
+  "headline": "Three consecutive regressions all validated as improvements on the local benchmark. The benchmark is trustworthy for mechanism questions and untrustworthy for ordering questions. V30 (0.314) is the final answer unless a change can be justified by a coverage measurement or by a distribution-matched validation set.",
+  "leaderboard_context": {
+    "checked": "live Kaggle public leaderboard",
+    "top_scores": [0.332, 0.324, 0.319, 0.311, 0.310, 0.303, 0.302],
+    "our_best": 0.314,
+    "implied_rank": "approximately 3rd to 5th on the public board",
+    "correction": "The earlier working assumption that the frontier was ~0.425 was wrong. The gap to the leader is 0.018, not 0.111."
+  },
+  "regression_series": [
+    {
+      "change": "union candidate retrieval replacing ranker-compatible retrieval",
+      "offline": "improved coverage",
+      "kaggle": 0.231,
+      "delta_vs_best": -0.076
+    },
+    {
+      "change": "FPNet + continuous MS2Deep residuals added to the ranker posterior",
+      "kernel_version": 34,
+      "submission_ref": 56757060,
+      "offline_layer_a": 0.6402,
+      "offline_predicted_delta": 0.0287,
+      "kaggle": 0.262,
+      "delta_vs_best": -0.052,
+      "mechanism": "Residual magnitude reached 10x the deployed within-pool posterior spread (0.083 std), so it dominated the posterior. Reshuffled 397 of 400 rankings, mean 21.15 of 25 positions changed, Jaccard distance 0.51, with only 5 top-1 flips."
+    },
+    {
+      "change": "GBDT retune to enurs5 settings (d8/it160/lr.035/leaf50/l2=0.3, seeds 0/1/42/777)",
+      "kernel_version": 35,
+      "submission_ref": 56762964,
+      "offline_layer_a": 0.6536,
+      "offline_predicted_delta": 0.0059,
+      "kaggle": 0.255,
+      "delta_vs_best": -0.059,
+      "mechanism": "Not a scale problem; the change was a pure hyperparameter retune with identical features and priors. Its failure shows the offline delta itself did not transfer, which is the stronger and more general finding."
+    }
+  ],
+  "why_the_local_benchmark_failed_to_predict": {
+    "local_layer_a_mrr": 0.6477,
+    "competition_mrr": 0.314,
+    "gap": "The benchmark scores more than twice as high as the competition.",
+    "cause": "73% of Layer A queries have the true structure inside the direct library window, and 25% reach similarity 0.70. The hidden test set is far harder, so the benchmark is dominated by the regime where the library channel already works.",
+    "consequence": "Any change that shifts global candidate ordering is evaluated mostly in the easy regime locally and then applied to a hard hidden distribution."
+  },
+  "what_the_benchmark_is_good_for": {
+    "mechanism_checks_that_did_transfer": [
+      "Mass window sensitivity: +/-100 ppm roughly doubles the pool while adding few same-formula decoys, justifying the narrow ranker-compatible window. This was a coverage statement and it held.",
+      "Adduct-shifted library matching: measured directly as coverage and found to add 1 true-structure hit across 450 queries, changing no similarity above 0.70 or 0.85. The negative conclusion is trustworthy precisely because it was a coverage measurement, not an ordering measurement.",
+      "Test-set adduct composition: 50 of 400 molecules have a non-protonated primary adduct, established directly from dataset/test.parquet."
+    ],
+    "ordering_checks_that_did_not_transfer": [
+      "posterior residual weights",
+      "ranker hyperparameters and class priors",
+      "two-ranker rank-space blend weights"
+    ]
+  },
+  "other_negative_results": {
+    "two_ranker_rank_space_blend": {
+      "technique": "megayak/enurs5/biodbtail blend two GBDTs in within-molecule rank space, with ranker B lacking the fingerprint channel to de-weight a leaked channel",
+      "offline_result": "monotonically harmful; every blend weight below 1.0 was worse than ranker A alone",
+      "cause": "The masked no-fingerprint ranker scores 0.435 against 0.648 for ranker A. The fingerprint channel is load-bearing in this pipeline, so unlike the competitors who trained ranker B on their own full non-fingerprint feature stack, de-weighting it destroys the ranking.",
+      "shipped": false
+    },
+    "adduct_shifted_library_matching": {
+      "technique": "shift reference fragment peaks by the precursor m/z difference so spectra acquired under different adducts align",
+      "motivation": "megayak reports Class-1 0.852 to 0.872 and Class-2 0.644 to 0.655",
+      "measured_here": "1 additional true-structure hit in 450 queries; zero change in counts above similarity 0.70 and 0.85",
+      "end_to_end": "Layer A +0.0018 but Layer B -0.057 and Layer C -0.083",
+      "cause": "The local reference library is already consolidated by neutral mass, so the cross-adduct reference pairs this technique relies on are rare.",
+      "shipped": false
+    }
+  },
+  "final_state": {
+    "best_kernel_version": 30,
+    "best_submission_ref": 56683406,
+    "best_public_mrr_at_25": 0.314,
+    "packaged_kernel_matches_best": true,
+    "test_suite": "27 tests passing, including guards that assert the reverted residuals and reverted GBM configuration"
+  },
+  "what_would_actually_be_needed": [
+    "A distribution-matched validation set. The benchmark must reproduce roughly 0.31, not 0.65, otherwise no ordering change can be trusted. The most direct route is holding out molecules whose reference spectra are removed from the library, which would reproduce the Class-2 and Class-3 difficulty of the hidden set.",
+    "Molecule-disjoint and scaffold-disjoint splits. biggerpool showed that even tautomer variants leak structures into training, which inflates any locally tuned ordering rule.",
+    "Only then, retuning ordering rules or ranker hyperparameters becomes meaningful."
+  ]
+}

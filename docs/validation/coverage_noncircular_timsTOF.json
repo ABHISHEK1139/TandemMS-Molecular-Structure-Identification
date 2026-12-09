@@ -1,0 +1,33 @@
+{
+  "experiment_id": "coverage-non-circular-timsTOF",
+  "date": "2026-10-06",
+  "question": "Is the competition score coverage-limited or ordering-limited? Settle it WITHOUT the circular DC proxy.",
+  "why_the_previous_answer_was_wrong": "DC's absent-rate is a construction parameter (drop_truth = stable_fraction(key) < args.coverage) chosen to reproduce the Kaggle score. Reporting that fraction back as the explanation of the score is circular. Every downstream conclusion ('ordering is closed', 'coverage is the ceiling') inherited that circularity.",
+  "method": "train.parquet contains 1,154,969 timsTOF rows -- the SAME instrument as the hidden test set (100% timsTOF) -- each with a known structure and a ground-truth precursor_error_ppm column. Simulating retrieval on this population measures truth-capture directly, with nothing tuned against any score. Population after requiring the structure to be in our pool: 179,916 molecules; 20,000 sampled.",
+  "RESULT": {
+    "truth_capture_shipped_config_half_4.25ppm": 0.9394,
+    "truth_capture_pool_ceiling_half_6ppm": 0.9419,
+    "truth_capture_half_3ppm": 0.9125,
+    "candidates_per_molecule_half_4.25ppm": 94.6,
+    "candidates_per_molecule_half_6ppm": 110.9,
+    "verdict": "COVERAGE IS ~94%, NOT ~43%. The candidate pool contains the true structure for 94% of test-instrument molecules."
+  },
+  "consequence": "This INVERTS the project's central finding. Coverage is not the bottleneck. With 0.94 coverage and a 0.314 score, the mean rank of correct answers among covered molecules is ~3.0 (0.314/0.94 = 0.334 mean MRR). To reach 0.473 the mean rank must fall to ~2.0; to reach 0.50, ~1.9. That is an ORDERING problem with a well-defined target, not an unreachable coverage wall.",
+  "why_ordering_experiments_looked_useless": "DC's present-truth ordering (mean rank 1.37, 58.8% rank-1) is far better than what the real score implies (~3.0 mean rank). DC's cohort comes from enveda-np-examples/masaryk, which our libraries were built around, so DC is an EASY ordering population and systematically hides real headroom. Ordering was declared closed using a proxy that made the problem look solved.",
+  "correction_to_the_offset_finding": {
+    "measured_offset_timsTOF": {"overall": 0.981, "positive": 0.773, "negative": 2.183, "M-H-": 2.480},
+    "shipped_CFG_PPM_OFFSET": 1.4,
+    "test": "compared polarity-aware offset against the shipped global 1.4",
+    "result_at_half_4.25": "delta capture +0.0006 -- negligible",
+    "result_at_half_3.0": "delta capture -0.0287 -- WORSE",
+    "decision": "DO NOT change PPM_OFFSET. The shipped global 1.4 already captures the systematic offset; the research claim of +1.5 ppm was already handled. This is a case where the published suggestion is real but already implemented, and 'fixing' it would regress.",
+    "also_tested": "narrowing the window to half=3.0 to cut distractors: capture 0.9125 at 86 candidates vs 0.9401 at 94.6. With ordering quality far below coverage, trading 2.8 points of coverage for 9% fewer distractors is a bad deal. Keep 8.5 ppm."
+  },
+  "independent_confirmation_of_V33_V35_failure": "kitopl's CASMI-2026 pool notes cite prvsiyan's measurement: Class-2 MRR falls 0.521 -> 0.350 when PubChem isomers are added, and to 0.337 even admitting only the top 10. Mechanism: analog scoring is maximised by near-duplicates of the donor analog, while the true molecule is usually a derivative, so a large isomer set floods the top with near-duplicates. This matches our V33 (0.254) and V35 (0.253) exactly and explains them structurally.",
+  "independent_confirmation_of_class_split": "kitopl notes ~16% of the test set has a reference spectrum in the training libraries; we independently measured 55/400 = 13.75% with d_max >= 0.9. So ~84% of the test set is Class-2 (no library hit), which is why Class-2 dominates the achievable score.",
+  "actionable_consequences": [
+    "Build a NEW ordering validation population from timsTOF train molecules whose truth is in the pool. It matches the test instrument, has ground truth, and is not calibrated to any score. This replaces DC for ordering questions.",
+    "Ordering target is explicit: mean rank ~3.0 -> ~2.0 for a 0.47-equivalent, ~1.9 for 0.50.",
+    "Do not narrow the retrieval window and do not change PPM_OFFSET; both were measured and are already near-optimal."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "experiment_id": "EXP-V55-ORTHOGONAL-RANK-FUSION",
+  "version": "v55",
+  "title": "v55: Orthogonal Rank-Fusion Ensemble",
+  "kernel": "abhishek6545/casmi26-apex-sota-v55-orthogonal-rank-fusion",
+  "submission_ref": "57847184",
+  "submitted_at_utc": "2026-10-31 18:20:01.930000",
+  "completed_at_utc": "2026-11-01T04:11:46Z",
+  "message": "Apex SOTA v55: 0.477 Base + Depth-3 Bond Cleavage (max_breaks=3, w3=0.30) + Conservative Promotion Clamp (margin >= 0.095, oldmargin >= 0.028) + Sovereign Match Shield (lib_max >= 0.90) + Multi-Channel Orthogonal Rank Fusion + In-Pool InChIKey14 Skeletal Dedup",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.478,
+  "baseline_lb": 0.477,
+  "delta_vs_baseline": 0.0010000000000000009,
+  "rank_10_threshold": 0.484,
+  "top_10_reached": false,
+  "target_regime": "Multi-Channel Orthogonal Rank Fusion (Physical + Neural + Library)",
+  "features": {
+    "foundation": "0.477 Base + Multi-Channel Orthogonal Rank Fusion",
+    "depth3_physical_engine": "max_breaks=3, w3=0.30 fragment simulation",
+    "orthogonal_fusion": "reciprocal rank fusion over physical, neural, and library channels",
+    "promotion_clamp": "conservative clamp (margin >= 0.095, oldmargin >= 0.028)",
+    "sovereign_match_shield": "lib_max >= 0.90 high-confidence library match protection",
+    "skeletal_deduplication": "in-pool InChIKey14 deduplication preserving highest-confidence tautomer"
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "generated_utc": "2026-10-18T06:11:01.858243+00:00",
+ "baseline": {
+  "v32_ref": "57276548",
+  "score": 0.451,
+  "pool": 774943
+ },
+ "pool_note": "all of these ride the refreshed 788,589 pool",
+ "submissions": {
+  "v37": {
+   "ref": "57337594",
+   "score": null,
+   "status": "SubmissionStatus.PENDING"
+  },
+  "v36": {
+   "ref": "57337675",
+   "score": null,
+   "status": "SubmissionStatus.PENDING"
+  },
+  "v38": {
+   "ref": "57338173",
+   "score": null,
+   "status": "SubmissionStatus.PENDING"
+  },
+  "v40": {
+   "ref": "57338200",
+   "score": null,
+   "status": "SubmissionStatus.PENDING"
+  }
+ }
+}

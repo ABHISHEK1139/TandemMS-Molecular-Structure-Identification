@@ -469,7 +469,16 @@ def main():
             # Use first spectrum of molecule
             r0 = rows[0]
             prec_mz = float(r0.precursor_mz)
-            ce_val = float(r0.collision_energy_ev) if np.isfinite(r0.collision_energy_ev) else 30.0
+            ce_raw = getattr(r0, 'collision_energy_ev', 30.0)
+            if isinstance(ce_raw, (list, tuple, np.ndarray)):
+                ce_val = float(np.mean(ce_raw)) if len(ce_raw) > 0 else 30.0
+            elif pd.notna(ce_raw):
+                try:
+                    ce_val = float(ce_raw)
+                except (ValueError, TypeError):
+                    ce_val = 30.0
+            else:
+                ce_val = 30.0
             q_mzs = np.asarray(r0.ms2_mzs, dtype=np.float32)
             q_ints = np.asarray(r0.ms2_normalized_intensities, dtype=np.float32)
 

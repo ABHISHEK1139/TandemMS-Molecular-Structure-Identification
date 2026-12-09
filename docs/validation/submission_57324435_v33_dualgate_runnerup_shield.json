@@ -1,0 +1,79 @@
+{
+  "experiment_id": "EXP-V33-DUALGATE-RUNNERUP-SHIELD",
+  "date": "2026-10-17",
+  "submission_ref": 57324435,
+  "submitted_at_utc": "2026-10-17 20:07:33",
+  "kernel": "abhishek6545/casmi26-apex-sota-v33",
+  "kernel_version": 1,
+  "kernel_notebook_sha256_prefix": "ff256a3e07186b8e",
+  "baseline": {
+    "submission_ref": 57276548,
+    "score": 0.451,
+    "kernel": "abhishek6545/casmi26-apex-sota-v32-synthesis",
+    "notebook_sha256_prefix": "118846112b477af2",
+    "note": "v32 is a byte-identical replay of the public saddamaditya 0.451 notebook (artifacts/ref_kernels/saddamaditya_0451), so this baseline is a verified verbatim reproduction."
+  },
+  "base_notebook": {
+    "path": "temp_meta/saddamaditya_dualgate/forensics-lab-dual-gate-evidence-margin.ipynb",
+    "sha256_prefix": "d51dc40f81552abe",
+    "cells": 36,
+    "delta_vs_0451": "cells [0,23] only; cell 23 adds '(rel > 130.0 and pop_top >= 2.5)' to the PubChem promote condition"
+  },
+  "changes_vs_0451": {
+    "cells_changed": [0, 23, 35],
+    "mechanism_1_dual_gate": "PubChem promotion: promote if (S>S_TAU and pop>=POP_TAU) or (rel>150) now also (rel>130 and pop_top>=2.5) [from mayankraaz SpectraForge]",
+    "mechanism_2_runner_up_hedge": "E2R2 extension: when engine2 top agrees with rank1, insert engine2's first metric-distinct runner-up (from top-5) at rank 2",
+    "mechanism_3_sovereign_shield": "Post-E2R2 shield: lib_max >= 0.90 -> library top candidate forced to rank 1; 1 row fired in smoke",
+    "provenance": "mayankraaz/0-458-sota-spectraforge-apex-synthesis (claims LB 0.458); mechanisms re-implemented on the verified-0.451 saddamaditya base"
+  },
+  "cohort_sizes": {
+    "hidden_test_molecules": 400,
+    "smoke_molecules": 12
+  },
+  "leakage_controls": {
+    "local_holdout_used": false,
+    "note": "No local metric claimed. Code-competition rerun with KAGGLE_IS_COMPETITION_RERUN set performs the scoring run; the batch-pushed run executes in smoke mode (IS_RERUN=False, 12-molecule smoke_comp) and is validation-only."
+  },
+  "smoke_run_audit": {
+    "rerun_flag": false,
+    "comp": "/kaggle/working/smoke_comp",
+    "ice_budget_s": 300,
+    "ice_scored_molecules": 11,
+    "ice_scored_candidates": 753,
+    "glacier_scored_molecules": 11,
+    "ice_rerank_changed": 0,
+    "gl_rerank_changed": 0,
+    "e2r2_eligible": 12,
+    "e2r2_runner_up_inserted": 6,
+    "e2r2_already_rank2": 6,
+    "e2r2_sovereign_shielded": 1,
+    "e2r2_changed_rows": 7,
+    "base_sha256": "383812e3be50974cd6f2f2959fe94a25869fa68318b248aff1454341c1cd1992",
+    "final_sha256": "9e214dae590585ee863a6d92acbd3f746135496cb3a1810e860b3ec30cb8c649",
+    "note": "Smoke effects are on train-overlapping molecules and are not evidence of hidden-test effect; recorded for mechanism-firing only."
+  },
+  "metrics": {
+    "kaggle_score": 0.447,
+    "scored_at_utc": "2026-10-18 03:34 (approx; poller log artifacts/v33_submission_status.log)",
+    "status": "COMPLETE",
+    "expected_direction": "+0.004 to +0.010 (mayankraaz claims 0.458 for the bundle)",
+    "baseline_lb": 0.451,
+    "delta_vs_baseline": -0.004
+  },
+  "follow_up": {
+    "v34": {
+      "ref": 57326250,
+      "kernel": "abhishek6545/casmi26-apex-sota-v34",
+      "added_mechanisms": "consensus tail backfill (cell 25 fuse2) + partial-GL hybrid co-rerank",
+      "score": 0.447,
+      "verdict": "REJECT - extra mechanisms nets ~0 within rounding (identical 3-decimal score to v33)"
+    }
+  },
+  "conclusion": "The mayankraaz SpectraForge overlay bundle is net-negative on the verified 0.451 base: v33 = 0.447 and v34 = 0.447, both -0.004 vs v32 (57276548). The claimed 0.458 did not reproduce. Smoke forensics: runner-up hedge churned rank 2 on 6/12 eligible rows (displacing near-identical analogs; 0.1667 MRR cost per rank-2 truth), shield fired 1/12, dual-gate inert in smoke. Bundle must be decomposed - dispatched as v36 (shield-only), v37 (hedge-only), v38 (dual-gate-only) on 2026-10-18.",
+  "decision": "REJECT",
+  "risks": [
+    "Three mechanisms bundled in one submission (violates one-mechanism rule; inherited from prior session's build).",
+    "Dual gate loosens promotion; can displace correct rank-1 candidates on hidden test.",
+    "Runner-up hedge displaces current rank-2 -> rank-3 in the agreement case; net value untested."
+  ]
+}

@@ -89,3 +89,7 @@ submission_*.csv
 kaggle_submission_kernel/
 scratch/
 .system_generated/
+temp_kout/
+temp_kpull/
+temp_probe/
+.workbuddy-ai/

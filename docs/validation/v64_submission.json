@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-V64-DONOR-ANALOG-FIX",
+  "version": "v64",
+  "title": "CASMI26 Apex SOTA v64 Donor Analog Fix",
+  "hypothesis": "Authentic reference library donor retrieval with anti-self-referential rule and smooth quadratic activation",
+  "kernel": "abhishek6545/casmi26-apex-sota-v64-donor-analog-fix",
+  "kernel_version": 1,
+  "submission_ref": "57904104",
+  "submitted_at_utc": "2026-11-02 09:46:12.843000",
+  "completed_at_utc": "2026-11-02T14:45:00Z",
+  "message": "Apex SOTA v64: Restored 0.478 v55 Base + Authentic Reference Library Donor Retrieval Fix (spec_map > 0, Anti-Self-Referential Rule, Quadratic Smooth Bonus in [0, 0.015]) + In-Pool Dedup on (CUSTOM, V2)",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.476,
+  "baseline_lb": 0.478,
+  "delta_vs_baseline": -0.002,
+  "rank_10_threshold": 0.486,
+  "top_10_reached": false,
+  "verification": {
+    "row_count": 400,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ],
+    "unique_ids": true,
+    "smiles_per_row_bounds": [
+      1,
+      25
+    ],
+    "no_nans_or_empty": true
+  }
+}

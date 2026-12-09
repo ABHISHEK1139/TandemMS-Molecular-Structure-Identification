@@ -1,0 +1,22 @@
+{
+  "n_queries": 146,
+  "cohorts": {
+    "no_match (<0.10)": {
+      "n": 56
+    },
+    "weak (0.10-0.50)": {
+      "n": 47
+    },
+    "moderate (0.50-0.85)": {
+      "n": 35
+    },
+    "strong (>=0.85)": {
+      "n": 8
+    }
+  },
+  "overall": {
+    "production": 0.6408440934215988,
+    "fitted_direct_zero": 0.7468042008616755,
+    "forced_direct": 0.7018747690665498
+  }
+}

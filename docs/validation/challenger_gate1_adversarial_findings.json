@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "2026-11-12T08:50:53Z",
+  "verdict": "APPROVE",
+  "execution_time_seconds": 492.2,
+  "leakage_audit": {
+    "c1_generic_scaffolds": 49,
+    "c2_generic_scaffolds": 259,
+    "cohort_scaffold_overlap": 0,
+    "ref_exact_key14_leaks": 0,
+    "ref_scaffold_leaks": 0,
+    "total_pairwise_comparisons": 89635056,
+    "global_max_tanimoto": 0.6491228070175439,
+    "median_max_tanimoto": 0.5812316715542523,
+    "p95_max_tanimoto": 0.64015625,
+    "p99_max_tanimoto": 0.6484004127966976,
+    "violating_pairs_count": 0
+  },
+  "factorization_stress_audit": {
+    "empty_overall_mrr25": 0.0,
+    "rank25_overall_mrr25": 0.0347,
+    "rank26_overall_mrr25": 0.0,
+    "oracle_ceiling_overall_mrr25": 0.8675,
+    "oracle_ceiling_factorized": 0.8674,
+    "max_damages_detected": 347,
+    "max_rescues_2to1_detected": 347,
+    "max_rescues_3to1_detected": 347
+  },
+  "frontier_fleet_audit": {
+    "v72": {
+      "kernel_id": "abhishek6545/casmi26-apex-v72-pure-v2-482",
+      "code_cells_count": 13,
+      "ast_syntax_pass": true,
+      "offline_rdkit_pass": true,
+      "golden_invariants_pass": true,
+      "dataset_count": 8
+    },
+    "v73": {
+      "kernel_id": "abhishek6545/casmi26-apex-v73-481-physical-merge",
+      "code_cells_count": 13,
+      "ast_syntax_pass": true,
+      "offline_rdkit_pass": true,
+      "golden_invariants_pass": true,
+      "dataset_count": 8
+    },
+    "v74": {
+      "kernel_id": "abhishek6545/casmi26-apex-v74-np-library-conditional",
+      "code_cells_count": 13,
+      "ast_syntax_pass": true,
+      "offline_rdkit_pass": true,
+      "golden_invariants_pass": true,
+      "dataset_count": 9
+    },
+    "v75": {
+      "kernel_id": "abhishek6545/casmi26-apex-v75-class3-conditional",
+      "code_cells_count": 13,
+      "ast_syntax_pass": true,
+      "offline_rdkit_pass": true,
+      "golden_invariants_pass": true,
+      "dataset_count": 8
+    }
+  }
+}

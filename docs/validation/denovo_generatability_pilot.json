@@ -1,0 +1,133 @@
+{
+  "experiment_id": "denovo_generatability_pilot",
+  "date": "2026-10-06",
+  "hypothesis": "Class-3 can be reduced to formula + same-formula isomer enumeration; truth is always inside its formula group and the group is small enough to rank.",
+  "n_probed": 20,
+  "truth_in_formula_group": 20,
+  "truth_in_formula_group_rate": 1.0,
+  "group_size_median": 23.0,
+  "group_size_max": 231,
+  "rows": [
+    {
+      "key14": "AAEVYOVXGOFMJO",
+      "formula": "C10H19N5S",
+      "n_same_formula": 2,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AAWZDTNXLSGCEK",
+      "formula": "C7H12O6",
+      "n_same_formula": 10,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "ACNHBCIZLNNLRS",
+      "formula": "C27H33NO4",
+      "n_same_formula": 23,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "ACWBQPMHZXGDFX",
+      "formula": "C24H29N5O3",
+      "n_same_formula": 24,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "ADEBPBSSDYVVLD",
+      "formula": "C24H29NO3",
+      "n_same_formula": 23,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AGOYDEPGAOXOCK",
+      "formula": "C38H69NO13",
+      "n_same_formula": 2,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AHOUBRCZNHFOSL",
+      "formula": "C19H20FNO3",
+      "n_same_formula": 32,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AIONOLUJZLIMTK",
+      "formula": "C16H14O6",
+      "n_same_formula": 231,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "ALEXXDVDDISNDU",
+      "formula": "C23H32O6",
+      "n_same_formula": 131,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AMOGMTLMADGEOQ",
+      "formula": "C20H24O11",
+      "n_same_formula": 13,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AMRQXHFXNZFDCH",
+      "formula": "C12H16N2O3",
+      "n_same_formula": 40,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "ANJTVLIZGCUXLD",
+      "formula": "C11H14N2O",
+      "n_same_formula": 30,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "APAJFZPFBHMFQR",
+      "formula": "C14H8O4",
+      "n_same_formula": 16,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AQCHWTWZEMGIFD",
+      "formula": "C16H16ClN3O3S",
+      "n_same_formula": 8,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AQOKCDNYWBIDND",
+      "formula": "C25H37NO4",
+      "n_same_formula": 22,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "ASUTZQLVASHGKV",
+      "formula": "C17H21NO3",
+      "n_same_formula": 167,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "ATBZZQPALSPNMF",
+      "formula": "C16H15NO4",
+      "n_same_formula": 86,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AUVVAXYIELKVAI",
+      "formula": "C29H40N2O4",
+      "n_same_formula": 13,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AUYYCJSJGJYCDS",
+      "formula": "C15H12I3NO4",
+      "n_same_formula": 2,
+      "truth_in_same_formula_set": true
+    },
+    {
+      "key14": "AYXYPKUFHZROOJ",
+      "formula": "C8H17NO2",
+      "n_same_formula": 39,
+      "truth_in_same_formula_set": true
+    }
+  ],
+  "verdict": "PENDING (enumeration ceiling established; ranking step next)"
+}

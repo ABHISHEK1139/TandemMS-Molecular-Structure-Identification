@@ -1,0 +1,87 @@
+{
+  "experiment_id": "denovo_generator_recall_v2",
+  "date": "2026-10-06",
+  "method": "label-aware BRICS reassembly: fragments from same-formula seeds (truth excluded) retain [*] labels; complementary labels are joined with RDKit molzip; assemblies filtered to exact heavy-atom and mass match with the truth; scored by InChIKey14 equality.",
+  "defect_fixed_from_v1": "v1 stripped [*] labels then coupled fragments at the first free-H atom, destroying attachment information. Vocabulary was already sufficient; the operator was the failure.",
+  "leakage_control": "truth excluded from seed set; truth key14 used only for scoring, never a candidate",
+  "n_probed": 6,
+  "n_evaluated": 6,
+  "reconstructed": 0,
+  "generator_recall": 0.0,
+  "median_valid_assemblies": 0.0,
+  "rows": [
+    {
+      "key14": "AAEVYOVXGOFMJO",
+      "formula": "C10H19N5S",
+      "n_seeds": 1,
+      "n_seed_parsed": 1,
+      "n_frag_vocab": 5,
+      "truth_heavy": 16,
+      "truth_mass": 241.364,
+      "n_pairs_tried": 0,
+      "n_valid_assemblies": 0,
+      "reconstructed": false
+    },
+    {
+      "key14": "AAWZDTNXLSGCEK",
+      "formula": "C7H12O6",
+      "n_seeds": 9,
+      "n_seed_parsed": 9,
+      "n_frag_vocab": 16,
+      "truth_heavy": 13,
+      "truth_mass": 192.167,
+      "n_pairs_tried": 52,
+      "n_valid_assemblies": 0,
+      "reconstructed": false
+    },
+    {
+      "key14": "ACNHBCIZLNNLRS",
+      "formula": "C27H33NO4",
+      "n_seeds": 22,
+      "n_seed_parsed": 22,
+      "n_frag_vocab": 58,
+      "truth_heavy": 32,
+      "truth_mass": 435.56400000000014,
+      "n_pairs_tried": 136,
+      "n_valid_assemblies": 0,
+      "reconstructed": false
+    },
+    {
+      "key14": "ACWBQPMHZXGDFX",
+      "formula": "C24H29N5O3",
+      "n_seeds": 22,
+      "n_seed_parsed": 22,
+      "n_frag_vocab": 65,
+      "truth_heavy": 32,
+      "truth_mass": 435.52800000000013,
+      "n_pairs_tried": 6,
+      "n_valid_assemblies": 0,
+      "reconstructed": false
+    },
+    {
+      "key14": "ADEBPBSSDYVVLD",
+      "formula": "C24H29NO3",
+      "n_seeds": 22,
+      "n_seed_parsed": 22,
+      "n_frag_vocab": 59,
+      "truth_heavy": 28,
+      "truth_mass": 379.50000000000017,
+      "n_pairs_tried": 94,
+      "n_valid_assemblies": 0,
+      "reconstructed": false
+    },
+    {
+      "key14": "AGOYDEPGAOXOCK",
+      "formula": "C38H69NO13",
+      "n_seeds": 1,
+      "n_seed_parsed": 1,
+      "n_frag_vocab": 9,
+      "truth_heavy": 52,
+      "truth_mass": 747.9640000000002,
+      "n_pairs_tried": 0,
+      "n_valid_assemblies": 0,
+      "reconstructed": false
+    }
+  ],
+  "verdict": "REJECT: 2-fragment pairwise assembly cannot reach the truth"
+}

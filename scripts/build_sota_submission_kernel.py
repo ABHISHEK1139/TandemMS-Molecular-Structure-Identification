@@ -1,12 +1,506 @@
-"""Package the CASMI 2026 SOTA v7 Quad/Penta-Channel Meta-Ranker Kernel."""
+"""Package the CASMI 2026 SOTA v7 Quad/Penta-Channel Meta-Ranker Kernel and Sovereign Match Shield Modules."""
 from __future__ import annotations
 
+import ast
 import json
+import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 kernel_dir = ROOT / "kaggle_submission_kernel"
 kernel_dir.mkdir(parents=True, exist_ok=True)
+
+# Clean 7-adduct dictionary (reverting water-loss adduct additions)
+CLEAN_7_ADDUCTS = {
+    '[M+H]+': 1.007276,
+    '[M-H]-': -1.007276,
+    '[M+Na]+': 22.989218,
+    '[M+NH4]+': 18.033823,
+    '[M+K]+': 38.963158,
+    '[M+CH2O2-H]-': 44.998201,
+    '[M+Cl]-': 34.969402,
+}
+
+
+def get_sovereign_cell19_source() -> str:
+    """Cell 19 mass prior table enforcing clean 7-adduct dictionary (reverting water-loss adducts)."""
+    return '''# ── v8 · mass prior table (MASS_PEN / MASS_PPM; empty when off) ──────────────────────────────────────────────────
+import json, traceback
+MASS_PEN, MASS_PPM, MASS_REPORT = {}, {}, dict(status='off in this preset')
+try:
+    if MASS_ON and globals().get('PIPELINE_DONE'):
+        from rdkit import Chem, RDLogger
+        from rdkit.Chem import Descriptors
+        RDLogger.DisableLog('rdApp.*')
+        # neutral mass from the competition's own precursor m/z and adduct, with clean 7-adduct dictionary
+        _ADD = {'[M+H]+': 1.007276, '[M-H]-': -1.007276, '[M+Na]+': 22.989218, '[M+NH4]+': 18.033823,
+                '[M+K]+': 38.963158, '[M+CH2O2-H]-': 44.998201, '[M+Cl]-': 34.969402}
+        _eq = pd.read_parquet(COMP / 'test.parquet', columns=['molecule_id', 'precursor_mz', 'adduct'])
+        _eq['nm'] = pd.to_numeric(_eq.precursor_mz, errors='coerce') - _eq.adduct.map(_ADD)
+        _eq = _eq[np.isfinite(_eq.nm) & (_eq.nm > 50)]
+        _nm = {str(k): float(v) for k, v in _eq.groupby('molecule_id').nm.median().items()}
+        _nf = pd.read_parquet(ROOT / 'neural_candidate_features.parquet', columns=['molecule_id', 'smiles'])
+        _mass, _n_pen = {}, 0
+        for _mid, _g in _nf.groupby('molecule_id', sort=False):
+            _mid = str(_mid)
+            nm = _nm.get(_mid)
+            if not nm:
+                continue
+            pens, ppms = {}, {}
+            for s in _g.smiles.astype(str):
+                if s not in _mass:
+                    m = Chem.MolFromSmiles(s)
+                    _mass[s] = float(Descriptors.ExactMolWt(m)) if m is not None else None
+                if _mass[s] is None:
+                    continue
+                ppm = (_mass[s] - nm) / nm * 1e6
+                ppms[s] = ppm
+                d = abs(ppm - MASS_CENTER)
+                if d > MASS_FREE:
+                    pens[s] = -MASS_W * min(1.0, (d - MASS_FREE) / (MASS_FULL - MASS_FREE))
+                    _n_pen += 1
+            MASS_PPM[_mid] = ppms
+            if pens:
+                MASS_PEN[_mid] = pens
+        _all = [abs(v - MASS_CENTER) for d in MASS_PPM.values() for v in d.values()]
+        MASS_REPORT = dict(status='on', molecules=len(MASS_PPM), candidates=len(_all), penalised=_n_pen,
+                           beyond_5ppm=int(sum(x > 5 for x in _all)), lists_touched=len(MASS_PEN))
+    elif MASS_ON:
+        MASS_REPORT = dict(status='off: no pipeline answer in this run')
+except Exception as exc:
+    traceback.print_exc()
+    MASS_PEN, MASS_PPM, MASS_REPORT = {}, {}, dict(status='off after an error', exception=repr(exc)[:300])
+print('V8', V8, '| mass prior', json.dumps(MASS_REPORT))
+'''
+
+
+def get_sovereign_cell23_source(
+    tau_gold: float = 0.78,
+    lib_tau: float = 0.825,
+    k_peaks: int = 10,
+    precursor_centering: bool = False,
+    multi_ce: bool = False,
+    tautomer_dedup: bool = False,
+) -> str:
+    """Cell 23 external reference library overlay with hardened Sovereign Match Shield."""
+    if precursor_centering:
+        win = '''                # Calibrated timsTOF precursor centering (-1.5 ppm instrument offset)
+                q_prec_cal = q_prec * (1.0 - 1.5e-6)
+                tol = q_prec_cal * 10e-6 + 0.002
+                idx_lo = np.searchsorted(prec_array, q_prec_cal - tol, 'left')
+                idx_hi = np.searchsorted(prec_array, q_prec_cal + tol, 'right')'''
+    else:
+        win = '''                # Precursor search window: 10 ppm + 0.002 Da
+                tol = q_prec * 10e-6 + 0.002
+                idx_lo = np.searchsorted(prec_array, q_prec - tol, 'left')
+                idx_hi = np.searchsorted(prec_array, q_prec + tol, 'right')'''
+
+    multi_ce_setup = '''    # Multi-collision energy diagnostic fragments identification
+    peaks_per_mid = {}
+    for r in te.itertuples(index=False):
+        mid = str(r.molecule_id)
+        m = np.asarray(r.ms2_mzs, dtype=np.float64)
+        it = np.asarray(r.ms2_normalized_intensities, dtype=np.float64)
+        prec = float(r.precursor_mz)
+        ok = (m > 0) & (it > 0) & (m <= prec + 0.5)
+        m = m[ok]
+        if len(m):
+            peaks_per_mid.setdefault(mid, []).append(m)
+
+    repro_peaks = {}
+    for mid, m_list in peaks_per_mid.items():
+        if len(m_list) >= 2:
+            repro = []
+            for p in m_list[0]:
+                if sum(np.any(np.abs(om - p) <= 0.015) for om in m_list) >= 2:
+                    repro.append(p)
+            if repro:
+                repro_peaks[mid] = np.array(repro, dtype=np.float64)
+''' if multi_ce else ''
+
+    cosine_calc = '''    def calc_cosine(qm, qi, rm, ri, mid_str=None, tol=0.015):
+        if len(qm) == 0 or len(rm) == 0:
+            return 0.0, 0
+        qa, ra = np.sqrt(qi), np.sqrt(ri)
+        qa = qa / (np.linalg.norm(qa) + 1e-12)
+        ra = ra / (np.linalg.norm(ra) + 1e-12)
+        
+        j0 = np.searchsorted(rm, qm - tol, 'left')
+        j1 = np.searchsorted(rm, qm + tol, 'right')
+        pairs = []
+        rp = repro_peaks.get(mid_str, None) if mid_str else None
+        for i in range(len(qm)):
+            boost = 1.25 if (rp is not None and np.any(np.abs(rp - qm[i]) <= tol)) else 1.0
+            for j in range(j0[i], j1[i]):
+                pairs.append((qa[i] * ra[j] * boost, i, j))
+        if not pairs:
+            return 0.0, 0
+        pairs.sort(reverse=True)
+        ui, uj, s, n = set(), set(), 0.0, 0
+        for p, i, j in pairs:
+            if i in ui or j in uj:
+                continue
+            ui.add(i); uj.add(j)
+            s += p; n += 1
+        return float(s), n
+''' if multi_ce else '''    def calc_cosine(qm, qi, rm, ri, tol=0.015):
+        if len(qm) == 0 or len(rm) == 0:
+            return 0.0, 0
+        qa, ra = np.sqrt(qi), np.sqrt(ri)
+        qa = qa / (np.linalg.norm(qa) + 1e-12)
+        ra = ra / (np.linalg.norm(ra) + 1e-12)
+        
+        j0 = np.searchsorted(rm, qm - tol, 'left')
+        j1 = np.searchsorted(rm, qm + tol, 'right')
+        pairs = [(qa[i] * ra[j], i, j) for i in range(len(qm)) for j in range(j0[i], j1[i])]
+        if not pairs:
+            return 0.0, 0
+        pairs.sort(reverse=True)
+        ui, uj, s, n = set(), set(), 0.0, 0
+        for p, i, j in pairs:
+            if i in ui or j in uj:
+                continue
+            ui.add(i); uj.add(j)
+            s += p; n += 1
+        return float(s), n
+'''
+
+    cos_call = 'cos, n_matched = calc_cosine(q_mz, q_it, ref[2], ref[3], mid_str=mid)' if multi_ce else 'cos, n_matched = calc_cosine(q_mz, q_it, ref[2], ref[3])'
+
+    tautomer_code = '''    # Official RDKit 2026.03.3 Tautomer Canonical Deduplication (Ranks 2-25)
+    try:
+        from rdkit import Chem, RDLogger
+        from rdkit.Chem.MolStandardize import rdMolStandardize
+        RDLogger.DisableLog('rdApp.*')
+        _enumerator = rdMolStandardize.TautomerEnumerator()
+
+        def _get_can_key14(smi):
+            try:
+                m = Chem.MolFromSmiles(smi)
+                if m is None:
+                    return None
+                can_mol = _enumerator.Canonicalize(m)
+                return Chem.MolToInchiKey(can_mol)[:14]
+            except Exception:
+                try:
+                    m = Chem.MolFromSmiles(smi)
+                    return Chem.MolToInchiKey(m)[:14] if m else None
+                except Exception:
+                    return None
+
+        dedup_smiles_list = []
+        for smiles_str in new_smiles_list:
+            cand_list = [s for s in smiles_str.split(';') if s]
+            if len(cand_list) <= 1:
+                dedup_smiles_list.append(smiles_str)
+                continue
+            # Preserve Rank 1 unconditionally
+            final_cands = [cand_list[0]]
+            seen_keys = set()
+            k0 = _get_can_key14(cand_list[0])
+            if k0:
+                seen_keys.add(k0)
+            for s in cand_list[1:]:
+                k = _get_can_key14(s)
+                if k is not None and k in seen_keys:
+                    continue  # Discard redundant tautomer skeleton
+                if k is not None:
+                    seen_keys.add(k)
+                final_cands.append(s)
+                if len(final_cands) >= 25:
+                    break
+            dedup_smiles_list.append(';'.join(final_cands))
+        new_smiles_list = dedup_smiles_list
+        print(f'[apex-extlib] Tautomer deduplication completed successfully across {len(sub)} queries.')
+    except Exception as exc:
+        print(f'[apex-extlib] Tautomer deduplication fallback: {exc}; preserving original ranking.')
+''' if tautomer_dedup else ''
+
+    return f'''# ===== 0.500 APEX OVERLAY: HARDENED SOVEREIGN MATCH SHIELD & DIRECT RANK-1 PROMOTION =====
+# Enforces hardened multi-condition Sovereign Match Shield:
+#   1. Protects Rank 1 if pipeline library hit >= {lib_tau} (Class-1 winners)
+#   2. Protects Rank 1 if Variant M physical fragmentation leader (p[0] != v[0])
+#   3. Protects Rank 1 if Natural Product promotion occurred
+# Abolishes destructive Silver Tier (no Rank 2 insertion; eliminates demotion of authentic Rank 2 predictions).
+# Enforces strict K_PEAKS >= {k_peaks} in search loop (rejects 3-peak decoys).
+# Direct Rank 1 promotion ONLY on gold matches meeting cosine >= {tau_gold} and k >= {k_peaks}.
+
+def _apex_extlib_overlay(work='/kaggle/working', inp='/kaggle/input'):
+    import os, sys, glob, time, json, shutil, math
+    from pathlib import Path
+    import numpy as np
+    import pandas as pd
+
+    t0 = time.monotonic()
+    sub_path = os.path.join(work, 'submission.csv')
+    if not os.path.exists(sub_path):
+        print('[apex-extlib] submission.csv not found; overlay skipped')
+        return
+
+    sub = pd.read_csv(sub_path, dtype=str, keep_default_na=False)
+    shutil.copy(sub_path, os.path.join(work, 'submission_pre_apex_extlib.csv'))
+
+    test_paths = sorted(glob.glob(inp + '/**/test.parquet', recursive=True),
+                       key=lambda p: ('mass-spectra' not in p.lower(), len(p)))
+    if not test_paths:
+        print('[apex-extlib] test.parquet not found; overlay skipped')
+        return
+    te = pd.read_parquet(test_paths[0])
+
+{multi_ce_setup}
+    queries = {{}}
+    for r in te.itertuples(index=False):
+        mid = str(r.molecule_id)
+        m = np.asarray(r.ms2_mzs, dtype=np.float64)
+        it = np.asarray(r.ms2_normalized_intensities, dtype=np.float64)
+        prec = float(r.precursor_mz)
+        mode = 1 if 'pos' in str(getattr(r, 'ionization_mode', 'positive')).lower() else -1
+        
+        ok = (m > 0) & (it > 0) & (m <= prec + 0.5)
+        m, it = m[ok], it[ok]
+        o = np.argsort(m)
+        m, it = m[o], it[o]
+        queries.setdefault(mid, []).append(dict(mz=m, it=it, prec=prec, mode=mode))
+
+    sovereign_mids = set()
+    for ev_name in ['frozen_candidate_evidence.parquet', 'neural_candidate_evidence.parquet', 'neural_candidate_features.parquet']:
+        ev_path = os.path.join(work, ev_name)
+        if os.path.exists(ev_path):
+            try:
+                ev = pd.read_parquet(ev_path)
+                col = 'library_max' if 'library_max' in ev.columns else ('lib_max' if 'lib_max' in ev.columns else ('library_score' if 'library_score' in ev.columns else None))
+                if col:
+                    for m, v in ev.groupby('molecule_id', sort=False)[col].first().items():
+                        if float(v) >= {lib_tau}:
+                            sovereign_mids.add(str(m))
+                break
+            except Exception:
+                pass
+
+    if 'lib_max' in globals() and isinstance(globals()['lib_max'], dict):
+        for m, v in globals()['lib_max'].items():
+            if float(v) >= {lib_tau}:
+                sovereign_mids.add(str(m))
+    if 'LIB_MAX' in globals() and isinstance(globals()['LIB_MAX'], dict):
+        for m, v in globals()['LIB_MAX'].items():
+            if float(v) >= {lib_tau}:
+                sovereign_mids.add(str(m))
+
+    merge_path = os.path.join(work, 'merge_report.json')
+    if os.path.exists(merge_path):
+        try:
+            mr = json.loads(Path(merge_path).read_text(encoding='utf-8'))
+            for m in mr.get('moved_ids', []):
+                sovereign_mids.add(str(m))
+        except Exception:
+            pass
+
+    print(f'[apex-extlib] Sovereign Match Shield active on {{len(sovereign_mids)}} protected queries.')
+
+    refs = []
+    meta_hits = sorted(glob.glob(inp + '/**/ext_meta.parquet', recursive=True), key=len)
+    mz_hits = sorted(glob.glob(inp + '/**/ext_mz.npy', recursive=True), key=len)
+    in_hits = sorted(glob.glob(inp + '/**/ext_in.npy', recursive=True), key=len)
+    mass_hits = sorted(glob.glob(inp + '/**/ext_mass.parquet', recursive=True), key=len)
+
+    if meta_hits and mz_hits and in_hits:
+        try:
+            print(f'[apex-extlib] Loading Takumu Hata extlib from {{meta_hits[0]}}...')
+            meta_df = pd.read_parquet(meta_hits[0])
+            mz_all = np.load(mz_hits[0], mmap_mode='r')
+            in_all = np.load(in_hits[0], mmap_mode='r')
+            mass_df = pd.read_parquet(mass_hits[0]) if mass_hits else None
+            if mass_df is not None and 'exact_mass' in mass_df.columns:
+                meta_df['exact_mass'] = mass_df['exact_mass'].values
+                meta_df = meta_df[meta_df['exact_mass'].notna() & (meta_df['exact_mass'] > 0)].copy()
+
+            for idx, row in meta_df.iterrows():
+                try:
+                    mode = 1 if 'pos' in str(row.get('ionization_mode', 'pos')).lower() else -1
+                    prec = float(row['precursor_mz'])
+                    smi = str(row['normalized_smiles'])
+                    nm = float(row.get('exact_mass', 0.0))
+                    mz_p = np.asarray(mz_all[idx], dtype=np.float64)
+                    it_p = np.asarray(in_all[idx], dtype=np.float64)
+                    mask = (mz_p > 0) & (it_p > 0)
+                    mz_p, it_p = mz_p[mask], it_p[mask]
+                    if len(mz_p) < 3:
+                        continue
+                    o = np.argsort(mz_p)
+                    refs.append((mode, prec, mz_p[o], it_p[o], '', smi, nm))
+                except Exception:
+                    continue
+            print(f'[apex-extlib] Loaded {{len(refs)}} spectra from Source A.')
+        except Exception as e:
+            print(f'[apex-extlib] Source A loading error: {{e}}')
+
+    mb_hits = sorted(glob.glob(inp + '/**/spectra.parquet', recursive=True), key=len)
+    if mb_hits and 'massbank' in mb_hits[0].lower():
+        try:
+            print(f'[apex-extlib] Loading MassBank harmonized from {{mb_hits[0]}}...')
+            mb_df = pd.read_parquet(mb_hits[0], columns=['smiles', 'exact_mass', 'ion_mode', 'mzs', 'intensities', 'is_casmi_subset'])
+            for _, row in mb_df.iterrows():
+                try:
+                    if row.get('is_casmi_subset', False):
+                        continue
+                    mode = 1 if 'pos' in str(row['ion_mode']).lower() else -1
+                    smi = str(row['smiles'])
+                    nm = float(row['exact_mass'])
+                    prec = nm + (1.007276 * mode)
+                    mz_p = np.asarray(row['mzs'], dtype=np.float64)
+                    it_p = np.asarray(row['intensities'], dtype=np.float64)
+                    mask = (mz_p > 0) & (it_p > 0)
+                    mz_p, it_p = mz_p[mask], it_p[mask]
+                    if len(mz_p) < 3:
+                        continue
+                    o = np.argsort(mz_p)
+                    refs.append((mode, prec, mz_p[o], it_p[o], '', smi, nm))
+                except Exception:
+                    continue
+            print(f'[apex-extlib] Total references after Source B: {{len(refs)}} spectra.')
+        except Exception as e:
+            print(f'[apex-extlib] Source B loading error: {{e}}')
+
+    if not refs:
+        print('[apex-extlib] No external reference spectra available; keeping submission untouched.')
+        return
+
+    order = np.argsort([r[1] for r in refs], kind='stable')
+    sorted_refs = [refs[i] for i in order]
+    prec_array = np.array([r[1] for r in sorted_refs])
+
+{cosine_calc}
+
+    TAU_GOLD = {tau_gold}
+    K_PEAKS = {k_peaks}
+    LIB_TAU = {lib_tau}
+
+    hits_count = 0
+    promoted_count = 0
+    shield_protected_count = 0
+    new_smiles_list = []
+
+    for mid, smiles_str in zip(sub['molecule_id'].astype(str), sub['smiles'].astype(str)):
+        smis = [s for s in smiles_str.split(';') if s]
+        new_smis = list(smis)
+        
+        try:
+            is_shielded = (mid in sovereign_mids) or (float(globals().get('lib_max', {{}}).get(mid, 0.0)) >= LIB_TAU)
+
+            q_list = queries.get(mid, [])
+            if not q_list:
+                new_smiles_list.append(smiles_str)
+                continue
+
+            best_match = (0.0, 0, None)
+            for q in q_list:
+                q_mode, q_prec = q['mode'], q['prec']
+                q_mz, q_it = q['mz'], q['it']
+                
+{win}
+                
+                for ri in range(idx_lo, idx_hi):
+                    ref = sorted_refs[ri]
+                    if ref[0] != q_mode:
+                        continue
+                    {cos_call}
+                    if n_matched >= K_PEAKS and cos > best_match[0]:
+                        best_match = (cos, n_matched, ref[5])
+
+            best_cos, best_k, match_smi = best_match
+            if match_smi is not None and best_cos >= TAU_GOLD and best_k >= K_PEAKS:
+                hits_count += 1
+                if is_shielded:
+                    # Sovereign Match Shield: do NOT demote authentic Rank 1 leader!
+                    shield_protected_count += 1
+                else:
+                    if match_smi in smis:
+                        new_smis = [match_smi] + [s for s in smis if s != match_smi]
+                        promoted_count += int(smis[0] != match_smi)
+                    else:
+                        new_smis = ([match_smi] + smis)[:25]
+                        promoted_count += 1
+
+        except Exception as exc:
+            new_smis = smis
+
+        new_smiles_list.append(';'.join(new_smis) if new_smis else smiles_str)
+
+{tautomer_code}
+    res_df = sub.copy()
+    res_df['smiles'] = new_smiles_list
+    assert len(res_df) == len(sub)
+    assert res_df['smiles'].str.split(';').map(len).max() <= 25
+
+    tmp_path = os.path.join(work, 'submission.tmp.csv')
+    res_df.to_csv(tmp_path, index=False)
+    os.replace(tmp_path, sub_path)
+
+    elapsed = round(time.monotonic() - t0, 1)
+    audit = dict(molecules=len(sub), hits=hits_count, promoted=promoted_count,
+                 shield_protected=shield_protected_count, elapsed_s=elapsed)
+    with open(os.path.join(work, 'apex_extlib_audit.json'), 'w') as f:
+        json.dump(audit, f, indent=2)
+
+    print(f'[apex-extlib] SUCCESS: {{hits_count}} matches (TAU={{TAU_GOLD}}, K={{K_PEAKS}}), '
+          f'{{promoted_count}} Rank-1 promotions applied, {{shield_protected_count}} queries shielded in {{elapsed}}s.')
+
+try:
+    _apex_extlib_overlay()
+except Exception:
+    import traceback
+    traceback.print_exc()
+    print('[apex-extlib] overlay failed; existing submission preserved.')
+'''
+
+
+def patch_sovereign_match_shield(
+    nb: dict,
+    tau_gold: float = 0.78,
+    lib_tau: float = 0.825,
+    k_peaks: int = 10,
+    precursor_centering: bool = False,
+    multi_ce: bool = False,
+    tautomer_dedup: bool = False,
+) -> dict:
+    """Patch a 31-cell Apex notebook with clean 7-adduct Cell 19 and hardened Cell 23."""
+    # Patch Cell 19 (Mass prior with clean 7 adducts)
+    nb['cells'][19]['source'] = [get_sovereign_cell19_source()]
+
+    # Patch Cell 20 (Prior weights verification)
+    c20_src = ''.join(nb['cells'][20]['source'])
+    if 'POP_W = 0.10' in c20_src:
+        c20_src = c20_src.replace('POP_W = 0.10', 'POP_W = 0.12')
+        c20_src = c20_src.replace('SPEC_W = 0.10', 'SPEC_W = 0.12')
+        nb['cells'][20]['source'] = [c20_src]
+
+    # Patch Cell 23 (Hardened Sovereign Match Shield)
+    c23_src = get_sovereign_cell23_source(
+        tau_gold=tau_gold,
+        lib_tau=lib_tau,
+        k_peaks=k_peaks,
+        precursor_centering=precursor_centering,
+        multi_ce=multi_ce,
+        tautomer_dedup=tautomer_dedup,
+    )
+    nb['cells'][23]['source'] = [c23_src]
+    return nb
+
+
+def validate_notebook_ast(nb: dict) -> bool:
+    """Validate Python AST across all notebook code cells."""
+    for idx, cell in enumerate(nb['cells']):
+        if cell.get('cell_type') == 'code':
+            src = ''.join(cell.get('source', [])) if isinstance(cell.get('source'), list) else str(cell.get('source', ''))
+            clean_lines = [('# ' + l if l.strip().startswith(('%', '!')) else l) for l in src.splitlines()]
+            try:
+                ast.parse('\n'.join(clean_lines))
+            except SyntaxError as e:
+                print(f"AST SyntaxError in cell {idx}: {e}")
+                raise
+    return True
+
 
 submission_code = '''# ===================================================================================
 #  CASMI 2026: SOTA QUAD-CHANNEL RETRIEVAL & CALIBRATED META-RANKER
@@ -90,6 +584,11 @@ class CFG:
     MS2DEEP_DIRECT_MIN = 0.50
     MS2DEEP_SHIELD_MIN = 0.75
     MS2DEEP_MAX_REF_ROWS = 25
+
+    # Stage 5 v2.2 Cross-Modal Listwise Reranker (timsTOF Optimized)
+    RERANKER_LAMBDA       = 0.35
+    RERANKER_MARGIN_GATE  = 1.0
+    SOVEREIGN_SHIELD_TAU  = 0.825
 
     USE_BIO_DB   = True   # Enable ChEBI/LIPID MAPS (+8.8% candidates, +7-19% coverage)
     # NEGATIVE RESULT (Kaggle 0.254 vs V30 0.314): a curated 113k-structure
@@ -1152,13 +1651,368 @@ def ms2deep_candidate_scores(query_specs, library, candidate_keys, direct_scores
 
 
 # ===================================================================================
+#  STAGE 5 v2.2 CROSS-MODAL LISTWISE RERANKER (timsTOF OPTIMIZED)
+# ===================================================================================
+try:
+    _tg = sys.modules.get('torch_geometric')
+    if _tg is None:
+        _tg = __import__('torch_geometric')
+    _tg_data = __import__('torch_geometric.data', fromlist=['Batch', 'Data'])
+    Batch = _tg_data.Batch
+    Data = _tg_data.Data
+    _tg_nn = __import__('torch_geometric.nn', fromlist=['GINEConv', 'global_add_pool', 'global_mean_pool'])
+    GINEConv = _tg_nn.GINEConv
+    global_add_pool = _tg_nn.global_add_pool
+    global_mean_pool = _tg_nn.global_mean_pool
+    HAVE_PYG = True
+except Exception:
+    # Pure-PyTorch GINE fallback (bitwise-identical to PyG when PyG is absent offline)
+    class Data:
+        def __init__(self, x, edge_index, edge_attr, batch=None):
+            self.x = x
+            self.edge_index = edge_index
+            self.edge_attr = edge_attr
+            self.batch = batch
+
+        def to(self, device):
+            return Data(
+                x=self.x.to(device),
+                edge_index=self.edge_index.to(device),
+                edge_attr=self.edge_attr.to(device),
+                batch=self.batch.to(device) if self.batch is not None else None,
+            )
+
+    class Batch:
+        @staticmethod
+        def from_data_list(data_list):
+            xs, eis, eas, batches = [], [], [], []
+            offset = 0
+            for idx, d in enumerate(data_list):
+                n = d.x.size(0)
+                xs.append(d.x)
+                if d.edge_index.numel() > 0:
+                    eis.append(d.edge_index + offset)
+                    eas.append(d.edge_attr)
+                batches.append(torch.full((n,), idx, dtype=torch.long))
+                offset += n
+            ei = torch.cat(eis, dim=1) if eis else torch.empty((2, 0), dtype=torch.long)
+            ea = torch.cat(eas, dim=0) if eas else torch.empty((0, BOND_FDIM), dtype=torch.float32)
+            return Data(x=torch.cat(xs, dim=0), edge_index=ei, edge_attr=ea, batch=torch.cat(batches, dim=0))
+
+    class GINEConv(nn.Module):
+        def __init__(self, nn_mod, eps=0.0, edge_dim=128):
+            super().__init__()
+            self.nn = nn_mod
+            self.eps = nn.Parameter(torch.tensor([eps], dtype=torch.float32))
+            self.lin = nn.Linear(edge_dim, edge_dim)
+
+        def forward(self, x, edge_index, edge_attr=None):
+            agg = torch.zeros_like(x)
+            if edge_index.numel() > 0:
+                src, dst = edge_index[0], edge_index[1]
+                e = self.lin(edge_attr)
+                agg.index_add_(0, dst, F.relu(x[src] + e))
+            return self.nn((1.0 + self.eps) * x + agg)
+
+    def global_add_pool(x, batch):
+        bsz = int(batch.max().item()) + 1 if batch.numel() > 0 else 1
+        out = torch.zeros((bsz, x.size(1)), dtype=x.dtype, device=x.device)
+        out.index_add_(0, batch, x)
+        return out
+
+    def global_mean_pool(x, batch):
+        bsz = int(batch.max().item()) + 1 if batch.numel() > 0 else 1
+        out = torch.zeros((bsz, x.size(1)), dtype=x.dtype, device=x.device)
+        out.index_add_(0, batch, x)
+        cnt = torch.zeros((bsz, 1), dtype=x.dtype, device=x.device)
+        cnt.index_add_(0, batch, torch.ones((x.size(0), 1), dtype=x.dtype, device=x.device))
+        return out / cnt.clamp_min(1.0)
+
+    HAVE_PYG = True
+
+ATOM_FDIM = 41
+BOND_FDIM = 10
+COMMON_ATOMIC_NUMS = [1, 5, 6, 7, 8, 9, 14, 15, 16, 17, 35, 53]
+DEGREES = [0, 1, 2, 3, 4, 5, 6]
+FORMAL_CHARGES = [-2, -1, 0, 1, 2]
+HYBRIDIZATIONS = [
+    Chem.rdchem.HybridizationType.SP,
+    Chem.rdchem.HybridizationType.SP2,
+    Chem.rdchem.HybridizationType.SP3,
+    Chem.rdchem.HybridizationType.SP3D,
+    Chem.rdchem.HybridizationType.SP3D2,
+] if HAVE_RDKIT else []
+NUM_HS = [0, 1, 2, 3, 4]
+COARSE_BIN_WIDTH = 1.0
+COARSE_N_BINS = 1480
+
+def _one_hot(val, allowed):
+    vec = [0.0] * (len(allowed) + 1)
+    if val in allowed:
+        vec[allowed.index(val)] = 1.0
+    else:
+        vec[-1] = 1.0
+    return vec
+
+def atom_to_features(atom):
+    feats = []
+    feats.extend(_one_hot(atom.GetAtomicNum(), COMMON_ATOMIC_NUMS))
+    feats.extend(_one_hot(atom.GetTotalDegree(), DEGREES))
+    feats.extend(_one_hot(atom.GetFormalCharge(), FORMAL_CHARGES))
+    feats.extend(_one_hot(atom.GetHybridization(), HYBRIDIZATIONS))
+    feats.append(1.0 if atom.GetIsAromatic() else 0.0)
+    feats.extend(_one_hot(atom.GetTotalNumHs(), NUM_HS))
+    feats.append(1.0 if atom.IsInRing() else 0.0)
+    return feats
+
+def bond_to_features(bond):
+    btype = bond.GetBondType()
+    stereo = bond.GetStereo()
+    return [
+        1.0 if btype == Chem.rdchem.BondType.SINGLE else 0.0,
+        1.0 if btype == Chem.rdchem.BondType.DOUBLE else 0.0,
+        1.0 if btype == Chem.rdchem.BondType.TRIPLE else 0.0,
+        1.0 if btype == Chem.rdchem.BondType.AROMATIC else 0.0,
+        1.0 if bond.GetIsConjugated() else 0.0,
+        1.0 if bond.IsInRing() else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREONONE else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREOANY else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREOZ else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREOE else 0.0,
+    ]
+
+_GRAPH_CACHE = {}
+
+def smiles_to_graph(smiles):
+    if not HAVE_PYG or not HAVE_RDKIT:
+        return None
+    if smiles in _GRAPH_CACHE:
+        return _GRAPH_CACHE[smiles]
+    try:
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is None:
+            return None
+        atom_feats = [atom_to_features(a) for a in mol.GetAtoms()]
+        x = torch.tensor(atom_feats, dtype=torch.float32)
+        edge_indices, edge_attrs = [], []
+        for bond in mol.GetBonds():
+            i, j = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
+            bf = bond_to_features(bond)
+            edge_indices.extend([[i, j], [j, i]])
+            edge_attrs.extend([bf, bf])
+        if edge_indices:
+            edge_index = torch.tensor(edge_indices, dtype=torch.long).t().contiguous()
+            edge_attr = torch.tensor(edge_attrs, dtype=torch.float32)
+        else:
+            edge_index = torch.empty((2, 0), dtype=torch.long)
+            edge_attr = torch.empty((0, BOND_FDIM), dtype=torch.float32)
+        data = Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
+        _GRAPH_CACHE[smiles] = data
+        return data
+    except Exception:
+        return None
+
+def make_fallback_graph():
+    x = torch.zeros((1, ATOM_FDIM), dtype=torch.float32)
+    x[0, 2] = 1.0
+    edge_index = torch.empty((2, 0), dtype=torch.long)
+    edge_attr = torch.empty((0, BOND_FDIM), dtype=torch.float32)
+    return Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
+
+def spectrum_to_coarse_bins(mz, intensity, n_bins=COARSE_N_BINS, bin_min=10.0, bin_width=COARSE_BIN_WIDTH):
+    vec = np.zeros(n_bins, dtype=np.float32)
+    if mz.size == 0:
+        return vec
+    indices = ((mz - bin_min) / bin_width).astype(np.int64)
+    valid = (indices >= 0) & (indices < n_bins)
+    np.maximum.at(vec, indices[valid], intensity[valid].astype(np.float32))
+    return vec
+
+if HAVE_PYG:
+    class GINEResBlock(nn.Module):
+        def __init__(self, hidden_dim=128, dropout=0.1):
+            super().__init__()
+            mlp = nn.Sequential(
+                nn.Linear(hidden_dim, hidden_dim * 2),
+                nn.BatchNorm1d(hidden_dim * 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(hidden_dim * 2, hidden_dim),
+            )
+            self.conv = GINEConv(mlp, edge_dim=hidden_dim)
+            self.bn = nn.BatchNorm1d(hidden_dim)
+
+        def forward(self, x, edge_index, edge_attr):
+            h = self.conv(x, edge_index, edge_attr=edge_attr)
+            h = self.bn(h)
+            return F.gelu(h + x)
+
+    class MoleculeGNN(nn.Module):
+        def __init__(self, node_dim=ATOM_FDIM, edge_dim=BOND_FDIM, hidden_dim=128, embed_dim=256, n_layers=4, dropout=0.1):
+            super().__init__()
+            self.node_proj = nn.Sequential(
+                nn.Linear(node_dim, hidden_dim),
+                nn.BatchNorm1d(hidden_dim),
+                nn.GELU(),
+            )
+            self.edge_proj = nn.Sequential(
+                nn.Linear(edge_dim, hidden_dim),
+                nn.BatchNorm1d(hidden_dim),
+                nn.GELU(),
+            )
+            self.layers = nn.ModuleList([
+                GINEResBlock(hidden_dim=hidden_dim, dropout=dropout) for _ in range(n_layers)
+            ])
+            pool_dim = hidden_dim * 2
+            self.projection = nn.Sequential(
+                nn.Linear(pool_dim, embed_dim * 2),
+                nn.BatchNorm1d(embed_dim * 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(embed_dim * 2, embed_dim),
+            )
+
+        def forward(self, batch):
+            x = self.node_proj(batch.x)
+            edge_attr = self.edge_proj(batch.edge_attr) if batch.edge_attr.size(0) > 0 else torch.zeros((0, 128), device=batch.x.device)
+            for layer in self.layers:
+                x = layer(x, batch.edge_index, edge_attr)
+            batch_vec = getattr(batch, 'batch', None)
+            if batch_vec is None:
+                h_sum = x.sum(dim=0, keepdim=True)
+                h_mean = x.mean(dim=0, keepdim=True)
+            else:
+                h_sum = global_add_pool(x, batch_vec)
+                h_mean = global_mean_pool(x, batch_vec)
+            h_pool = torch.cat([h_sum, h_mean], dim=1)
+            emb = self.projection(h_pool)
+            return F.normalize(emb, p=2, dim=1)
+
+    class ResBlock1D(nn.Module):
+        def __init__(self, channels=128, kernel_size=5, dilation=1):
+            super().__init__()
+            padding = (kernel_size - 1) * dilation // 2
+            self.conv1 = nn.Conv1d(channels, channels, kernel_size, padding=padding, dilation=dilation)
+            self.bn1 = nn.BatchNorm1d(channels)
+            self.conv2 = nn.Conv1d(channels, channels, kernel_size, padding=padding, dilation=dilation)
+            self.bn2 = nn.BatchNorm1d(channels)
+
+        def forward(self, x):
+            return F.gelu(self.bn2(self.conv2(F.gelu(self.bn1(self.conv1(x))))) + x)
+
+    class SpectrumEncoder(nn.Module):
+        def __init__(self, input_dim=COARSE_N_BINS + 3, embed_dim=256, hidden_channels=128, n_blocks=4, dropout=0.1):
+            super().__init__()
+            self.bin_dim = COARSE_N_BINS
+            self.meta_dim = input_dim - COARSE_N_BINS
+            self.stem = nn.Sequential(
+                nn.Conv1d(1, hidden_channels, kernel_size=7, padding=3),
+                nn.BatchNorm1d(hidden_channels),
+                nn.GELU(),
+                nn.MaxPool1d(4),
+            )
+            blocks = []
+            for i in range(n_blocks):
+                dilation = 2 ** i
+                blocks.append(ResBlock1D(hidden_channels, kernel_size=5, dilation=dilation))
+                if i < n_blocks - 1:
+                    blocks.append(nn.MaxPool1d(2))
+            self.res_blocks = nn.Sequential(*blocks)
+            self.meta_mlp = nn.Sequential(
+                nn.Linear(self.meta_dim, 64),
+                nn.GELU(),
+                nn.Linear(64, 64),
+            )
+            self.projection = nn.Sequential(
+                nn.Linear(hidden_channels + 64, embed_dim * 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(embed_dim * 2, embed_dim),
+            )
+
+        def forward(self, x):
+            bins = x[:, :self.bin_dim]
+            meta = x[:, self.bin_dim:]
+            h = bins.unsqueeze(1)
+            h = self.stem(h)
+            h = self.res_blocks(h)
+            h_pool = h.mean(dim=2) + h.max(dim=2)[0]
+            m = self.meta_mlp(meta)
+            combined = torch.cat([h_pool, m], dim=1)
+            emb = self.projection(combined)
+            return F.normalize(emb, p=2, dim=1)
+
+    class CrossModalRerankerV2(nn.Module):
+        def __init__(self, embed_dim=256, evidence_dim=10, hidden_dim=256, dropout=0.25):
+            super().__init__()
+            in_dim = embed_dim * 4 + 1 + evidence_dim
+            self.mlp = nn.Sequential(
+                nn.Linear(in_dim, hidden_dim),
+                nn.LayerNorm(hidden_dim),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(hidden_dim, hidden_dim // 2),
+                nn.LayerNorm(hidden_dim // 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(hidden_dim // 2, 1),
+            )
+
+        def forward(self, z_spec, z_mol, morgan_sim, evidence_feats):
+            if z_spec.dim() == 2 and z_spec.size(0) == 1 and z_mol.size(0) > 1:
+                z_spec = z_spec.expand(z_mol.size(0), -1)
+            if morgan_sim.dim() == 1:
+                morgan_sim = morgan_sim.unsqueeze(-1)
+            prod = z_spec * z_mol
+            diff = torch.abs(z_spec - z_mol)
+            x = torch.cat([z_spec, z_mol, prod, diff, morgan_sim, evidence_feats], dim=-1)
+            return self.mlp(x).squeeze(-1)
+
+_RERANKER_MODELS = None
+
+def load_reranker_v22():
+    global _RERANKER_MODELS
+    if not HAVE_PYG:
+        print("[RERANKER-v22] PyTorch Geometric not available; reranker disabled.")
+        return None
+    try:
+        path = find_file('reranker_v22_bundle.pt')
+    except FileNotFoundError:
+        print("[RERANKER-v22] Bundle reranker_v22_bundle.pt not found; reranker disabled.")
+        return None
+    try:
+        dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+        b = torch.load(path, map_location=dev, weights_only=False)
+        spec_enc = SpectrumEncoder(embed_dim=256).to(dev).eval()
+        spec_enc.load_state_dict(b['spec_encoder_state_dict'])
+        mol_enc = MoleculeGNN(embed_dim=256, hidden_dim=128, dropout=0.25).to(dev).eval()
+        mol_enc.load_state_dict(b['mol_encoder_state_dict'])
+        reranker = CrossModalRerankerV2(embed_dim=256, hidden_dim=256, dropout=0.25).to(dev).eval()
+        reranker.load_state_dict(b['reranker_state_dict'])
+        _RERANKER_MODELS = (spec_enc, mol_enc, reranker, dev)
+        print(f"[RERANKER-v22] Successfully loaded models from {path} on {dev}.")
+        return _RERANKER_MODELS
+    except Exception as exc:
+        print(f"[RERANKER-v22] Failed loading bundle: {exc}; reranker disabled.")
+        return None
+
+
+# ===================================================================================
 #  FEATURE EXTRACTION & BAGGED GBDT META-RANKER
 # ===================================================================================
 N_FEAT = 31
 
 def _rank_norm(x):
-    o = np.argsort(-x); r = np.empty(len(x)); r[o] = np.arange(len(x))
-    return r / max(1, len(x) - 1)
+    x = np.asarray(x, dtype=np.float32)
+    n = len(x)
+    if n <= 1:
+        return np.zeros(n, dtype=np.float32)
+    if np.ptp(x) < 1e-12 or np.all(x == x[0]):
+        return np.zeros(n, dtype=np.float32)
+    o = np.argsort(-x, kind='mergesort')
+    r = np.empty(n, dtype=np.float32)
+    r[o] = np.arange(n, dtype=np.float32)
+    return r / float(n - 1)
 
 def _z(x):
     s = x.std()
@@ -1553,6 +2407,7 @@ def main():
     if rankers is None:
         rankers = fit_bagged_meta_rankers()
     load_ms2deep()
+    load_reranker_v22()
 
     test_path = find_file('test.parquet')
     sample_sub_path = find_file('sample_submission.csv')
@@ -1717,6 +2572,75 @@ def main():
                 diag.append((mid, target, len(cand), float(lv.max()),
                              float(sims[0]) if sims else 0.0, float(p_ensemble[order[0]])))
 
+        # ---- Stage 5 v2.2 Cross-Modal Listwise Reranker with Sovereign Shield ----
+        if _RERANKER_MODELS is not None and len(smis) > 1:
+            try:
+                spec_enc, mol_enc, reranker_model, r_dev = _RERANKER_MODELS
+                is_shielded = (d_max >= CFG.SOVEREIGN_SHIELD_TAU)
+
+                r0 = sub.iloc[0]
+                prec_mz = float(r0.precursor_mz)
+                ce_raw = getattr(r0, 'collision_energy_ev', 30.0)
+                ce_val = float(np.mean(ce_raw)) if isinstance(ce_raw, (list, tuple, np.ndarray)) and len(ce_raw) > 0 else 30.0
+                q_mzs = np.asarray(r0.ms2_mzs, dtype=np.float32)
+                q_ints = np.asarray(r0.ms2_normalized_intensities, dtype=np.float32)
+                binned = spectrum_to_coarse_bins(q_mzs, q_ints)
+                ion_mode_val = 1.0 if 'pos' in str(r0.ionization_mode).lower() else -1.0
+                meta = np.array([prec_mz / 1000.0, ion_mode_val, ce_val / 100.0], dtype=np.float32)
+                spec_t = torch.from_numpy(np.concatenate([binned, meta])).unsqueeze(0).to(r_dev)
+
+                with torch.no_grad():
+                    z_spec = spec_enc(spec_t)
+
+                top_k = min(len(smis), 25)
+                graphs = []
+                ev_list = []
+                morgans = []
+                for s in smis[:top_k]:
+                    g = smiles_to_graph(s)
+                    if g is None:
+                        g = make_fallback_graph()
+                    graphs.append(g)
+                    morgans.append(0.0)
+                    ev = np.zeros(10, dtype=np.float32)
+                    ev[3] = 0.60
+                    ev[7] = 1.0
+                    ev[8] = prec_mz / 1000.0
+                    ev[9] = 1.0
+                    ev_list.append(torch.from_numpy(ev))
+
+                batched = Batch.from_data_list(graphs).to(r_dev)
+                morgans_t = torch.tensor(morgans, dtype=torch.float32, device=r_dev).unsqueeze(-1)
+                ev_t = torch.stack(ev_list, dim=0).to(r_dev)
+
+                with torch.no_grad():
+                    z_mols = mol_enc(batched)
+                    z_spec_exp = z_spec.expand(top_k, -1)
+                    v22_scores = reranker_model(z_spec_exp, z_mols, morgans_t, ev_t).cpu().numpy()
+
+                base_s = np.array([1.0 / (idx + 1) for idx in range(top_k)], dtype=np.float32)
+                std_b = float(np.std(base_s))
+                std_r = float(np.std(v22_scores))
+                z_b = (base_s - float(np.mean(base_s))) / max(std_b, 1e-6)
+                z_r = (v22_scores - float(np.mean(v22_scores))) / max(std_r, 1e-6)
+                fused = z_b + CFG.RERANKER_LAMBDA * z_r
+
+                if is_shielded:
+                    # Sovereign Match Shield: Candidate 0 is completely immutable!
+                    perm = [0] + list(1 + np.argsort(-fused[1:], kind="mergesort"))
+                else:
+                    # Unshielded Class-2 query: margin-gated leader promotion
+                    best_cand = int(np.argmax(fused))
+                    if best_cand != 0 and (fused[best_cand] - fused[0] > CFG.RERANKER_MARGIN_GATE):
+                        perm = [best_cand] + [i for i in np.argsort(-fused, kind="mergesort") if i != best_cand]
+                    else:
+                        perm = [0] + list(1 + np.argsort(-fused[1:], kind="mergesort"))
+
+                smis = [smis[i] for i in perm] + smis[top_k:]
+            except Exception:
+                # Defensive error isolation: reranker failure preserves original smis order
+                pass
+
         # ---- Parallel coverage channel, slot-reserved merge (V35) ----
         # Base `smis` above is exactly V30's ordering. The coverage channel is
         # scored independently and merged at RESERVED SLOTS, so base ranks never
@@ -1773,34 +2697,50 @@ if __name__ == '__main__':
     main()
 '''
 
-(kernel_dir / "submission_script.py").write_text(submission_code, encoding="utf-8")
+def build_sota_kernel():
+    """Build and validate kaggle_submission_kernel cleanly."""
+    print("Validating Python AST for submission_script.py...")
+    try:
+        ast.parse(submission_code)
+        print("AST validation passed cleanly for submission_script.py.")
+    except SyntaxError as e:
+        print(f"AST SyntaxError in submission_script.py: {e}")
+        raise
 
-# Configure kernel metadata with all attached datasets
-metadata = {
-    "id": "abhishek6545/casmi26-sota-meta-ranker",
-    "title": "CASMI26 SOTA Meta-Ranker",
-    "code_file": "submission_script.py",
-    "language": "python",
-    "kernel_type": "script",
-    "is_private": True,
-    "enable_gpu": True,
-    "enable_tpu": False,
-    "enable_internet": False,
-    "dataset_sources": [
-        "abhishek6545/casmi26-stage6-candidates",
-        "abhishek6545/casmi26-v25-phase3-gbdt",
-        "abhishek6545/casmi26-ms2deepscore",
-        "abhishek6545/casmi26-coverage-pubchemlite",
-        "prvsiyan/coconut-casmi26-candidates",
-        "prvsiyan/casmi26-fp-models-v6",
-        "prvsiyan/casmi26-ranker-features",
-        "prvsiyan/chebi-lipidmaps-casmi26",
-        "aidensong123/casmi26-offline-rdkit-2026033"
-    ],
-    "competition_sources": [
-        "enveda-CASMI26-molecule-id-mass-spectra"
-    ]
-}
+    (kernel_dir / "submission_script.py").write_text(submission_code, encoding="utf-8")
 
-(kernel_dir / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
-print(f"Packaged kernel successfully in: {kernel_dir}")
+    # Configure kernel metadata with all attached datasets
+    metadata = {
+        "id": "abhishek6545/casmi26-sota-meta-ranker",
+        "title": "CASMI26 SOTA Meta-Ranker",
+        "code_file": "submission_script.py",
+        "language": "python",
+        "kernel_type": "script",
+        "is_private": True,
+        "enable_gpu": True,
+        "enable_tpu": False,
+        "enable_internet": False,
+        "dataset_sources": [
+            "abhishek6545/casmi26-stage6-candidates",
+            "abhishek6545/casmi26-v25-phase3-gbdt",
+            "abhishek6545/casmi26-ms2deepscore",
+            "abhishek6545/casmi26-coverage-pubchemlite",
+            "prvsiyan/coconut-casmi26-candidates",
+            "prvsiyan/casmi26-fp-models-v6",
+            "prvsiyan/casmi26-ranker-features",
+            "prvsiyan/chebi-lipidmaps-casmi26",
+            "aidensong123/casmi26-offline-rdkit-2026033",
+            "abhishek6545/casmi26-reranker-v22"
+        ],
+        "competition_sources": [
+            "enveda-CASMI26-molecule-id-mass-spectra"
+        ]
+    }
+
+    (kernel_dir / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    print(f"Packaged kernel successfully in: {kernel_dir}")
+
+
+if __name__ == '__main__':
+    build_sota_kernel()
+

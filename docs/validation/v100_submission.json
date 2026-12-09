@@ -1,0 +1,15 @@
+{
+  "id": "v100",
+  "name": "Apex SOTA v100 Grand ExtLib Conservative",
+  "slug": "abhishek6545/casmi26-apex-sota-v100-grand-extlib-conservative",
+  "dir": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\kaggle_v100_kernel",
+  "message": "Apex SOTA v100: Grand ExtLib Conservative (863k spectra, TAU=0.85, K=4, LIB_TAU=0.90, RDKit 2026.03.3 Tautomer Dedup)",
+  "pushed": true,
+  "push_time": "2026-11-13T16:32:24.075541+00:00",
+  "kernel_status": "COMPLETE",
+  "kernel_completed": true,
+  "submission_ref": 58315304,
+  "submission_status": "SubmissionStatus.PENDING",
+  "submission_date": "2026-11-13 16:35:17.780000",
+  "public_score": null
+}

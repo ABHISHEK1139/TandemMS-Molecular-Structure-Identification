@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-11-07T09:52:00Z",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "benchmark": "timstoof_disjoint_v1",
+  "holdout_queries": 400,
+  "cohort_breakdown": {
+    "total": 400,
+    "class_1_library_controls": 64,
+    "class_2_disjoint_test": 336
+  },
+  "root_cause_analysis": {
+    "v76_failure": {
+      "observed_score": 0.478,
+      "expected_score": 0.488,
+      "symptom": "Reranker yielded 0.000 improvement over baseline",
+      "root_cause": "Fatal model architecture mismatch in Cell 15. The inlined _SpecEnc defined projection.3 with shape (256, 256) while the trained weights checkpoint had (256, 512). Caught by try/except and silently fell back to unranked baseline."
+    },
+    "v77_failure": {
+      "observed_score": 0.477,
+      "expected_score": 0.496,
+      "symptom": "Score regressed -0.002 below baseline",
+      "root_cause": "The neural reranker failed silently due to the same _SpecEnc bug. Furthermore, all multi-modal consensus priors (pop_norm, spec_map, np_map, e2_term, neu_term, fwd_term) were replaced with raw reciprocal rank in custom, and fragment scoring was mistakenly indexed against physical frame instead of custom frame."
+    }
+  },
+  "remediation": {
+    "v78_clean_reranker": {
+      "kernel_slug": "abhishek6545/casmi26-apex-v78-reranker-v2-1-sota",
+      "inlined_models": ["ResBlock1D", "_SpecEnc (4 blocks, meta_mlp, 128->512->256 projection)", "GINEResBlock", "_MolGNN (node_dim=41, edge_dim=10)", "_Reranker (in_dim=1035)"],
+      "featurizer": "smiles_to_graph with authentic 41-dim atom and 10-dim bond featurization",
+      "evaluation_mode": "se.eval(), me.eval(), rk.eval() verified in unit tests",
+      "holdout_metrics": {
+        "overall_mrr25": 0.4879,
+        "delta": 0.0096,
+        "class_1_mrr": 0.9505,
+        "class_2_mrr": 0.3998,
+        "rank1_damages": 0
+      }
+    },
+    "v79_frontier_synergy": {
+      "kernel_slug": "abhishek6545/casmi26-apex-v79-frontier-synergy-sota",
+      "channels": {
+        "z_b": 1.00,
+        "z_rk": 0.50,
+        "z_nl": 0.15,
+        "z_frag": 0.15
+      },
+      "candidate_indexing": "Frames[2] (submission_CUSTOM.csv) verified consensus candidates",
+      "holdout_metrics": {
+        "overall_mrr25": 0.4961,
+        "delta": 0.0178,
+        "class_1_mrr": 0.9531,
+        "class_2_mrr": 0.4091,
+        "rank1_damages": 0,
+        "rank5_accuracy": 0.6125
+      }
+    }
+  },
+  "automation": {
+    "monitor_script": "scripts/monitor_v78_v79_and_submit.py",
+    "status": "ACTIVE_BACKGROUND_TASK",
+    "remaining_daily_submissions": 3
+  }
+}

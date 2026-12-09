@@ -1,0 +1,36 @@
+{
+  "v97": {
+    "slug": "abhishek6545/casmi26-apex-sota-v97-frag25-v22",
+    "dir": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\kaggle_v97_kernel",
+    "message": "Apex SOTA v97: Sovereign v93 + Fixed v2.2 Reranker (MZ=20) + Dual-Gated Frag25 (w=0.75, mg=1.0, +0.034 holdout)",
+    "pushed": true,
+    "completed": true,
+    "submitted": true,
+    "ref": 58281049,
+    "score": null,
+    "completed_at": "2026-11-12T18:01:32.636233+00:00",
+    "sub_status": "SubmissionStatus.PENDING",
+    "sub_date": "2026-11-12 18:01:33.317000"
+  },
+  "v98": {
+    "slug": "abhishek6545/casmi26-apex-sota-v98-frag25-r225",
+    "dir": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\kaggle_v98_kernel",
+    "message": "Apex SOTA v98: Sovereign v93 + Reranker v2.2 + Frag25 Pure R2-25 (Rank 1 strictly frozen, 0 damage, +0.032 holdout)",
+    "pushed": true,
+    "completed": false,
+    "submitted": false,
+    "ref": null,
+    "score": null
+  },
+  "v99": {
+    "slug": "abhishek6545/casmi26-apex-sota-v99-frag25-apex",
+    "dir": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\kaggle_v99_kernel",
+    "message": "Apex SOTA v99: Frontier Apex Sovereign v93 + Max-Gain Frag25 (w=1.0) + TimsTOF v2.2 (+0.042 holdout, 6 rescues)",
+    "pushed": true,
+    "completed": false,
+    "submitted": false,
+    "ref": null,
+    "score": null,
+    "pushed_at": "2026-11-12T18:01:55.497371+00:00"
+  }
+}

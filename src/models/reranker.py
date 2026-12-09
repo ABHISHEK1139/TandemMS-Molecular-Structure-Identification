@@ -6,6 +6,9 @@ precursor m/z, formula matching) into a calibrated scalar compatibility score.
 """
 from __future__ import annotations
 
+from typing import Iterable
+
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -92,3 +95,27 @@ class CrossModalReranker(nn.Module):
     @property
     def num_trainable(self) -> int:
         return sum(p.numel() for p in self.parameters() if p.requires_grad)
+
+
+def _rank_norm(x: np.ndarray | torch.Tensor | Iterable[float]) -> np.ndarray:
+    """Normalize array values to [0, 1] rank space with zero-spread safety.
+
+    When x has zero spread (len <= 1, ptp < 1e-12, or all equal), returns zeros
+    so constant zero-spread channels never assign artificial spread or rank 1.0.
+    """
+    if isinstance(x, torch.Tensor):
+        x = x.detach().cpu().numpy()
+    x_arr = np.asarray(x, dtype=np.float32)
+    n = len(x_arr)
+    if n <= 1:
+        return np.zeros(n, dtype=np.float32)
+    if np.ptp(x_arr) < 1e-12 or np.all(x_arr == x_arr[0]):
+        return np.zeros(n, dtype=np.float32)
+    o = np.argsort(-x_arr, kind='mergesort')
+    r = np.empty(n, dtype=np.float32)
+    r[o] = np.arange(n, dtype=np.float32)
+    return r / float(n - 1)
+
+
+rank_norm = _rank_norm
+

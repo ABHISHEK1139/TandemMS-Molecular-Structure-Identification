@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP-B423-TWO-ENGINE-FUSION",
+  "date": "2026-10-06",
+  "submission_ref": 56889188,
+  "kernel": "abhishek6545/casmi26-sota-two-engine-fusion",
+  "kernel_version": 1,
+  "hypothesis": "Fusing two distinct high-capacity engines (Ahmed Berat Ozer v4b + fe_v4 and prvsiyan two-ranker W088 + AFIX) via Reciprocal Rank Fusion (KRR=3.0, alpha=0.6) combined with GLACIER forward spectral simulation strictly on [M+H]+ resolves model-specific ranking blunders and lifts MRR@25 into the 0.42+ tier.",
+  "architecture": {
+    "engine_1": "v4b candidate engine + fe_v4 feature families (derivation, fragmentation 2.0, analog-structure, DreamsFP views) + FPNet neural embeddings",
+    "engine_2": "prvsiyan two-ranker engine (W088 + AFIX analog propagation + BioDB) running in isolated subprocess",
+    "fusion": "Weighted Reciprocal Rank Fusion: 1.0 / (3.0 + r1) + 0.6 / (3.0 + r2)",
+    "forward_model": "GLACIER ms-pred on [M+H]+ spectra only (ICEBERG explicitly disabled)",
+    "offline_rdkit": "RDKit 2026.03.3 offline wheel"
+  },
+  "status": "SCORING_IN_PROGRESS",
+  "expected_lb": 0.423,
+  "baseline_lb": 0.314,
+  "delta_target": "+0.109"
+}

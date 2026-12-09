@@ -1,0 +1,40 @@
+{
+  "n": 5,
+  "coverage_top25": 1.0,
+  "rank1": 1.0,
+  "MRR25": 1.0,
+  "mean_rank_in_pool": 1.0,
+  "median_rank_in_pool": 1.0,
+  "detail": [
+    {
+      "molecule_id": "AAZAISAKIQHWME_17",
+      "rank": 1,
+      "n_cands": 85,
+      "lib_max": 0.3253247141838074
+    },
+    {
+      "molecule_id": "ACPKASVKHLSTEZ_17",
+      "rank": 1,
+      "n_cands": 119,
+      "lib_max": 0.4360769987106323
+    },
+    {
+      "molecule_id": "AFNXVDDFPXGZJI_17",
+      "rank": 1,
+      "n_cands": 99,
+      "lib_max": 0.3877039849758148
+    },
+    {
+      "molecule_id": "AHEAZLZWNZWTRE_17",
+      "rank": 1,
+      "n_cands": 107,
+      "lib_max": 0.39772430062294006
+    },
+    {
+      "molecule_id": "AHLISSOMTPVDSB_17",
+      "rank": 1,
+      "n_cands": 115,
+      "lib_max": 0.4082433581352234
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "variation_id": "v90",
+  "name": "Apex SOTA v90 Sovereign Shield",
+  "kernel_slug": "abhishek6545/casmi26-apex-sota-v90-sovereign-shield",
+  "kernel_id": 144268968,
+  "kernel_dir": "kaggle_v90_kernel",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "message": "Apex SOTA v90: Conservative Sovereign Shield (TAU 0.85, K 4, LIB_TAU 0.825, Clean 7 Adducts, Zero Silver Tier)",
+  "pushed": true,
+  "push_timestamp": "2026-11-11T02:03:15Z",
+  "kernel_status": "KernelWorkerStatus.COMPLETE",
+  "kernel_completed": true,
+  "kernel_completed_timestamp": "2026-11-11T02:22:00Z",
+  "submission_ref": 58222025,
+  "submission_status": "SubmissionStatus.PENDING",
+  "submission_date": "2026-11-11 02:24:39.890000",
+  "public_score": null,
+  "output_dir": "artifacts/kernel_out_v90",
+  "output_submission_csv": "artifacts/kernel_out_v90/submission.csv",
+  "kernel_log": "artifacts/kernel_out_v90/casmi26-apex-sota-v90-sovereign-shield.log",
+  "submission_rows": 400,
+  "smiles_per_row": 25,
+  "key_parameters": {
+    "TAU_GOLD": 0.85,
+    "K_PEAKS": 4,
+    "LIB_TAU": 0.825,
+    "adduct_count": 7,
+    "silver_tier": false,
+    "sovereign_match_shield": true
+  },
+  "hypothesis": "Conservative Sovereign Shield with TAU 0.85, K 4, LIB_TAU 0.825, and clean 7 adducts completely eliminates decoy corruption and restores/exceeds the 0.482 baseline."
+}

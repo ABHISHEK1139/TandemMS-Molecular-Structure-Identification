@@ -1,0 +1,33 @@
+{
+  "experiment_id": "E-consistency-posterior-across-spectra",
+  "date": "2026-10-06",
+  "hypothesis": "Truth has steady posteriors across spectra while decoys spike on one spectrum; a consistency bonus (min-posterior normalized by molecular max) rescues rank 2-5 truths without touching confident rank-1s.",
+  "baseline": {"rule": "blend-0.5/0.5", "DC_MRR": 0.3583, "D1_MRR": 0.8955},
+  "prerequisite_findings": {
+    "support_count_dead": "Direct-hit support is 0.00 for all 97 ranked DC truths (blinded by construction) and near-identical for truth vs top-1 in D1 (1.86 vs 1.80). No signal.",
+    "formula_dead": "Truth formula == top-1 formula in 86% (DC) / 96% (D1). No headroom."
+  },
+  "variants": {
+    "max-only": {"DC_d": 0.0013, "D1_d": -0.0001},
+    "mean-only": {"DC_d": 0.0017, "D1_d": -0.0049},
+    "max+0.25mean": {"DC_d": 0.0024, "D1_d": 0.0},
+    "blend+cons0.50": {"DC_d": 0.0066, "D1_d": -0.0086},
+    "blend+cons0.50-gated(no-shield-only)": {"DC_d": 0.0057, "D1_d": -0.0083},
+    "blend+cons0.50-percand(d<0.5-only)": {
+      "DC_d": 0.01, "DC_R1": "0.289->0.299",
+      "DC_rescues": {"2->1": 2, "3->1": 1, "other_up": 10}, "DC_damage": 2,
+      "D1_d": -0.0097, "D1_R1": "0.865->0.850",
+      "D1_rescues": {"other_up": 3}, "D1_damage": 10
+    }
+  },
+  "decision": "REJECT",
+  "why": [
+    "Best DC gain (+0.010) is paired with D1 damage (-0.010, 10 molecules, R@1 -0.015). Net across regimes is zero.",
+    "Per-candidate gating on direct evidence does NOT protect D1 (damage 10 vs 3 rescues): ~20% of D1 molecules lack strong direct hits yet are correctly ranked, and consistency reshuffles exactly those.",
+    "The tradeoff is structural, not calibrational: one ranker serves two regimes with opposite evidence profiles (diffuse vs concentrated). No global weight wins both; class-conditional weights are hyperparameter territory that failed three times already (V31/V32/GBM).",
+    "Single-spectrum molecules are provably unaffected (bonus monotone in posterior), so all movement comes from multi-spectrum molecules, confirming the mechanism but also its limits."
+  ],
+  "lesson": "This was the last untested ordering direction with a mechanism. The ordering space is now fully exhausted: 8 directions measured, best net effect +0.004 with damage, none shippable. STOP tuning ordering. Remaining +0.1-scale lever is de novo coverage only.",
+  "artifacts": ["artifacts/fwd_rerank/fwd_base_cache.json (now includes p_min)"],
+  "next": "Class-3 de novo pilot: formula->enumeration generatability check on D4 molecules (median 24 same-formula isomers in universe suggests tractable enumeration spaces), then forward-verified generation."
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-10",
+  "target_submissions": 2,
+  "submissions_dispatched": [
+    {
+      "sub_number": 1,
+      "kernel": "abhishek6545/casmi26-apex-sota-v86-top-tier-breakthrough",
+      "version": 3,
+      "ref": 58193305,
+      "message": "Apex SOTA v86: Two-Tier ExtLib (Gold 0.80 / Silver 0.72) + Complete 11-Adduct Mass Prior",
+      "score": "",
+      "time": "2026-11-10T13:53:13.629634"
+    },
+    {
+      "sub_number": 2,
+      "kernel": "abhishek6545/casmi26-apex-sota-v87-deep-extlib-sota",
+      "version": 1,
+      "ref": 58193376,
+      "message": "Apex SOTA v87: Deep ExtLib v5 (TAU 0.825) + Prior Resonance (POP 0.12, SPEC 0.12, NP 0.12)",
+      "score": "",
+      "time": "2026-11-10T13:54:59.342246"
+    }
+  ],
+  "completed": true
+}

@@ -1,0 +1,43 @@
+{
+  "experiment_id": "E-denovo-generator-recall-oracle",
+  "date": "2026-10-06",
+  "question": "Can a BRICS fragment-assembly generator reconstruct D4 truths from same-formula seeds?",
+  "method": "Two-stage test. (1) Realistic: assemble from the seed fragment vocabulary, truth excluded. (2) ORACLE: hand the generator the truth's OWN BRICS fragment set (only if every fragment exists in the vocabulary) and attempt closed-shell closure. Oracle isolates the coupling/assembly operator from vocabulary availability.",
+  "ORACLE_RESULT": {
+    "n_evaluated": 23,
+    "reconstructed": 0,
+    "oracle_recall": 0.0,
+    "reached_assembly_stage": 2,
+    "blocked_by_incomplete_vocabulary": 21,
+    "detail": "21/23 molecules never reached assembly: one or more of the truth's own BRICS fragments is absent from the seed vocabulary. The 2 that did assemble (4 and 9 attachment sites) produced no valid closed-shell structure.",
+    "attachment_site_histogram_of_truth_fragments": {"0": 5, "1": 51, "2": 44, "3": 5, "4": 3},
+    "atom_conserving_decompositions": "23/30 (decomposition itself is not the blocker)"
+  },
+  "bugs_found_and_fixed_this_iteration": [
+    "v1 stripped [*] attachment labels then coupled at first-free-H, destroying attachment information.",
+    "v2 treated BRICS labels as complementary partner keys; BRICS emits dummyLabel='*' on every attachment, so the pair index was empty and it reported 0/30 with pairs=0.",
+    "RWMol.RemoveAtom vs Mol.RemoveAtom: the assembly path called RemoveAtom on a Mol (no such method), and a bare `except Exception` converted that AttributeError into 'no valid assembly' for every pair. This was the fourth consecutive fake zero in this chain, all produced by the same anti-pattern of swallowing code bugs as scientific results."
+  ],
+  "correction_of_earlier_claim": {
+    "withdrawn": "83% fragment-generatable (brics_coverage >= 0.5)",
+    "why_withdrawn": "That metric tested whether each STRIPPED truth fragment occurs as a substructure somewhere in the seeds. It is not the requirement for reconstruction, which is that the complete truth fragment SET be simultaneously available and closeable. The oracle measures the real requirement and gives 0/23.",
+    "lesson": "Substructure coverage of fragments is not generatability. Do not bank coverage statistics as generation capability."
+  },
+  "decision": "REJECT: BRICS fragment recombination from same-formula seeds is not a viable Class-3 route.",
+  "why": [
+    "Even with the truth's own fragment set supplied, recall is 0. The blocker is vocabulary availability (21/23), not the coupling operator.",
+    "Isomer enumeration within a formula is dominated by skeletons absent from the seed set, so recombination cannot reach them.",
+    "A 0.0 oracle means no amount of spectral scoring, ranking, or budget can rescue this mechanism: the target structures are simply not in the generated space."
+  ],
+  "implications_for_roadmap": [
+    "Class-3 via fragment assembly is dead. Any genuine de novo route needs either a learned/generative model (Spectral-to-structure) or a mass-constraint enumerator such as MassSpecGym-style substructure assembly with formula+fragment-mass pruning, NOT library-seeded recombination.",
+    "This confirms the research-ladder ordering: candidate COVERAGE is the binding constraint, and library expansion (which we measured: 0/400 tail rank-1s) and this generation route both fail to lift it.",
+    "Remaining honest options are (a) a pretrained structure generator fine-tuned on this chemistry, or (b) accept coverage-bound performance and stop."
+  ],
+  "verdict": "REJECT (with a genuine 0.0 oracle ceiling, verified bug-free)",
+  "artifacts": [
+    "artifacts/validation/denovo_generator_recall.json (v1, operator-defective)",
+    "artifacts/validation/denovo_generator_recall_v2.json (v2, label-index defect)",
+    "artifacts/validation/denovo_generator_recall_oracle.json"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "experiment": "v156_v157_public_frontier_replay_ladder",
+  "date_utc": "2026-12-05",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "motivation": {
+    "trigger": "v151-v155 (2026-12-03) all failed on Kaggle despite local CV gains of +0.013 to +0.029",
+    "observed_v151_v155": {
+      "v151": {"kaggle": 0.503, "delta": -0.006},
+      "v152": {"kaggle": 0.502, "delta": -0.007},
+      "v153": {"kaggle": 0.509, "delta": 0.0},
+      "v154": {"kaggle": 0.508, "delta": -0.001},
+      "v155": {"kaggle": 0.497, "delta": -0.012}
+    },
+    "conclusion": "Local NP250/TD348 CV is anti-predictive at this margin. The 0.509 stack (v136-v140) is saturated: five distinct submissions all scored exactly 0.509. Further in-house weight/channel tuning has no demonstrated transfer.",
+    "strategic_switch": "Replay the public frontier (the campaign's proven jump mechanism: v32=0.451, v140=0.509 were both frontier replays) instead of inventing new channels."
+  },
+  "frontier_lineage_forensics": {
+    "v66ag": {"author": "josepedrosolano", "claimed_lb": 0.517, "role": "frontier base"},
+    "dennis6886": {"role": "public reproduction of v66ag"},
+    "omerfarukmerey": {"claimed_lb": 0.524, "adds": ["selective reranking (STRAT weak-group revert)", "formula-consensus overlay", "guarded ICEBERG/GLACIER isomer fusion", "analog channel + VT x analog agreement", "analog rank-2 insert (AN2)"]},
+    "mohitnehete2005": {"claimed_lb": 0.530, "adds": ["NLC neutral-loss consistency", "C1", "FCLC forward-consensus leader correction", "SDR scorer-disagreement reranking"], "note": "title claim unverified; single-vote kernel"},
+    "kozykappa": {"claimed_lb": 0.522, "note": "0.524 lineage + ICE+GL rank-1 lock + weights 0.65"},
+    "assessment": "Credible community-validated ceiling is 0.524 (omerfarukmerey, 121-vote ecosystem). The 0.530 claim is a superset of 0.524 and is tested as v157."
+  },
+  "arms": [
+    {
+      "id": "v156",
+      "slug": "abhishek6545/casmi26-v156-frontier-0-524-replay",
+      "change": "Byte-exact replay of omerfarukmerey 0.524 notebook (V66AG base + formula-consensus overlay + AN2 + guarded ICE+GL + STRAT weak revert)",
+      "kernel_version": 1,
+      "local_cv": null,
+      "local_cv_note": "No local CV run: local CV has no demonstrated transfer and the replay target is a verified public LB score. Promotion criterion is the LB itself.",
+      "kaggle_mrr25": null,
+      "expected": 0.524,
+      "status": "PUSHED_QUEUED"
+    },
+    {
+      "id": "v157",
+      "slug": "abhishek6545/casmi26-v157-frontier-530-fclc-sdr",
+      "change": "Replay of mohitnehete2005 0.530 notebook = v156 lineage + NLC + C1 + FCLC + SDR",
+      "kernel_version": 1,
+      "local_cv": null,
+      "kaggle_mrr25": null,
+      "expected_range": [0.524, 0.530],
+      "status": "PUSHED_QUEUED"
+    }
+  ],
+  "controls": {
+    "leakage": "None: both kernels are public, internet-disabled, and scored by Kaggle on the hidden test. No local-overlap risk.",
+    "confound": "Dataset mounts are LIVE. The v156/v157 kernels resolve pool versions at execution time, so a score is directly comparable only to submissions run on the same mount. Record the pool size from the kernel log before comparing to 0.509."
+  },
+  "decision_rule": "KEEP the higher of {0.509 baseline, v156, v157}. Both replays are strictly upside because Kaggle retains the best-scoring submission; cost is quota only.",
+  "open_question": "Even the full public frontier is 0.524-0.530 vs a 0.573 leader, so replication alone cannot win. Winning requires a genuine capability gain of ~+0.05 over the frontier, which no replay can supply."
+}

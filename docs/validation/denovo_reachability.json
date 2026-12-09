@@ -1,0 +1,436 @@
+{
+  "experiment_id": "denovo_reachability",
+  "date": "2026-10-06",
+  "hypothesis": "A recombination generator could reconstruct D4 truths from same-formula seeds if seeds share the truth scaffold and cover its BRICS fragments.",
+  "leakage_control": "truth removed from seed set by inchikey14; truth structure used only as answer key",
+  "n_probed": 30,
+  "n_evaluated": 30,
+  "scaffold_support_frac_median": 0.0038461538461538464,
+  "brics_coverage_median": 0.8541666666666667,
+  "rows": [
+    {
+      "key14": "AAEVYOVXGOFMJO",
+      "formula": "C10H19N5S",
+      "n_seeds": 1,
+      "n_seed_mols_parsed": 1,
+      "truth_scaffold": "c1ncncn1",
+      "n_scaffold_atoms": 6,
+      "scaffold_support": 1,
+      "scaffold_support_frac": 1.0,
+      "n_brics_frags": 4,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "AAWZDTNXLSGCEK",
+      "formula": "C7H12O6",
+      "n_seeds": 9,
+      "n_seed_mols_parsed": 9,
+      "truth_scaffold": "C1CCCCC1",
+      "n_scaffold_atoms": 6,
+      "scaffold_support": 1,
+      "scaffold_support_frac": 0.1111111111111111,
+      "n_brics_frags": 2,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "ACNHBCIZLNNLRS",
+      "formula": "C27H33NO4",
+      "n_seeds": 22,
+      "n_seed_mols_parsed": 22,
+      "truth_scaffold": "O=C1C=C2C(CCC3C2CCC2Cc4c([nH]c5ccccc45)C23)OC1",
+      "n_scaffold_atoms": 25,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 2,
+      "brics_coverage": 0.5,
+      "brics_unmatched": [
+        "[13*]C1OC2CCC3(C)C(O)(CCC4Cc5c([nH]c6ccccc56)C43C)C2=CC1=O"
+      ]
+    },
+    {
+      "key14": "ACWBQPMHZXGDFX",
+      "formula": "C24H29N5O3",
+      "n_seeds": 22,
+      "n_seed_mols_parsed": 22,
+      "truth_scaffold": "c1ccc(-c2ccccc2-c2nnn[nH]2)cc1",
+      "n_scaffold_atoms": 17,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 7,
+      "brics_coverage": 0.7142857142857143,
+      "brics_unmatched": [
+        "[14*]c1nnn[nH]1",
+        "[4*]C(C(=O)O)C(C)C"
+      ]
+    },
+    {
+      "key14": "ADEBPBSSDYVVLD",
+      "formula": "C24H29NO3",
+      "n_seeds": 22,
+      "n_seed_mols_parsed": 22,
+      "truth_scaffold": "O=C1c2ccccc2CC1CC1CCN(Cc2ccccc2)CC1",
+      "n_scaffold_atoms": 24,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 6,
+      "brics_coverage": 0.8333333333333334,
+      "brics_unmatched": [
+        "[15*]C1Cc2cc([16*])c([16*])cc2C1=O"
+      ]
+    },
+    {
+      "key14": "AGOYDEPGAOXOCK",
+      "formula": "C38H69NO13",
+      "n_seeds": 1,
+      "n_seed_mols_parsed": 1,
+      "truth_scaffold": "O=C1CCCCOC(=O)CC(OC2CCCCO2)CC(OC2CCCCO2)CCC1",
+      "n_scaffold_atoms": 30,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 9,
+      "brics_coverage": 0.7777777777777778,
+      "brics_unmatched": [
+        "[13*]C1OC(=O)C(C)C([15*])C(C)C([15*])C([15*])(C)CC(C)C(=O)C(C)C(O)C1(C)O",
+        "[4*]C1(C)CC(C)C(=O)C(C)C(O)C(C)(O)C([13*])OC(=O)C(C)C([15*])C(C)C1[15*]"
+      ]
+    },
+    {
+      "key14": "AHOUBRCZNHFOSL",
+      "formula": "C19H20FNO3",
+      "n_seeds": 31,
+      "n_seed_mols_parsed": 31,
+      "truth_scaffold": "c1ccc(C2CCNCC2COc2ccc3c(c2)OCO3)cc1",
+      "n_scaffold_atoms": 23,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 5,
+      "brics_coverage": 0.8,
+      "brics_unmatched": [
+        "[16*]c1ccc2c(c1)OCO2"
+      ]
+    },
+    {
+      "key14": "AIONOLUJZLIMTK",
+      "formula": "C16H14O6",
+      "n_seeds": 230,
+      "n_seed_mols_parsed": 230,
+      "truth_scaffold": "O=C1CC(c2ccccc2)Oc2ccccc21",
+      "n_scaffold_atoms": 17,
+      "scaffold_support": 8,
+      "scaffold_support_frac": 0.034782608695652174,
+      "n_brics_frags": 3,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "ALEXXDVDDISNDU",
+      "formula": "C23H32O6",
+      "n_seeds": 130,
+      "n_seed_mols_parsed": 130,
+      "truth_scaffold": "O=C1C=C2CCC3C4CCCC4CCC3C2CC1",
+      "n_scaffold_atoms": 18,
+      "scaffold_support": 1,
+      "scaffold_support_frac": 0.007692307692307693,
+      "n_brics_frags": 4,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "AMOGMTLMADGEOQ",
+      "formula": "C20H24O11",
+      "n_seeds": 12,
+      "n_seed_mols_parsed": 12,
+      "truth_scaffold": "O=C1CC2C(CC34C5CCC36CC(=O)OC6OC24C(=O)O5)O1",
+      "n_scaffold_atoms": 22,
+      "scaffold_support": 1,
+      "scaffold_support_frac": 0.08333333333333333,
+      "n_brics_frags": 2,
+      "brics_coverage": 0.5,
+      "brics_unmatched": [
+        "[15*]C1C(O)C2OC(=O)C34OC5OC(=O)C(O)C51C23C(O)C1OC(=O)C(C)C14O"
+      ]
+    },
+    {
+      "key14": "AMRQXHFXNZFDCH",
+      "formula": "C12H16N2O3",
+      "n_seeds": 39,
+      "n_seed_mols_parsed": 39,
+      "truth_scaffold": "c1ccccc1",
+      "n_scaffold_atoms": 6,
+      "scaffold_support": 21,
+      "scaffold_support_frac": 0.5384615384615384,
+      "n_brics_frags": 6,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "ANJTVLIZGCUXLD",
+      "formula": "C11H14N2O",
+      "n_seeds": 29,
+      "n_seed_mols_parsed": 29,
+      "truth_scaffold": "O=c1cccc2n1CC1CNCC2C1",
+      "n_scaffold_atoms": 14,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 1,
+      "brics_coverage": 0.0,
+      "brics_unmatched": [
+        "O=c1cccc2n1CC1CNCC2C1"
+      ]
+    },
+    {
+      "key14": "APAJFZPFBHMFQR",
+      "formula": "C14H8O4",
+      "n_seeds": 15,
+      "n_seed_mols_parsed": 15,
+      "truth_scaffold": "O=C1c2ccccc2C(=O)c2ccccc21",
+      "n_scaffold_atoms": 16,
+      "scaffold_support": 7,
+      "scaffold_support_frac": 0.4666666666666667,
+      "n_brics_frags": 1,
+      "brics_coverage": 0.0,
+      "brics_unmatched": [
+        "O=C1c2ccc(O)cc2C(=O)c2ccc(O)cc21"
+      ]
+    },
+    {
+      "key14": "AQCHWTWZEMGIFD",
+      "formula": "C16H16ClN3O3S",
+      "n_seeds": 7,
+      "n_seed_mols_parsed": 7,
+      "truth_scaffold": "O=C1c2ccccc2NCN1c1ccccc1",
+      "n_scaffold_atoms": 17,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 2,
+      "brics_coverage": 0.5,
+      "brics_unmatched": [
+        "[10*]N1C(=O)c2cc(S(N)(=O)=O)c(Cl)cc2NC1C"
+      ]
+    },
+    {
+      "key14": "AQOKCDNYWBIDND",
+      "formula": "C25H37NO4",
+      "n_seeds": 21,
+      "n_seed_mols_parsed": 21,
+      "truth_scaffold": "C(=CC1CCCC1)CCCc1ccccc1",
+      "n_scaffold_atoms": 16,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 8,
+      "brics_coverage": 0.875,
+      "brics_unmatched": [
+        "[15*]C1C(O)CC(O)C1[15*]"
+      ]
+    },
+    {
+      "key14": "ASUTZQLVASHGKV",
+      "formula": "C17H21NO3",
+      "n_seeds": 166,
+      "n_seed_mols_parsed": 166,
+      "truth_scaffold": "C1=CC23CCNCc4cccc(c42)OC3CC1",
+      "n_scaffold_atoms": 17,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 2,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "ATBZZQPALSPNMF",
+      "formula": "C16H15NO4",
+      "n_seeds": 85,
+      "n_seed_mols_parsed": 85,
+      "truth_scaffold": "O=c1c2ccccc2[nH]c2ccccc12",
+      "n_scaffold_atoms": 15,
+      "scaffold_support": 8,
+      "scaffold_support_frac": 0.09411764705882353,
+      "n_brics_frags": 2,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "AUVVAXYIELKVAI",
+      "formula": "C29H40N2O4",
+      "n_seeds": 12,
+      "n_seed_mols_parsed": 12,
+      "truth_scaffold": "c1ccc2c(c1)CCNC2CC1CCN2CCc3ccccc3C2C1",
+      "n_scaffold_atoms": 25,
+      "scaffold_support": 2,
+      "scaffold_support_frac": 0.16666666666666666,
+      "n_brics_frags": 4,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "AUYYCJSJGJYCDS",
+      "formula": "C15H12I3NO4",
+      "n_seeds": 1,
+      "n_seed_mols_parsed": 1,
+      "truth_scaffold": "c1ccc(Oc2ccccc2)cc1",
+      "n_scaffold_atoms": 13,
+      "scaffold_support": 1,
+      "scaffold_support_frac": 1.0,
+      "n_brics_frags": 4,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "AYXYPKUFHZROOJ",
+      "formula": "C8H17NO2",
+      "n_seeds": 38,
+      "n_seed_mols_parsed": 38,
+      "truth_scaffold": null,
+      "n_scaffold_atoms": 0,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 1,
+      "brics_coverage": 0.0,
+      "brics_unmatched": [
+        "CC(C)CC(CN)CC(=O)O"
+      ]
+    },
+    {
+      "key14": "AZQWKYJCGOJGHM",
+      "formula": "C6H4O2",
+      "n_seeds": 1,
+      "n_seed_mols_parsed": 1,
+      "truth_scaffold": "O=C1C=CC(=O)C=C1",
+      "n_scaffold_atoms": 8,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 1,
+      "brics_coverage": 0.0,
+      "brics_unmatched": [
+        "O=C1C=CC(=O)C=C1"
+      ]
+    },
+    {
+      "key14": "BBMULGJBVDDDNI",
+      "formula": "C34H54O8",
+      "n_seeds": 32,
+      "n_seed_mols_parsed": 32,
+      "truth_scaffold": "O=C(CCCCCc1ccccc1)CC1CCC(C2CCCCO2)O1",
+      "n_scaffold_atoms": 25,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 5,
+      "brics_coverage": 0.8,
+      "brics_unmatched": [
+        "[13*]C1OC([13*])(C2CCC([15*])(O)C(C)O2)CC1C"
+      ]
+    },
+    {
+      "key14": "BBNQQADTFFCFGB",
+      "formula": "C14H8O5",
+      "n_seeds": 21,
+      "n_seed_mols_parsed": 21,
+      "truth_scaffold": "O=C1c2ccccc2C(=O)c2ccccc21",
+      "n_scaffold_atoms": 16,
+      "scaffold_support": 8,
+      "scaffold_support_frac": 0.38095238095238093,
+      "n_brics_frags": 1,
+      "brics_coverage": 0.0,
+      "brics_unmatched": [
+        "O=C1c2ccccc2C(=O)c2c(O)c(O)cc(O)c21"
+      ]
+    },
+    {
+      "key14": "BBXXLROWFHWFQY",
+      "formula": "C11H19N3O",
+      "n_seeds": 17,
+      "n_seed_mols_parsed": 17,
+      "truth_scaffold": "O=c1ccnc[nH]1",
+      "n_scaffold_atoms": 7,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 4,
+      "brics_coverage": 0.75,
+      "brics_unmatched": [
+        "[14*]c1nc(C)c([16*])c(=O)[nH]1"
+      ]
+    },
+    {
+      "key14": "BCTQJXQXJVLSIG",
+      "formula": "C17H19NO2",
+      "n_seeds": 82,
+      "n_seed_mols_parsed": 82,
+      "truth_scaffold": "O=C(Nc1ccccc1)c1ccccc1",
+      "n_scaffold_atoms": 15,
+      "scaffold_support": 1,
+      "scaffold_support_frac": 0.012195121951219513,
+      "n_brics_frags": 6,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "BDCDNTVZSILEOY",
+      "formula": "C20H18O11",
+      "n_seeds": 33,
+      "n_seed_mols_parsed": 33,
+      "truth_scaffold": "O=c1c(OC2CCCO2)c(-c2ccccc2)oc2ccccc12",
+      "n_scaffold_atoms": 23,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 5,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "BHHGXPLMPWCGHP",
+      "formula": "C8H11N",
+      "n_seeds": 31,
+      "n_seed_mols_parsed": 31,
+      "truth_scaffold": "c1ccccc1",
+      "n_scaffold_atoms": 6,
+      "scaffold_support": 12,
+      "scaffold_support_frac": 0.3870967741935484,
+      "n_brics_frags": 2,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "BHQCQFFYRZLCQQ",
+      "formula": "C24H40O5",
+      "n_seeds": 76,
+      "n_seed_mols_parsed": 76,
+      "truth_scaffold": "C1CCC2C(C1)CCC1C3CCCC3CCC21",
+      "n_scaffold_atoms": 17,
+      "scaffold_support": 14,
+      "scaffold_support_frac": 0.18421052631578946,
+      "n_brics_frags": 2,
+      "brics_coverage": 0.5,
+      "brics_unmatched": [
+        "[15*]C1CCC2C3C(O)CC4CC(O)CCC4(C)C3CC(O)C12C"
+      ]
+    },
+    {
+      "key14": "BJRNKVDFDLYUGJ",
+      "formula": "C12H16O7",
+      "n_seeds": 11,
+      "n_seed_mols_parsed": 11,
+      "truth_scaffold": "c1ccc(OC2CCCCO2)cc1",
+      "n_scaffold_atoms": 13,
+      "scaffold_support": 1,
+      "scaffold_support_frac": 0.09090909090909091,
+      "n_brics_frags": 4,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    },
+    {
+      "key14": "BLGXFZZNTVWLAY",
+      "formula": "C21H26N2O3",
+      "n_seeds": 203,
+      "n_seed_mols_parsed": 203,
+      "truth_scaffold": "c1ccc2c3c([nH]c2c1)C1CC2CCCCC2CN1CC3",
+      "n_scaffold_atoms": 21,
+      "scaffold_support": 0,
+      "scaffold_support_frac": 0.0,
+      "n_brics_frags": 3,
+      "brics_coverage": 1.0,
+      "brics_unmatched": []
+    }
+  ]
+}

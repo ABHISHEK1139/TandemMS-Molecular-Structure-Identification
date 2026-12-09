@@ -1,0 +1,23 @@
+{
+  "wave2": {
+    "v82": {
+      "slug": "abhishek6545/casmi26-apex-v82-same-formula-tournament",
+      "desc": "Apex SOTA v82: Same-Formula Isomer Tournament Reranker (verified identical formula + rk_margin >= 1.20 std) + Sovereign Shield",
+      "submitted": true,
+      "ref": 58114702
+    },
+    "v83": {
+      "slug": "abhishek6545/casmi26-apex-v83-frontier-quad-synergy-sota",
+      "desc": "Apex SOTA v83: Frontier Quad Synergy SOTA (Base Prior + Reranker + Neutral Loss + Cleavage Fragments) + Sovereign Shield",
+      "submitted": true,
+      "ref": 58114604
+    }
+  },
+  "v84": {
+    "slug": "abhishek6545/casmi26-apex-v84-grand-sovereign-consensus",
+    "desc": "Apex SOTA v84: Grand Sovereign Consensus (Gated Promotion + Quad Synergy + Tautomer Deduplication)",
+    "pushed": true,
+    "submitted": true,
+    "ref": 58115248
+  }
+}

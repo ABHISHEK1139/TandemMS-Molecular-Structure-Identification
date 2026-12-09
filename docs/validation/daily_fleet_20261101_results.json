@@ -1,0 +1,47 @@
+{
+  "57860942": {
+    "ref": "57860942",
+    "version": "v56",
+    "description": "NP-Calibrated Rank Fusion + Skeletal InChIKey14 Dedup",
+    "status": "PENDING",
+    "public_score": null,
+    "error_message": null,
+    "completed_at": null
+  },
+  "57863303": {
+    "ref": "57863303",
+    "version": "v57",
+    "description": "NP Purity Prior + Vendor Catalog Suppression",
+    "status": "PENDING",
+    "public_score": null,
+    "error_message": null,
+    "completed_at": null
+  },
+  "57863487": {
+    "ref": "57863487",
+    "version": "v58",
+    "description": "Isobaric Distractor Suppression + Formula Pre-Gating",
+    "status": "PENDING",
+    "public_score": null,
+    "error_message": null,
+    "completed_at": null
+  },
+  "57864042": {
+    "ref": "57864042",
+    "version": "v59",
+    "description": "Strict Gated Scaffold Analog Guidance (T >= 0.70)",
+    "status": "PENDING",
+    "public_score": null,
+    "error_message": null,
+    "completed_at": null
+  },
+  "57863998": {
+    "ref": "57863998",
+    "version": "v60",
+    "description": "Characteristic Neutral Loss & Mass-Defect Alignment",
+    "status": "PENDING",
+    "public_score": null,
+    "error_message": null,
+    "completed_at": null
+  }
+}

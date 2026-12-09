@@ -1,0 +1,35 @@
+{
+  "experiment_id": "EXP-V67-5GATE-LEADER-PROMOTION",
+  "version": "v67",
+  "title": "CASMI26 Apex SOTA v67 5Gate Leader Promotion",
+  "hypothesis": "Strict 5-Gate orthogonally-gated leader promotion breaks the frozen rank-1 deadlock on Class-2 queries without damaging Class-1 library matches",
+  "kernel": "abhishek6545/casmi26-apex-sota-v67-5gate-leader-promotion",
+  "kernel_version": 1,
+  "submission_ref": "57933083",
+  "submitted_at_utc": "2026-11-03 04:43:36.093000",
+  "completed_at_utc": "2026-11-03T14:19:47Z",
+  "message": "Apex SOTA v67: Strict 5-Gate Orthogonally-Gated Class-2 Leader Promotion (Class-2 lib_max < 0.85, same formula, frag margin >= 0.080, neural nr_c2==1 & nr_c1>=3, energy votes >= 70%) + Sub-Threshold Library Damping + Canonical Tautomer Dedup",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.472,
+  "baseline_lb": 0.478,
+  "delta_vs_baseline": -0.006000000000000005,
+  "rank_10_threshold": 0.486,
+  "top_10_reached": false,
+  "verification": {
+    "row_count": 400,
+    "columns": [
+      "molecule_id",
+      "smiles"
+    ],
+    "unique_ids": true,
+    "smiles_per_row_bounds": [
+      1,
+      25
+    ],
+    "no_nans_or_empty": true,
+    "golden_invariants_preserved": {
+      "cell1_custom_balance": true,
+      "cell15_sovereign_shield": true
+    }
+  }
+}

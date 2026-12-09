@@ -1,0 +1,25 @@
+{
+  "experiment_id": "EXP-V51-SOVEREIGN-DEDUP-DOCPRIOR",
+  "version": "v51",
+  "title": "v51: Sovereign Dedup + DocPrior",
+  "kernel": "abhishek6545/casmi26-apex-sota-v51-sovereign-dedup-docprior",
+  "submission_ref": "57845909",
+  "submitted_at_utc": "2026-10-31 17:25:35.837000",
+  "completed_at_utc": "2026-11-01T04:11:46Z",
+  "message": "Apex SOTA v51: 0.477 Base + Depth-3 Bond Cleavage (max_breaks=3, w3=0.30) + Conservative Promotion Clamp (margin >= 0.095, oldmargin >= 0.028) + Sovereign Match Shield (lib_max >= 0.90) + Calibrated Documentation Prior (w_pop=0.14) + In-Pool InChIKey14 Skeletal Dedup",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.476,
+  "baseline_lb": 0.477,
+  "delta_vs_baseline": -0.0010000000000000009,
+  "rank_10_threshold": 0.484,
+  "top_10_reached": false,
+  "target_regime": "Tautomer/Skeletal Dedup + NP Literature Prior (w_pop=0.14)",
+  "features": {
+    "foundation": "0.477 Base (w_mid=0.75, rescue=0, unaltered neural head)",
+    "depth3_physical_engine": "max_breaks=3, w3=0.30 fragment simulation",
+    "promotion_clamp": "conservative clamp (margin >= 0.095, oldmargin >= 0.028)",
+    "sovereign_match_shield": "lib_max >= 0.90 high-confidence library match protection",
+    "documentation_prior": "w_pop=0.14 natural product literature frequency prior",
+    "skeletal_deduplication": "in-pool InChIKey14 deduplication preserving highest-confidence tautomer"
+  }
+}

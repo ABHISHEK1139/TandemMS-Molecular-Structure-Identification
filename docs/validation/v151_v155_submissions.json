@@ -1,0 +1,71 @@
+{
+  "suite": "v151_to_v155_clean_locally_validated_ablation_and_synergy",
+  "date_utc": "2026-12-03",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "baseline": {
+    "name": "v140 (0.509 baseline / goodpjw2008 lineage)",
+    "sub_ref": "58961923",
+    "kaggle_mrr25": 0.509
+  },
+  "submissions": [
+    {
+      "id": "v151",
+      "slug": "abhishek6545/casmi26-sota-v151-vt-d2tancos-clean",
+      "kernel_version": 1,
+      "sub_ref": "59315930",
+      "mechanism": "Isolated Clean VT Stage-2 D2 (tan+cos) + x1full (0.375 x1 + 0.15 D2_tan + 0.15 D2_cos; Stage-1 fpnet untouched, no v2, no s2m_ct)",
+      "local_cv": {"TD348": 0.9631, "TD_f0": 0.9595, "NP250": 0.6760, "NP250_R1": 0.5240},
+      "commit_verified": "COMPLETE ([vt-v151] Stage-1 fpnet untouched; D2 loaded on cuda; vt_runner done 12 failed 0)",
+      "kaggle_mrr25": 0.503,
+      "delta_vs_baseline": -0.006,
+      "verdict": "REJECT"
+    },
+    {
+      "id": "v152",
+      "slug": "abhishek6545/casmi26-sota-v152-main-3way-d2-clean",
+      "kernel_version": 1,
+      "sub_ref": "59315931",
+      "mechanism": "Isolated Clean Scale-Locked Main 3-way (0.70 v1+v80 + 0.15 x1full + 0.075 D2_tan + 0.075 D2_cos; per-row neural_ok fix, zero s2m_ct)",
+      "local_cv": {"TD348": 0.9462, "TD_f0": 0.9122, "NP250": 0.6385, "NP250_R1": 0.4920},
+      "commit_verified": "COMPLETE ([main-v152] self-test OK on cuda: d2=True x1=True bits=fp_bits.npy)",
+      "kaggle_mrr25": 0.502,
+      "delta_vs_baseline": -0.007,
+      "verdict": "REJECT"
+    },
+    {
+      "id": "v153",
+      "slug": "abhishek6545/casmi26-sota-v153-trainret-mp4-monotonic",
+      "kernel_version": 1,
+      "sub_ref": "59316032",
+      "mechanism": "Isolated Post-VT Monotonic TrainRet (mp>=4, excl_e180, 0.97->Rank1, 0.90->Rank2, 0.85->Rank4, never-demote + key14 dedup)",
+      "local_cv": {"NP250_dC1": 0.0275, "NP250_dC2": -0.0003, "NP250_NET_016_084": 0.00412},
+      "commit_verified": "COMPLETE ([trainret-v153] fast commit self-test passed smi_col=normalized_smiles rows=2539608)",
+      "kaggle_mrr25": 0.509,
+      "delta_vs_baseline": 0.0,
+      "verdict": "NEUTRAL_MATCHES_0509"
+    },
+    {
+      "id": "v154",
+      "slug": "abhishek6545/casmi26-sota-v154-rr8-lock1-alpha050",
+      "kernel_version": 2,
+      "sub_ref": "59316475",
+      "mechanism": "Isolated Calibrated Same-Formula Isomer Reranker RR8 (V8=BOTH, lock1=True, RR8_ALPHA=0.50)",
+      "local_cv": {"NP250": 0.6705, "NP250_delta": 0.0026, "NP250_R1": 0.5120},
+      "commit_verified": "COMPLETE (V8 BOTH active; _RR8_OVERLAY SHA-256 verified)",
+      "kaggle_mrr25": 0.508,
+      "delta_vs_baseline": -0.001,
+      "verdict": "REJECT"
+    },
+    {
+      "id": "v155",
+      "slug": "abhishek6545/casmi26-sota-v155-clean-synergy-v2",
+      "kernel_version": 2,
+      "sub_ref": "59316750",
+      "mechanism": "Clean Full Synergy V2 (v151 Clean VT + v152 Clean Main + v153 Monotonic TrainRet + v154 Calibrated RR8)",
+      "commit_verified": "COMPLETE (Main self-test, V8 BOTH, [vt-v151], vt_runner done 12 failed 0, [trainret-v153] all passed)",
+      "kaggle_mrr25": 0.497,
+      "delta_vs_baseline": -0.012,
+      "verdict": "REJECT"
+    }
+  ]
+}

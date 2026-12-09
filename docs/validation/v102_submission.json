@@ -1,0 +1,15 @@
+{
+  "id": "v102",
+  "name": "Apex SOTA v102 Deep Peak ExtLib",
+  "slug": "abhishek6545/casmi26-apex-sota-v102-deep-peak-extlib",
+  "dir": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\kaggle_v102_kernel",
+  "message": "Apex SOTA v102: Deep Peak ExtLib (863k spectra, TAU=0.78, K=6, LIB_TAU=0.85, High-Information Noise Shield)",
+  "pushed": true,
+  "push_time": "2026-11-13T16:36:24.179477+00:00",
+  "kernel_status": "COMPLETE",
+  "kernel_completed": true,
+  "submission_ref": 58315398,
+  "submission_status": "SubmissionStatus.PENDING",
+  "submission_date": "2026-11-13 16:39:24.430000",
+  "public_score": null
+}

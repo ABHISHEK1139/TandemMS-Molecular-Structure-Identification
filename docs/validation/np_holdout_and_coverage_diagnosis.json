@@ -1,0 +1,81 @@
+{
+  "headline": "The benchmark now reproduces the competition (DC = 0.3151 vs Kaggle 0.314), and it shows the score is coverage-bound, not ordering-bound. Do not tune the ranker.",
+
+  "benchmark": {
+    "name": "natural-product holdout",
+    "population": "enveda-np-examples (250 structures) + masaryk (363 structures) from the CASMI training data",
+    "why_this_population": [
+      "613 natural-product structures; the competition is natural products from plants, mammals and microbes.",
+      "median 2 spectra per molecule versus the competition's median 3",
+      "median precursor m/z 353 versus the competition's 348",
+      "79 percent positive mode versus the competition's 81 percent"
+    ],
+    "previous_benchmark_population": "234 of 450 queries (52%) came from enveda-180, the synthetic drug-like screening library, and zero came from a natural-product library."
+  },
+
+  "tiers": {
+    "D1": {"meaning": "reference-visible; library intact", "MRR@25": 0.8258, "note": "partly degenerate for these molecules because their own spectra sit in the retrieval library, so it measures matching a spectrum to itself"},
+    "D2": {"meaning": "all reference spectra of the truth removed", "MRR@25": 0.6980, "direct_hit@0.70": 0.0, "analog_hit@0.15": 0.0},
+    "D3": {"meaning": "D2 plus every same-formula isomer blinded", "MRR@25": 0.6750},
+    "D4": {"meaning": "D3 plus the truth removed from the candidate pool", "MRR@25": 0.0, "note": "exactly zero by construction; measures the de-novo ceiling"},
+    "DC": {"meaning": "D2 plus the truth dropped from the pool for a deterministic 55 percent of molecules", "MRR@25": 0.3151, "kaggle": 0.314}
+  },
+
+  "tier_masking_is_verified": {
+    "D2_direct_hit_at_0.70": 0.0,
+    "D2_analog_hit_at_0.15": 0.0,
+    "D3_direct_hit_at_0.70": 0.0,
+    "comment": "Evidence removal demonstrably works; D1 direct hit was 0.615 and falls to exactly zero in every blinded tier."
+  },
+
+  "decisive_finding": {
+    "statement": "Conditional on the truth being in the candidate pool, ordering is already close to solved. The score is bounded by pool coverage.",
+    "evidence": {
+      "D2_Recall@25": 0.980,
+      "D2_Recall@1": 0.550,
+      "D2_Recall@500": 0.995,
+      "DC_Recall@25": 0.462,
+      "DC_Recall@100": 0.472,
+      "DC_Recall@500": 0.472,
+      "DC_pool_coverage": 0.472
+    },
+    "reading": "In DC, Recall@25 (0.462) equals pool coverage (0.472) and Recall@500 does not exceed it. There is no band of molecules whose truth sits between rank 26 and rank 500. Every molecule is either already in the top 25 or entirely absent from the candidate universe.",
+    "consequence": "Ranking-rule tuning, ranker hyperparameters and new scoring channels have almost no headroom: the ceiling is set by how often the structure exists in the pool at all. The remaining 0.018 gap to the 0.332 leader is a coverage problem."
+  },
+
+  "caveat_on_the_coverage_interpretation": {
+    "warning": "DC manufactures its coverage deficit, so matching 0.314 is a calibration device and is not independent evidence that the competition's shortfall is caused by pool coverage.",
+    "competing_hypotheses": [
+      "H1: roughly half of competition test structures are absent from COCONUT plus TRAIN plus ChEBI/LIPID MAPS, so no retrieval method can find them.",
+      "H2: the structures are present but intrinsically harder to order, giving a lower conditional MRR than D2's 0.698.",
+      "H1 and H2 are the same underlying fact viewed from coverage or ordering: a structure absent from the database cannot be ordered either."
+    ],
+    "how_to_separate_them": "Requires labels for the competition test set, which do not exist locally. DC remains the correct promotion gate regardless, because it sits at the competition's absolute level."
+  },
+
+  "bugs_found_and_fixed_while_building": {
+    "analog_block_was_zeroed": {
+      "symptom": "assemble_features was called with analog_fp=None, which zeroes eight of the 31 ranker inputs (analog_score, analog_top_sim, analog_rank, analog_diff, has_analog and three cross terms).",
+      "why_it_mattered": "The ranker was trained with that block populated, so the benchmark was feeding an input distribution it never saw, and analog-channel attribution was meaningless.",
+      "fix": "build_features now supplies the analog donor fingerprints together with their per-donor weights, and a test asserts the block actually changes when donors are present and is exactly zero when they are not."
+    },
+    "analog_index_overlap": {
+      "symptom": "The fast AnalogIndex allocated K columns per library row instead of per structure, so structures overwrote each other and the index disagreed with the reference implementation.",
+      "fix": "Slot assignment is now per unique structure; a test cross-checks the fast index against the straightforward sort-based version."
+    },
+    "rank_norm_of_constant_vector": "Column 6 is rank_norm of an all-equal vector, which degenerates to 1.0 rather than 0 via argsort(argsort(x)). Documented in the test rather than treated as an analog leak."
+  },
+
+  "promotion_criterion_from_now_on": {
+    "gate": "DC must improve, and D1 must not regress.",
+    "why": "DC is calibrated to the competition's absolute level (0.3151 vs 0.314) and uses natural-product chemistry with reference evidence removed. D1 guards the strong reference-visible regime so a change cannot win on DC by breaking Class 1.",
+    "retired": "The old Layer A benchmark is no longer used to promote ordering changes. It approved three changes that each cost roughly 0.05 on the leaderboard."
+  },
+
+  "current_best": {
+    "kernel_version": 30,
+    "submission_ref": 56683406,
+    "kaggle_public_mrr_at_25": 0.314,
+    "leaderboard_top": 0.332
+  }
+}

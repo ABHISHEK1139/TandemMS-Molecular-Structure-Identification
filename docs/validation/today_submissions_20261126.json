@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-26",
+  "updated_at": "2026-11-27T05:09:12.198903+00:00",
+  "fleet": [
+    {
+      "id": "v136",
+      "slug": "abhishek6545/casmi26-apex-sota-v136-vt509-e180x11",
+      "dir": "kaggle_v136_kernel",
+      "message": "Apex SOTA v136: Verified 0.509 Core (47.7M Virtual NPs + NPX + E180X 1.1.0)",
+      "pushed": true,
+      "kernel_version": 1,
+      "submitted": true,
+      "sub_ref": "58960182",
+      "score": 0.509,
+      "status": "SubmissionStatus.COMPLETE"
+    },
+    {
+      "id": "v137",
+      "slug": "abhishek6545/casmi26-apex-sota-v137-vt509-aprior-smax",
+      "dir": "kaggle_v137_kernel",
+      "message": "Apex SOTA v137: 0.509 VT + Tuned APRIOR (lam=0.70) + E270 s_max (tau=0.45) + E180X 1.1.0",
+      "pushed": true,
+      "kernel_version": 1,
+      "submitted": true,
+      "sub_ref": "58960225",
+      "score": 0.509,
+      "status": "SubmissionStatus.COMPLETE"
+    },
+    {
+      "id": "v138",
+      "slug": "abhishek6545/casmi26-apex-sota-v138-vt509-npf-c125",
+      "dir": "kaggle_v138_kernel",
+      "message": "Apex SOTA v138: 0.509 VT + NPF Biosynthetic Family Prior + c1=1.25 + E180X 1.1.0",
+      "pushed": true,
+      "kernel_version": 1,
+      "submitted": true,
+      "sub_ref": "58960552",
+      "score": 0.509,
+      "status": "SubmissionStatus.COMPLETE"
+    },
+    {
+      "id": "v139",
+      "slug": "abhishek6545/casmi26-apex-sota-v139-vt509-axv-npf",
+      "dir": "kaggle_v139_kernel",
+      "message": "Apex SOTA v139: Adduct-Gated Virtual Rank-1 (AXV) + NPF + APRIOR (0.65) + E180X 1.1.0",
+      "pushed": true,
+      "kernel_version": 1,
+      "submitted": true,
+      "sub_ref": "58960559",
+      "score": 0.509,
+      "status": "SubmissionStatus.COMPLETE"
+    },
+    {
+      "id": "v140",
+      "slug": "abhishek6545/casmi26-apex-sota-v140-ozertuu-gold-apex",
+      "dir": "kaggle_v140_kernel",
+      "message": "Apex SOTA v140: Sovereign Gold 0.515+ (Dual-Neural v1+v80 + MassSync + Tier2 + LOTUS + NPX 0.38 + E270 + E180X 1.1 + VT)",
+      "pushed": true,
+      "kernel_version": 1,
+      "submitted": true,
+      "sub_ref": "58961923",
+      "score": 0.509,
+      "status": "SubmissionStatus.COMPLETE"
+    }
+  ]
+}

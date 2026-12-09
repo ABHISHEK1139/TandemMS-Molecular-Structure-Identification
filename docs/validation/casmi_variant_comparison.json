@@ -1,0 +1,12 @@
+{
+  "n_eval": 80,
+  "agree_AB": 98.75,
+  "agree_AC": 83.75,
+  "agree_AE": 98.75,
+  "agree_CE": 85.0,
+  "agree_AF": 98.75,
+  "agree_EF": 98.75,
+  "n_changed": 1,
+  "shield_triggered_count": 68,
+  "shield_overrode_v20": 0
+}

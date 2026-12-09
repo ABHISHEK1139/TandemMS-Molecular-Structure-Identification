@@ -5,14 +5,21 @@ Kaggle: `enveda-CASMI26-molecule-id-mass-spectra` (code competition).
 Metric: **MRR@25**, up to 25 `;`-joined SMILES per `molecule_id`.
 Scorer identity: RDKit **2026.03.3** `TautomerEnumerator().Canonicalize()` → InChIKey **first 14 chars**.
 
-- Official best: **0.451** (v32, submission ref `57276548` — byte-verified replay of
-  `saddamaditya/0-451-sota-forensics-lab-apex-synthesis`). The V-line's 0.314 (v30) is
-  obsolete; the campaign now rides the public frontier stack (see the ledger §16–17).
-  - Leaderboard (checked 2026-10-17): top is **0.495**, dense field 0.45–0.49 (3,489
-    teams). The SpectraForge overlay bundle (dual-gate + runner-up hedge + shield, v33/v34)
-    scored 0.447 vs the 0.451 base — do not re-stack it. Single-mechanism decomposition
-    (v36 shield / v37 hedge / v38 dual-gate / v40 no-e2r2) is the current line of work;
-    verify with `kaggle competitions leaderboard` before reasoning about what is achievable.
+- Official best: **0.524** (v156, `abhishek6545/casmi26-v156-frontier-0-524-replay`,
+  submission refs `59421298` / `59421303`). Rank **568 / 6,996** teams (2026-12-06).
+  This is a faithful replay of the public frontier lineage V66AG (0.517) → omer 0.524.
+  - **Do not tune the v140 stack further.** It is saturated: 0.509 reproduced identically
+    across v136–v140 and v153, and v151–v155 all lost on the LB while local CV claimed
+    +0.013…+0.029. Swapping lineage (not reweighting) is what produced +0.015.
+  - **Public frontier is capped at ~0.524–0.526.** v157, the advertised "0.530" superset
+    (+NLC+C1+FCLC+SDR), scored **0.508** — the extra stages are net harmful and the 0.530
+    claim does not reproduce. Further frontier variants are worth ≤0.002 and are noise
+    against a ~125-molecule public board.
+  - Leaderboard (checked 2026-12-06): top **0.575** (2 teams), only 10 teams ≥0.55.
+    Gap to first is 0.051 and cannot come from any public variant. It requires solving the
+    **weak group** — 270 of 400 visible molecules (67.5%) with no library cosine ≥0.825 in
+    positive mode, where every public mechanism including the virtual NP tier scores ~0.
+    That is de-novo/Class-3 capability, not ranking.
 - North star: **0.70 MRR@25** as a research target, not a leaderboard claim. Treat it as
   the objective for genuine identification capability; let measured evidence choose the route.
 - Scope is CASMI only (spectra, structures, retrieval, ranking, validation, Kaggle
@@ -63,10 +70,17 @@ promote an ordering change, ranker hyperparameter or score-fusion weight on the 
 Layer A. Mechanism questions ("does this find more true structures?") transfer;
 ordering questions ("does this reweight candidates better?") do not.
 
-**The score is coverage-bound, not ordering-bound.** In DC, `Recall@25` (0.462)
-already equals pool coverage (0.472), and `Recall@500` does not exceed it. Every
-molecule is either already in the top 25 or absent from the candidate universe.
-MRR@25 ≤ pool coverage, so ranking work has almost no headroom.
+**"Coverage-bound, not ordering-bound" — RETRACTED (2026-12-07).** In DC, `Recall@25` (0.462)
+already equals pool coverage (0.472), and `Recall@500` does not exceed it. MRR@25 ≤ pool
+coverage, so within DC ranking work has no headroom. **But DC is circular on this point:** it
+was built by deleting 52.8% of the truths from the pool, so it manufactures the very coverage
+ceiling it then measures. The non-circular measurement
+(`docs/DIAGNOSTIC_AND_0_70_ROADMAP_REPORT.md`, 1,154,969 timsTOF spectra) gives **93.94%**
+coverage, i.e. the truth is almost always already in the pool. The binding constraint is
+**isomer ordering** — 65% of audited errors are constitutional/regio isomers, and the top
+failure mode (33%) is a decoy carrying a mid-strength library hit (d_max 0.3–0.81) displacing
+a truth with none. Do not use the DC coverage ceiling to argue that ranking has no headroom;
+use it only as a ranking-quality gate.
 
 ## Experiment rules
 

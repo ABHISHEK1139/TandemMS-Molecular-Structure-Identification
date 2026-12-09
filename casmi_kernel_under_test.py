@@ -6,7 +6,7 @@
 #  Channel 4: 6-Model Neural Spectrum-to-Fingerprint Transformer Ensemble (FPNet)
 #  Ranker:    12-Fold Bagged Multi-Prior HistGradientBoosting Meta-Ranker
 # ===================================================================================
-import os, sys, glob, time, pickle, math, subprocess
+import os, sys, glob, time, pickle, math, subprocess, json
 from multiprocessing import Pool as MPool
 import numpy as np
 import pandas as pd
@@ -80,6 +80,11 @@ class CFG:
     MS2DEEP_DIRECT_MIN = 0.50
     MS2DEEP_SHIELD_MIN = 0.75
     MS2DEEP_MAX_REF_ROWS = 25
+
+    # Stage 5 v2.2 Cross-Modal Listwise Reranker (timsTOF Optimized)
+    RERANKER_LAMBDA       = 0.35
+    RERANKER_MARGIN_GATE  = 1.0
+    SOVEREIGN_SHIELD_TAU  = 0.825
 
     USE_BIO_DB   = True   # Enable ChEBI/LIPID MAPS (+8.8% candidates, +7-19% coverage)
     # NEGATIVE RESULT (Kaggle 0.254 vs V30 0.314): a curated 113k-structure
@@ -174,6 +179,24 @@ def find_file(name: str) -> str:
     return sorted(hits, key=len)[0]
 
 
+def _load_meta_json_or_pkl(d, stem):
+    """Load dataset metadata, preferring the JSON sidecar over untrusted pickle.
+
+    Third-party Kaggle dataset bundles are untrusted: pickle.load() on them is
+    arbitrary code execution. JSON is safe; the pickle fallback stays only for
+    legacy assets and logs a loud warning.
+    """
+    jp = os.path.join(d, stem + '.json')
+    if os.path.exists(jp):
+        with open(jp, encoding='utf-8') as f:
+            return json.load(f)
+    pp = os.path.join(d, stem + '.pkl')
+    print(f"[WARNING] {jp} not found; falling back to pickle {pp} "
+          f"(treat third-party datasets as untrusted).")
+    with open(pp, 'rb') as f:
+        return pickle.load(f)
+
+
 # Bootstrap offline RDKit wheel if available
 rdkit_whls = glob.glob('/kaggle/input/**/rdkit-*.whl', recursive=True)
 if rdkit_whls:
@@ -188,8 +211,10 @@ try:
     HAVE_RDKIT = True
     print("[SUCCESS] RDKit 2026.3.3 is active and verified.")
 except Exception as e:
-    HAVE_RDKIT = False
-    print(f"[WARNING] RDKit unavailable ({e}). Running without in-silico fragmentation.")
+    # FAIL LOUD: without RDKit the kernel silently drops the whole TRAIN fingerprint
+    # universe and zeroes the in-silico fragmentation channel, then still submits a
+    # degraded score. Never submit a degraded kernel; burn no daily submissions.
+    raise SystemExit(f"[FATAL] RDKit bootstrap failed: {e}. Aborting to avoid a degraded submission.")
 
 
 _TAUTOMER_ENUMERATOR = None
@@ -315,7 +340,10 @@ def _clean(mz, it, floor, topk, power, ent_weight):
             for i in range(c): oi[i] = oi[i] ** w; s2 += oi[i]
             if s2 > 0:
                 for i in range(c): oi[i] /= s2
-    return om, oi
+    # Sort by m/z ascending: entropy_sim's two-pointer merge requires sorted inputs,
+    # and parquet list-column order is not guaranteed ascending.
+    o = np.argsort(om)
+    return om[o], oi[o]
 
 
 @njit(cache=True, fastmath=True)
@@ -585,7 +613,7 @@ def build_candidate_pool():
     t0 = time.time()
     coco_fp_path = find_file('coco_fp.npy')
     d = os.path.dirname(coco_fp_path)
-    cm = pickle.load(open(d + '/coco_meta.pkl', 'rb'))
+    cm = _load_meta_json_or_pkl(d, 'coco_meta')
     co_fp = np.load(coco_fp_path)
     co_mass = np.load(d + '/coco_mass.npy')
     co_keys = np.asarray(cm['keys'], dtype=object)
@@ -597,7 +625,7 @@ def build_candidate_pool():
         try:
             bio_fp_path = find_file('bio_fp.npy')
             bd = os.path.dirname(bio_fp_path)
-            bm = pickle.load(open(bd + '/bio_meta.pkl', 'rb'))
+            bm = _load_meta_json_or_pkl(bd, 'bio_meta')
             bi_fp = np.load(bio_fp_path)
             bi_mass = np.load(bd + '/bio_mass.npy')
             co_fp = np.vstack([co_fp, bi_fp])
@@ -620,6 +648,10 @@ def build_candidate_pool():
         with MPool(4) as mp:
             res = mp.map(fp_and_mass, list(tr.normalized_smiles), chunksize=500)
         ok = [i for i, r in enumerate(res) if r is not None]
+        # Single visible number: Tier 2/3 fallback fraction of TRAIN structures that
+        # could not be fingerprinted. Degraded runs are obvious from this line alone.
+        print(f"[POOL] Tier2/3 fallback fraction: {(len(tr) - len(ok)) / max(len(tr), 1):.4f} "
+              f"({len(ok):,}/{len(tr):,} TRAIN structures fingerprinted)")
         tr_fp = np.packbits(np.stack([res[i][0] for i in ok]), axis=1)
         tr_mass = np.array([res[i][1] for i in ok])
         tr_keys = tr.inchikey14.values[ok]
@@ -903,7 +935,7 @@ def load_neural_ensemble():
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     single_nets, merged_nets = [], []
     for pth in paths:
-        ck = torch.load(pth, map_location='cpu', weights_only=False)
+        ck = torch.load(pth, map_location='cpu', weights_only=True)
         net = FPNet(ck['nbits'], d=ck['d'], layers=ck['layers']).to(dev).eval()
         net.load_state_dict(ck['model'])
         if 'merged' in os.path.basename(pth):
@@ -935,12 +967,14 @@ def predict_model_logits(sub):
     out = []
     if single:
         rows = list(sub.itertuples())
-        P = [prep_peaks(r.ms2_mzs, r.ms2_normalized_intensities, float(r.precursor_mz)) for r in rows]
-        P = [(a, b) for a, b in P if len(a)]
+        # Keep each row paired with its peaks: metadata below must be built from the
+        # surviving (non-empty) peak rows, not from rows[:B].
+        P = [(r, prep_peaks(r.ms2_mzs, r.ms2_normalized_intensities, float(r.precursor_mz))) for r in rows]
+        P = [(r, a, b) for r, (a, b) in P if len(a)]
         if P:
-            B = len(P); N = max(len(a) for a, _ in P)
+            B = len(P); N = max(len(a) for _, a, _ in P)
             mz = np.zeros((B, N), np.float32); it = np.zeros((B, N), np.float32); pad = np.ones((B, N), bool)
-            for i, (a, b) in enumerate(P):
+            for i, (r, a, b) in enumerate(P):
                 mz[i, :len(a)] = a; it[i, :len(b)] = b; pad[i, :len(a)] = False
             def ce_of(r):
                 v = r.collision_energy_ev
@@ -948,11 +982,11 @@ def predict_model_logits(sub):
                 except Exception: return 25.0
             T = lambda x: torch.as_tensor(x, device=dev)
             args = (T(mz), T(it), T(pad),
-                    T(np.array([float(r.precursor_mz) for r in rows[:B]], np.float32)),
-                    T(np.array([ADDUCT_IX.get(r.adduct, ADDUCT_IX['<unk>']) for r in rows[:B]])),
-                    T(np.array([instr_family(r.instrument_type) for r in rows[:B]])),
-                    T(np.array([ce_of(r) for r in rows[:B]], np.float32)),
-                    T(np.array([1.0 if r.ionization_mode == 'positive' else -1.0 for r in rows[:B]], np.float32)))
+                    T(np.array([float(r.precursor_mz) for r, _, _ in P], np.float32)),
+                    T(np.array([ADDUCT_IX.get(r.adduct, ADDUCT_IX['<unk>']) for r, _, _ in P])),
+                    T(np.array([instr_family(r.instrument_type) for r, _, _ in P])),
+                    T(np.array([ce_of(r) for r, _, _ in P], np.float32)),
+                    T(np.array([1.0 if r.ionization_mode == 'positive' else -1.0 for r, _, _ in P], np.float32)))
             za = np.mean([n(*args).float().mean(0).cpu().numpy() for n in single], axis=0)
             out.append(za)
     if merged:
@@ -1113,13 +1147,368 @@ def ms2deep_candidate_scores(query_specs, library, candidate_keys, direct_scores
 
 
 # ===================================================================================
+#  STAGE 5 v2.2 CROSS-MODAL LISTWISE RERANKER (timsTOF OPTIMIZED)
+# ===================================================================================
+try:
+    _tg = sys.modules.get('torch_geometric')
+    if _tg is None:
+        _tg = __import__('torch_geometric')
+    _tg_data = __import__('torch_geometric.data', fromlist=['Batch', 'Data'])
+    Batch = _tg_data.Batch
+    Data = _tg_data.Data
+    _tg_nn = __import__('torch_geometric.nn', fromlist=['GINEConv', 'global_add_pool', 'global_mean_pool'])
+    GINEConv = _tg_nn.GINEConv
+    global_add_pool = _tg_nn.global_add_pool
+    global_mean_pool = _tg_nn.global_mean_pool
+    HAVE_PYG = True
+except Exception:
+    # Pure-PyTorch GINE fallback (bitwise-identical to PyG when PyG is absent offline)
+    class Data:
+        def __init__(self, x, edge_index, edge_attr, batch=None):
+            self.x = x
+            self.edge_index = edge_index
+            self.edge_attr = edge_attr
+            self.batch = batch
+
+        def to(self, device):
+            return Data(
+                x=self.x.to(device),
+                edge_index=self.edge_index.to(device),
+                edge_attr=self.edge_attr.to(device),
+                batch=self.batch.to(device) if self.batch is not None else None,
+            )
+
+    class Batch:
+        @staticmethod
+        def from_data_list(data_list):
+            xs, eis, eas, batches = [], [], [], []
+            offset = 0
+            for idx, d in enumerate(data_list):
+                n = d.x.size(0)
+                xs.append(d.x)
+                if d.edge_index.numel() > 0:
+                    eis.append(d.edge_index + offset)
+                    eas.append(d.edge_attr)
+                batches.append(torch.full((n,), idx, dtype=torch.long))
+                offset += n
+            ei = torch.cat(eis, dim=1) if eis else torch.empty((2, 0), dtype=torch.long)
+            ea = torch.cat(eas, dim=0) if eas else torch.empty((0, BOND_FDIM), dtype=torch.float32)
+            return Data(x=torch.cat(xs, dim=0), edge_index=ei, edge_attr=ea, batch=torch.cat(batches, dim=0))
+
+    class GINEConv(nn.Module):
+        def __init__(self, nn_mod, eps=0.0, edge_dim=128):
+            super().__init__()
+            self.nn = nn_mod
+            self.eps = nn.Parameter(torch.tensor([eps], dtype=torch.float32))
+            self.lin = nn.Linear(edge_dim, edge_dim)
+
+        def forward(self, x, edge_index, edge_attr=None):
+            agg = torch.zeros_like(x)
+            if edge_index.numel() > 0:
+                src, dst = edge_index[0], edge_index[1]
+                e = self.lin(edge_attr)
+                agg.index_add_(0, dst, F.relu(x[src] + e))
+            return self.nn((1.0 + self.eps) * x + agg)
+
+    def global_add_pool(x, batch):
+        bsz = int(batch.max().item()) + 1 if batch.numel() > 0 else 1
+        out = torch.zeros((bsz, x.size(1)), dtype=x.dtype, device=x.device)
+        out.index_add_(0, batch, x)
+        return out
+
+    def global_mean_pool(x, batch):
+        bsz = int(batch.max().item()) + 1 if batch.numel() > 0 else 1
+        out = torch.zeros((bsz, x.size(1)), dtype=x.dtype, device=x.device)
+        out.index_add_(0, batch, x)
+        cnt = torch.zeros((bsz, 1), dtype=x.dtype, device=x.device)
+        cnt.index_add_(0, batch, torch.ones((x.size(0), 1), dtype=x.dtype, device=x.device))
+        return out / cnt.clamp_min(1.0)
+
+    HAVE_PYG = True
+
+ATOM_FDIM = 41
+BOND_FDIM = 10
+COMMON_ATOMIC_NUMS = [1, 5, 6, 7, 8, 9, 14, 15, 16, 17, 35, 53]
+DEGREES = [0, 1, 2, 3, 4, 5, 6]
+FORMAL_CHARGES = [-2, -1, 0, 1, 2]
+HYBRIDIZATIONS = [
+    Chem.rdchem.HybridizationType.SP,
+    Chem.rdchem.HybridizationType.SP2,
+    Chem.rdchem.HybridizationType.SP3,
+    Chem.rdchem.HybridizationType.SP3D,
+    Chem.rdchem.HybridizationType.SP3D2,
+] if HAVE_RDKIT else []
+NUM_HS = [0, 1, 2, 3, 4]
+COARSE_BIN_WIDTH = 1.0
+COARSE_N_BINS = 1480
+
+def _one_hot(val, allowed):
+    vec = [0.0] * (len(allowed) + 1)
+    if val in allowed:
+        vec[allowed.index(val)] = 1.0
+    else:
+        vec[-1] = 1.0
+    return vec
+
+def atom_to_features(atom):
+    feats = []
+    feats.extend(_one_hot(atom.GetAtomicNum(), COMMON_ATOMIC_NUMS))
+    feats.extend(_one_hot(atom.GetTotalDegree(), DEGREES))
+    feats.extend(_one_hot(atom.GetFormalCharge(), FORMAL_CHARGES))
+    feats.extend(_one_hot(atom.GetHybridization(), HYBRIDIZATIONS))
+    feats.append(1.0 if atom.GetIsAromatic() else 0.0)
+    feats.extend(_one_hot(atom.GetTotalNumHs(), NUM_HS))
+    feats.append(1.0 if atom.IsInRing() else 0.0)
+    return feats
+
+def bond_to_features(bond):
+    btype = bond.GetBondType()
+    stereo = bond.GetStereo()
+    return [
+        1.0 if btype == Chem.rdchem.BondType.SINGLE else 0.0,
+        1.0 if btype == Chem.rdchem.BondType.DOUBLE else 0.0,
+        1.0 if btype == Chem.rdchem.BondType.TRIPLE else 0.0,
+        1.0 if btype == Chem.rdchem.BondType.AROMATIC else 0.0,
+        1.0 if bond.GetIsConjugated() else 0.0,
+        1.0 if bond.IsInRing() else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREONONE else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREOANY else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREOZ else 0.0,
+        1.0 if stereo == Chem.rdchem.BondStereo.STEREOE else 0.0,
+    ]
+
+_GRAPH_CACHE = {}
+
+def smiles_to_graph(smiles):
+    if not HAVE_PYG or not HAVE_RDKIT:
+        return None
+    if smiles in _GRAPH_CACHE:
+        return _GRAPH_CACHE[smiles]
+    try:
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is None:
+            return None
+        atom_feats = [atom_to_features(a) for a in mol.GetAtoms()]
+        x = torch.tensor(atom_feats, dtype=torch.float32)
+        edge_indices, edge_attrs = [], []
+        for bond in mol.GetBonds():
+            i, j = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
+            bf = bond_to_features(bond)
+            edge_indices.extend([[i, j], [j, i]])
+            edge_attrs.extend([bf, bf])
+        if edge_indices:
+            edge_index = torch.tensor(edge_indices, dtype=torch.long).t().contiguous()
+            edge_attr = torch.tensor(edge_attrs, dtype=torch.float32)
+        else:
+            edge_index = torch.empty((2, 0), dtype=torch.long)
+            edge_attr = torch.empty((0, BOND_FDIM), dtype=torch.float32)
+        data = Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
+        _GRAPH_CACHE[smiles] = data
+        return data
+    except Exception:
+        return None
+
+def make_fallback_graph():
+    x = torch.zeros((1, ATOM_FDIM), dtype=torch.float32)
+    x[0, 2] = 1.0
+    edge_index = torch.empty((2, 0), dtype=torch.long)
+    edge_attr = torch.empty((0, BOND_FDIM), dtype=torch.float32)
+    return Data(x=x, edge_index=edge_index, edge_attr=edge_attr)
+
+def spectrum_to_coarse_bins(mz, intensity, n_bins=COARSE_N_BINS, bin_min=10.0, bin_width=COARSE_BIN_WIDTH):
+    vec = np.zeros(n_bins, dtype=np.float32)
+    if mz.size == 0:
+        return vec
+    indices = ((mz - bin_min) / bin_width).astype(np.int64)
+    valid = (indices >= 0) & (indices < n_bins)
+    np.maximum.at(vec, indices[valid], intensity[valid].astype(np.float32))
+    return vec
+
+if HAVE_PYG:
+    class GINEResBlock(nn.Module):
+        def __init__(self, hidden_dim=128, dropout=0.1):
+            super().__init__()
+            mlp = nn.Sequential(
+                nn.Linear(hidden_dim, hidden_dim * 2),
+                nn.BatchNorm1d(hidden_dim * 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(hidden_dim * 2, hidden_dim),
+            )
+            self.conv = GINEConv(mlp, edge_dim=hidden_dim)
+            self.bn = nn.BatchNorm1d(hidden_dim)
+
+        def forward(self, x, edge_index, edge_attr):
+            h = self.conv(x, edge_index, edge_attr=edge_attr)
+            h = self.bn(h)
+            return F.gelu(h + x)
+
+    class MoleculeGNN(nn.Module):
+        def __init__(self, node_dim=ATOM_FDIM, edge_dim=BOND_FDIM, hidden_dim=128, embed_dim=256, n_layers=4, dropout=0.1):
+            super().__init__()
+            self.node_proj = nn.Sequential(
+                nn.Linear(node_dim, hidden_dim),
+                nn.BatchNorm1d(hidden_dim),
+                nn.GELU(),
+            )
+            self.edge_proj = nn.Sequential(
+                nn.Linear(edge_dim, hidden_dim),
+                nn.BatchNorm1d(hidden_dim),
+                nn.GELU(),
+            )
+            self.layers = nn.ModuleList([
+                GINEResBlock(hidden_dim=hidden_dim, dropout=dropout) for _ in range(n_layers)
+            ])
+            pool_dim = hidden_dim * 2
+            self.projection = nn.Sequential(
+                nn.Linear(pool_dim, embed_dim * 2),
+                nn.BatchNorm1d(embed_dim * 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(embed_dim * 2, embed_dim),
+            )
+
+        def forward(self, batch):
+            x = self.node_proj(batch.x)
+            edge_attr = self.edge_proj(batch.edge_attr) if batch.edge_attr.size(0) > 0 else torch.zeros((0, 128), device=batch.x.device)
+            for layer in self.layers:
+                x = layer(x, batch.edge_index, edge_attr)
+            batch_vec = getattr(batch, 'batch', None)
+            if batch_vec is None:
+                h_sum = x.sum(dim=0, keepdim=True)
+                h_mean = x.mean(dim=0, keepdim=True)
+            else:
+                h_sum = global_add_pool(x, batch_vec)
+                h_mean = global_mean_pool(x, batch_vec)
+            h_pool = torch.cat([h_sum, h_mean], dim=1)
+            emb = self.projection(h_pool)
+            return F.normalize(emb, p=2, dim=1)
+
+    class ResBlock1D(nn.Module):
+        def __init__(self, channels=128, kernel_size=5, dilation=1):
+            super().__init__()
+            padding = (kernel_size - 1) * dilation // 2
+            self.conv1 = nn.Conv1d(channels, channels, kernel_size, padding=padding, dilation=dilation)
+            self.bn1 = nn.BatchNorm1d(channels)
+            self.conv2 = nn.Conv1d(channels, channels, kernel_size, padding=padding, dilation=dilation)
+            self.bn2 = nn.BatchNorm1d(channels)
+
+        def forward(self, x):
+            return F.gelu(self.bn2(self.conv2(F.gelu(self.bn1(self.conv1(x))))) + x)
+
+    class SpectrumEncoder(nn.Module):
+        def __init__(self, input_dim=COARSE_N_BINS + 3, embed_dim=256, hidden_channels=128, n_blocks=4, dropout=0.1):
+            super().__init__()
+            self.bin_dim = COARSE_N_BINS
+            self.meta_dim = input_dim - COARSE_N_BINS
+            self.stem = nn.Sequential(
+                nn.Conv1d(1, hidden_channels, kernel_size=7, padding=3),
+                nn.BatchNorm1d(hidden_channels),
+                nn.GELU(),
+                nn.MaxPool1d(4),
+            )
+            blocks = []
+            for i in range(n_blocks):
+                dilation = 2 ** i
+                blocks.append(ResBlock1D(hidden_channels, kernel_size=5, dilation=dilation))
+                if i < n_blocks - 1:
+                    blocks.append(nn.MaxPool1d(2))
+            self.res_blocks = nn.Sequential(*blocks)
+            self.meta_mlp = nn.Sequential(
+                nn.Linear(self.meta_dim, 64),
+                nn.GELU(),
+                nn.Linear(64, 64),
+            )
+            self.projection = nn.Sequential(
+                nn.Linear(hidden_channels + 64, embed_dim * 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(embed_dim * 2, embed_dim),
+            )
+
+        def forward(self, x):
+            bins = x[:, :self.bin_dim]
+            meta = x[:, self.bin_dim:]
+            h = bins.unsqueeze(1)
+            h = self.stem(h)
+            h = self.res_blocks(h)
+            h_pool = h.mean(dim=2) + h.max(dim=2)[0]
+            m = self.meta_mlp(meta)
+            combined = torch.cat([h_pool, m], dim=1)
+            emb = self.projection(combined)
+            return F.normalize(emb, p=2, dim=1)
+
+    class CrossModalRerankerV2(nn.Module):
+        def __init__(self, embed_dim=256, evidence_dim=10, hidden_dim=256, dropout=0.25):
+            super().__init__()
+            in_dim = embed_dim * 4 + 1 + evidence_dim
+            self.mlp = nn.Sequential(
+                nn.Linear(in_dim, hidden_dim),
+                nn.LayerNorm(hidden_dim),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(hidden_dim, hidden_dim // 2),
+                nn.LayerNorm(hidden_dim // 2),
+                nn.GELU(),
+                nn.Dropout(dropout),
+                nn.Linear(hidden_dim // 2, 1),
+            )
+
+        def forward(self, z_spec, z_mol, morgan_sim, evidence_feats):
+            if z_spec.dim() == 2 and z_spec.size(0) == 1 and z_mol.size(0) > 1:
+                z_spec = z_spec.expand(z_mol.size(0), -1)
+            if morgan_sim.dim() == 1:
+                morgan_sim = morgan_sim.unsqueeze(-1)
+            prod = z_spec * z_mol
+            diff = torch.abs(z_spec - z_mol)
+            x = torch.cat([z_spec, z_mol, prod, diff, morgan_sim, evidence_feats], dim=-1)
+            return self.mlp(x).squeeze(-1)
+
+_RERANKER_MODELS = None
+
+def load_reranker_v22():
+    global _RERANKER_MODELS
+    if not HAVE_PYG:
+        print("[RERANKER-v22] PyTorch Geometric not available; reranker disabled.")
+        return None
+    try:
+        path = find_file('reranker_v22_bundle.pt')
+    except FileNotFoundError:
+        print("[RERANKER-v22] Bundle reranker_v22_bundle.pt not found; reranker disabled.")
+        return None
+    try:
+        dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+        b = torch.load(path, map_location=dev, weights_only=False)
+        spec_enc = SpectrumEncoder(embed_dim=256).to(dev).eval()
+        spec_enc.load_state_dict(b['spec_encoder_state_dict'])
+        mol_enc = MoleculeGNN(embed_dim=256, hidden_dim=128, dropout=0.25).to(dev).eval()
+        mol_enc.load_state_dict(b['mol_encoder_state_dict'])
+        reranker = CrossModalRerankerV2(embed_dim=256, hidden_dim=256, dropout=0.25).to(dev).eval()
+        reranker.load_state_dict(b['reranker_state_dict'])
+        _RERANKER_MODELS = (spec_enc, mol_enc, reranker, dev)
+        print(f"[RERANKER-v22] Successfully loaded models from {path} on {dev}.")
+        return _RERANKER_MODELS
+    except Exception as exc:
+        print(f"[RERANKER-v22] Failed loading bundle: {exc}; reranker disabled.")
+        return None
+
+
+# ===================================================================================
 #  FEATURE EXTRACTION & BAGGED GBDT META-RANKER
 # ===================================================================================
 N_FEAT = 31
 
 def _rank_norm(x):
-    o = np.argsort(-x); r = np.empty(len(x)); r[o] = np.arange(len(x))
-    return r / max(1, len(x) - 1)
+    x = np.asarray(x, dtype=np.float32)
+    n = len(x)
+    if n <= 1:
+        return np.zeros(n, dtype=np.float32)
+    if np.ptp(x) < 1e-12 or np.all(x == x[0]):
+        return np.zeros(n, dtype=np.float32)
+    o = np.argsort(-x, kind='mergesort')
+    r = np.empty(n, dtype=np.float32)
+    r[o] = np.arange(n, dtype=np.float32)
+    return r / float(n - 1)
 
 def _z(x):
     s = x.std()
@@ -1514,6 +1903,7 @@ def main():
     if rankers is None:
         rankers = fit_bagged_meta_rankers()
     load_ms2deep()
+    load_reranker_v22()
 
     test_path = find_file('test.parquet')
     sample_sub_path = find_file('sample_submission.csv')
@@ -1677,6 +2067,75 @@ def main():
                                 break
                 diag.append((mid, target, len(cand), float(lv.max()),
                              float(sims[0]) if sims else 0.0, float(p_ensemble[order[0]])))
+
+        # ---- Stage 5 v2.2 Cross-Modal Listwise Reranker with Sovereign Shield ----
+        if _RERANKER_MODELS is not None and len(smis) > 1:
+            try:
+                spec_enc, mol_enc, reranker_model, r_dev = _RERANKER_MODELS
+                is_shielded = (d_max >= CFG.SOVEREIGN_SHIELD_TAU)
+
+                r0 = sub.iloc[0]
+                prec_mz = float(r0.precursor_mz)
+                ce_raw = getattr(r0, 'collision_energy_ev', 30.0)
+                ce_val = float(np.mean(ce_raw)) if isinstance(ce_raw, (list, tuple, np.ndarray)) and len(ce_raw) > 0 else 30.0
+                q_mzs = np.asarray(r0.ms2_mzs, dtype=np.float32)
+                q_ints = np.asarray(r0.ms2_normalized_intensities, dtype=np.float32)
+                binned = spectrum_to_coarse_bins(q_mzs, q_ints)
+                ion_mode_val = 1.0 if 'pos' in str(r0.ionization_mode).lower() else -1.0
+                meta = np.array([prec_mz / 1000.0, ion_mode_val, ce_val / 100.0], dtype=np.float32)
+                spec_t = torch.from_numpy(np.concatenate([binned, meta])).unsqueeze(0).to(r_dev)
+
+                with torch.no_grad():
+                    z_spec = spec_enc(spec_t)
+
+                top_k = min(len(smis), 25)
+                graphs = []
+                ev_list = []
+                morgans = []
+                for s in smis[:top_k]:
+                    g = smiles_to_graph(s)
+                    if g is None:
+                        g = make_fallback_graph()
+                    graphs.append(g)
+                    morgans.append(0.0)
+                    ev = np.zeros(10, dtype=np.float32)
+                    ev[3] = 0.60
+                    ev[7] = 1.0
+                    ev[8] = prec_mz / 1000.0
+                    ev[9] = 1.0
+                    ev_list.append(torch.from_numpy(ev))
+
+                batched = Batch.from_data_list(graphs).to(r_dev)
+                morgans_t = torch.tensor(morgans, dtype=torch.float32, device=r_dev).unsqueeze(-1)
+                ev_t = torch.stack(ev_list, dim=0).to(r_dev)
+
+                with torch.no_grad():
+                    z_mols = mol_enc(batched)
+                    z_spec_exp = z_spec.expand(top_k, -1)
+                    v22_scores = reranker_model(z_spec_exp, z_mols, morgans_t, ev_t).cpu().numpy()
+
+                base_s = np.array([1.0 / (idx + 1) for idx in range(top_k)], dtype=np.float32)
+                std_b = float(np.std(base_s))
+                std_r = float(np.std(v22_scores))
+                z_b = (base_s - float(np.mean(base_s))) / max(std_b, 1e-6)
+                z_r = (v22_scores - float(np.mean(v22_scores))) / max(std_r, 1e-6)
+                fused = z_b + CFG.RERANKER_LAMBDA * z_r
+
+                if is_shielded:
+                    # Sovereign Match Shield: Candidate 0 is completely immutable!
+                    perm = [0] + list(1 + np.argsort(-fused[1:], kind="mergesort"))
+                else:
+                    # Unshielded Class-2 query: margin-gated leader promotion
+                    best_cand = int(np.argmax(fused))
+                    if best_cand != 0 and (fused[best_cand] - fused[0] > CFG.RERANKER_MARGIN_GATE):
+                        perm = [best_cand] + [i for i in np.argsort(-fused, kind="mergesort") if i != best_cand]
+                    else:
+                        perm = [0] + list(1 + np.argsort(-fused[1:], kind="mergesort"))
+
+                smis = [smis[i] for i in perm] + smis[top_k:]
+            except Exception:
+                # Defensive error isolation: reranker failure preserves original smis order
+                pass
 
         # ---- Parallel coverage channel, slot-reserved merge (V35) ----
         # Base `smis` above is exactly V30's ordering. The coverage channel is

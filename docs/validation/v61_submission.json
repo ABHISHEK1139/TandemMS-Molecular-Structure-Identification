@@ -1,0 +1,29 @@
+{
+  "experiment_id": "EXP-V61-CALIBRATED-CONTINUOUS-FUSION",
+  "version": "v61",
+  "title": "v61: Restored 0.478 v55 Base with Calibrated Continuous Multi-Channel Fusion",
+  "kernel": "abhishek6545/casmi26-apex-sota-v61-calibrated-continuous-fusion",
+  "kernel_version": 1,
+  "submission_ref": "57895201",
+  "submitted_at_utc": "2026-11-02 07:11:53",
+  "completed_at_utc": "2026-11-02T09:24:34Z",
+  "message": "Apex SOTA v61 test",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.476,
+  "baseline_lb": 0.478,
+  "delta_vs_baseline": -0.002,
+  "rank_10_threshold": 0.486,
+  "top_10_reached": false,
+  "architecture_components": {
+    "foundation": "Restored 0.478 Base (v55 Orthogonal Rank Fusion)",
+    "cell1_invariant": "CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)",
+    "cell8_invariant": "combined.mean(0) unaltered neural scan pooling",
+    "cell10_depth3_clamp": "max_breaks=3, w3=0.30, margin >= 0.095, oldmargin >= 0.028, votes >= 0.70",
+    "cell15_sovereign_shield": "lib_max >= 0.90 authentic reference match protection",
+    "cell15_baseline_weights": "w_phys=0.20, w_pop=0.14, w_spec=0.05, w_np=0.02",
+    "continuous_analog_rrf": "Engine 2 analog propagation rank term w_e2=0.10 / (3.0 + e2r)",
+    "continuous_neural_modulation": "Query-standardized continuous neural modulation w_nz=0.02 * tanh(z_scores / 3.0)",
+    "saturated_pop_prior": "min(p_val, 20.0) / 20.0 bounded normalization",
+    "dedup_backfill_source": "Strictly restricted to (submission_CUSTOM.csv, submission_V2.csv)"
+  }
+}

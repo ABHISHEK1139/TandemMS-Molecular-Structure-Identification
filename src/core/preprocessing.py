@@ -176,3 +176,25 @@ def preprocess_spectrum(
     mz_arr, intensity_arr = keep_top_peaks(mz_arr, intensity_arr, max_peaks=max_peaks)
 
     return mz_arr, intensity_arr
+
+
+def _rank_norm(x: np.ndarray | Iterable[float]) -> np.ndarray:
+    """Normalize array values to [0, 1] rank space with zero-spread safety.
+
+    When x has zero spread (len <= 1, ptp < 1e-12, or all equal), returns zeros
+    so constant zero-spread channels never assign artificial spread or rank 1.0.
+    """
+    x_arr = np.asarray(x, dtype=np.float32)
+    n = len(x_arr)
+    if n <= 1:
+        return np.zeros(n, dtype=np.float32)
+    if np.ptp(x_arr) < 1e-12 or np.all(x_arr == x_arr[0]):
+        return np.zeros(n, dtype=np.float32)
+    o = np.argsort(-x_arr, kind='mergesort')
+    r = np.empty(n, dtype=np.float32)
+    r[o] = np.arange(n, dtype=np.float32)
+    return r / float(n - 1)
+
+
+rank_norm = _rank_norm
+

@@ -1,0 +1,39 @@
+{
+  "v71": {
+    "type": "submission",
+    "ref": "58006864",
+    "desc": "Apex SOTA v71: 0.480 Neural Ensemble + Unblocked Hedged Moves + Canonical Tautomer Dedup + Outsider Fill",
+    "status": "COMPLETE",
+    "score": 0.479
+  },
+  "v74": {
+    "type": "submission",
+    "ref": "58007026",
+    "desc": "Apex SOTA v74: LOTUS NP-Augmented Prior + Sovereign Match Shield + In-Pool Canonical Tautomer Dedup",
+    "status": "COMPLETE",
+    "score": 0.478
+  },
+  "v75": {
+    "type": "submission",
+    "ref": "58007031",
+    "desc": "Apex SOTA v75: Class-2/3 Conditional Weight Policy + Sovereign Match Shield + In-Pool Canonical Tautomer Dedup",
+    "status": "COMPLETE",
+    "score": 0.475
+  },
+  "v72": {
+    "type": "kernel",
+    "slug": "abhishek6545/casmi26-apex-v72-pure-v2-482",
+    "desc": "Apex SOTA v72: Pure V2 Consensus Leader Order + Sovereign Match Shield (lib_max >= 0.90) + CUSTOM (0.25/0.75) Ranks 2-25",
+    "status": "COMPLETE",
+    "sub_ref": 58007525,
+    "score": 0.478
+  },
+  "v73": {
+    "type": "kernel",
+    "slug": "abhishek6545/casmi26-apex-v73-481-physical-merge",
+    "desc": "Apex SOTA v73: Variant M Physical Leader Merge with Hedged Leader Pinning [p[0], v[0]] + Sovereign Match Shield (lib_max >= 0.90)",
+    "status": "COMPLETE",
+    "sub_ref": 58007514,
+    "score": 0.478
+  }
+}

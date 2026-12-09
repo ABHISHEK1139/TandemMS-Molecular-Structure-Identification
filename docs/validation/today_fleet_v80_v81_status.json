@@ -1,0 +1,18 @@
+{
+  "v80": {
+    "slug": "abhishek6545/casmi26-apex-v80-reranker-sovereign-sota",
+    "desc": "Apex SOTA v80: Pure CrossModalRerankerV2.1 + Complete Base Prior + Sovereign Match Shield (Rank 1 Locked)",
+    "submitted": true,
+    "ref": 58114064,
+    "kernel_dir": "kaggle_v80_kernel",
+    "submit_time": "2026-11-08T04:05:48.093827+00:00"
+  },
+  "v81": {
+    "slug": "abhishek6545/casmi26-apex-v81-gated-leader-promotion",
+    "desc": "Apex SOTA v81: Gated Neural Leader Promotion (lib_max < 0.90, rk_margin >= 1.50 std) + Sovereign Match Shield",
+    "submitted": true,
+    "ref": 58114042,
+    "kernel_dir": "kaggle_v81_kernel",
+    "submit_time": "2026-11-08T04:04:38.463780+00:00"
+  }
+}

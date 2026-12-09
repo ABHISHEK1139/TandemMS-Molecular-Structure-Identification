@@ -1,0 +1,18 @@
+{
+  "experiment_id": "EXP-POPULARITY-ORDERING-01",
+  "hypothesis": "PubChem popularity prior (log1p substances + log1p pubmed) provides an orthogonal literature-validation signal that breaks ties in favor of authentic molecules without candidate dilution.",
+  "dataset": "artifacts/timstoof_holdout (n=200, 100% timsTOF instrument match, reference library blinded to reproduce Class-2 regime)",
+  "baseline": "V30 Gated Physical Evidence Fusion (MRR@25 = 0.6067, R@1 = 0.550, R@25 = 0.830, meanRank = 12.72)",
+  "variants_tested": {
+    "pop mu=0.05 (all)": {"MRR25": 0.6016, "R1": 0.545, "delta": -0.0051},
+    "pop mu=0.10 (all)": {"MRR25": 0.5931, "R1": 0.535, "delta": -0.0137},
+    "pop mu=0.15 (all)": {"MRR25": 0.5838, "R1": 0.525, "delta": -0.0229},
+    "pop mu=0.20 (all)": {"MRR25": 0.5648, "R1": 0.495, "delta": -0.0419},
+    "pop mu=0.10 (top60)": {"MRR25": 0.5952, "R1": 0.535, "delta": -0.0115},
+    "pop mu=0.15 (top60)": {"MRR25": 0.5927, "R1": 0.535, "delta": -0.0141},
+    "pop mu=0.20 (top60)": {"MRR25": 0.5881, "R1": 0.530, "delta": -0.0186}
+  },
+  "diagnosis": "Monotonically harmful. In authentic natural product identification, target molecules are often specialized secondary metabolites. Adding a global literature popularity prior systematically favors ubiquitous primary metabolites and common compounds over true specialized natural products, displacing the correct structure downwards.",
+  "conclusion": "REJECT. Global PubChem popularity re-ranking damages genuine molecular identification in natural products.",
+  "status": "REJECTED"
+}

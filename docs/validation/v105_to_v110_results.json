@@ -1,0 +1,37 @@
+{
+  "v105": {
+    "ref": 58394695,
+    "name": "Apex SOTA v105 Frontier Network 0.492 Base",
+    "slug": "abhishek6545/casmi26-apex-sota-v105-frontier-network-0492",
+    "status": "SubmissionStatus.PENDING",
+    "score": null
+  },
+  "v106": {
+    "ref": 58394753,
+    "name": "Apex SOTA v106 Network Sovereign Match Shield",
+    "slug": "abhishek6545/casmi26-apex-sota-v106-network-sovereign-shield",
+    "status": "SubmissionStatus.PENDING",
+    "score": null
+  },
+  "v107": {
+    "ref": 58394806,
+    "name": "Apex SOTA v107 Network + Rehearsal Logistic Reranker",
+    "slug": "abhishek6545/casmi26-apex-sota-v107-network-learned-reranker",
+    "status": "SubmissionStatus.PENDING",
+    "score": null
+  },
+  "v108": {
+    "ref": 58394907,
+    "name": "Apex SOTA v108 Network Calibrated LAM 0.32",
+    "slug": "abhishek6545/casmi26-apex-sota-v108-network-calibrated",
+    "status": "SubmissionStatus.PENDING",
+    "score": null
+  },
+  "v110": {
+    "ref": 58398600,
+    "name": "Apex SOTA v110 Triple Synergy (Network + Gate-0.78 + Mass Filter)",
+    "slug": "abhishek6545/casmi26-apex-sota-v110-triple-synergy",
+    "status": "SubmissionStatus.PENDING",
+    "score": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "summary": "Absolute residuals added on top of the ranker posterior do not transfer from the offline harness to the competition. They must stay disabled.",
+  "experiment": {
+    "kernel_version": 34,
+    "submission_ref": 56757060,
+    "kaggle_public_mrr_at_25": 0.262,
+    "baseline_v30_public_mrr_at_25": 0.314,
+    "delta": -0.052,
+    "shipped_rule": "p_ensemble + 0.15 * z(raw_fpnet) + 1.50 * max(0, ms2d - 0.45) * I(direct >= 0.50)"
+  },
+  "offline_prediction": {
+    "harness": "scripts/evaluate_conditional_ms2deepscore_all_layers.py (556 cached queries)",
+    "sweep": "scripts/sweep_ms2deep_rules.py",
+    "layer_a_base": 0.6115,
+    "layer_a_shipped": 0.6402,
+    "layer_a_predicted_delta": 0.0287,
+    "layer_b_base": 0.7057,
+    "layer_b_shipped": 0.7081,
+    "layer_c_base": 0.6711,
+    "layer_c_shipped": 0.6711,
+    "hit1_base": 0.5067,
+    "hit1_shipped": 0.5422
+  },
+  "root_cause": [
+    "An additive residual with a fixed magnitude is only meaningful relative to the scale of the posterior it was tuned on.",
+    "The offline harness posterior comes from a ranker fit on 25 features over a 20 ppm pool; the deployed posterior is the mean of 12 bagged rankers fit on the public 31-feature rank_train.npz over an 8.5 ppm pool. The two posteriors have different spreads, so an identical additive term induces a different candidate ordering.",
+    "The offline sweep therefore validated the sign of the effect but not its magnitude, and MRR@25 is highly sensitive to how far the top of the ranking moves."
+  ],
+  "secondary_findings": [
+    "The MS2Deep shield gate was inert offline: direct >= 0.85 always coincided with ms2d >= 0.85, so gate 0.65/0.75/0.85 gave byte-identical metrics. Offline sweeps cannot resolve that threshold.",
+    "Adding a z-scored fragmentation residual measured -0.08 Layer A because frag is already a ranker input; that part of the regression is independent of the scale problem.",
+    "Multiplicative MS2Deep blending was harmful at every weight tested, confirming that reordering via posterior arithmetic is fragile here."
+  ],
+  "rules_for_future_changes": [
+    "Any posterior residual must be zero-sum within the candidate pool, or explicitly scaled by the posterior's own spread, so it is invariant to posterior scale.",
+    "Validate residuals against a local reproduction of the deployed posterior (12 bagged rankers on rank_train.npz 31-feature layout at the deployed 8.5 ppm window), not against a proxy posterior.",
+    "Treat a single offline layer as insufficient evidence; require the external guard layers to move in the same direction before spending a kernel run."
+  ],
+  "scale_evidence": {
+    "proxy_within_pool_std": 0.02594,
+    "deployed_within_pool_std": 0.0822,
+    "ratio_deployed_over_proxy": 3.17,
+    "deployed_within_pool_range": 0.47322,
+    "max_absolute_value_of_v31_residual": 0.83,
+    "residual_in_units_of_deployed_spread": 10.1,
+    "unconditional_fpnet_term_in_units_of_deployed_spread": 5.5,
+    "note": "The FPNet residual +0.15*z(fpnet) is unconditional, and z(fpnet) reaches roughly 3, so it perturbs every query by about 5x the posterior spread. Measured effect on the competition: 397 of 400 rankings changed, mean 21.15 of 25 positions, Jaccard distance 0.51, while only 5 top-1 picks flipped. Under MRR@25 that reshuffle is catastrophic."
+  },
+  "deployed_posterior_reproduction": {
+    "purpose": "Rebuild the exact competition posterior locally so score-level changes can be validated before spending a kernel run.",
+    "changes": "scripts/evaluate_conditional_ms2deepscore_all_layers.py now also builds the 31-feature assemble_features layout and fits the 12 bagged rankers from artifacts/ranker_public/rank_train.npz; the cache gains a p_dep field.",
+    "base_layer_a": 0.6477,
+    "base_layer_b": 0.7852,
+    "base_layer_c": 0.7850,
+    "base_hit1": 0.5444,
+    "proxy_base_layer_a": 0.6115,
+    "credibility": "The deployed posterior scores well above the proxy on the same queries (Layer A 0.6477 vs 0.6115, Layer B 0.7852 vs 0.7057), consistent with the competition jump from 0.269 to 0.314.",
+    "residual_headroom": {
+      "best_scale_invariant_ms2deep": 0.0035,
+      "best_rank_fusion_ms2deep": 0.0013,
+      "guard_layers": "Layer B and Layer C flat for all scale-invariant variants"
+    },
+    "residual_hypothesis_after_reproduction": "Even against the correct posterior the V31 rule still measures +0.005 locally while it cost -0.052 on the competition. The local benchmark cannot resolve effects of this size because the hidden test set has far weaker direct-library coverage than the CASMI-derived Layer A queries. Conclusion: score-level residuals have no headroom beyond roughly +0.003, which is below the noise floor of a 400-molecule test set."
+  },
+  "current_best": {
+    "kernel_version": 30,
+    "submission_ref": 56683406,
+    "kaggle_public_mrr_at_25": 0.314
+  }
+}

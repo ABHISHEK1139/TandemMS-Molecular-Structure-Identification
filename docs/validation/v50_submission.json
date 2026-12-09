@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-V50-DEPTH3-UNCLAMPED",
+  "kernel": "abhishek6545/casmi26-apex-sota-v50-depth3-unclamped",
+  "kernel_version": 1,
+  "submission_ref": "57808551",
+  "submitted_at_utc": "2026-10-30 14:39:53.753000",
+  "message": "Apex SOTA v50: 0.477 Base + Depth-3 Bond Cleavage (max_breaks=3, w3=0.30) + Unclamped Physical Promotion (margin >= 0.060) + Sovereign Match Shield (lib_max >= 0.90)",
+  "status": "SubmissionStatus.COMPLETE",
+  "public_score": 0.473,
+  "baseline_lb": 0.477,
+  "delta_vs_baseline": -0.0040000000000000036,
+  "rank_10_threshold": 0.484,
+  "top_10_reached": false,
+  "root_cause_analysis": "v50 loosened the physical promotion threshold from margin >= 0.095 and oldmargin >= 0.028 down to margin >= 0.060 without oldmargin check. While depth-3 bond cleavage (max_breaks=3, w3=0.30) provides genuine physical discrimination, lowering the margin clamp to 0.060 caused excessive promotions of borderline isomer candidates over neural/mass-spec rank-1 predictions, costing -0.004 on the hidden test set (0.473 vs 0.477 baseline).",
+  "next_iteration_candidates": [
+    "v51 Candidate A: Re-clamp physical promotion threshold to conservative margin >= 0.095 (or 0.100) while keeping depth-3 bond cleavage intact (as in v49 which preserved 0.477).",
+    "v52 Candidate B: Calibrated Multi-Collision Energy Fusion with tightened energy-specific weights (tested in v48 at 0.476).",
+    "v53 Candidate C: Sovereign Match Shield expansion to high-confidence analog thresholds + depth-3 fragment filtering."
+  ]
+}

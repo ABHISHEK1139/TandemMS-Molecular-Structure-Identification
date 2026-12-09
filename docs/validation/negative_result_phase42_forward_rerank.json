@@ -1,0 +1,61 @@
+{
+  "experiment_id": "Phase42_forward_rerank_iceberg_glacier",
+  "date": "2026-10-06",
+  "hypothesis": "Forward-intensity prediction (predicted MS/MS from structure) contains isomer-discrimination information absent from similarity/MetFrag/FPNet channels, and fusing it into same-formula groups rescues ranks 2-5 toward rank 1.",
+  "baseline": {"config": "V30-equivalent base ranking", "DC_MRR": 0.3583, "DC_R1": 0.289, "D1_MRR": 0.8955, "D1_R1": 0.865, "n": "197 DC + 200 D1"},
+  "audit": {
+    "iceberg_ckpt": "MassSpecGym msg_all gen.pt + inten.pt (prototxt source strings verified, hyper_parameters embed adduct+collision+instrument)",
+    "glacier_ckpt": "MassSpecGym best.ckpt sha256 5a47cecc..., 15,108,154 params, 264 tensors",
+    "rdkit_coexistence": "Runner hard-requires RDKit 2025.03.6 (refuses others: 2026.03 kekulizes differently). Shipped wheels are manylinux-only and CANNOT install on Windows; staged a Windows-compatible copy swapping ONLY the RDKit wheel for genuine PyPI rdkit-2025.3.6-cp312-win_amd64 (same exact version, predictions stay panel-exact). Subprocess isolation keeps notebook RDKit 2026.03 untouched.",
+    "local_gpu": "RTX 3050 4.3GB; bs 8 (ICE) / bs 16 (GL). 11.4 pred/s ICE, 30.9 pred/s GL, 0 errors, 0 bad SMILES across 600+600 predictions.",
+    "coverage": "Runner covers positive mode [M+H]+/[M+Na]+ only. 332/400 test molecules (83%) and 981/1213 spectra have >=1 covered spectrum; 68 molecules (59 [M-H]-, 6 formate, 3 ammonium primary) get no prediction. All test spectra are timsTOF, mapped to the QTOF token (training is GNPS-derived QTOF/Orbitrap: domain-shift risk noted).",
+    "leakage": "MassSpecGym is GNPS-derived and our reference library includes GNPS. Test-label overlap unverifiable locally; risk accepted as bounded (rerank-only signal, slot-preserving, cannot inject new candidates)."
+  },
+  "oracle_ceiling": {
+    "design": "30 molecules (10 C1/C2/C3) x truth + 9 same-formula decoys, real spectra",
+    "ICE_top1": "26/30 (mean rank 1.37)",
+    "GLACIER_top1": "26/30 (mean rank 1.27)",
+    "either_top1": "27/30",
+    "chance": 0.10,
+    "verdict": "Enormous discrimination vs RANDOM same-formula decoys. This did NOT transfer (see below)."
+  },
+  "rerank_result": {
+    "design": "Same-formula groups within top-60 (variant A, validated contract) and within top-5 only (variant B, mission spec). Fusion z(ranker)+0.5*z(fwd) [+0.5*z(gl)], lam fixed, slot-preserving. 381 molecules scored per model, 9468 predictions each, 0 errors.",
+    "variant_A_contract60": {
+      "+ICE": {"DC_d": 0.0011, "resc_dmg_DC": "1/5", "D1_d": 0.005, "resc_dmg_D1": "4/2"},
+      "+GL": {"DC_d": -0.0004, "resc_dmg_DC": "2/2", "D1_d": -0.0005, "resc_dmg_D1": "4/3"},
+      "+both": {"DC_d": -0.0009, "resc_dmg_DC": "2/5", "D1_d": 0.0013, "resc_dmg_D1": "6/4"}
+    },
+    "variant_B_top5": {
+      "+ICE": {"DC_d": 0.0026, "resc_dmg_DC": "1/0", "D1_d": 0.0018, "resc_dmg_D1": "2/1"},
+      "+GL": {"DC_d": -0.0012, "resc_dmg_DC": "0/1", "D1_d": 0.001, "resc_dmg_D1": "1/1"},
+      "+both": {"DC_d": -0.0006, "resc_dmg_DC": "0/1", "D1_d": -0.0032, "resc_dmg_D1": "4/4"}
+    }
+  },
+  "confusion_analysis": {
+    "design": "For 29 DC molecules with base rank 2-5, compare forward(truth) vs forward(rank-1).",
+    "ICE_prefers_truth": "7/29 (24%)",
+    "GLACIER_prefers_truth": "8/29 (28%)",
+    "reading": "On the ranker's ACTUAL confusions (adversarial near-misses pre-selected for spectral similarity), forward scores are near-chance. The oracle's 87% measured discrimination against random decoys, a far easier population. The ranker's top candidates are already filtered to be spectrally similar, and predicted spectra are similar too."
+  },
+  "decision": "REJECT for promotion",
+  "why": [
+    "Best effect (+0.0026 DC, variant B +ICE) is below the noise floor (n~200, SE~0.02) and an order of magnitude below the 0.018 leader gap.",
+    "GLACIER adds nothing over ICEBERG (correlated signal); +both never beats +ICE alone.",
+    "D1 damage exists in most arms (up to 4), violating the protect-strong-regimes rule; the only clean arm (B+ICE: DC 1/0, D1 2/1) still nets +0.002.",
+    "The confusion analysis shows the limitation is signal absence on confounding pairs, not fusion calibration: no lam or gate recovers signal that is not there.",
+    "Mission's top-5-only instinct validated (variant B eliminates DC damage vs A), but the remaining effect is still noise."
+  ],
+  "preserved_value": [
+    "Windows-compatible staging recipe (swap only the RDKit wheel for genuine PyPI 2025.03.6) unblocks all future local forward-model validation.",
+    "Oracle harness (truth + N same-formula decoys) reusable for any future discriminator.",
+    "Per-molecule arm ranks saved in fwd_rerank_results.json mol_ranks for re-analysis.",
+    "Base-result cache (fwd_base_cache.json, includes spectra) makes future fusion sweeps seconds instead of 30 min."
+  ],
+  "artifacts": [
+    "artifacts/fwd_rerank/fwd_rerank_results.json",
+    "artifacts/fwd_rerank/fwd_base_cache.json",
+    "scripts/experiment_forward_rerank.py"
+  ],
+  "next": "Multi-spectrum molecule-level aggregation (ladder step 3): untested headroom, transfers as evidence not ordering. Then Class-3 de novo (the only path to 0.70 coverage)."
+}

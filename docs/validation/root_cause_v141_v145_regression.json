@@ -1,0 +1,46 @@
+{
+  "experiment": "root_cause_v141_v145_regression_and_v146_v150_redesign",
+  "date_utc": "2026-12-02",
+  "baseline": {
+    "name": "v136_to_v140_goodpjw2008_0.509",
+    "kaggle_mrr25": 0.509,
+    "refs": ["58960182", "58960225", "58960552", "58960559", "58961923"]
+  },
+  "failed_series": [
+    {"id": "v141", "kaggle_mrr25": 0.462, "delta": -0.047, "refs": ["59117499", "59117515", "59117681"]},
+    {"id": "v142_fixed", "kaggle_mrr25": 0.466, "delta": -0.043, "refs": ["59189353"]},
+    {"id": "v145_fixed", "kaggle_mrr25": 0.466, "delta": -0.043, "refs": ["59190293"]}
+  ],
+  "verified_root_causes": [
+    {
+      "cause": "pc_runner_drop_fold0_logit_scale_inflation",
+      "mechanism": "Setting drop_fold0=True inside pc_runner dropped fpnet_fold0 (small logit std ~3.0 vs fpnet_0 ~42.0) and matched DreamsFP D2 to the inflated base RMS. Measured on 50 NP250 molecules, candidate score std inflated 2.28x (518.6 -> 1181.2) and max-minus-median inflated 2.19x (868.2 -> 1898.5), breaking the unnormalized PubChem promotion gates (candidate_rel > 150.0 and rel > 600.0) so false PubChem decoys hijacked Rank 1.",
+      "fix": "Set drop_fold0=False and added per-row scale calibration (calibrate_scale=True, cal_factor=0.91) inside UnifiedLogitBank (w_base=1.0, w_dreams=0.538). Measured at cal=0.87: NP250 MRR@25 improved 0.6326 -> 0.6738 (+0.0412) with std_ratio=1.003; TD348 improved 0.9498 -> 0.9575 (+0.0077)."
+    },
+    {
+      "cause": "main_neural_collinear_overwrite_and_v80_drop",
+      "mechanism": "patch_main_neural_cell swapped scorer-train-v80 (refit_full=True) for casmi-scorer-x1full (refit_full=False) AND overwrote neural_score with 83% (FPA + D2 dot) vs 17% kit. Measured correlation of v141/v142 Main score against simulated Engine 1+2 FP core was r=0.975 / 0.969 (vs r=0.685 for contrastive kit), eliminating the orthogonal diversity that powers build_consensus().",
+      "fix": "Preserve popwenman/casmi26-scorer-train-v80 as OURS_BUNDLE (kit = 0.5*v1 + 0.5*v80 untouched), remove raw FPA and unnormalized D2 dot from Main Neural, and add x1full + Spec2MolNP contrastive (plus optional normalized D2_tan + D2_cos) via extra_kit_bundle in s2m_main_runner.py."
+    },
+    {
+      "cause": "vt_stage2_scorer_v2_dropped",
+      "mechanism": "v141-v145 dropped casmi26-scorer-v2-model (0.125) and fpnet_fold0 inside VT Stage 1/2 simultaneously with Main/PC changes.",
+      "fix": "Isolate VT upgrade (v146) keeping v2 (0.125) + x1full (0.375) + fpnet_fold0 while adding scale-locked D2 (w_dreams=0.538) and Spec2MolNP contrastive (w_s2m_ct=0.20)."
+    }
+  ],
+  "local_verification_metrics": {
+    "np250_contrastive_sweep": {
+      "kit_v2_x1": 0.4645,
+      "kit_plus_0.25_s2m_ct": 0.5075,
+      "kit_plus_0.20_s2m_ct_plus_0.15_d2tan_plus_0.15_d2cos": 0.6092
+    },
+    "td_f0_unseen_contrastive_sweep": {
+      "n": 74,
+      "kit_v2_x1": 0.8863,
+      "kit_plus_0.35_s2m_ct": 0.9065,
+      "kit_plus_0.20_s2m_ct_plus_0.15_d2tan_plus_0.15_d2cos": 0.9459
+    }
+  },
+  "remediation_ablation_suite": ["v146", "v147", "v148", "v149", "v150"],
+  "conclusion": "v141-v145 REJECTED; root causes mathematically and empirically isolated. v146-v150 deployed with 1-change-per-arm isolation."
+}
