@@ -7,6 +7,7 @@ __pycache__/
 # Environments & Virtual Envs
 .venv/
 venv/
+venv_gpu/
 env/
 ENV/
 build/
@@ -93,3 +94,12 @@ temp_kout/
 temp_kpull/
 temp_probe/
 .workbuddy-ai/
+assets/mist2026/
+kaggle_v160_kernel/
+kaggle_v161_kernel/
+pytest-of-*/
+torch_geometric.nn.conv.*_propagate_*.py
+ice_ms_pred_cache/
+pip/
+tmpseu_*/
+v166_test_*/

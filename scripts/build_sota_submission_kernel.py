@@ -522,6 +522,11 @@ import torch.nn as nn
 import torch.nn.functional as F
 from sklearn.ensemble import HistGradientBoostingClassifier
 
+# The retired legacy MIST hook stays disabled. The supported frontier route
+# embeds src/inference/mist_channel.py and needs no generated sibling import.
+_MIST_AVAILABLE = False
+compute_mist_scores = rerank_with_mist = None
+
 T0 = time.time()
 
 # --- Global Configuration & Hyperparameters -----------------------------------------
@@ -538,6 +543,14 @@ class CFG:
     # narrower window would suppress d_max and mis-route queries into the wrong
     # weight bucket. Keep this at 20.0 to match the validated harness.
     DIRECT_SEARCH_PPM = 20.0
+
+    # ---- Legacy MIST integration (superseded) -------------------------------
+    # The 1,232-query result is overwhelmingly enveda-180 and does not validate
+    # complementarity with the 0.524 frontier. Build the audited frontier package
+    # with this script's --frontier option; this old ranker path stays disabled.
+    USE_MIST_CHANNEL = False
+    MIST_TAU         = 0.30
+    MIST_DATASET     = 'casmi26-mist-ft'
 
     # Spectral Preprocessing
     INT_FLOOR    = 0.002  # Drop peaks below 0.2% base-peak intensity
@@ -2419,6 +2432,44 @@ def main():
     mols = list(te.groupby('molecule_id'))
     print(f"[TEST] {len(te):,} spectra across {len(mols):,} unique molecules to identify.")
 
+    # ---- MIST weak-group channel: one batched fingerprint pass over all molecules ----
+    # Runs before the main loop so the per-molecule cost is a dict lookup. Failure
+    # here must never take down the kernel: any exception disables the channel and
+    # leaves the deployed ranking exactly as it was.
+    MIST_SCORES = {}
+    if CFG.USE_MIST_CHANNEL and _MIST_AVAILABLE:
+        try:
+            _mdir = os.path.dirname(find_file('mist_ft_best.ckpt'))
+            _specs, _cands = [], []
+            for _mid, _sub in mols:
+                _nms = _sub.nm.values[np.isfinite(_sub.nm.values)]
+                if not len(_nms):
+                    continue
+                _t = float(np.median(_nms)) * (1.0 - CFG.PPM_OFFSET / 1e6)
+                _c = pool.window(_t, CFG.PPM_WIN)
+                if len(_c) == 0:
+                    _c = pool.window(_t, CFG.PPM_FALLBACK)
+                if len(_c) == 0:
+                    continue
+                _best = max(_sub.itertuples(), key=lambda r: len(r.ms2_mzs))
+                _specs.append((_mid,
+                               np.asarray(_best.ms2_mzs, np.float64),
+                               np.asarray(_best.ms2_normalized_intensities, np.float64),
+                               _t))
+                _cands.append([(str(pool.keys[i]), str(pool.smiles[i])) for i in _c])
+            MIST_SCORES = compute_mist_scores(
+                _specs, _cands,
+                dataset_dir=_mdir,
+                work_dir=os.path.join(os.getcwd(), 'mist_work'),
+                device='cuda' if torch.cuda.is_available() else 'cpu',
+            )
+            print(f"[MIST] channel ready for {len(MIST_SCORES):,} molecules")
+        except Exception as _e:
+            print(f"[MIST] channel disabled ({type(_e).__name__}: {_e}) -- deployed ranking unchanged")
+            MIST_SCORES = {}
+    elif CFG.USE_MIST_CHANNEL:
+        print("[MIST] module unavailable -- deployed ranking unchanged")
+
     rows = []
     diag = []
     cov_stats = {}
@@ -2671,6 +2722,22 @@ def main():
                 else:
                     cov_stats['no_pc'] = cov_stats.get('no_pc', 0) + 1
 
+        # ---- MIST weak-group channel: final ordering where the library is silent ----
+        # Gated on d_max. Where the library carries real evidence the deployed
+        # ordering is left untouched; where it carries almost none, the fine-tuned
+        # spectrum->fingerprint model supplies an independent signal. RRF is used
+        # with the standard k=60, so no weight is fitted to the hidden test.
+        if MIST_SCORES and smis and d_max < CFG.MIST_TAU:
+            try:
+                _sc = MIST_SCORES.get(mid, {})
+                if _sc:
+                    _byk = {k: pool.smiles[pool.k2i[k]]
+                            for k in _sc if pool.k2i.get(k, -1) >= 0}
+                    smis = rerank_with_mist(smis, official_key14, _sc, _byk,
+                                            topn=CFG.TOPN)
+            except Exception:
+                pass
+
         if not smis:
             smis = ['CCO']
         rows.append((mid, ';'.join(smis[:CFG.TOPN])))
@@ -2709,6 +2776,9 @@ def build_sota_kernel():
 
     (kernel_dir / "submission_script.py").write_text(submission_code, encoding="utf-8")
 
+    # The audited frontier embeds version-controlled MIST modules into its
+    # notebook. The legacy ranker does not ship the obsolete generated module.
+
     # Configure kernel metadata with all attached datasets
     metadata = {
         "id": "abhishek6545/casmi26-sota-meta-ranker",
@@ -2730,7 +2800,8 @@ def build_sota_kernel():
             "prvsiyan/casmi26-ranker-features",
             "prvsiyan/chebi-lipidmaps-casmi26",
             "aidensong123/casmi26-offline-rdkit-2026033",
-            "abhishek6545/casmi26-reranker-v22"
+            "abhishek6545/casmi26-reranker-v22",
+            "abhishek6545/casmi26-mist-ft"
         ],
         "competition_sources": [
             "enveda-CASMI26-molecule-id-mass-spectra"
@@ -2742,5 +2813,57 @@ def build_sota_kernel():
 
 
 if __name__ == '__main__':
-    build_sota_kernel()
-
+    if '--cpu-ports' in sys.argv:
+        import argparse
+        from build_cpu_ports_v164_v165_v168 import main as build_cpu_ports
+        parser = argparse.ArgumentParser(description='Package the bounded v164, v165 and strict v168 CPU notebooks')
+        parser.add_argument('--cpu-ports', action='store_true')
+        parser.parse_args()
+        build_cpu_ports()
+    elif '--choice79' in sys.argv:
+        import argparse
+        parser = argparse.ArgumentParser(description='Package the disjoint D2-only 79-feature ranker')
+        parser.add_argument('--choice79', action='store_true')
+        parser.add_argument('--cpu', action='store_true')
+        parser.add_argument('--bounded', action='store_true', help='Bound auxiliary CPU forward-model work')
+        parser.add_argument('--output', type=Path)
+        args = parser.parse_args()
+        if args.bounded and not args.cpu:
+            parser.error('--bounded requires --cpu')
+        if args.cpu:
+            from build_choice79_cpu import build
+            result = build(output=args.output, bounded=args.bounded)
+        else:
+            from build_choice79_kernel import build, OUTPUT
+            result = build(output=args.output or OUTPUT)
+        print(json.dumps(result, indent=2))
+    elif '--isomer-choice' in sys.argv:
+        import argparse
+        from build_isomer_kernel import build, OUTPUT
+        parser = argparse.ArgumentParser(description='Package the validated first-choice isomer ranker')
+        parser.add_argument('--isomer-choice', action='store_true')
+        parser.add_argument('--output', type=Path, default=OUTPUT)
+        args = parser.parse_args()
+        print(json.dumps(build(output=args.output), indent=2))
+    elif '--iter17' in sys.argv:
+        import argparse
+        from build_iter17_kernel import build, DEFAULT_SOURCE, DEFAULT_OUTPUT
+        parser = argparse.ArgumentParser(description='Package the attributed offline Iter17 control')
+        parser.add_argument('--iter17', action='store_true')
+        parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
+        parser.add_argument('--output', type=Path, default=DEFAULT_OUTPUT)
+        args = parser.parse_args()
+        print(json.dumps(build(args.source, args.output), indent=2))
+    elif '--frontier' in sys.argv:
+        import argparse
+        from build_mist_frontier_kernel import build
+        parser = argparse.ArgumentParser(description='Regenerate the verified frontier plus audited MIST runtime')
+        parser.add_argument('--frontier', action='store_true')
+        parser.add_argument('--mode', choices=('audit', 'apply'), default='audit')
+        parser.add_argument('--model', choices=('legacy_ft', 'modern_canopus_aug'), default='legacy_ft')
+        parser.add_argument('--output', type=Path)
+        args = parser.parse_args()
+        output = args.output or ROOT / ('kaggle_v161_kernel' if args.model == 'modern_canopus_aug' else 'kaggle_v160_kernel')
+        build(output, args.mode, args.model)
+    else:
+        build_sota_kernel()

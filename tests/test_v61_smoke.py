@@ -262,7 +262,9 @@ def test_v61_feature_extraction_null_safety():
         'smiles': ['C', 'CC', 'CCC'],
         'baseline_rank': [1.0, np.nan, 3],
         'neural_score': [0.85, np.nan, -0.1],
-        'metric_key': ['K1', 'K2', None],
+        # The historical v61 extraction receives object-typed metric keys.
+        # Pandas 3 otherwise infers strings and converts this None to float NaN.
+        'metric_key': pd.Series(['K1', 'K2', None], dtype=object),
         'engine2_rank': pd.Series([1, pd.NA, 0], dtype='object')
     })
 

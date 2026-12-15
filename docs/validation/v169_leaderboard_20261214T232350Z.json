@@ -1,0 +1,90 @@
+{
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "snapshot": {
+    "utc": "2026-12-14T23:23:50.011674+00:00",
+    "deadline": "2026-12-14T23:59:00+00:00",
+    "disabled": false,
+    "limit": 5,
+    "user_rank": 1889,
+    "teams": 7418,
+    "leader": 0.595,
+    "best_recent_complete": 0.532,
+    "gap": 0.063,
+    "control": {
+      "ref": 59848555,
+      "date": "2026-12-14T05:47:59.143000+00:00",
+      "description": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+      "url": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+      "status": "COMPLETE",
+      "public_score": "0.532",
+      "error": null
+    },
+    "recent_checked": 100,
+    "today": [
+      59890162,
+      59887635,
+      59886566,
+      59885817,
+      59848555
+    ],
+    "matches": [
+      {
+        "ref": 59885817,
+        "date": "2026-12-14T20:07:49.057000+00:00",
+        "description": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
+        "url": "/code/abhishek6545/casmi26-v169-choice79-cpu?scriptVersionId=382875597",
+        "status": "PENDING",
+        "public_score": null,
+        "error": null
+      }
+    ]
+  },
+  "entries": [
+    {
+      "ref": 59890162,
+      "date": "2026-12-14T22:48:06.737000+00:00",
+      "description": "v168 SetT79 Strict CPU | SetT79 + Spec2Mol + Class3 + unanimous strict rescue + Ens52 (DC 0.4158->0.4828, 41/0)",
+      "url": "/code/abhishek6545/casmi26-v168-sett79-strict-cpu?scriptVersionId=382928458",
+      "status": "PENDING",
+      "public_score": null,
+      "error": null
+    },
+    {
+      "ref": 59887635,
+      "date": "2026-12-14T21:13:37.017000+00:00",
+      "description": "v164 Iter17 Swap D2 Ens52 | 5-fold GBDT meta-ranker (DC +0.0405, D1 +0.0438, D2 +0.0666), C2a swap, DreamsFP D2",
+      "url": "/code/abhishek6545/casmi26-v164-iter17-swap-d2-ens52?scriptVersionId=382771623",
+      "status": "PENDING",
+      "public_score": null,
+      "error": null
+    },
+    {
+      "ref": 59886566,
+      "date": "2026-12-14T20:34:25.523000+00:00",
+      "description": "v163 Iter17 Swap D2 Cal | direct in-place C2a swap, DreamsFP D2 w=0.15, alpha_jn=0.65 w_log=0.45",
+      "url": "/code/abhishek6545/casmi26-v163-iter17-swap-d2-cal?scriptVersionId=382634583",
+      "status": "PENDING",
+      "public_score": null,
+      "error": null
+    },
+    {
+      "ref": 59885817,
+      "date": "2026-12-14T20:07:49.057000+00:00",
+      "description": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
+      "url": "/code/abhishek6545/casmi26-v169-choice79-cpu?scriptVersionId=382875597",
+      "status": "PENDING",
+      "public_score": null,
+      "error": null
+    },
+    {
+      "ref": 59848555,
+      "date": "2026-12-14T05:47:59.143000+00:00",
+      "description": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+      "url": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+      "status": "COMPLETE",
+      "public_score": "0.532",
+      "error": null
+    }
+  ],
+  "scope": "Public leaderboard and current daily submissions at the collection time."
+}

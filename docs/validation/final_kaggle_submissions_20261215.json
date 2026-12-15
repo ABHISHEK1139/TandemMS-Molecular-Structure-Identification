@@ -1,0 +1,207 @@
+{
+  "captured_utc": "2026-12-15T05:12:22.711726+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "total_fetched": 20,
+  "submissions": [
+    {
+      "ref": 59890162,
+      "status": "SubmissionStatus.PENDING",
+      "public_score": "",
+      "private_score": "",
+      "date": "2026-12-14 22:48:06.737000",
+      "description": "v168 SetT79 Strict CPU | SetT79 + Spec2Mol + Class3 + unanimous strict rescue + Ens52 (DC 0.4158->0.4828, 41/0)",
+      "url": "/code/abhishek6545/casmi26-v168-sett79-strict-cpu?scriptVersionId=382928458",
+      "error": ""
+    },
+    {
+      "ref": 59887635,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.521",
+      "private_score": "0.391",
+      "date": "2026-12-14 21:13:37.017000",
+      "description": "v164 Iter17 Swap D2 Ens52 | 5-fold GBDT meta-ranker (DC +0.0405, D1 +0.0438, D2 +0.0666), C2a swap, DreamsFP D2",
+      "url": "/code/abhishek6545/casmi26-v164-iter17-swap-d2-ens52?scriptVersionId=382771623",
+      "error": ""
+    },
+    {
+      "ref": 59886566,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.532",
+      "private_score": "0.371",
+      "date": "2026-12-14 20:34:25.523000",
+      "description": "v163 Iter17 Swap D2 Cal | direct in-place C2a swap, DreamsFP D2 w=0.15, alpha_jn=0.65 w_log=0.45",
+      "url": "/code/abhishek6545/casmi26-v163-iter17-swap-d2-cal?scriptVersionId=382634583",
+      "error": ""
+    },
+    {
+      "ref": 59885817,
+      "status": "SubmissionStatus.PENDING",
+      "public_score": "",
+      "private_score": "",
+      "date": "2026-12-14 20:07:49.057000",
+      "description": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
+      "url": "/code/abhishek6545/casmi26-v169-choice79-cpu?scriptVersionId=382875597",
+      "error": ""
+    },
+    {
+      "ref": 59848555,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.532",
+      "private_score": "0.370",
+      "date": "2026-12-14 05:47:59.143000",
+      "description": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+      "url": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+      "error": ""
+    },
+    {
+      "ref": 59604348,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.523",
+      "private_score": "0.364",
+      "date": "2026-12-09 13:43:41.083000",
+      "description": "v159: STRAT weak revert to pre-ICE/GL (keep overlay+AN2, drop ICE/GL)",
+      "url": "/code/abhishek6545/casmi26-v159-strat-preicegl2?scriptVersionId=379673327",
+      "error": ""
+    },
+    {
+      "ref": 59604345,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.524",
+      "private_score": "0.364",
+      "date": "2026-12-09 13:43:35.247000",
+      "description": "v158: STRAT weak revert to pre-AN2 (keep formula-consensus overlay, drop AN2+ICE/GL)",
+      "url": "/code/abhishek6545/casmi26-v158-strat-prean2?scriptVersionId=379673244",
+      "error": ""
+    },
+    {
+      "ref": 59421304,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.508",
+      "private_score": "0.363",
+      "date": "2026-12-06 03:55:40.167000",
+      "description": "v157: frontier 0.530 superset (+ NLC + C1 + FCLC + SDR) on the 0.524 lineage",
+      "url": "/code/abhishek6545/casmi26-v157-frontier-530-fclc-sdr?scriptVersionId=378596013",
+      "error": ""
+    },
+    {
+      "ref": 59421303,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.524",
+      "private_score": "0.364",
+      "date": "2026-12-06 03:55:36.557000",
+      "description": "v156: frontier 0.524 replay (V66AG base + formula-consensus overlay + AN2 + guarded ICE+GL + STRAT weak revert)",
+      "url": "/code/abhishek6545/casmi26-v156-frontier-0-524-replay?scriptVersionId=378591037",
+      "error": ""
+    },
+    {
+      "ref": 59421300,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.508",
+      "private_score": "0.363",
+      "date": "2026-12-06 03:55:35.113000",
+      "description": "v157: frontier 0.530 superset (+ NLC + C1 + FCLC + SDR) on the 0.524 lineage",
+      "url": "/code/abhishek6545/casmi26-v157-frontier-530-fclc-sdr?scriptVersionId=378596013",
+      "error": ""
+    },
+    {
+      "ref": 59421298,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.524",
+      "private_score": "0.364",
+      "date": "2026-12-06 03:55:30.217000",
+      "description": "v156: public-frontier 0.524 replay (V66AG base + formula-consensus overlay + AN2 + guarded ICE+GL + STRAT)",
+      "url": "/code/abhishek6545/casmi26-v156-frontier-0-524-replay?scriptVersionId=378591037",
+      "error": ""
+    },
+    {
+      "ref": 59316750,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.497",
+      "private_score": "0.355",
+      "date": "2026-12-03 20:07:11.533000",
+      "description": "CASMI26 SOTA v155 (v2): Clean Synergy V2 (VT Stage-2 D2 + Clean Main 3way+D2 + RR8 lock1 a0.50 + TrainRet mp>=4)",
+      "url": "/code/abhishek6545/casmi26-sota-v155-clean-synergy-v2?scriptVersionId=377800009",
+      "error": ""
+    },
+    {
+      "ref": 59316475,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.508",
+      "private_score": "0.358",
+      "date": "2026-12-03 19:55:53.810000",
+      "description": "CASMI26 SOTA v154 (v2): Isolated Calibrated RR8 Isomer Reranker (V8=BOTH, lock1=True, alpha=0.50)",
+      "url": "/code/abhishek6545/casmi26-sota-v154-rr8-lock1-alpha050?scriptVersionId=377797228",
+      "error": ""
+    },
+    {
+      "ref": 59316032,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.509",
+      "private_score": "0.358",
+      "date": "2026-12-03 19:39:44.587000",
+      "description": "CASMI26 SOTA v153: Isolated Post-VT Monotonic TrainRet (mp>=4, 0.97->1, 0.90->2, 0.85->4, excl_e180)",
+      "url": "/code/abhishek6545/casmi26-sota-v153-trainret-mp4-monotonic?scriptVersionId=377793290",
+      "error": ""
+    },
+    {
+      "ref": 59315931,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.502",
+      "private_score": "0.356",
+      "date": "2026-12-03 19:35:07.293000",
+      "description": "CASMI26 SOTA v152: Isolated Clean Scale-Locked Main 3way(v1+v80+x1)+D2(tan+cos), per-row neural_ok, no s2m_ct",
+      "url": "/code/abhishek6545/casmi26-sota-v152-main-3way-d2-clean?scriptVersionId=377790027",
+      "error": ""
+    },
+    {
+      "ref": 59315930,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.503",
+      "private_score": "0.358",
+      "date": "2026-12-03 19:35:04.233000",
+      "description": "CASMI26 SOTA v151: Isolated Clean VT Stage-2 D2(tan+cos)+x1full (Stage-1 fpnet untouched, no s2m_ct)",
+      "url": "/code/abhishek6545/casmi26-sota-v151-vt-d2tancos-clean?scriptVersionId=377789986",
+      "error": ""
+    },
+    {
+      "ref": 59239537,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.468",
+      "private_score": "0.344",
+      "date": "2026-12-02 06:02:26.747000",
+      "description": "CASMI26 SOTA v150: Clean synergy (v146 VT + v148 Main contrastive/D2Cal + v149 scale-locked PC on 0.509 base)",
+      "url": "/code/abhishek6545/casmi26-sota-v150-clean-synergy-s2m-d2?scriptVersionId=377011516",
+      "error": ""
+    },
+    {
+      "ref": 59239128,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.482",
+      "private_score": "0.344",
+      "date": "2026-12-02 05:47:10.677000",
+      "description": "CASMI26 SOTA v149: Isolated scale-locked PubChem DreamsFP D2 (drop_fold0=False, cal_factor=0.91; Main & VT untouched)",
+      "url": "/code/abhishek6545/casmi26-sota-v149-pc-scalelocked-d2?scriptVersionId=377006342",
+      "error": ""
+    },
+    {
+      "ref": 59239072,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.498",
+      "private_score": "0.358",
+      "date": "2026-12-02 05:45:16.960000",
+      "description": "CASMI26 SOTA v148: Isolated Main contrastive + calibrated D2 (0.50 v1+v80 + 0.20 x1 + 0.15 s2m_ct + 0.10 D2_tan + 0.10 D2_cos; PC & VT untouched)",
+      "url": "/code/abhishek6545/casmi26-sota-v148-main-contrastive-d2cal?scriptVersionId=377006113",
+      "error": ""
+    },
+    {
+      "ref": 59238622,
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.497",
+      "private_score": "0.357",
+      "date": "2026-12-02 05:28:34.037000",
+      "description": "CASMI26 SOTA v147: Isolated Main pure-contrastive (0.55 v1+v80 + 0.25 x1full + 0.20 Spec2MolNP ct; zero D2/FPA; PC & VT untouched)",
+      "url": "/code/abhishek6545/casmi26-sota-v147-main-contrastive-only?scriptVersionId=377000508",
+      "error": ""
+    }
+  ]
+}

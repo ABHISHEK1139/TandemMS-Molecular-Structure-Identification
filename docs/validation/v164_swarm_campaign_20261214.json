@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-14T13:15:00+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "deadline_utc": "2026-12-14T23:59:00+00:00",
+  "leaderboard_snapshot": {
+    "rank1": {"team": "Aneesh & Yash & Vamshi", "score": 0.595},
+    "rank2": {"team": "Shehab Alshehabi", "score": 0.587},
+    "rank3": {"team": "Terry and democat", "score": 0.582},
+    "our_verified_best": {"score": 0.524, "submissions": ["v156 (59421298/59421303)", "v158 (59604345)"]},
+    "v162_pending_at_last_auth_check": {"ref": 59848555, "status": "PENDING"}
+  },
+  "selected_breakthrough_v164": {
+    "kernel_slug": "abhishek6545/casmi26-v164-iter17-swap-d2-ens52",
+    "dataset_slug": "abhishek6545/casmi26-meta-ranker-v164",
+    "model_family": "fix1_ens52_m0.35 (5-fold GroupKFold OOF LGBMRanker+LGBMClassifier+LogReg+MLP over 52 domain-invariant features, d_max < 0.80 & K >= 3, C2a blind R1 shield, r1_margin=0.35, zero-pickle)",
+    "receipts": [
+      "artifacts/validation/swarm_gap_audit_20261214.json",
+      "artifacts/validation/swarm_meta_ranker_20261214.json",
+      "artifacts/validation/swarm_meta_ranker_stress_20261214.json",
+      "artifacts/validation/swarm_meta_ranker_transfer_20261214.json",
+      "artifacts/validation/swarm_meta_ranker_bundle_20261214.json"
+    ],
+    "verified_np_gate_deltas_vs_baseline": {
+      "DC": "+0.04052 (+0.02987 vs v163; 95% CI [+0.01923, +0.04098]; rescues_to_1=39, dmg=3; canopus_absent_212=+0.02863)",
+      "D1": "+0.04383 (+0.03762 vs v163; 95% CI [+0.02502, +0.05007]; rescues_to_1=42, dmg=4)",
+      "D2": "+0.06655 (+0.05023 vs v163; 95% CI [+0.03546, +0.06474]; rescues_to_1=66, dmg=8; canopus_absent_212=+0.06509)"
+    },
+    "pytest_verification": "venv_gpu\\Scripts\\python.exe -m pytest (26 passed, 1 warning in 42.30s across tests/test_v164_iter17_ens52.py, tests/test_v163_iter17_d2_swap.py, tests/test_iter17_control.py, tests/test_v31_residual_rule.py)",
+    "kaggle_state": {
+      "v163": "abhishek6545/casmi26-v163-iter17-swap-d2-cal v1 COMPLETE (commit self-test passed: d2_ok=True, all_eight_self_ok=True, r1_moved=0); NOT submitted",
+      "v164_v1": "kernelId 152058059 pushed at 09:01:54Z, stayed QUEUED; superseded locally by fixed v2 (SyntaxError fix in scripts/build_v164_kernel.py)",
+      "v164_v2_blocker": "Kaggle CLI/API and Kaggle MCP Server returned unauthenticated starting ~13:10Z (C:\\Users\\ak612\\.kaggle\\access_token expired/rejected)"
+    }
+  },
+  "rejected_or_marginal_alternatives": {
+    "extlib2": "REJECTED (3,359 GNPS2:GNPS-NIST14-MATCHES rows unfiltered in cell_18; -0.00148 DC / -0.00734 D2 under key14 blinding)",
+    "A3_np_bio_pubchem_pop_formula_consensus": "REJECTED (10.09x PMID curated-fame bias; V66AG DocPrior already runs pre-STRAT; formula_consensus -0.00258 DC on v164)",
+    "E1_4neural_adjudication": "REJECTED on top of v164 (-0.00245 DC; v164 already captures Rank-2 swaps)",
+    "FIORA_OS_v1": "Standalone negD2 +0.02891; marginal +0.00016 DC on top of v164 at ~5s/mol GPU cost (not added)",
+    "Class3DualContrastNet": "Leakage-purged 242,592-spec GPU net adds +0.00070 DC / +0.00076 D1 / +0.00076 D2 on v164 (marginal, not added)",
+    "A2_conditional_pubchemlite": "Reduces naive D2 dilution (-0.00030 vs -0.022) with DX R@25=0.7696; marginal live delta uncertain vs 105.9M PubChem tier"
+  }
+}

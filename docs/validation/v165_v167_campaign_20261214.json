@@ -1,0 +1,88 @@
+{
+  "utc": "2026-12-14T15:00:00+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "deadline_utc": "2026-12-14T23:59:00+00:00",
+  "kaggle_state": {
+    "v162": {
+      "kernel": "abhishek6545/casmi26-v162-iter17-control",
+      "submission_ref": 59848555,
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": 0.532
+    },
+    "v163": {
+      "kernel": "abhishek6545/casmi26-v163-iter17-swap-d2-cal",
+      "version": 1,
+      "status": "KernelWorkerStatus.COMPLETE",
+      "submitted": false,
+      "note": "Conserved daily submission quota (4 remaining) for v164-v167."
+    },
+    "v164": {
+      "kernel": "abhishek6545/casmi26-v164-iter17-swap-d2-ens52",
+      "pushed_version": 2,
+      "status": "KernelWorkerStatus.QUEUED",
+      "submitted": false,
+      "note": "Fixed duplicate meta_r1_margin SyntaxError locally and pushed v2; awaiting Kaggle batch GPU queue."
+    },
+    "batch_gpu_quota_blocker": "kaggle kernels push returned 'Kernel push error: Maximum batch GPU session count of 2 reached' after v164 v2 remained QUEUED; v165/v166/v167 kernels & datasets are built, locally verified, and ready to push as soon as a GPU batch slot clears."
+  },
+  "uploaded_datasets": [
+    "abhishek6545/casmi26-meta-ranker-v164",
+    "abhishek6545/casmi26-meta-ranker-v165",
+    "abhishek6545/casmi26-meta-ranker-v166",
+    "abhishek6545/casmi26-meta-ranker-v167",
+    "abhishek6545/casmi26-mm-helpers"
+  ],
+  "kernels_built_and_verified": {
+    "v165": {
+      "kernel_slug": "abhishek6545/casmi26-v165-sett79-d2e1-multitier",
+      "title": "CASMI26 v165 SetT79 D2E1 MultiTier",
+      "output_dir": "artifacts/kaggle_v165_kernel",
+      "builder": "scripts/build_v165_kernel.py",
+      "dataset_slug": "abhishek6545/casmi26-meta-ranker-v165",
+      "bundle_dir": "artifacts/swarm_v165_bundle",
+      "max_oof_diff": 6.91e-07,
+      "np_gate_oof_eval": {
+        "DC_all": {"baseline": 0.37239, "new": 0.41570, "delta": 0.04331, "ci95": [0.02922, 0.05844], "R@1": 0.3758, "dmg": 3, "rescues": {"2->1": 22, "3->1": 9, "4->1": 2, "5->1": 3}},
+        "D1_all": {"baseline": 0.85877, "new": 0.90488, "delta": 0.04611, "ci95": [0.03244, 0.06159], "R@1": 0.8676, "dmg": 4, "rescues": {"2->1": 25, "3->1": 7, "4->1": 4, "5->1": 4}},
+        "D2_all": {"baseline": 0.77371, "new": 0.84742, "delta": 0.07370, "ci95": [0.05601, 0.09224], "R@1": 0.7712, "dmg": 8, "rescues": {"2->1": 40, "3->1": 17, "4->1": 3, "5->1": 3}}
+      }
+    },
+    "v166": {
+      "kernel_slug": "abhishek6545/casmi26-v166-multimodal-c3-fiora-sett",
+      "title": "CASMI26 v166 MultiModal C3 FIORA SetT",
+      "output_dir": "artifacts/kaggle_v166_kernel",
+      "builder": "scripts/build_v166_kernel.py",
+      "dataset_slug": "abhishek6545/casmi26-meta-ranker-v166",
+      "extra_datasets": ["abhishek6545/casmi26-mm-helpers", "abhishek6545/casmi26-spec2mol-np", "ahmedberatozer/casmi26-fiora-os-v1"],
+      "bundle_dir": "artifacts/swarm_v166_bundle",
+      "max_oof_diff": 9.56e-07,
+      "np_gate_oof_eval": {
+        "DC_all": {"baseline": 0.37239, "new": 0.41427, "delta": 0.04188, "ci95": [0.02698, 0.0569], "R@1": 0.3725, "dmg": 6, "rescues": {"2->1": 23, "3->1": 9, "4->1": 2, "5->1": 3}},
+        "D1_all": {"baseline": 0.85877, "new": 0.90317, "delta": 0.04440, "ci95": [0.03089, 0.05932], "R@1": 0.8627, "dmg": 5, "rescues": {"2->1": 23, "3->1": 7, "4->1": 4, "5->1": 4}},
+        "D2_all": {"baseline": 0.77371, "new": 0.84680, "delta": 0.07308, "ci95": [0.05529, 0.09246], "R@1": 0.7696, "dmg": 11, "rescues": {"2->1": 42, "3->1": 17, "4->1": 3, "5->1": 3}}
+      }
+    },
+    "v167": {
+      "kernel_slug": "abhishek6545/casmi26-v167-class3-pool-rescue",
+      "title": "CASMI26 v167 Class3 Pool Rescue",
+      "output_dir": "artifacts/kaggle_v167_kernel",
+      "builder": "scripts/build_v167_kernel.py",
+      "dataset_slug": "abhishek6545/casmi26-meta-ranker-v167",
+      "extra_datasets": ["abhishek6545/casmi26-mm-helpers", "abhishek6545/casmi26-spec2mol-np", "abhishek6545/casmi26-coverage-pubchemlite"],
+      "bundle_dir": "artifacts/swarm_v167_bundle",
+      "max_oof_diff": 6.77e-07,
+      "np_gate_oof_eval_base_ranker": {
+        "DC_all": {"baseline": 0.37239, "new": 0.41390, "delta": 0.04150, "ci95": [0.02718, 0.05672], "R@1": 0.3709, "dmg": 5, "rescues": {"2->1": 22, "3->1": 9, "4->1": 2, "5->1": 3}},
+        "D1_all": {"baseline": 0.85877, "new": 0.90382, "delta": 0.04505, "ci95": [0.03127, 0.06003], "R@1": 0.8644, "dmg": 5, "rescues": {"2->1": 24, "3->1": 7, "4->1": 4, "5->1": 4}},
+        "D2_all": {"baseline": 0.77371, "new": 0.84608, "delta": 0.07237, "ci95": [0.05449, 0.09061], "R@1": 0.7680, "dmg": 10, "rescues": {"2->1": 41, "3->1": 17, "4->1": 3, "5->1": 3}}
+      },
+      "conditional_pcl_np_rescue_eval_from_exp_v167": {
+        "D1_delta": 0.04202,
+        "D2_delta": 0.07347,
+        "DC_ext": {"MRR@25": 0.55944, "delta": 0.18705, "R@25": 0.7810},
+        "DX": {"MRR@25": 0.28023, "R@25": 0.5719}
+      }
+    }
+  },
+  "pytest_suite": "venv_gpu\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --confcutdir=tests tests\\test_v165_v167_kernels.py tests\\test_v164_iter17_ens52.py tests\\test_v163_iter17_d2_swap.py tests\\test_iter17_control.py tests\\test_v31_residual_rule.py -> 33 passed"
+}

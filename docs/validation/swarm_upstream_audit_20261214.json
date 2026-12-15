@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-14T08:16:00Z",
+  "agent": "upstream-unlock",
+  "scope": {
+    "notebook_audited": "artifacts/ref_kernels/casmi_20261214/3/how-to-reach-silver-casmi26-0-532-reproduction.ipynb",
+    "total_outer_cells": 43,
+    "total_frozen_inner_cells": 59,
+    "kernel_metadata_audited": "artifacts/kaggle_v163_kernel/kernel-metadata.json",
+    "sources_count": {
+      "datasets": 25,
+      "kernels": 1,
+      "competition": 1
+    },
+    "reference_pulled_kernels": [
+      "artifacts/scratch/kaggle_pulls/banany338_0532/casmi26-0-532-explained-small-experiments.ipynb",
+      "artifacts/scratch/kaggle_pulls/mizeroluckygall_12model/casmi26-twelve-model-rank-2-25-fusion.ipynb",
+      "artifacts/scratch/kaggle_pulls/raunakdey07/casmi-26-multi-stage-retrieval.ipynb",
+      "artifacts/scratch/kaggle_pulls/sanpier_0531/casmi26-lb-0-531-neural-rank-1-swap.ipynb",
+      "artifacts/scratch/kaggle_pulls/swx7ppj_541/casmi26-e1-multispectrum-adjudication-541.ipynb",
+      "artifacts/scratch/kaggle_pulls/youdian1s_adduct_unlock/casmi26-a1b2-adduct-unlock.ipynb",
+      "artifacts/scratch/kaggle_pulls/dennis6886_nb/casmi26-spectral-neighbour-reranking.ipynb",
+      "artifacts/scratch/kaggle_pulls/kozykappa_527/casmi26-lb-0-527-6-scorer-fusion-analog-n12.ipynb"
+    ]
+  },
+  "leaderboard_context": {
+    "our_verified_best_lb": 0.524,
+    "v162_0532_replay_status": "PENDING (ref 59848555)",
+    "v163_d2_swap_status": "running/pending",
+    "public_frontier_0532": 0.532,
+    "kaggle_rank1_lb": 0.591,
+    "gap_vs_0532": 0.059,
+    "gap_vs_0524": 0.067
+  },
+  "mounted_sources_audit": [
+    {
+      "source": "sanpier/catalogue-experiment-saner",
+      "status": "UNUSED_IN_CODE",
+      "used_in": ["cell_37.py (docstring/comment only)", "frozen_01/17/58 (markdown only)"],
+      "notes": "Mounted in 0.532 and v163 metadata, not loaded by any Python execution path."
+    },
+    {
+      "source": "ahmedberatozer/casmi26-dreamsfp-d2",
+      "status": "UNUSED_IN_0532_ADDED_ONLY_TO_R2_25_IN_V163",
+      "used_in": ["v163 cell_41 only (w_d2=0.15, Ranks 2-25, KEEP1=True)"],
+      "notes": "Absent from 0.532 metadata/code. In v163, unused in Cell 40 Rank-1 swap, Cell 34 VT, and Stage-1/2 retrieval."
+    },
+    {
+      "source": "ishankarnick/casmi-scorer-x1full",
+      "status": "RESTRICTED_TO_VT_NOTRESTPOS",
+      "used_in": ["cell_34.py (VT_CFG['NEURAL'] weight 0.375)"],
+      "notes": "Scored only inside Cell 34 VT on strat='notrestpos' (~130/400 mols). Completely unused on the ~270 positive-mode weak molecules and unused in Cell 40/41."
+    },
+    {
+      "source": "bgunshui/casmi26-scorer-v2-model",
+      "status": "RESTRICTED_TO_VT_NOTRESTPOS",
+      "used_in": ["cell_34.py (VT_CFG['NEURAL'] weight 0.125)", "cell_10.py fallback only"],
+      "notes": "Cell 10 prioritizes casmi26-scorer-train-v80; scorer-v2-model is only active in Cell 34 VT (strat='notrestpos')."
+    },
+    {
+      "source": "ishankarnick/casmi26-vt0",
+      "status": "RESTRICTED_TO_NOTRESTPOS_AND_PARTIAL_PRIORS",
+      "used_in": ["cell_34.py (VT_RULE strat='notrestpos', kmax=1, W_TF=0, W_NP=0)"],
+      "notes": "47.7M virtual NP tier skips all ~270 restpos weak molecules; W_TF=0, W_NP=0, NB=None, TAX=None, NPL=None, EXTRA=None."
+    },
+    {
+      "source": "ishankarnick/casmi26-vtlp",
+      "status": "RESTRICTED_TO_VT_NOTRESTPOS",
+      "used_in": ["cell_34.py (vt_lp_e1.npy, W_LP=0.25)"]
+    },
+    {
+      "source": "ishankarnick/casmi26-vtpid",
+      "status": "RESTRICTED_TO_VT_NOTRESTPOS",
+      "used_in": ["cell_34.py (vt_pid.npy, PS parent-spectrum modcos w=1.0)"]
+    },
+    {
+      "source": "ahmedberatozer/casmi26-iceberg",
+      "status": "TRUNCATED_BY_ADDUCT_FORMULA_STRAT_AND_KEEP1",
+      "used_in": ["frozen_41.py (BASE_ICE=False; PC rerank only)", "cell_37.py (covered_only=True, Rank-1 formula only, Ranks 2-25 only)"],
+      "notes": "covered_only=True drops non-[M+H]+/[M+Na]+ spectra; ice_candidates restricts to Rank-1 formula; Cell 39 STRAT wipes Cell 37 on weak group."
+    },
+    {
+      "source": "ahmedberatozer/casmi26-glacier",
+      "status": "TRUNCATED_TO_MH_PLUS_AND_PROXIES_AND_WIPED_BY_STRAT",
+      "used_in": ["frozen_41.py (H1 + N1A_MCE proxies)", "cell_37.py (_fw_gl_items_h1n1, Ranks 2-25 only)"],
+      "notes": "Drops [M+Na]+ when [M+H]+ exists, drops negative mode, restricts to Rank-1 formula, and Cell 39 STRAT wipes Cell 37 on weak group."
+    },
+    {
+      "source": "jnliang/casmi26-scorer-v10-fwdfrag",
+      "status": "LOCKED_R2_25_FOR_COVERED_AND_STRAT_WIPED_BEFORE_CELL41",
+      "used_in": ["cell_37.py (2 seeds)", "cell_40.py (C2a ICE-blind R1 swap only)", "cell_41.py (cached R2-25)"]
+    },
+    {
+      "source": "jnliang/casmi26-scorer-v9-fwdfrag",
+      "status": "LOCKED_R2_25_FOR_COVERED_AND_STRAT_WIPED_BEFORE_CELL41",
+      "used_in": ["cell_37.py", "cell_40.py (C2a ICE-blind R1 swap only)", "cell_41.py (cached R2-25)"]
+    },
+    {
+      "source": "jnliang/casmi26-scorer-v7-crossphys",
+      "status": "LOCKED_R2_25_FOR_COVERED_AND_STRAT_WIPED_BEFORE_CELL41",
+      "used_in": ["cell_37.py (with v7_g_xinst_final backbone)", "cell_40.py (C2a ICE-blind R1 swap only)", "cell_41.py (cached R2-25)"]
+    },
+    {
+      "source": "jnliang/casmi26-scorer-v7-xinst",
+      "status": "BACKBONE_ONLY_FOR_CROSSPHYS",
+      "used_in": ["cell_37.py (extract_v7g_graph_tokens / extract_v7g_tokens)"]
+    },
+    {
+      "source": "jnliang/casmi26-scorer-v11-isomercross",
+      "status": "LOCKED_R2_25_FOR_COVERED_AND_STRAT_WIPED_BEFORE_CELL41",
+      "used_in": ["cell_37.py (2 seeds, 4-spec diverse)", "cell_40.py (C2a ICE-blind R1 swap only)", "cell_41.py (cached R2-25)"]
+    },
+    {
+      "source": "cosmorin/casmi26-neon-3neural-scorers",
+      "status": "LOCKED_R2_25_NEVER_USED_FOR_RANK1",
+      "used_in": ["cell_41.py (8 architectures, KEEP1=True, lib<0.80)"]
+    },
+    {
+      "source": "taeyangg4/casmi26-extlib-gnps-full",
+      "status": "PARTIAL_SOURCE_C_AND_CROSS_ADDUCT_DISABLED",
+      "used_in": ["cell_18.py (Source A, NIST-cleaned, ENABLE_EXTLIB2=False, EXTLIB_CROSS_ADDUCT=False)"]
+    },
+    {
+      "source": "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "status": "ACTIVE_IN_CELL18",
+      "used_in": ["cell_18.py (Source B, ~49k spectra, [M+H]+/[M-H]-)"]
+    },
+    {
+      "source": "taeyangg4/casmi26-fr3to25-clean",
+      "status": "LOCKED_RANKS_3_TO_25_ONLY",
+      "used_in": ["cell_20.py (_F3_KEEP=2, ranks 1-2 locked)"]
+    },
+    {
+      "source": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "status": "ACTIVE_IN_PC_ANALOG_VT_UNIQ",
+      "used_in": ["frozen_34.py (pc_runner)", "cell_22.py (UNIQ)", "cell_33.py (analog_fpnet)", "cell_34.py (VT)"]
+    },
+    {
+      "source": "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "status": "ACTIVE_IN_CELLS_23_24_25_AND_FROZEN",
+      "used_in": ["cell_14.py (candidates_lotus)", "cell_23.py (NPX)", "cell_24.py (NPF)", "cell_25.py (E180X)", "frozen_36.py"]
+    },
+    {
+      "source": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "status": "DEV_CHECK_ONLY_IN_CELL33",
+      "used_in": ["cell_33.py (commit panel logit correlation check)", "frozen_15/16"]
+    },
+    {
+      "source": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "status": "ACTIVE_IN_CELLS_14_37_AND_FROZEN",
+      "used_in": ["cell_14.py", "cell_37.py (_fc_catalogue)", "frozen_34/39"]
+    },
+    {
+      "source": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "status": "ACTIVE_CORE_ENGINE1_AND_POOL",
+      "used_in": ["frozen_26..48", "cell_22/33/34/37"]
+    },
+    {
+      "source": "sanpier/casmi-spectrum-model-v1",
+      "status": "ACTIVE_STAGE2_50_50_WITH_V80",
+      "used_in": ["cell_08.py", "cell_10.py"]
+    },
+    {
+      "source": "popwenman/casmi26-scorer-train-v80",
+      "status": "ACTIVE_STAGE2_50_50_WITH_V1_AND_VT",
+      "used_in": ["cell_10.py", "cell_34.py (VT_CFG['NEURAL'] w=0.15)"]
+    },
+    {
+      "source": "metric/rdkit-2026-3-3-wheel",
+      "status": "ACTIVE_RUNTIME_IDENTITY",
+      "used_in": ["frozen_02", "cell_34", "cell_37"]
+    }
+  ],
+  "disabled_or_truncated_mechanisms_cells_0_to_41": [
+    {
+      "cell": "cell_02.py + cell_12.py",
+      "mechanism": "PROVENANCE = False",
+      "detail": "Provenance reranker disabled (Variant M requires PROVENANCE=False)."
+    },
+    {
+      "cell": "cell_02.py + cell_14.py",
+      "mechanism": "RR8 = False (V8 = 'MASS'), NP_PROMO_MARGIN = None, CUSTOM rescue = 0",
+      "detail": "Same-formula RR8 isomer reranker disabled (also rejected in v154 on LB -0.001); Variant M NP promotion disabled."
+    },
+    {
+      "cell": "cell_02.py + cell_18.py",
+      "mechanism": "ENABLE_EXTLIB2 = False, EXTLIB_CROSS_ADDUCT = False",
+      "detail": "Source C (nakhun/casmi26-extlib2, ~490k spectra incl. negative mode) and cross-adduct library matching are implemented in cell_18.py lines 330-385 but disabled."
+    },
+    {
+      "cell": "cell_19.py + cell_20.py + cell_21.py + cell_24.py",
+      "mechanism": "Strict Rank-1 (or Ranks 1-2) locks in P5 Tail, FR 3-25, APRIOR, NPF",
+      "detail": "P5 Tail and FR 3-25 lock Ranks 1-2 (_F3_KEEP=2); APRIOR and NPF lock Rank 1."
+    },
+    {
+      "cell": "cell_33.py",
+      "mechanism": "ANALOG_MODE = 'dump', ANALOG_TOP1_PRED = None",
+      "detail": "Analog channel only dumps up to 200 cands/mol for Cell 35 VT agreement (skipped on restpos) and Cell 37 AN2 (top 50% only, Rank-2 insert only, wiped on weak group by STRAT)."
+    },
+    {
+      "cell": "cell_34.py",
+      "mechanism": "VT_RULE['strat'] = 'notrestpos', kmax=1, W_TF=0, W_NP=0, NB/TAX/NPL/EXTRA omitted",
+      "detail": "47.7M virtual NP tier skips ~270 restpos weak molecules completely and disables transform/parent-count/neighbour/taxonomy/NP-bit priors."
+    },
+    {
+      "cell": "cell_37.py (e160)",
+      "mechanism": "SpecFC disabled (w_spec=0.0 at L735), AN2 top-50% Rank-2 only, ICE/GL adduct & Rank-1-formula truncation, FUSE_KEEP1=True",
+      "detail": "Computes _z_trinity (0.40*V10+0.30*V9+0.30*CP) at L731-733 then passes None & w_spec=0.0 at L735; ICEBERG uses covered_only=True ([M+H]+/[M+Na]+ only); GLACIER uses H1N1; ice_candidates restricts to Rank-1 formula; Ranks 2-25 only."
+    },
+    {
+      "cell": "cell_39.py (STRAT)",
+      "mechanism": "STRAT_ON = True, STRAT_GROUP = 'weak', STRAT_SNAPSHOT = 'submission_pre_overlay.csv'",
+      "detail": "Reverts ALL weak-group molecules (no lib>=0.825, pos-only, extlib untouched R1) back to pre-Cell-37 snapshot, erasing Formula Consensus, AN2, and 6-scorer fusion on ~67.5% of visible molecules."
+    },
+    {
+      "cell": "cell_40.py (C2a)",
+      "mechanism": "C2_ARM = 'a' (ICE-blind only), C2_CAP = 15, C2_LIB_GUARD = 0.825, 4-jnliang-only agreement",
+      "detail": "Arm b (ICE-covered molecules) is computed for audit ONLY and NEVER applied. Only uses 4 jnliang scores (ignores 8 cosmorin models, DreamsFP D2, ICE/GL). 0.532 uses move-to-front displacement instead of in-place swap."
+    },
+    {
+      "cell": "cell_41.py (neon17)",
+      "mechanism": "KEEP1 = True, lib_shield_tau = 0.80, no DreamsFP D2 in 0.532",
+      "detail": "8 cosmorin + 4 jnliang models only reorder Ranks 2-25; Rank 1 is unconditionally frozen."
+    }
+  ],
+  "ranked_upstream_mechanisms": [
+    {
+      "rank": 1,
+      "id": "calibrated_rank1_unlock_and_full_13arch_meta_ranker",
+      "title": "Calibrated Rank-1 Unlock across BOTH ICE-blind AND ICE-covered Class-2 (12-13 neural + ICE/GL + base margin)",
+      "source_evidence": [
+        "cell_39.py (STRAT wipes e160 on weak group)",
+        "cell_40.py (C2_ARM='a' ignores arm b ICE-covered, caps at 15, ignores 8 cosmorin + D2)",
+        "cell_41.py (KEEP1=True freezes Rank-1 across all 8 cosmorin models)",
+        "banany338_0532 (naive C2_CAP=40 with 3/4 agreement lost -0.004 LB -> proves calibration is essential)"
+      ],
+      "expected_mrr_gain": "+0.015 to +0.040 (Rank 2->1 = +0.500/mol; 12-30 clean rescues)",
+      "runtime_gpu_feasibility": "ZERO extra GPU inference in Cell 40/41 (all 12-13 model scores + ICE/GL already computed in ~125s / ~700 MiB VRAM).",
+      "np_gate_testability": "HIGH — directly testable via 5-fold OOF CV on all 4 NP cohorts (all 612, stable 580, canopus_absent 212, stable 199) across DC/D1/D2 using artifacts/iter17_tail_20261214/ + v163 D2 scores."
+    },
+    {
+      "rank": 2,
+      "id": "e1_multispectrum_group_adjudication",
+      "title": "Multi-Spectrum Per-(Polarity, Adduct, CE-bin) Group Adjudication on Top-2 Leaders (swx7ppj_541)",
+      "source_evidence": [
+        "artifacts/scratch/kaggle_pulls/swx7ppj_541/casmi26-e1-multispectrum-adjudication-541.ipynb (Cell 39 adjudicate())",
+        "cell_37.py / cell_41.py currently average spectra into one scalar, losing cross-condition consensus"
+      ],
+      "expected_mrr_gain": "+0.004 to +0.015 (low-damage Rank 2->1 adjudication requiring >=2 independent conditions and >=2/3 win fraction)",
+      "runtime_gpu_feasibility": "LOW overhead — uses per-spectrum forward/neural scores already computed during inference (~1-5s CPU).",
+      "np_gate_testability": "HIGH — directly testable on NP holdout multi-spectrum queries without new checkpoints."
+    },
+    {
+      "rank": 3,
+      "id": "x1full_and_v2_on_weak_group_plus_dreamsfp_d2_in_r1_swap",
+      "title": "Extend casmi-scorer-x1full, casmi26-scorer-v2-model, and DreamsFP D2 from VT-only/R2-25 to ALL Class-2 molecules & Rank-1 swap",
+      "source_evidence": [
+        "cell_34.py (x1full w=0.375 & v2 w=0.125 restricted to strat='notrestpos')",
+        "scripts/build_v163_kernel.py (DreamsFP D2 added only to Cell 41 R2-25, omitted from Cell 40 C2a)",
+        "artifacts/validation/fp_scorer_benchmark_v2.json (D2 + x1full + FPNet complementary on NP250)"
+      ],
+      "expected_mrr_gain": "+0.004 to +0.012 (adds orthogonal SSL GeMS + x1full coverage to ~270 weak molecules)",
+      "runtime_gpu_feasibility": "HIGH — x1full is 11 MB (~5-10s GPU), D2 is already scored in v163 (~10-15s GPU).",
+      "np_gate_testability": "HIGH — x1full & D2 checkpoints exist locally in artifacts/ref_datasets/scorer_x1full/ and dreamsfp_d2/."
+    },
+    {
+      "rank": 4,
+      "id": "extlib2_source_c_and_cross_adduct_overlay",
+      "title": "Enable Source C (nakhun/casmi26-extlib2, 490k spectra incl. 124k neg-mode) and Cross-Adduct Spectral Matching in Cell 18",
+      "source_evidence": [
+        "cell_02.py L59-60 (ENABLE_EXTLIB2=False, EXTLIB_CROSS_ADDUCT=False)",
+        "cell_18.py L330-385 (Source C loader & cross-adduct neutral-mass index already implemented)",
+        "Kaggle dataset: nakhun/casmi26-extlib2 (85.76 MB, 2410 downloads)",
+        "scripts/build_v100_to_v104_kernels.py (TAU=0.80/0.85, K>=4/6, 15 ppm sanity gate)"
+      ],
+      "expected_mrr_gain": "+0.003 to +0.010 (especially negative-mode [M-H]- and adduct-mismatch Class-1 rescues)",
+      "runtime_gpu_feasibility": "CPU-only (~20-60s), zero GPU memory. Needs Kaggle dataset mount + NIST compliance verification (host rule 750330).",
+      "np_gate_testability": "MEDIUM — requires downloading nakhun/casmi26-extlib2 and checking NIST exclusion + D1/D2 leakage."
+    },
+    {
+      "rank": 5,
+      "id": "forward_msms_fiora_and_iceberg_adduct_formula_widening",
+      "title": "Widen ICEBERG/GLACIER beyond Rank-1 formula / covered_only=True + Evaluate casmi26-fiora-os-v1",
+      "source_evidence": [
+        "cell_37.py L769-789 (ice_candidates Rank-1 formula only, covered_only=True, GL H1N1)",
+        "youdian1s_adduct_unlock (A1+B2 patch)",
+        "Kaggle dataset: ahmedberatozer/casmi26-fiora-os-v1 (64.6 MB, 3753 downloads)",
+        "negative_result_phase42_forward_rerank.json (caution: ICE/GL had ~25% preference on top-25 near-misses)"
+      ],
+      "expected_mrr_gain": "+0.002 to +0.010 (targeted at non-[M+H]+ adducts & formula-ambiguous Rank 1-5; low priority vs #1-#3 due to Phase 4.2 result & ~2700s budget)",
+      "runtime_gpu_feasibility": "MEDIUM-LOW — ICE/GL already consume ~1500s GPU; widening adds runtime risk unless gated to top-5/non-covered.",
+      "np_gate_testability": "HIGH for ICE/GL (local ckpts), MEDIUM for FIORA (requires pulling dataset)."
+    },
+    {
+      "rank": 6,
+      "id": "conditional_pool_and_specfc_rescue_without_weak_dilution",
+      "title": "Conditional SpecFC / Multi-Formula Rerank + Targeted Pool Expansion (PubChemLite / VT) ONLY when top-25 confidence is low",
+      "source_evidence": [
+        "cell_37.py L735 (_W_SPEC_FC=0.35 computed then hardcoded w_spec=0.0)",
+        "cell_34.py (VT_RULE strat='notrestpos' skips weak group; NB/TAX/NPL/W_TF/W_NP disabled)",
+        "cell_39.py (STRAT reverts entire weak group)",
+        "artifacts/validation/coverage_expansion_results.json (DX 0.472->0.950, D2 dilution -0.022)"
+      ],
+      "expected_mrr_gain": "+0.002 to +0.008 if strictly gated to d_max < 0.30 & low top-25 margin (zero dilution on confident lists)",
+      "runtime_gpu_feasibility": "MEDIUM — SpecFC is 0s extra; VT/PubChemLite expansion must avoid 60->64 candidate dilution on easy rows.",
+      "np_gate_testability": "HIGH — testable on DC/D1/D2/DX + canopus_absent_212."
+    }
+  ],
+  "historical_negative_controls_do_not_repeat": [
+    "v146-v150: Spec2Mol-NP (s2m_ct) or UnifiedLogitBank in pc_runner / diluting v1+v80 lost -0.007 to -0.041 on LB.",
+    "v151-v152: Swapping v2->D2 in VT or diluting v1+v80 in Main on v140 stack lost -0.006 to -0.007 on LB.",
+    "v154: Re-enabling RR8 (lock1=True, alpha=0.50) lost -0.001 on LB (0.508 vs 0.509).",
+    "v157: Adding NLC + C1 + FCLC + SDR onto 0.524 lost -0.016 on LB (0.508 vs 0.524).",
+    "banany338 v6: Raising C2_CAP 15->40 with 3/4 agreement lost -0.004 on LB (0.527 vs 0.531).",
+    "MIST overlays (5 fixed + sparse MSG): lost -0.025 DC locally.",
+    "Unconditional PubChemLite union: -0.022 D2 dilution locally, -0.06 on LB."
+  ]
+}

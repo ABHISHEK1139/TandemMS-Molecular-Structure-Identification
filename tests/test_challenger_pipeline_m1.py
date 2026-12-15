@@ -11,7 +11,7 @@ BUILDER_SCRIPT = ROOT / "scripts" / "build_sota_submission_kernel.py"
 KERNEL_DIR = ROOT / "kaggle_submission_kernel"
 SUBMISSION_SCRIPT = KERNEL_DIR / "submission_script.py"
 METADATA_FILE = KERNEL_DIR / "kernel-metadata.json"
-CANONICAL_PY = r"C:\Users\ak612\AppData\Local\Microsoft\WindowsApps\python.exe"
+CANONICAL_PY = sys.executable
 
 
 def test_builder_execution():

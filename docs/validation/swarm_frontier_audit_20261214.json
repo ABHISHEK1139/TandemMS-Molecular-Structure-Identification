@@ -1,0 +1,167 @@
+{
+  "audit_id": "swarm_frontier_audit_20261214",
+  "date": "2026-12-14",
+  "auditor": "upstream-unlock",
+  "scope": "Audit of Dec 2026 Kaggle frontier kernels (swx7ppj/casmi26-e1-multispectrum-adjudication-541, youdian1s/casmi26-a1b2-adduct-unlock, banany338/casmi26-0-532-explained-small-experiments, guiwuer/casmi26-kz535-nlrrf, raunakdey07/casmi-26-multi-stage-retrieval) and datasets (nakhun/casmi26-extlib2, ahmedberatozer/casmi26-fiora-os-v1), plus local NP-gate per-spectrum backtest schema feasibility.",
+  "kaggle_frontier_ceiling_confirmed": {
+    "highest_verified_public_lb": 0.532,
+    "highest_public_kernel": "cosmorin/how-to-reach-silver-casmi26-0-532-reproduction",
+    "no_public_kernel_above_0532": true,
+    "banany338_c2_ablation_evidence": {
+      "kernel": "banany338/casmi26-0-532-explained-small-experiments",
+      "base": "sanpier 0.531 (C2_CAP=15, C2_LIB_GUARD=0.825, C2_AGREE_A=4)",
+      "experiments": [
+        {"variant": "C2_CAP 15 -> 20", "lb": 0.531, "delta_vs_0531": 0.0},
+        {"variant": "C2_LIB_GUARD 0.825 -> 0.70", "lb": 0.531, "delta_vs_0531": 0.0},
+        {"variant": "C2_AGREE_A 4/4 -> 3/4", "lb": 0.531, "delta_vs_0531": 0.0},
+        {"variant": "C2_AGREE_A 3/4 + C2_CAP 15 -> 40", "lb": 0.527, "delta_vs_0531": -0.004, "note": "Over-swapping Rank 1 damages leaderboard score"}
+      ]
+    }
+  },
+  "pulled_frontier_kernels": {
+    "swx7ppj/casmi26-e1-multispectrum-adjudication-541": {
+      "local_path": "artifacts/ref_kernels/swarm_frontier_20261214/swx7ppj_541/casmi26-e1-multispectrum-adjudication-541.ipynb",
+      "actual_lineage": "jnliang 0.526 e160 + TOP_NEIGHBOURS 8->12 (cell_00.md, cell_32.py, cell_36_dec_0.py). Does NOT include sanpier 0.531 C2 Rank-1 swap or cosmorin 0.532 neon17 12-model R2-25 fusion. '-541' is an experiment tag, not LB 0.541.",
+      "exact_mechanism_cell39": {
+        "function": "adjudicate() / run_e1() in nb_swx7ppj_541/cell_39.py",
+        "grouping_key": "(ionization_mode, normalized_adduct, tuple(sorted(10eV_ce_bins)))",
+        "voting_rule": "Pairs Rank 1 (A) and Rank 2 (B) per-spectrum scores within each group via median(score_b - score_a); swaps Rank 1 <-> Rank 2 if n_valid_groups >= 2 and n_b_wins / n_valid_groups >= 2/3.",
+        "expected_inputs": ["/kaggle/working/e1_frozen_spectra.parquet", "/kaggle/working/e1_outsider_spectra.parquet"]
+      },
+      "critical_bug_found": {
+        "severity": "HIGH (silent no-op)",
+        "detail": "Exhaustive scan of all raw, zlib-decoded, and lzma/b85-decoded cells in swx7ppj_541 confirms neither e1_frozen_spectra.parquet nor e1_outsider_spectra.parquet is ever written by any cell in the notebook. _e1_load_scores() hits 'if not path.exists(): cache_status[pool] = \"missing\"', giving n_valid_groups=0, reason='no_valid_group', swaps=0.",
+        "secondary_limitation": "_energy_bins() returns None if collision_energy_ev is missing/NaN, dropping all spectra without CE (e.g., all 652 masaryk spectra locally) instead of falling back to (polarity, adduct, 'NA')."
+      },
+      "reusable_value_for_iter17": "Moderate-High IF wired to real per-spectrum scores from 0.532/iter17 (C2 + neon17 + FIORA/ICE/GL). Guards against single-spectrum tautomer/false-positive Rank-1 flips on multi-group queries (37.5% of NP-gate cohort)."
+    },
+    "youdian1s/casmi26-a1b2-adduct-unlock": {
+      "local_path": "artifacts/ref_kernels/swarm_frontier_20261214/youdian1s_adduct_unlock/casmi26-a1b2-adduct-unlock.ipynb",
+      "actual_lineage": "Forked from 0.524/0.526 e160 + STRAT (41 cells). Does NOT include C2 (0.531), neon17 (0.532), or E1. Mounts stock ahmedberatozer/casmi26-iceberg and ahmedberatozer/casmi26-glacier.",
+      "exact_deltas_vs_0532_base": [
+        "A1 (cell_37_dec_0.py L94-107, L790): removes positive-only check in _fw_proxy(sp), passes ('[M+H]+', '[M+Na]+', '[M+K]+', '[M-H]-', '[M+Cl]-') directly, and calls build_ice_input(..., covered_only=False).",
+        "B2 (cell_37_dec_0.py L211, L820, L833-835): disables FUSE_KEEP1 (allows Rank 1 to move in 6-scorer fusion on non-weak group; weak group is still reverted by cell_39 STRAT to submission_pre_overlay.csv) and boosts ICE/GL weights from [0.25, 0.25] to [0.35, 0.35] (unnormalized sum=1.20)."
+      ],
+      "critical_bugs_and_risks": [
+        "A1 IS A SILENT NO-OP FOR [M-H]-, [M+Cl]-, [M+K]+: Both stock ice_runner.py (L18, L34, L390-393) and gl_runner.py (L27, L52, L427-430) hardcode COV = ('[M+H]+', '[M+Na]+') and filter every input item with is_covered(sp) == (pos and adduct in COV). Setting covered_only=False only enlarges ice_in.json; the runners still return None for negative mode and [M+K]+. Meanwhile [M+NH4]+ and [M-H2O+H]+ proxy conversion for GLACIER (_fw_gl_items_h1n1) already used covered_only=False in 0.526/0.532.",
+        "B2 is unsafe on Rank 1: unlocking Rank 1 inside 6P fusion without C2 agreement/lib guard risks the same Rank-1 degradation seen in banany338 (0.531 -> 0.527) and historical Rank-1 experiments."
+      ]
+    },
+    "guiwuer/casmi26-kz535-nlrrf": {
+      "local_path": "artifacts/ref_kernels/swarm_frontier_20261214/guiwuer_535/casmi26-kz535-nlrrf.ipynb",
+      "actual_lineage": "Forked from 0.509 apex stack (53 cells; lacks e160, C2, neon17). Mounts qwertykeypadapple/casmi26-lotus-candidates and ozertuu/quantum-sim-linalg-cache as UNUSED leftover sources (zero references in code).",
+      "notable_delta": "Cell 11 NEUTRAL_LOSS_WEIGHT=0.5 RRF vote; Cell 52 FORMULA (FIDDLE-style LGBM element regressor on enveda-180, Ranks 2-6 fail-closed hedge: measured 0.00000 panel delta)."
+    },
+    "raunakdey07/casmi-26-multi-stage-retrieval": {
+      "local_path": "artifacts/ref_kernels/swarm_frontier_20261214/raunakdey07_msr/casmi-26-multi-stage-retrieval.ipynb",
+      "actual_lineage": "85-cell copy of banany338/cosmorin 0.532 pipeline; no novel deltas."
+    }
+  },
+  "datasets_audited": {
+    "nakhun/casmi26-extlib2": {
+      "metadata_dir": "artifacts/scratch/extlib2_meta",
+      "contents": {
+        "total_spectra": 490840,
+        "unique_structures": 62782,
+        "sources_from_build_log": {
+          "GNPS2_ALL_GNPS_NO_PROPOGATED_mgf": 432221,
+          "MassBank_2026_11_NISTformat_msp": 44480,
+          "MSnLib_6_np_and_bio_pos_neg_mgf_files": 14139
+        },
+        "adducts": {
+          "[M+H]+": 352469,
+          "[M-H]-": 123995,
+          "[M+NH4]+": 5231,
+          "[M+Cl]-": 3844,
+          "[M-H2O+H]+": 2381,
+          "[M+Na]+": 1430,
+          "[M+CH2O2-H]-": 944,
+          "[M-2H2O+H]+": 530,
+          "[M+K]+": 14,
+          "[M-H2O-H]-": 2
+        }
+      },
+      "status_in_0532_and_v163": "Source C loader ALREADY coded in nb_0532_cells/cell_18.py L330-375, but DISABLED (ENABLE_EXTLIB2=False, EXTLIB_CROSS_ADDUCT=False, dataset not mounted).",
+      "leakage_and_compliance_flags": [
+        "cell_18.py applies NIST compliance filter (EXTLIB_NIST_CLEAN) to Source A only, NOT Source C. Build log shows Source C comes from GNPS2, MassBank 2026.11 (.msp is NIST file format, not NIST library), and MSnLib, so commercial NIST appears excluded by construction, though ext2_meta.parquet was not downloaded to inspect per-row library provenance tags inside GNPS2.",
+        "offline_eval.json reports coverage 214->247 / 250 on enveda-np-examples. Any NP-gate test on D2/DC MUST strictly mask query InChIKey-14 out of extlib2 to prevent training/library leakage.",
+        "Public kernels enabling ENABLE_EXTLIB2 (jnliang e074, rajrajak99, jtheyogi, shalukumari456) scored 0.512-0.518 (below 0.524-0.532), likely due to Rank-1 false-positive promotions at TAU=0.80 or interference with C2/STRAT; if tested, start as Ranks 2-25 / Tier-2 hedge or strict K>=4/TAU>=0.85 gated test."
+      ]
+    },
+    "ahmedberatozer/casmi26-fiora-os-v1": {
+      "metadata_dir": "artifacts/scratch/fiora_meta",
+      "architecture_and_weights": "FIORA OS v1.0.0 (RGCNConv depth=10, dim=300, 53.8 MB checkpoint), MIT code, trained on MSnLib v7 (CC BY 4.0, zero NIST). Uses RDKit 2026.03.3 directly + bundled PyG/torch_scatter cp312 wheels (no RDKit 2025.03.6 conflict).",
+      "supported_modes_and_constraints": {
+        "adducts": ["[M+H]+", "[M-H]-", "[M]+", "[M]-"],
+        "collision_energy_ev": "Direct measured mean eV with strict range 1.0 < ev <= 100.0 (rejects NA/0/>100 eV).",
+        "trained_instrument": "HCD only (timsTOF transfer is unvalidated per README.md and fiora_score.py L8)."
+      },
+      "key_opportunity": "Natively scores [M-H]- negative mode where ICEBERG 2.1 and GLACIER are completely blind (0% coverage). Also avoids ICE/GL RDKit 2025.03.6 dependency issues.",
+      "runtime_caveat": "Per-candidate Metabolite.fragment_MOL(depth=1) + PyG simulation per unique (adduct, ev) condition in fiora_score.py; must cap max_cands / round CE or restrict to non-ICE-covered / ambiguous slates to stay comfortably inside Kaggle GPU budget."
+    }
+  },
+  "local_np_gate_per_spectrum_audit": {
+    "source_files": {
+      "primary_queries": "artifacts/mist_np_gate_20261212/primary_queries.json",
+      "baseline_rows": "artifacts/mist_np_gate_20261212/baseline_rows.json",
+      "iter17_tail_result": "artifacts/iter17_tail_20261214/full/result.json",
+      "score_iter17_np": "scripts/score_iter17_np.py",
+      "score_iter17_tail": "scripts/score_iter17_tail.py",
+      "train_parquet": "dataset/train.parquet"
+    },
+    "current_schema_gaps": [
+      "primary_queries.json (613 molecules, 1,414 spectra) strips collision_energy_ev, instrument_type, and spectrum_id, retaining only ['mz', 'intensity', 'precursor_mz', 'adduct'].",
+      "scripts/score_iter17_np.py L81 hardcodes collision_energy_ev=None when building spec_record(s).",
+      "scripts/score_iter17_tail.py L86-87 and result.json only persist molecule-averaged candidate scores (channels={m: ...}), NOT per-spectrum scores required by E1 adjudicate()."
+    ],
+    "train_parquet_recovery_verified": {
+      "enveda_np_plus_masaryk_rows": 1836,
+      "matched_raw_key14": "613 / 613 (100%)",
+      "per_spectrum_join_on_key14_adduct_precursor_mz": {
+        "exact_1_to_1": 816,
+        "multi_ce_1_to_many": 598,
+        "unmatched": 0,
+        "note": "598 multi-CE collisions at identical (key14, adduct, precursor_mz) can be resolved deterministically via (num_peaks, ms2_mzs[0], ms2_normalized_intensities[0])."
+      },
+      "collision_energy_ev_non_na": "1184 / 1836 (100% of enveda-np-examples timsTOF; all 652 masaryk rows have NA CE)",
+      "ce_10ev_bin_dist": {"NA": 652, "30": 337, "40": 311, "60": 200, "20": 114, "50": 111, "80": 110, "10": 1},
+      "instrument_types": {"timsTOF": 1184, "LC-Orbitrap MS": 347, "empty": 297, "LC-Orbitrap MSLC-Orbitrap MS": 8},
+      "adduct_dist_1836": {"[M+H]+": 1221, "[M-H]-": 276, "[M+CH2O2-H]-": 105, "[M+NH4]+": 98, "[M+Na]+": 80, "[M-H2O+H]+": 24, "[M+K]+": 16, "[M-2H2O+H]+": 8, "[M+Cl]-": 7, "[M-H2O-H]-": 1}
+    },
+    "gate_coverage_measurements": {
+      "e1_multispec_eligible_mols_ge2_groups": "230 / 613 (37.5%) have >=2 distinct (ionization_mode, adduct, 10eV_ce_bin) groups across both train.parquet and matched primary_queries spectra.",
+      "iceberg_glacier_cov_pos_mh_mna": "1049 / 1414 spectra (74.2%), 554 / 613 molecules (90.4%)",
+      "fiora_os_v1_cov_adducts_and_ce": "556 / 1414 spectra (39.3%), 219 / 613 molecules (35.7%) (adduct_rejected=205, ce_rejected=653 from masaryk NA CE)"
+    },
+    "required_backtest_bridge": [
+      "1. Build a deterministic sidecar parquet/JSON joining primary_queries.json spectra to dataset/train.parquet on (raw_key14, adduct, precursor_mz, num_peaks, mz[0]) to recover collision_energy_ev, instrument_type, and synthetic spectrum_id.",
+      "2. Add per-spectrum score retention in a dedicated NP-gate scorer wrapper (leaving frozen score_iter17_* untouched) for C2/Iter17 + FIORA + ICE/GL so adjudicate() can be backtested on the 230 multi-group NP molecules (both strict CE and NA-CE fallback)."
+    ]
+  },
+  "ranked_actionable_frontier_deltas": [
+    {
+      "rank": 1,
+      "delta": "FIORA OS v1.0.0 ([M-H]- negative-mode & timsTOF forward isomer scorer) on top-25 Ranks 2-25 / C2",
+      "expected_impact": "HIGH on ~19-21% negative-mode + non-ICE subset where ICE/GL score 0; complementary to 0.532 stack without RDKit version conflict",
+      "test_first": "Run fiora_score.py locally on the 219 CE-valid NP-gate molecules (plus negative-mode subset) with KEEP1 and inside C2 before touching Rank 1."
+    },
+    {
+      "rank": 2,
+      "delta": "Wired E1 multispectrum (polarity, adduct, 10eV_ce_bin) adjudication on per-spectrum C2/Iter17 Rank-1/Rank-2 pairs",
+      "expected_impact": "MODERATE (+MRR / Rank-1 rescue/damage stability on the 37.5% multi-group cohort; prevents single-spectrum false flips)",
+      "test_first": "Backtest via train.parquet CE sidecar + per-spectrum Iter17/C2 scores on NP gate (strict CE + NA-CE fallback) before Kaggle."
+    },
+    {
+      "rank": 3,
+      "delta": "Adduct-aware ExtLib2 (GNPS2 + MassBank 2026.11 + MSnLib) as Tier-2 hedge / Ranks 2-25 evidence (ENABLE_EXTLIB2)",
+      "expected_impact": "LOW-MODERATE unless Rank-1 false positives are controlled (public full-overlay runs scored 0.512-0.518 < 0.532)",
+      "test_first": "Mandatory D1/D2/DC NP-gate run with strict query key14 blinding out of ext2_meta.parquet; test Tier-2 Rank-2 hedge before any Rank-1 promotion."
+    },
+    {
+      "rank": 4,
+      "delta": "Reject A1 (covered_only=False against stock ice_runner/gl_runner) and B2 (unconditional FUSE_KEEP1=False)",
+      "expected_impact": "NEGATIVE / INERT (A1 is silently dropped by COV in runners; B2 risks C2-style Rank-1 degradation)",
+      "action": "DO NOT PORT."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-14T20:34:28.823397+00:00",
+  "kernel": "abhishek6545/casmi26-v163-iter17-swap-d2-cal",
+  "version": 1,
+  "ref": 59886566,
+  "message": "v163 Iter17 Swap D2 Cal | direct in-place C2a swap, DreamsFP D2 w=0.15, alpha_jn=0.65 w_log=0.45"
+}

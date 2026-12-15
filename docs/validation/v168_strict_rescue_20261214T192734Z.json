@@ -1,0 +1,2298 @@
+{
+  "utc": "2026-12-14T19:27:34.097873+00:00",
+  "benchmark": "Frozen v165/v166/v167 identity-held-out OOF; strict external rescue",
+  "change": "v165 SetT79/D2-E1 ordering plus one unanimous external candidate with a 0.30 margin",
+  "oof": "artifacts\\scratch\\v165_v167_oof_20261214T165111Z.json",
+  "oof_sha256": "cfb2db21aca28606d8452989fc9a7364f0b31bde4bd348984883a91fb89c769b",
+  "helper_sha256": "aa446f926f0310b3ad498986eacc663bb190b596250d74810d78c70a6848e095",
+  "builder_sha256": "0dc41ada7c7568e64eec0456eb1057ffee6c2c1c09f4fcc13b6386e0a42b0b26",
+  "rows": 1836,
+  "tiers": {
+    "DC": 612,
+    "D1": 612,
+    "D2": 612
+  },
+  "policy": {
+    "strict_only": true,
+    "protect_k": 1,
+    "max_add": 1,
+    "margin_thr": 0.3,
+    "unlock": true,
+    "locked_leaders_preserved": true,
+    "external_rows": 1178,
+    "external_insertions": 42,
+    "external_promotions": 42
+  },
+  "controls": [
+    "No fitting, threshold search or candidate selection uses truth labels.",
+    "The v165/v166/v167 slates and rescue signals are frozen before this report.",
+    "Signals are reindexed from the v167 base order to each parent order before insertion.",
+    "The strict policy admits at most one external candidate and protects C2a leaders.",
+    "DC truth deletion is synthetic; D1/D2 are local mechanism checks, not Kaggle scores."
+  ],
+  "comparisons": {
+    "v165": {
+      "all": {
+        "DC": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.4158395231311898,
+            "candidate_coverage": 0.49019607843137253,
+            "Recall@1": 0.3758169934640523,
+            "Recall@5": 0.4673202614379085,
+            "Recall@10": 0.47875816993464054,
+            "Recall@25": 0.49019607843137253,
+            "Recall@100": 0.49019607843137253,
+            "Recall@500": 0.49019607843137253,
+            "rank_distribution": {
+              "absent": 312,
+              "1": 230,
+              "2-5": 56,
+              "6-25": 14
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.48283298718347734,
+            "candidate_coverage": 0.5571895424836601,
+            "Recall@1": 0.44281045751633985,
+            "Recall@5": 0.5343137254901961,
+            "Recall@10": 0.545751633986928,
+            "Recall@25": 0.5571895424836601,
+            "Recall@100": 0.5571895424836601,
+            "Recall@500": 0.5571895424836601,
+            "rank_distribution": {
+              "absent": 271,
+              "1": 271,
+              "2-5": 56,
+              "6-25": 14
+            }
+          },
+          "delta": 0.06699346405228758,
+          "paired_95pct": [
+            0.04738562091503268,
+            0.08823529411764706
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 41,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 41,
+          "policy_changed": 42,
+          "improved": 41,
+          "worsened": 0,
+          "gained_top25": 41,
+          "lost_top25": 0,
+          "external_insertions": 42,
+          "external_promotions": 42
+        },
+        "D1": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.9048821895563531,
+            "candidate_coverage": 0.9820261437908496,
+            "Recall@1": 0.8676470588235294,
+            "Recall@5": 0.9509803921568627,
+            "Recall@10": 0.9656862745098039,
+            "Recall@25": 0.9820261437908496,
+            "Recall@100": 0.9820261437908496,
+            "Recall@500": 0.9820261437908496,
+            "rank_distribution": {
+              "2-5": 51,
+              "1": 531,
+              "6-25": 19,
+              "absent": 11
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.9048821895563531,
+            "candidate_coverage": 0.9820261437908496,
+            "Recall@1": 0.8676470588235294,
+            "Recall@5": 0.9509803921568627,
+            "Recall@10": 0.9656862745098039,
+            "Recall@25": 0.9820261437908496,
+            "Recall@100": 0.9820261437908496,
+            "Recall@500": 0.9820261437908496,
+            "rank_distribution": {
+              "2-5": 51,
+              "1": 531,
+              "6-25": 19,
+              "absent": 11
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.8474154921684591,
+            "candidate_coverage": 0.9869281045751634,
+            "Recall@1": 0.7712418300653595,
+            "Recall@5": 0.9362745098039216,
+            "Recall@10": 0.9705882352941176,
+            "Recall@25": 0.9869281045751634,
+            "Recall@100": 0.9869281045751634,
+            "Recall@500": 0.9869281045751634,
+            "rank_distribution": {
+              "2-5": 101,
+              "1": 472,
+              "6-25": 31,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.8474154921684591,
+            "candidate_coverage": 0.9869281045751634,
+            "Recall@1": 0.7712418300653595,
+            "Recall@5": 0.9362745098039216,
+            "Recall@10": 0.9705882352941176,
+            "Recall@25": 0.9869281045751634,
+            "Recall@100": 0.9869281045751634,
+            "Recall@500": 0.9869281045751634,
+            "rank_distribution": {
+              "2-5": 101,
+              "1": 472,
+              "6-25": 31,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "stable": {
+        "DC": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.3922306692349795,
+            "candidate_coverage": 0.46379310344827585,
+            "Recall@1": 0.35344827586206895,
+            "Recall@5": 0.4413793103448276,
+            "Recall@10": 0.453448275862069,
+            "Recall@25": 0.46379310344827585,
+            "Recall@100": 0.46379310344827585,
+            "Recall@500": 0.46379310344827585,
+            "rank_distribution": {
+              "absent": 311,
+              "1": 205,
+              "2-5": 51,
+              "6-25": 13
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.46292032440739334,
+            "candidate_coverage": 0.5344827586206896,
+            "Recall@1": 0.4241379310344828,
+            "Recall@5": 0.5120689655172413,
+            "Recall@10": 0.5241379310344828,
+            "Recall@25": 0.5344827586206896,
+            "Recall@100": 0.5344827586206896,
+            "Recall@500": 0.5344827586206896,
+            "rank_distribution": {
+              "absent": 270,
+              "1": 246,
+              "2-5": 51,
+              "6-25": 13
+            }
+          },
+          "delta": 0.0706896551724138,
+          "paired_95pct": [
+            0.05,
+            0.09310344827586207
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 41,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 41,
+          "policy_changed": 42,
+          "improved": 41,
+          "worsened": 0,
+          "gained_top25": 41,
+          "lost_top25": 0,
+          "external_insertions": 42,
+          "external_promotions": 42
+        },
+        "D1": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.9041362260682747,
+            "candidate_coverage": 0.9810344827586207,
+            "Recall@1": 0.8672413793103448,
+            "Recall@5": 0.95,
+            "Recall@10": 0.9655172413793104,
+            "Recall@25": 0.9810344827586207,
+            "Recall@100": 0.9810344827586207,
+            "Recall@500": 0.9810344827586207,
+            "rank_distribution": {
+              "2-5": 48,
+              "1": 503,
+              "6-25": 18,
+              "absent": 11
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.9041362260682747,
+            "candidate_coverage": 0.9810344827586207,
+            "Recall@1": 0.8672413793103448,
+            "Recall@5": 0.95,
+            "Recall@10": 0.9655172413793104,
+            "Recall@25": 0.9810344827586207,
+            "Recall@100": 0.9810344827586207,
+            "Recall@500": 0.9810344827586207,
+            "rank_distribution": {
+              "2-5": 48,
+              "1": 503,
+              "6-25": 18,
+              "absent": 11
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.843134967598443,
+            "candidate_coverage": 0.9862068965517241,
+            "Recall@1": 0.7655172413793103,
+            "Recall@5": 0.9344827586206896,
+            "Recall@10": 0.9689655172413794,
+            "Recall@25": 0.9862068965517241,
+            "Recall@100": 0.9862068965517241,
+            "Recall@500": 0.9862068965517241,
+            "rank_distribution": {
+              "2-5": 98,
+              "1": 444,
+              "6-25": 30,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.843134967598443,
+            "candidate_coverage": 0.9862068965517241,
+            "Recall@1": 0.7655172413793103,
+            "Recall@5": 0.9344827586206896,
+            "Recall@10": 0.9689655172413794,
+            "Recall@25": 0.9862068965517241,
+            "Recall@100": 0.9862068965517241,
+            "Recall@500": 0.9862068965517241,
+            "rank_distribution": {
+              "2-5": 98,
+              "1": 444,
+              "6-25": 30,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "spec2mol_unexposed": {
+        "DC": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.4378999095320339,
+            "candidate_coverage": 0.5181347150259067,
+            "Recall@1": 0.3963730569948187,
+            "Recall@5": 0.4948186528497409,
+            "Recall@10": 0.5103626943005182,
+            "Recall@25": 0.5181347150259067,
+            "Recall@100": 0.5181347150259067,
+            "Recall@500": 0.5181347150259067,
+            "rank_distribution": {
+              "1": 153,
+              "2-5": 38,
+              "absent": 186,
+              "6-25": 9
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.4845320338843655,
+            "candidate_coverage": 0.5647668393782384,
+            "Recall@1": 0.4430051813471503,
+            "Recall@5": 0.5414507772020726,
+            "Recall@10": 0.5569948186528497,
+            "Recall@25": 0.5647668393782384,
+            "Recall@100": 0.5647668393782384,
+            "Recall@500": 0.5647668393782384,
+            "rank_distribution": {
+              "1": 171,
+              "2-5": 38,
+              "absent": 168,
+              "6-25": 9
+            }
+          },
+          "delta": 0.046632124352331605,
+          "paired_95pct": [
+            0.025906735751295335,
+            0.06994818652849741
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 18,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 18,
+          "policy_changed": 18,
+          "improved": 18,
+          "worsened": 0,
+          "gained_top25": 18,
+          "lost_top25": 0,
+          "external_insertions": 18,
+          "external_promotions": 18
+        },
+        "D1": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.9017307221208472,
+            "candidate_coverage": 0.9792746113989638,
+            "Recall@1": 0.8652849740932642,
+            "Recall@5": 0.9455958549222798,
+            "Recall@10": 0.961139896373057,
+            "Recall@25": 0.9792746113989638,
+            "Recall@100": 0.9792746113989638,
+            "Recall@500": 0.9792746113989638,
+            "rank_distribution": {
+              "1": 334,
+              "2-5": 31,
+              "6-25": 13,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.9017307221208472,
+            "candidate_coverage": 0.9792746113989638,
+            "Recall@1": 0.8652849740932642,
+            "Recall@5": 0.9455958549222798,
+            "Recall@10": 0.961139896373057,
+            "Recall@25": 0.9792746113989638,
+            "Recall@100": 0.9792746113989638,
+            "Recall@500": 0.9792746113989638,
+            "rank_distribution": {
+              "1": 334,
+              "2-5": 31,
+              "6-25": 13,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.8140397262193008,
+            "candidate_coverage": 0.9818652849740933,
+            "Recall@1": 0.7227979274611399,
+            "Recall@5": 0.9222797927461139,
+            "Recall@10": 0.966321243523316,
+            "Recall@25": 0.9818652849740933,
+            "Recall@100": 0.9818652849740933,
+            "Recall@500": 0.9818652849740933,
+            "rank_distribution": {
+              "1": 279,
+              "2-5": 77,
+              "6-25": 23,
+              "absent": 7
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.8140397262193008,
+            "candidate_coverage": 0.9818652849740933,
+            "Recall@1": 0.7227979274611399,
+            "Recall@5": 0.9222797927461139,
+            "Recall@10": 0.966321243523316,
+            "Recall@25": 0.9818652849740933,
+            "Recall@100": 0.9818652849740933,
+            "Recall@500": 0.9818652849740933,
+            "rank_distribution": {
+              "1": 279,
+              "2-5": 77,
+              "6-25": 23,
+              "absent": 7
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "stable_spec2mol_unexposed": {
+        "DC": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.4114386844303742,
+            "candidate_coverage": 0.48753462603878117,
+            "Recall@1": 0.37119113573407203,
+            "Recall@5": 0.46537396121883656,
+            "Recall@10": 0.481994459833795,
+            "Recall@25": 0.48753462603878117,
+            "Recall@100": 0.48753462603878117,
+            "Recall@500": 0.48753462603878117,
+            "rank_distribution": {
+              "1": 134,
+              "2-5": 34,
+              "absent": 185,
+              "6-25": 8
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.46130018027524955,
+            "candidate_coverage": 0.5373961218836565,
+            "Recall@1": 0.42105263157894735,
+            "Recall@5": 0.5152354570637119,
+            "Recall@10": 0.5318559556786704,
+            "Recall@25": 0.5373961218836565,
+            "Recall@100": 0.5373961218836565,
+            "Recall@500": 0.5373961218836565,
+            "rank_distribution": {
+              "1": 152,
+              "2-5": 34,
+              "absent": 167,
+              "6-25": 8
+            }
+          },
+          "delta": 0.04986149584487535,
+          "paired_95pct": [
+            0.027700831024930747,
+            0.07209141274238252
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 18,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 18,
+          "policy_changed": 18,
+          "improved": 18,
+          "worsened": 0,
+          "gained_top25": 18,
+          "lost_top25": 0,
+          "external_insertions": 18,
+          "external_promotions": 18
+        },
+        "D1": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.9003116431664583,
+            "candidate_coverage": 0.9778393351800554,
+            "Recall@1": 0.8642659279778393,
+            "Recall@5": 0.9445983379501385,
+            "Recall@10": 0.961218836565097,
+            "Recall@25": 0.9778393351800554,
+            "Recall@100": 0.9778393351800554,
+            "Recall@500": 0.9778393351800554,
+            "rank_distribution": {
+              "1": 312,
+              "2-5": 29,
+              "6-25": 12,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.9003116431664583,
+            "candidate_coverage": 0.9778393351800554,
+            "Recall@1": 0.8642659279778393,
+            "Recall@5": 0.9445983379501385,
+            "Recall@10": 0.961218836565097,
+            "Recall@25": 0.9778393351800554,
+            "Recall@100": 0.9778393351800554,
+            "Recall@500": 0.9778393351800554,
+            "rank_distribution": {
+              "1": 312,
+              "2-5": 29,
+              "6-25": 12,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.8078097903619117,
+            "candidate_coverage": 0.9806094182825484,
+            "Recall@1": 0.7146814404432132,
+            "Recall@5": 0.9196675900277008,
+            "Recall@10": 0.96398891966759,
+            "Recall@25": 0.9806094182825484,
+            "Recall@100": 0.9806094182825484,
+            "Recall@500": 0.9806094182825484,
+            "rank_distribution": {
+              "1": 258,
+              "2-5": 74,
+              "6-25": 22,
+              "absent": 7
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.8078097903619117,
+            "candidate_coverage": 0.9806094182825484,
+            "Recall@1": 0.7146814404432132,
+            "Recall@5": 0.9196675900277008,
+            "Recall@10": 0.96398891966759,
+            "Recall@25": 0.9806094182825484,
+            "Recall@100": 0.9806094182825484,
+            "Recall@500": 0.9806094182825484,
+            "rank_distribution": {
+              "1": 258,
+              "2-5": 74,
+              "6-25": 22,
+              "absent": 7
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      }
+    },
+    "v166": {
+      "all": {
+        "DC": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.4144091232254438,
+            "candidate_coverage": 0.49019607843137253,
+            "Recall@1": 0.37254901960784315,
+            "Recall@5": 0.47058823529411764,
+            "Recall@10": 0.4820261437908497,
+            "Recall@25": 0.49019607843137253,
+            "Recall@100": 0.49019607843137253,
+            "Recall@500": 0.49019607843137253,
+            "rank_distribution": {
+              "absent": 312,
+              "1": 228,
+              "2-5": 60,
+              "6-25": 12
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.48140258727773144,
+            "candidate_coverage": 0.5571895424836601,
+            "Recall@1": 0.4395424836601307,
+            "Recall@5": 0.5375816993464052,
+            "Recall@10": 0.5490196078431373,
+            "Recall@25": 0.5571895424836601,
+            "Recall@100": 0.5571895424836601,
+            "Recall@500": 0.5571895424836601,
+            "rank_distribution": {
+              "absent": 271,
+              "1": 269,
+              "2-5": 60,
+              "6-25": 12
+            }
+          },
+          "delta": 0.06699346405228758,
+          "paired_95pct": [
+            0.04738562091503268,
+            0.08823529411764706
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 41,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 41,
+          "policy_changed": 42,
+          "improved": 41,
+          "worsened": 0,
+          "gained_top25": 41,
+          "lost_top25": 0,
+          "external_insertions": 42,
+          "external_promotions": 42
+        },
+        "D1": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.9031668719935126,
+            "candidate_coverage": 0.9820261437908496,
+            "Recall@1": 0.8627450980392157,
+            "Recall@5": 0.9509803921568627,
+            "Recall@10": 0.9656862745098039,
+            "Recall@25": 0.9820261437908496,
+            "Recall@100": 0.9820261437908496,
+            "Recall@500": 0.9820261437908496,
+            "rank_distribution": {
+              "2-5": 54,
+              "1": 528,
+              "6-25": 19,
+              "absent": 11
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.9031668719935126,
+            "candidate_coverage": 0.9820261437908496,
+            "Recall@1": 0.8627450980392157,
+            "Recall@5": 0.9509803921568627,
+            "Recall@10": 0.9656862745098039,
+            "Recall@25": 0.9820261437908496,
+            "Recall@100": 0.9820261437908496,
+            "Recall@500": 0.9820261437908496,
+            "rank_distribution": {
+              "2-5": 54,
+              "1": 528,
+              "6-25": 19,
+              "absent": 11
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.8467950121902801,
+            "candidate_coverage": 0.9869281045751634,
+            "Recall@1": 0.7696078431372549,
+            "Recall@5": 0.9428104575163399,
+            "Recall@10": 0.9722222222222222,
+            "Recall@25": 0.9869281045751634,
+            "Recall@100": 0.9869281045751634,
+            "Recall@500": 0.9869281045751634,
+            "rank_distribution": {
+              "2-5": 106,
+              "1": 471,
+              "6-25": 27,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.8467950121902801,
+            "candidate_coverage": 0.9869281045751634,
+            "Recall@1": 0.7696078431372549,
+            "Recall@5": 0.9428104575163399,
+            "Recall@10": 0.9722222222222222,
+            "Recall@25": 0.9869281045751634,
+            "Recall@100": 0.9869281045751634,
+            "Recall@500": 0.9869281045751634,
+            "rank_distribution": {
+              "2-5": 106,
+              "1": 471,
+              "6-25": 27,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "stable": {
+        "DC": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.3908362932424798,
+            "candidate_coverage": 0.46379310344827585,
+            "Recall@1": 0.35,
+            "Recall@5": 0.44655172413793104,
+            "Recall@10": 0.45517241379310347,
+            "Recall@25": 0.46379310344827585,
+            "Recall@100": 0.46379310344827585,
+            "Recall@500": 0.46379310344827585,
+            "rank_distribution": {
+              "absent": 311,
+              "1": 203,
+              "2-5": 56,
+              "6-25": 10
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.4615259484148937,
+            "candidate_coverage": 0.5344827586206896,
+            "Recall@1": 0.4206896551724138,
+            "Recall@5": 0.5172413793103449,
+            "Recall@10": 0.5258620689655172,
+            "Recall@25": 0.5344827586206896,
+            "Recall@100": 0.5344827586206896,
+            "Recall@500": 0.5344827586206896,
+            "rank_distribution": {
+              "absent": 270,
+              "1": 244,
+              "2-5": 56,
+              "6-25": 10
+            }
+          },
+          "delta": 0.0706896551724138,
+          "paired_95pct": [
+            0.05,
+            0.09310344827586207
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 41,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 41,
+          "policy_changed": 42,
+          "improved": 41,
+          "worsened": 0,
+          "gained_top25": 41,
+          "lost_top25": 0,
+          "external_insertions": 42,
+          "external_promotions": 42
+        },
+        "D1": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.9020439553122109,
+            "candidate_coverage": 0.9810344827586207,
+            "Recall@1": 0.8620689655172413,
+            "Recall@5": 0.95,
+            "Recall@10": 0.9655172413793104,
+            "Recall@25": 0.9810344827586207,
+            "Recall@100": 0.9810344827586207,
+            "Recall@500": 0.9810344827586207,
+            "rank_distribution": {
+              "2-5": 51,
+              "1": 500,
+              "6-25": 18,
+              "absent": 11
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.9020439553122109,
+            "candidate_coverage": 0.9810344827586207,
+            "Recall@1": 0.8620689655172413,
+            "Recall@5": 0.95,
+            "Recall@10": 0.9655172413793104,
+            "Recall@25": 0.9810344827586207,
+            "Recall@100": 0.9810344827586207,
+            "Recall@500": 0.9810344827586207,
+            "rank_distribution": {
+              "2-5": 51,
+              "1": 500,
+              "6-25": 18,
+              "absent": 11
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.8415990281885178,
+            "candidate_coverage": 0.9862068965517241,
+            "Recall@1": 0.7620689655172413,
+            "Recall@5": 0.9413793103448276,
+            "Recall@10": 0.9706896551724138,
+            "Recall@25": 0.9862068965517241,
+            "Recall@100": 0.9862068965517241,
+            "Recall@500": 0.9862068965517241,
+            "rank_distribution": {
+              "2-5": 104,
+              "1": 442,
+              "6-25": 26,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.8415990281885178,
+            "candidate_coverage": 0.9862068965517241,
+            "Recall@1": 0.7620689655172413,
+            "Recall@5": 0.9413793103448276,
+            "Recall@10": 0.9706896551724138,
+            "Recall@25": 0.9862068965517241,
+            "Recall@100": 0.9862068965517241,
+            "Recall@500": 0.9862068965517241,
+            "rank_distribution": {
+              "2-5": 104,
+              "1": 442,
+              "6-25": 26,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "spec2mol_unexposed": {
+        "DC": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.43568060211994986,
+            "candidate_coverage": 0.5181347150259067,
+            "Recall@1": 0.3911917098445596,
+            "Recall@5": 0.49740932642487046,
+            "Recall@10": 0.5129533678756477,
+            "Recall@25": 0.5181347150259067,
+            "Recall@100": 0.5181347150259067,
+            "Recall@500": 0.5181347150259067,
+            "rank_distribution": {
+              "1": 151,
+              "2-5": 41,
+              "absent": 186,
+              "6-25": 8
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.48231272647228146,
+            "candidate_coverage": 0.5647668393782384,
+            "Recall@1": 0.4378238341968912,
+            "Recall@5": 0.5440414507772021,
+            "Recall@10": 0.5595854922279793,
+            "Recall@25": 0.5647668393782384,
+            "Recall@100": 0.5647668393782384,
+            "Recall@500": 0.5647668393782384,
+            "rank_distribution": {
+              "1": 169,
+              "2-5": 41,
+              "absent": 168,
+              "6-25": 8
+            }
+          },
+          "delta": 0.046632124352331605,
+          "paired_95pct": [
+            0.025906735751295335,
+            0.06994818652849741
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 18,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 18,
+          "policy_changed": 18,
+          "improved": 18,
+          "worsened": 0,
+          "gained_top25": 18,
+          "lost_top25": 0,
+          "external_insertions": 18,
+          "external_promotions": 18
+        },
+        "D1": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.8984376084684478,
+            "candidate_coverage": 0.9792746113989638,
+            "Recall@1": 0.8575129533678757,
+            "Recall@5": 0.9430051813471503,
+            "Recall@10": 0.961139896373057,
+            "Recall@25": 0.9792746113989638,
+            "Recall@100": 0.9792746113989638,
+            "Recall@500": 0.9792746113989638,
+            "rank_distribution": {
+              "1": 331,
+              "2-5": 33,
+              "6-25": 14,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.8984376084684478,
+            "candidate_coverage": 0.9792746113989638,
+            "Recall@1": 0.8575129533678757,
+            "Recall@5": 0.9430051813471503,
+            "Recall@10": 0.961139896373057,
+            "Recall@25": 0.9792746113989638,
+            "Recall@100": 0.9792746113989638,
+            "Recall@500": 0.9792746113989638,
+            "rank_distribution": {
+              "1": 331,
+              "2-5": 33,
+              "6-25": 14,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.8137881905288744,
+            "candidate_coverage": 0.9818652849740933,
+            "Recall@1": 0.7202072538860104,
+            "Recall@5": 0.9300518134715026,
+            "Recall@10": 0.966321243523316,
+            "Recall@25": 0.9818652849740933,
+            "Recall@100": 0.9818652849740933,
+            "Recall@500": 0.9818652849740933,
+            "rank_distribution": {
+              "1": 278,
+              "2-5": 81,
+              "6-25": 20,
+              "absent": 7
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.8137881905288744,
+            "candidate_coverage": 0.9818652849740933,
+            "Recall@1": 0.7202072538860104,
+            "Recall@5": 0.9300518134715026,
+            "Recall@10": 0.966321243523316,
+            "Recall@25": 0.9818652849740933,
+            "Recall@100": 0.9818652849740933,
+            "Recall@500": 0.9818652849740933,
+            "rank_distribution": {
+              "1": 278,
+              "2-5": 81,
+              "6-25": 20,
+              "absent": 7
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "stable_spec2mol_unexposed": {
+        "DC": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.4092503575760868,
+            "candidate_coverage": 0.48753462603878117,
+            "Recall@1": 0.3656509695290859,
+            "Recall@5": 0.4709141274238227,
+            "Recall@10": 0.481994459833795,
+            "Recall@25": 0.48753462603878117,
+            "Recall@100": 0.48753462603878117,
+            "Recall@500": 0.48753462603878117,
+            "rank_distribution": {
+              "1": 132,
+              "2-5": 38,
+              "absent": 185,
+              "6-25": 6
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.45911185342096217,
+            "candidate_coverage": 0.5373961218836565,
+            "Recall@1": 0.4155124653739612,
+            "Recall@5": 0.5207756232686981,
+            "Recall@10": 0.5318559556786704,
+            "Recall@25": 0.5373961218836565,
+            "Recall@100": 0.5373961218836565,
+            "Recall@500": 0.5373961218836565,
+            "rank_distribution": {
+              "1": 150,
+              "2-5": 38,
+              "absent": 167,
+              "6-25": 6
+            }
+          },
+          "delta": 0.04986149584487535,
+          "paired_95pct": [
+            0.027700831024930747,
+            0.07209141274238252
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 18,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 18,
+          "policy_changed": 18,
+          "improved": 18,
+          "worsened": 0,
+          "gained_top25": 18,
+          "lost_top25": 0,
+          "external_insertions": 18,
+          "external_promotions": 18
+        },
+        "D1": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.896798574210176,
+            "candidate_coverage": 0.9778393351800554,
+            "Recall@1": 0.8559556786703602,
+            "Recall@5": 0.9418282548476454,
+            "Recall@10": 0.961218836565097,
+            "Recall@25": 0.9778393351800554,
+            "Recall@100": 0.9778393351800554,
+            "Recall@500": 0.9778393351800554,
+            "rank_distribution": {
+              "1": 309,
+              "2-5": 31,
+              "6-25": 13,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.896798574210176,
+            "candidate_coverage": 0.9778393351800554,
+            "Recall@1": 0.8559556786703602,
+            "Recall@5": 0.9418282548476454,
+            "Recall@10": 0.961218836565097,
+            "Recall@25": 0.9778393351800554,
+            "Recall@100": 0.9778393351800554,
+            "Recall@500": 0.9778393351800554,
+            "rank_distribution": {
+              "1": 309,
+              "2-5": 31,
+              "6-25": 13,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.806125015049957,
+            "candidate_coverage": 0.9806094182825484,
+            "Recall@1": 0.7091412742382271,
+            "Recall@5": 0.9279778393351801,
+            "Recall@10": 0.96398891966759,
+            "Recall@25": 0.9806094182825484,
+            "Recall@100": 0.9806094182825484,
+            "Recall@500": 0.9806094182825484,
+            "rank_distribution": {
+              "1": 256,
+              "2-5": 79,
+              "6-25": 19,
+              "absent": 7
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.806125015049957,
+            "candidate_coverage": 0.9806094182825484,
+            "Recall@1": 0.7091412742382271,
+            "Recall@5": 0.9279778393351801,
+            "Recall@10": 0.96398891966759,
+            "Recall@25": 0.9806094182825484,
+            "Recall@100": 0.9806094182825484,
+            "Recall@500": 0.9806094182825484,
+            "rank_distribution": {
+              "1": 256,
+              "2-5": 79,
+              "6-25": 19,
+              "absent": 7
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      }
+    },
+    "v167": {
+      "all": {
+        "DC": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.41403524291090305,
+            "candidate_coverage": 0.49019607843137253,
+            "Recall@1": 0.3709150326797386,
+            "Recall@5": 0.47058823529411764,
+            "Recall@10": 0.4820261437908497,
+            "Recall@25": 0.49019607843137253,
+            "Recall@100": 0.49019607843137253,
+            "Recall@500": 0.49019607843137253,
+            "rank_distribution": {
+              "absent": 312,
+              "1": 227,
+              "2-5": 61,
+              "6-25": 12
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.4810287069631907,
+            "candidate_coverage": 0.5571895424836601,
+            "Recall@1": 0.43790849673202614,
+            "Recall@5": 0.5375816993464052,
+            "Recall@10": 0.5490196078431373,
+            "Recall@25": 0.5571895424836601,
+            "Recall@100": 0.5571895424836601,
+            "Recall@500": 0.5571895424836601,
+            "rank_distribution": {
+              "absent": 271,
+              "1": 268,
+              "2-5": 61,
+              "6-25": 12
+            }
+          },
+          "delta": 0.06699346405228758,
+          "paired_95pct": [
+            0.04738562091503268,
+            0.08823529411764706
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 41,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 41,
+          "policy_changed": 42,
+          "improved": 41,
+          "worsened": 0,
+          "gained_top25": 41,
+          "lost_top25": 0,
+          "external_insertions": 42,
+          "external_promotions": 42
+        },
+        "D1": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.9038185117085058,
+            "candidate_coverage": 0.9820261437908496,
+            "Recall@1": 0.8643790849673203,
+            "Recall@5": 0.9493464052287581,
+            "Recall@10": 0.9722222222222222,
+            "Recall@25": 0.9820261437908496,
+            "Recall@100": 0.9820261437908496,
+            "Recall@500": 0.9820261437908496,
+            "rank_distribution": {
+              "2-5": 52,
+              "1": 529,
+              "6-25": 20,
+              "absent": 11
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.9038185117085058,
+            "candidate_coverage": 0.9820261437908496,
+            "Recall@1": 0.8643790849673203,
+            "Recall@5": 0.9493464052287581,
+            "Recall@10": 0.9722222222222222,
+            "Recall@25": 0.9820261437908496,
+            "Recall@100": 0.9820261437908496,
+            "Recall@500": 0.9820261437908496,
+            "rank_distribution": {
+              "2-5": 52,
+              "1": 529,
+              "6-25": 20,
+              "absent": 11
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 612,
+          "baseline": {
+            "n": 612,
+            "MRR@25": 0.8460775348409658,
+            "candidate_coverage": 0.9869281045751634,
+            "Recall@1": 0.7679738562091504,
+            "Recall@5": 0.9395424836601307,
+            "Recall@10": 0.9705882352941176,
+            "Recall@25": 0.9869281045751634,
+            "Recall@100": 0.9869281045751634,
+            "Recall@500": 0.9869281045751634,
+            "rank_distribution": {
+              "2-5": 105,
+              "1": 470,
+              "6-25": 29,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 612,
+            "MRR@25": 0.8460775348409658,
+            "candidate_coverage": 0.9869281045751634,
+            "Recall@1": 0.7679738562091504,
+            "Recall@5": 0.9395424836601307,
+            "Recall@10": 0.9705882352941176,
+            "Recall@25": 0.9869281045751634,
+            "Recall@100": 0.9869281045751634,
+            "Recall@500": 0.9869281045751634,
+            "rank_distribution": {
+              "2-5": 105,
+              "1": 470,
+              "6-25": 29,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "stable": {
+        "DC": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.390278949799474,
+            "candidate_coverage": 0.46379310344827585,
+            "Recall@1": 0.3482758620689655,
+            "Recall@5": 0.44482758620689655,
+            "Recall@10": 0.45517241379310347,
+            "Recall@25": 0.46379310344827585,
+            "Recall@100": 0.46379310344827585,
+            "Recall@500": 0.46379310344827585,
+            "rank_distribution": {
+              "absent": 311,
+              "1": 202,
+              "2-5": 56,
+              "6-25": 11
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.46096860497188774,
+            "candidate_coverage": 0.5344827586206896,
+            "Recall@1": 0.4189655172413793,
+            "Recall@5": 0.5155172413793103,
+            "Recall@10": 0.5258620689655172,
+            "Recall@25": 0.5344827586206896,
+            "Recall@100": 0.5344827586206896,
+            "Recall@500": 0.5344827586206896,
+            "rank_distribution": {
+              "absent": 270,
+              "1": 243,
+              "2-5": 56,
+              "6-25": 11
+            }
+          },
+          "delta": 0.0706896551724138,
+          "paired_95pct": [
+            0.05,
+            0.09310344827586207
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 41,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 41,
+          "policy_changed": 42,
+          "improved": 41,
+          "worsened": 0,
+          "gained_top25": 41,
+          "lost_top25": 0,
+          "external_insertions": 42,
+          "external_promotions": 42
+        },
+        "D1": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.9027208717865411,
+            "candidate_coverage": 0.9810344827586207,
+            "Recall@1": 0.8637931034482759,
+            "Recall@5": 0.9482758620689655,
+            "Recall@10": 0.9724137931034482,
+            "Recall@25": 0.9810344827586207,
+            "Recall@100": 0.9810344827586207,
+            "Recall@500": 0.9810344827586207,
+            "rank_distribution": {
+              "2-5": 49,
+              "1": 501,
+              "6-25": 19,
+              "absent": 11
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.9027208717865411,
+            "candidate_coverage": 0.9810344827586207,
+            "Recall@1": 0.8637931034482759,
+            "Recall@5": 0.9482758620689655,
+            "Recall@10": 0.9724137931034482,
+            "Recall@25": 0.9810344827586207,
+            "Recall@100": 0.9810344827586207,
+            "Recall@500": 0.9810344827586207,
+            "rank_distribution": {
+              "2-5": 49,
+              "1": 501,
+              "6-25": 19,
+              "absent": 11
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 580,
+          "baseline": {
+            "n": 580,
+            "MRR@25": 0.840841965882,
+            "candidate_coverage": 0.9862068965517241,
+            "Recall@1": 0.7603448275862069,
+            "Recall@5": 0.9379310344827586,
+            "Recall@10": 0.9689655172413794,
+            "Recall@25": 0.9862068965517241,
+            "Recall@100": 0.9862068965517241,
+            "Recall@500": 0.9862068965517241,
+            "rank_distribution": {
+              "2-5": 103,
+              "1": 441,
+              "6-25": 28,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 580,
+            "MRR@25": 0.840841965882,
+            "candidate_coverage": 0.9862068965517241,
+            "Recall@1": 0.7603448275862069,
+            "Recall@5": 0.9379310344827586,
+            "Recall@10": 0.9689655172413794,
+            "Recall@25": 0.9862068965517241,
+            "Recall@100": 0.9862068965517241,
+            "Recall@500": 0.9862068965517241,
+            "rank_distribution": {
+              "2-5": 103,
+              "1": 441,
+              "6-25": 28,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "spec2mol_unexposed": {
+        "DC": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.43530639371465335,
+            "candidate_coverage": 0.5181347150259067,
+            "Recall@1": 0.38860103626943004,
+            "Recall@5": 0.5,
+            "Recall@10": 0.5129533678756477,
+            "Recall@25": 0.5181347150259067,
+            "Recall@100": 0.5181347150259067,
+            "Recall@500": 0.5181347150259067,
+            "rank_distribution": {
+              "1": 150,
+              "2-5": 43,
+              "absent": 186,
+              "6-25": 7
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.48193851806698496,
+            "candidate_coverage": 0.5647668393782384,
+            "Recall@1": 0.43523316062176165,
+            "Recall@5": 0.5466321243523317,
+            "Recall@10": 0.5595854922279793,
+            "Recall@25": 0.5647668393782384,
+            "Recall@100": 0.5647668393782384,
+            "Recall@500": 0.5647668393782384,
+            "rank_distribution": {
+              "1": 168,
+              "2-5": 43,
+              "absent": 168,
+              "6-25": 7
+            }
+          },
+          "delta": 0.046632124352331605,
+          "paired_95pct": [
+            0.025906735751295335,
+            0.06994818652849741
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 18,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 18,
+          "policy_changed": 18,
+          "improved": 18,
+          "worsened": 0,
+          "gained_top25": 18,
+          "lost_top25": 0,
+          "external_insertions": 18,
+          "external_promotions": 18
+        },
+        "D1": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.9000895031430691,
+            "candidate_coverage": 0.9792746113989638,
+            "Recall@1": 0.8601036269430051,
+            "Recall@5": 0.9430051813471503,
+            "Recall@10": 0.9689119170984456,
+            "Recall@25": 0.9792746113989638,
+            "Recall@100": 0.9792746113989638,
+            "Recall@500": 0.9792746113989638,
+            "rank_distribution": {
+              "1": 332,
+              "2-5": 32,
+              "6-25": 14,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.9000895031430691,
+            "candidate_coverage": 0.9792746113989638,
+            "Recall@1": 0.8601036269430051,
+            "Recall@5": 0.9430051813471503,
+            "Recall@10": 0.9689119170984456,
+            "Recall@25": 0.9792746113989638,
+            "Recall@100": 0.9792746113989638,
+            "Recall@500": 0.9792746113989638,
+            "rank_distribution": {
+              "1": 332,
+              "2-5": 32,
+              "6-25": 14,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 386,
+          "baseline": {
+            "n": 386,
+            "MRR@25": 0.8126995842589211,
+            "candidate_coverage": 0.9818652849740933,
+            "Recall@1": 0.7176165803108808,
+            "Recall@5": 0.927461139896373,
+            "Recall@10": 0.9637305699481865,
+            "Recall@25": 0.9818652849740933,
+            "Recall@100": 0.9818652849740933,
+            "Recall@500": 0.9818652849740933,
+            "rank_distribution": {
+              "1": 277,
+              "2-5": 81,
+              "6-25": 21,
+              "absent": 7
+            }
+          },
+          "result": {
+            "n": 386,
+            "MRR@25": 0.8126995842589211,
+            "candidate_coverage": 0.9818652849740933,
+            "Recall@1": 0.7176165803108808,
+            "Recall@5": 0.927461139896373,
+            "Recall@10": 0.9637305699481865,
+            "Recall@25": 0.9818652849740933,
+            "Recall@100": 0.9818652849740933,
+            "Recall@500": 0.9818652849740933,
+            "rank_distribution": {
+              "1": 277,
+              "2-5": 81,
+              "6-25": 21,
+              "absent": 7
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      },
+      "stable_spec2mol_unexposed": {
+        "DC": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.4085886155016023,
+            "candidate_coverage": 0.48753462603878117,
+            "Recall@1": 0.3628808864265928,
+            "Recall@5": 0.4709141274238227,
+            "Recall@10": 0.481994459833795,
+            "Recall@25": 0.48753462603878117,
+            "Recall@100": 0.48753462603878117,
+            "Recall@500": 0.48753462603878117,
+            "rank_distribution": {
+              "1": 131,
+              "2-5": 39,
+              "absent": 185,
+              "6-25": 6
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.4584501113464777,
+            "candidate_coverage": 0.5373961218836565,
+            "Recall@1": 0.41274238227146814,
+            "Recall@5": 0.5207756232686981,
+            "Recall@10": 0.5318559556786704,
+            "Recall@25": 0.5373961218836565,
+            "Recall@100": 0.5373961218836565,
+            "Recall@500": 0.5373961218836565,
+            "rank_distribution": {
+              "1": 149,
+              "2-5": 39,
+              "absent": 167,
+              "6-25": 6
+            }
+          },
+          "delta": 0.04986149584487535,
+          "paired_95pct": [
+            0.027700831024930747,
+            0.07209141274238252
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 18,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 18,
+          "policy_changed": 18,
+          "improved": 18,
+          "worsened": 0,
+          "gained_top25": 18,
+          "lost_top25": 0,
+          "external_insertions": 18,
+          "external_promotions": 18
+        },
+        "D1": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.898547713805576,
+            "candidate_coverage": 0.9778393351800554,
+            "Recall@1": 0.8587257617728532,
+            "Recall@5": 0.9418282548476454,
+            "Recall@10": 0.9695290858725761,
+            "Recall@25": 0.9778393351800554,
+            "Recall@100": 0.9778393351800554,
+            "Recall@500": 0.9778393351800554,
+            "rank_distribution": {
+              "1": 310,
+              "2-5": 30,
+              "6-25": 13,
+              "absent": 8
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.898547713805576,
+            "candidate_coverage": 0.9778393351800554,
+            "Recall@1": 0.8587257617728532,
+            "Recall@5": 0.9418282548476454,
+            "Recall@10": 0.9695290858725761,
+            "Recall@25": 0.9778393351800554,
+            "Recall@100": 0.9778393351800554,
+            "Recall@500": 0.9778393351800554,
+            "rank_distribution": {
+              "1": 310,
+              "2-5": 30,
+              "6-25": 13,
+              "absent": 8
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        },
+        "D2": {
+          "n": 361,
+          "baseline": {
+            "n": 361,
+            "MRR@25": 0.804961020534162,
+            "candidate_coverage": 0.9806094182825484,
+            "Recall@1": 0.7063711911357341,
+            "Recall@5": 0.925207756232687,
+            "Recall@10": 0.961218836565097,
+            "Recall@25": 0.9806094182825484,
+            "Recall@100": 0.9806094182825484,
+            "Recall@500": 0.9806094182825484,
+            "rank_distribution": {
+              "1": 255,
+              "2-5": 79,
+              "6-25": 20,
+              "absent": 7
+            }
+          },
+          "result": {
+            "n": 361,
+            "MRR@25": 0.804961020534162,
+            "candidate_coverage": 0.9806094182825484,
+            "Recall@1": 0.7063711911357341,
+            "Recall@5": 0.925207756232687,
+            "Recall@10": 0.961218836565097,
+            "Recall@25": 0.9806094182825484,
+            "Recall@100": 0.9806094182825484,
+            "Recall@500": 0.9806094182825484,
+            "rank_distribution": {
+              "1": 255,
+              "2-5": 79,
+              "6-25": 20,
+              "absent": 7
+            }
+          },
+          "delta": 0.0,
+          "paired_95pct": [
+            0.0,
+            0.0
+          ],
+          "rescues": {
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "rescues_6_25": 0,
+          "rank1_rescues": 0,
+          "rank1_damage": 0,
+          "rank1_damage_to_2_5": 0,
+          "rank1_damage_to_6_25": 0,
+          "rank1_damage_to_absent": 0,
+          "changed": 0,
+          "policy_changed": 0,
+          "improved": 0,
+          "worsened": 0,
+          "gained_top25": 0,
+          "lost_top25": 0,
+          "external_insertions": 0,
+          "external_promotions": 0
+        }
+      }
+    }
+  },
+  "decision": "KEEP v165 + strict rescue for deployment evaluation; no official score inferred"
+}

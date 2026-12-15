@@ -17,7 +17,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PY_CANONICAL = r"C:\Users\ak612\AppData\Local\Microsoft\WindowsApps\python.exe"
+PY_CANONICAL = sys.executable
 
 # Import _rank_norm implementations from all modules
 from src.core.preprocessing import _rank_norm as core_rank_norm
@@ -245,7 +245,8 @@ def test_test_suite_discovery_cleanliness():
     cmd = [
         PY_CANONICAL,
         "-m", "pytest",
-        "--collect-only",
+        "--collect-only", "-q", "-o", "addopts=", "-c", "pytest.ini", "--rootdir", ".",
+        "--confcutdir", "tests", "--import-mode", "importlib",
         "-p", "no:cacheprovider",
         str(target_test),
     ]

@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-14T22:48:10.438280+00:00",
+  "kernel": "abhishek6545/casmi26-v168-sett79-strict-cpu",
+  "kernel_version": 4,
+  "submission_csv_sha256": "ba1e192c16abc1e121bec08d45a3c7774dba426498e1c568008eac7d1c12fe7f",
+  "rows": 400,
+  "candidate_counts": {
+    "1": 388,
+    "25": 12
+  },
+  "self_tests": {
+    "all_eight_self_ok": true,
+    "d2_ok": true,
+    "meta_ranker_ok": true,
+    "s2m_ok": true,
+    "c3_ok": true,
+    "ext_rescue_ok": true,
+    "device": "cpu",
+    "r1_moved": 2,
+    "reranked": 4,
+    "c2a_fired_shielded": 0
+  },
+  "submit_response": "{\"message\": \"\", \"ref\": 59890162}",
+  "matched_recent_submission": {
+    "ref": 59890162,
+    "status": "SubmissionStatus.PENDING",
+    "score": "",
+    "desc": "v168 SetT79 Strict CPU | SetT79 + Spec2Mol + Class3 + unanimous strict rescue + Ens52 (DC 0.4158->0.4828, 41/0)",
+    "date": "2026-12-14 22:48:06.737000",
+    "url": "/code/abhishek6545/casmi26-v168-sett79-strict-cpu?scriptVersionId=382928458"
+  }
+}

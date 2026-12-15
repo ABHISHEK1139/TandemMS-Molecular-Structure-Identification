@@ -1,17 +1,26 @@
 # AGENTS.md
 
+## Evidence correction — 2026-12-14 (supersedes conflicting historical notes below)
+
+- Enveda-180 contains **measured spectra of manufactured drug-like compounds**, not simulated spectra. See the [authors' acquisition/extraction pipeline](https://github.com/enveda/enveda-180) and [Zenodo release](https://zenodo.org/records/21211983). All 400 historical raw timsTOF holdout records are Enveda-180; their instrument label does not establish NP or unseen-domain validation. The [source/overlap audit](artifacts/validation/timstof_training_feasibility_20261212.json) found 33 literal gradient-training matches and an official-identity gradient-overlap bound of 33–35, so those results also do not establish unseen generalization.
+- Kaggle [confirmed 0.532](artifacts/validation/v162_official_20261214.json) for `casmi26-v162-iter17-control` v1, ref `59848555`, COMPLETE. This improved the previous best by 0.008. The [18:43 UTC snapshot](artifacts/validation/v169_status_20261214T184343Z.json) shows rank 1,870 / 7,400 and a leader at 0.595, a gap of 0.063. Preserve earlier snapshots as historical observations.
+- Approved project interpreters are `venv/Scripts/python.exe` for CPU work and `venv_gpu/Scripts/python.exe` for verified CUDA work. These supersede the old WindowsApps-only command requirement. Keep the managed DSH runtime unchanged.
+- Five fixed MIST overlays and a sixth sparse full-encoder MSG adaptation remain REJECTED. The latter lost 0.024856 DC and 0.026710 D1 MRR@25. The corrected NP gate contains 612 official identities per tier and 580 identity-stable rows. The 12-model ranks 2–25 scorer gained +0.003388/+0.003420/+0.006483 on DC/D1/D2 without moving rank 1. The [control receipt](artifacts/validation/casmi_iter17_combined_20261214.json) reconciles the official result and local evidence.
+- Choice79 (v169) is the preferred local first-choice candidate. The [reserved GPU replay](artifacts/validation/v169_offline_lock_20261214.json) gained +0.055819/+0.025089/+0.100956 on DC/D1/D2 against the same local v162 proxy. Keep the 125 reserved identities and their overlapping scaffolds, formulas and top-25 identities outside all new fits. Source transfer was asymmetric. These gains cannot be added to the public score. Check the [December 14 report](docs/CASMI_20261214.md) and dated receipts before any further submission.
+- Kaggle [accepted Choice79 CPU v2](artifacts/validation/v169_cpu_v2_submission_confirmed_20261214T200747Z.json) at 20:07:49 UTC on December 14, ref `59885817`, script version `382875597`. Its [submission record](artifacts/validation/v169_outcome_59885817_20261214T201707Z.json) preserves the initial PENDING response. Check the existing reference for scoring. The 400-row visible smoke includes 388 placeholders and must never be submitted directly.
+
 CASMI 2026 — MS/MS → molecular structure identification.
 Kaggle: `enveda-CASMI26-molecule-id-mass-spectra` (code competition).
 Metric: **MRR@25**, up to 25 `;`-joined SMILES per `molecule_id`.
 Scorer identity: RDKit **2026.03.3** `TautomerEnumerator().Canonicalize()` → InChIKey **first 14 chars**.
 
-- Official best: **0.524** (v156, `abhishek6545/casmi26-v156-frontier-0-524-replay`,
+- Historical best on December 6, superseded by v162, was **0.524** (v156, `abhishek6545/casmi26-v156-frontier-0-524-replay`,
   submission refs `59421298` / `59421303`). Rank **568 / 6,996** teams (2026-12-06).
   This is a faithful replay of the public frontier lineage V66AG (0.517) → omer 0.524.
   - **Do not tune the v140 stack further.** It is saturated: 0.509 reproduced identically
     across v136–v140 and v153, and v151–v155 all lost on the LB while local CV claimed
     +0.013…+0.029. Swapping lineage (not reweighting) is what produced +0.015.
-  - **Public frontier is capped at ~0.524–0.526.** v157, the advertised "0.530" superset
+  - The historical estimate of a 0.524–0.526 ceiling was disproved by v162. v157, the advertised "0.530" superset
     (+NLC+C1+FCLC+SDR), scored **0.508** — the extra stages are net harmful and the 0.530
     claim does not reproduce. Further frontier variants are worth ≤0.002 and are noise
     against a ~125-molecule public board.

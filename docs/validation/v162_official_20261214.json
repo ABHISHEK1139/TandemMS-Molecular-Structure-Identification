@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-12-14T15:49:23.933704+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "kernel": "abhishek6545/casmi26-v162-iter17-control",
+  "kernel_version": 1,
+  "submission": {
+    "status": "COMPLETE",
+    "errorDescription": null,
+    "description": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+    "publicScore": "0.532",
+    "url": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+    "ref": 59848555,
+    "date": "2026-12-14T05:47:59.143Z"
+  },
+  "user_rank": 1866,
+  "team_count": 7389,
+  "leaderboard": [
+    {
+      "team_name": "Aneesh & Yash & Vamshi",
+      "score": "0.595"
+    },
+    {
+      "team_name": "Shehab Alshehabi",
+      "score": "0.587"
+    },
+    {
+      "team_name": "Terry and democat",
+      "score": "0.582"
+    }
+  ],
+  "recent_submissions_checked": 100,
+  "best_recent_complete": 0.532,
+  "refs_on_submission_date": [
+    59848555
+  ]
+}
