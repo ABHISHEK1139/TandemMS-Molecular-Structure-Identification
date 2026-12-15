@@ -1,0 +1,34 @@
+{
+  "utc": "2026-12-14T21:42:17.540484+00:00",
+  "ports": {
+    "v164": {
+      "kernel": "abhishek6545/casmi26-v164-iter17-swap-d2-ens52-cpu",
+      "version": 3,
+      "status": "RUNNING",
+      "local_notebook": "artifacts/kaggle_v164_cpu_kernel/casmi26-v164-iter17-swap-d2-ens52-cpu.ipynb",
+      "local_notebook_bytes": 1024587,
+      "local_notebook_sha256": "8c364cc68832cdfee8094dd391fd62077f5ac2f0d106094ddc097ca80a9ef181",
+      "canonical_source_sha256": "5a2fd3a72f8c3bb1722a5318b2a8606462ce3b1f8554fddab90b5d0c7f581ca7",
+      "remote_canonical_source_sha256": "5a2fd3a72f8c3bb1722a5318b2a8606462ce3b1f8554fddab90b5d0c7f581ca7",
+      "canonical_source_equal": true,
+      "output_verified": false
+    },
+    "v168": {
+      "kernel": "abhishek6545/casmi26-v168-sett79-strict-cpu",
+      "version": 4,
+      "status": "RUNNING",
+      "local_notebook": "artifacts/kaggle_v168_strict_cpu_kernel/casmi26-v168-sett79-strict-cpu.ipynb",
+      "local_notebook_bytes": 1045523,
+      "local_notebook_sha256": "234120bbd7149179d61707e4b9e413a85e105c672ff571dddfeeb98b04d06688",
+      "canonical_source_sha256": "d679736a37a5f3e597605f226003aeee16e4eaebe6f35b9dc776aa37860f5474",
+      "remote_canonical_source_sha256": "d679736a37a5f3e597605f226003aeee16e4eaebe6f35b9dc776aa37860f5474",
+      "canonical_source_equal": true,
+      "output_verified": false
+    }
+  },
+  "source": "Current Kaggle kernel metadata and canonical code-cell comparison",
+  "limitations": [
+    "The session is still running; no output or score is attributed.",
+    "Terminal verification requires submission.csv and neon17_e160_12arch_fdb_audit.json from the current output endpoint."
+  ]
+}

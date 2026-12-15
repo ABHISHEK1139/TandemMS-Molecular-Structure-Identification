@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-14T21:58:51.993686+00:00",
+  "port": "v165",
+  "kernel": "abhishek6545/casmi26-v165-sett79-d2e1-cpu",
+  "version": 2,
+  "kernel_status": "COMPLETE",
+  "kernel_failure_message": null,
+  "session_id": 382927140,
+  "session_log_content_type": "application/json",
+  "session_log_bytes": 1368,
+  "session_log_sha256": "1acc528f3de60425faa4eb87b20dc11378c48edca9ad402af2ffb398db8a38d6",
+  "session_log_tail": "[{\"stream_name\":\"stderr\",\"time\":5.787545797,\"data\":\"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\\\|'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":5.787612524,\"data\":\"  cells[i][c] = re.sub('\\\\\\\\\\\\\\\\\\\\|', '|', cell)\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":6.329832732,\"data\":\"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\\\_'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":6.329868365,\"data\":\"  text = re.sub(r'_', '\\\\_', text) # Escape underscores in display text\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":8.339637612,\"data\":\"[NbConvertApp] Converting notebook __notebook__.ipynb to html\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":8.350402402,\"data\":\"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":8.350435249,\"data\":\"  _validate(nbdict, ref, version, version_minor, relax_add_props)\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":11.683078593,\"data\":\"[NbConvertApp] Writing 2392719 bytes to __results__.html\\n\"}\n]",
+  "output_endpoint": "versioned kernel output ZIP",
+  "output_archive_bytes": 22,
+  "output_archive_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+  "output_archive_members": [],
+  "canonical_source_sha256": "f521e138d33cd6cfcb76574b66edbdc0c3bda98302ca1a3fdc8a14ff64108849",
+  "canonical_source_equal_to_remote": true,
+  "local_notebook": "artifacts/kaggle_v165_cpu_kernel/casmi26-v165-sett79-d2e1-cpu.ipynb",
+  "local_notebook_sha256": "35f23c24b711cda2313e7749df04df8f7b049494b15a260370a00b02b812767a",
+  "execution_observed": false,
+  "decision": "HOLD; version 2 produced no output archive members or notebook execution stdout, so it is not authenticated CPU execution evidence."
+}

@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-14T17:35:52.621775+00:00",
+  "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+  "version": 1,
+  "push_sha256": "63f661a8834e7ddeded4d7f7838ac5ec34d411d6003edc1fef39c07f16f8fa2a",
+  "status": "RUNNING",
+  "folder": "artifacts/choice79_cpu_remote/20261214T173552Z",
+  "metadata_sha256": "4de562aee60486bd8ba8f910fdfcf79e0f981a3b17388c9dbd764a0710d60391",
+  "notebook_sha256": "76bfceeca6268a68a0eabcedb25d14090bfd5b4a000a2833f184a0013d26c17e",
+  "same_bytes": true,
+  "same_code_cells": 42,
+  "code_sha256": "028abb4f96d36dbbac3f33c754a337b150ef00cc3c77abd83108ad6f12492b3e",
+  "receipt_sha256": "af99104eba1345c6ec429383f90375ab2cdf9c834f910f5271e16b884cf8710c",
+  "same_sources": {
+    "dataset_sources": true,
+    "competition_sources": true,
+    "kernel_sources": true,
+    "model_sources": true
+  },
+  "private": true,
+  "device": "cpu",
+  "internet": false
+}

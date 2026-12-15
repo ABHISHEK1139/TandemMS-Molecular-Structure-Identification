@@ -1,0 +1,46 @@
+{
+  "experiment": "zero-shot MIST fingerprint reranker — feasibility gate before integration",
+  "date": "2026-12-09",
+  "question": "Can a public pretrained spectrum->fingerprint model (MIST, morgan4096) discriminate the true structure from same-formula isomers on THIS competition's data (timsTOF natural products)? This is a mechanism/discrimination question, so a local measurement is expected to transfer.",
+  "why_this_model": "Host ruling (Kaggle discussion 750330) bans NIST including derivatives and model weights. CSI:FingerID/SIRIUS is NIST-derived and therefore a compliance risk. MIST (mist_fp_canopus_pretrain.ckpt, Zenodo 8316682) is trained on CANOPUS/MassSpecGym lineage and is disclosed as permitted by multiple teams.",
+  "setup": {
+    "model": "MistNet, fp_names=[morgan4096], form_embedder=pos-cos, hidden 256, 2 peak-attn + 4 refine layers, epoch 233",
+    "input": "60 spectra sampled from dataset/train.parquet: instrument=timsTOF, adduct=[M+H]+, num_peaks>=8, deduplicated by inchikey14. Formula taken from the official molecular_formula column (exact, no enumeration needed).",
+    "preprocessing": "competition parquet -> mgf -> per-spectrum .ms (mist.utils.parse_utils.spec_to_ms_str) -> assign_subformulae (internal, no SIRIUS) -> pred_fp.py",
+    "inference_cost": "2.45 s for 60 spectra on CPU. No GPU required. Fully feasible inside a Kaggle kernel.",
+    "decoys": "all distinct train structures sharing the query molecular formula (mean 81.7 per query, max pool 4523). This is the hard D3-style same-formula condition.",
+    "ground_truth": "exact RDKit Morgan radius-2, 4096-bit fingerprint from normalized_smiles"
+  },
+  "results": {
+    "bit_level_auc": 0.8464,
+    "cosine_pred_prob_vs_true_fp": {"mean": 0.4917, "median": 0.5022, "p10": 0.3692, "p90": 0.5881},
+    "tanimoto_binarized_at_0.5": {"mean": 0.1335, "median": 0.1305, "note": "binarisation is miscalibrated: median 7 predicted bits vs 47 true bits, because the model was trained with a cosine loss and does not emit calibrated probabilities"},
+    "discrimination_among_same_formula_isomers": {
+      "n_queries": 59,
+      "mean_candidates": 81.7,
+      "random_hit1": 0.0122,
+      "bernoulli": {"hit1": 0.1186, "hit3": 0.2034, "hit10": 0.4576, "mrr": 0.2242, "median_rank": 12.0},
+      "cosine": {"hit1": 0.1186, "hit3": 0.3220, "hit10": 0.6102, "mrr": 0.2669, "median_rank": 8.0}
+    }
+  },
+  "interpretation": [
+    "The signal is real: Hit@1 11.9% against a 1.2% random baseline is ~10x chance, and bit-level AUC 0.846 confirms the model reads these spectra.",
+    "But it is far too weak to be the lever. MIST alone reaches MRR 0.267 on the discrimination task, while the deployed ensemble already reaches ~0.445 on Class-2 (implied from the 0.524 global score). A weaker, correlated scorer cannot add +0.05.",
+    "Cause is the expected domain gap: MIST was trained on CANOPUS drug-like spectra; the competition is timsTOF natural products.",
+    "Multi-spectrum averaging would raise SNR but cannot close a 0.18 MRR deficit; it is not worth a submission on its own."
+  ],
+  "conclusion": "REJECT zero-shot MIST as a drop-in reranker. Do not spend a submission on it.",
+  "what_this_buys": "Killed a 3-day integration path in ~40 minutes of compute. The compliance analysis also rules out CSI:FingerID, so the remaining credible route is supervised training on the official train.parquet (2.54M spectra with structures), i.e. closing the domain gap rather than importing a model.",
+  "artifacts": [
+    "scripts/mist_build_validation_set.py",
+    "scripts/mist_eval_fp_quality.py",
+    "scripts/mist_eval_discrimination.py",
+    "temp_probe/mist/val/fp_quality.csv",
+    "temp_probe/mist/val/fp_discrimination.csv"
+  ],
+  "environment_notes": [
+    "MIST predates pytorch_lightning 2.0: patched misc_utils.py (loggers.base import) and tune_utils.py (ray import) with graceful fallbacks. Needed pip install pathos.",
+    "MIST wants one .ms file per spectrum, not an mgf, for prediction; assign_subformulae accepts mgf.",
+    "Subformula assignment runs fully offline and does not need SIRIUS."
+  ]
+}

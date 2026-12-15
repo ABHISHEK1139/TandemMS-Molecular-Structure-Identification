@@ -1,0 +1,37 @@
+{
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+  "version": 2,
+  "message": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
+  "output": "submission.csv",
+  "script_sha256": "7128ec1faf74fd983714ac13593e174ce6455d9eac31371e8c503e0a73d307ea",
+  "proof": "v169_cpu_verified_20261214T200532Z.json",
+  "proof_sha256": "46b8dea44218f7d9279407abdc1faeabfa529a7d38e5f7dc501367fa38145a38",
+  "push_sha256": "347f7e890da1d252a275f2117bf720092f0445026b3da7780a2ad535b6125a19",
+  "snapshot": {
+    "utc": "2026-12-14T20:07:47.486954+00:00",
+    "deadline": "2026-12-14T23:59:00+00:00",
+    "disabled": false,
+    "limit": 5,
+    "user_rank": 1875,
+    "teams": 7409,
+    "leader": 0.595,
+    "best_recent_complete": 0.532,
+    "gap": 0.063,
+    "control": {
+      "ref": 59848555,
+      "date": "2026-12-14T05:47:59.143000+00:00",
+      "description": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+      "url": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+      "status": "COMPLETE",
+      "public_score": "0.532",
+      "error": null
+    },
+    "recent_checked": 100,
+    "today": [
+      59848555
+    ],
+    "matches": []
+  },
+  "attempt_utc": "2026-12-14T20:07:47.488022+00:00"
+}

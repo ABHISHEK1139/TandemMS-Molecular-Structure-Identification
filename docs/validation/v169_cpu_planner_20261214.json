@@ -1,0 +1,101 @@
+{
+  "utc": "2026-12-14T18:05:55.836291+00:00",
+  "planner_sha256": "f28189bb5dd1329d5b487699479aba980d9b00e6635ee2e5f245c44df020b3f7",
+  "cpu_replay": "63263536a0910a1489a5f9e3af47084869e7276a27ad53af2757ef5b6bd2fadf",
+  "control": "02d821754b4abfb69f2820c898d1e36b9f87fea8c13a4c6310beb74295ad050e",
+  "scope": "Visible workload check only. Second pass upper workload uses all 25 control candidates on the 12 processed rows. Stress test cycles visible candidate counts across 400 visible inputs. Excludes proxy adducts, startup, scaling and molecular complexity. No hidden timing or performance inference.",
+  "results": {
+    "retrieval_smoke_ice": {
+      "limit": 2600,
+      "requested": 1611,
+      "planned": 1611,
+      "reduced_lists": 0,
+      "input_count": 12,
+      "jobs_by_runner": 1611,
+      "with_coverage": 11,
+      "min_candidates": 58,
+      "seconds_at_v1_rate": 1019.6
+    },
+    "retrieval_smoke_gl": {
+      "limit": 13000,
+      "requested": 1611,
+      "planned": 1611,
+      "reduced_lists": 0,
+      "input_count": 11,
+      "jobs_by_runner": 1611,
+      "with_coverage": 11,
+      "min_candidates": 58,
+      "seconds_at_v1_rate": 176.8
+    },
+    "e160_smoke_upper_ice": {
+      "limit": 1150,
+      "requested": 550,
+      "planned": 550,
+      "reduced_lists": 0,
+      "input_count": 12,
+      "jobs_by_runner": 550,
+      "with_coverage": 11,
+      "min_candidates": 25,
+      "seconds_at_v1_rate": 348.1
+    },
+    "e160_smoke_upper_gl": {
+      "limit": 8500,
+      "requested": 550,
+      "planned": 550,
+      "reduced_lists": 0,
+      "input_count": 12,
+      "jobs_by_runner": 550,
+      "with_coverage": 11,
+      "min_candidates": 25,
+      "seconds_at_v1_rate": 60.4
+    },
+    "retrieval_stress_ice": {
+      "limit": 2600,
+      "requested": 53858,
+      "planned": 2600,
+      "reduced_lists": 371,
+      "input_count": 400,
+      "jobs_by_runner": 2600,
+      "with_coverage": 371,
+      "min_candidates": 3,
+      "seconds_at_v1_rate": 1645.6
+    },
+    "retrieval_stress_gl": {
+      "limit": 13000,
+      "requested": 52410,
+      "planned": 13000,
+      "reduced_lists": 366,
+      "input_count": 400,
+      "jobs_by_runner": 13000,
+      "with_coverage": 366,
+      "min_candidates": 16,
+      "seconds_at_v1_rate": 1427.0
+    },
+    "e160_stress_ice": {
+      "limit": 1150,
+      "requested": 19398,
+      "planned": 1150,
+      "reduced_lists": 371,
+      "input_count": 400,
+      "jobs_by_runner": 1150,
+      "with_coverage": 371,
+      "min_candidates": 1,
+      "seconds_at_v1_rate": 727.8
+    },
+    "e160_stress_gl": {
+      "limit": 8500,
+      "requested": 18902,
+      "planned": 8500,
+      "reduced_lists": 366,
+      "input_count": 400,
+      "jobs_by_runner": 8500,
+      "with_coverage": 366,
+      "min_candidates": 11,
+      "seconds_at_v1_rate": 933.0
+    }
+  },
+  "decision": "KEEP for private CPU smoke",
+  "version": null,
+  "submission_ref": null,
+  "kaggle_score": null
+}

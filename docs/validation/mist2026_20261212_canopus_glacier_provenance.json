@@ -1,0 +1,216 @@
+{
+  "record_kind": "primary_source_provenance_not_ranking_experiment",
+  "date": "2026-12-12",
+  "question": "Which GLACIER model generated modern MIST CANOPUS random-2M augmentation; was it MSG-only or NIST-derived?",
+  "mist_commit": "16611b064d6879e1ee6e50a4f97413940835f3e4",
+  "sour_commit": "c616e5cbebadb310c1d6b0e8653b32318f4ef864",
+  "ms_pred_commit": "708148c2a8eb0c32120644436fefd2fe90cd2214",
+  "checkpoint": {
+    "path": "assets/mist2026/glacier_canopus.ckpt",
+    "url": "https://zenodo.org/records/24964821/files/glacier_canopus.ckpt",
+    "size_bytes": 54265821,
+    "sha256": "0d6d9e13a40f29e12e13f7502ff6e8d9e02fb5039c82cb1663faa183532d623f",
+    "top_level_keys": [
+      "state_dict",
+      "hyper_parameters",
+      "pytorch-lightning_version",
+      "epoch",
+      "global_step",
+      "checkpoint_kind",
+      "source_checkpoint_sha256"
+    ],
+    "hyper_parameters": {
+      "frag_decoder_layers": 4,
+      "frag_encoder_layers": 0,
+      "frag_dropout": 0.1,
+      "node_feats": 89,
+      "edge_feats": 30,
+      "multi_hop_max_dist": 10,
+      "num_edge_dis": 10,
+      "max_breakpoints": 200,
+      "embed_adduct": true,
+      "embed_collision": true,
+      "embed_elem_group": true,
+      "embed_instrument": true,
+      "encode_forms": true,
+      "linsat_tau": 15.0,
+      "max_broken_bonds": 6,
+      "pe_embed_k": 14,
+      "enable_aux_loss": true,
+      "enable_decoder_norm": false,
+      "inten_decoder_layers": 3,
+      "inten_encoder_layers": 3,
+      "inten_dropout": 0.1,
+      "inten_loss_fn": "cosine",
+      "sk_tau": 0.05,
+      "ppm_tol": 20,
+      "contr_weight": 1.0,
+      "contr_threshold": 0.4,
+      "contr_loss_fn": "entropy",
+      "inten_weight": 1.0,
+      "frag_weight": 0.1,
+      "graphormer_dropout": 0.1,
+      "graphormer_layers": 5,
+      "hidden_size": 256,
+      "magma_warmup_steps": 2500,
+      "magma_decay_rate": 0.9,
+      "magma_decay_steps": 2500,
+      "lr": 0.00027,
+      "lr_decay_rate": 0.9,
+      "weight_decay": 0.0,
+      "warmup": 2000,
+      "num_bins": 15000,
+      "upper_limit": 1500,
+      "inten_attend_full": true,
+      "inten_self_attn_mode": "diagonal",
+      "inten_broken_bond_feats": true,
+      "encoder_type": "graphormer",
+      "walk_length": 20,
+      "walks_per_node": 1,
+      "walks_per_node_test": null,
+      "walk_window": 8,
+      "walk_backend": "mamba",
+      "walk_message_passing": "gine"
+    },
+    "epoch": 19,
+    "global_step": 2860,
+    "checkpoint_kind": "glacier_inference_release",
+    "source_checkpoint_sha256": "3ebeb57ce49c4814119d4b9f954c2bb39a8bdde6489da3aebb928ecd3617c363",
+    "training_dataset_present": false,
+    "training_row_manifest_present": false,
+    "initialization_history_present": false
+  },
+  "sources": {
+    "sour_readme": {
+      "path": "assets/mist2026/SOUR_README_c616e5cb.md",
+      "url": "https://raw.githubusercontent.com/coleygroup/SOUR/c616e5cbebadb310c1d6b0e8653b32318f4ef864/README.md",
+      "size_bytes": 13643,
+      "sha256": "f0298dab73b1ac6850764a6c16e71cd53ca72f48d421311df71f0527cdac4745"
+    },
+    "sour_mist_catalog": {
+      "path": "assets/mist2026/SOUR_mist_artifacts_c616e5cb.json",
+      "url": "https://raw.githubusercontent.com/coleygroup/SOUR/c616e5cbebadb310c1d6b0e8653b32318f4ef864/src/mist/artifacts.json",
+      "size_bytes": 6701,
+      "sha256": "99370fa551955fa7a801f5402f237970b65a135037e6295672c638e0bfde0fc7"
+    },
+    "sour_download_script": {
+      "path": "assets/mist2026/SOUR_01_download_c616e5cb.sh",
+      "url": "https://raw.githubusercontent.com/coleygroup/SOUR/c616e5cbebadb310c1d6b0e8653b32318f4ef864/scripts/01_download.sh",
+      "size_bytes": 1280,
+      "sha256": "176a0e766065e67fa1db29cea8cfd5935ae8faa5b1b627090e87b972bcc82ed2"
+    },
+    "sour_simulation_script": {
+      "path": "assets/mist2026/SOUR_03_build_synthetic_c616e5cb.sh",
+      "url": "https://raw.githubusercontent.com/coleygroup/SOUR/c616e5cbebadb310c1d6b0e8653b32318f4ef864/scripts/03_build_synthetic.sh",
+      "size_bytes": 1903,
+      "sha256": "3e6c9996e66a4d956b23acc66777572ca87872a550f27fb5dfe3ec7c94998a88"
+    },
+    "mist_readme": {
+      "path": "artifacts/external_models/mist2026/MIST-main/README.md",
+      "url": "https://raw.githubusercontent.com/coleygroup/MIST/16611b064d6879e1ee6e50a4f97413940835f3e4/README.md",
+      "size_bytes": 7256,
+      "sha256": "8d5c4add1d1e7c7e2e3b4d0a6b5a01508d16bbba6dbd4896152bbb96437fbc50"
+    },
+    "mist_catalog": {
+      "path": "artifacts/external_models/mist2026/MIST-main/src/mist/artifacts.json",
+      "url": "https://raw.githubusercontent.com/coleygroup/MIST/16611b064d6879e1ee6e50a4f97413940835f3e4/src/mist/artifacts.json",
+      "size_bytes": 6701,
+      "sha256": "99370fa551955fa7a801f5402f237970b65a135037e6295672c638e0bfde0fc7"
+    },
+    "mist_aug_canopus_config": {
+      "path": "artifacts/external_models/mist2026/MIST-main/configs/aug/canopus.yaml",
+      "url": "https://raw.githubusercontent.com/coleygroup/MIST/16611b064d6879e1ee6e50a4f97413940835f3e4/configs/aug/canopus.yaml",
+      "size_bytes": 1303,
+      "sha256": "025035187450da3958e3845021660c2e9acd6500d0231e1bc796a90b9cd22d8f"
+    },
+    "mist_glacier_docs": {
+      "path": "artifacts/external_models/mist2026/MIST-main/docs/glacier.md",
+      "url": "https://raw.githubusercontent.com/coleygroup/MIST/16611b064d6879e1ee6e50a4f97413940835f3e4/docs/glacier.md",
+      "size_bytes": 2452,
+      "sha256": "b8ab58343575b7b0bcedf8b4228c47bee437bfb4cb007de9a7bb50567aa1af93"
+    },
+    "mist_notice": {
+      "path": "artifacts/external_models/mist2026/MIST-main/NOTICE.md",
+      "url": "https://raw.githubusercontent.com/coleygroup/MIST/16611b064d6879e1ee6e50a4f97413940835f3e4/NOTICE.md",
+      "size_bytes": 1249,
+      "sha256": "ef1b926c442ea35c1fb7ba5025c3c0aa02156dc603cc20321277489d013d7be4"
+    },
+    "ms_pred_readme": {
+      "path": "assets/mist2026/ms_pred_README_708148c2.md",
+      "url": "https://raw.githubusercontent.com/coleygroup/ms-pred/708148c2a8eb0c32120644436fefd2fe90cd2214/README.md",
+      "size_bytes": 31352,
+      "sha256": "1a4ee70d498e58dc182dc05f38908d13fb69e907a039b591fb20cde6ab10d0fe"
+    },
+    "zenodo_record": {
+      "path": "assets/mist2026/zenodo_24964821_provenance.json",
+      "url": "https://zenodo.org/api/records/24964821",
+      "size_bytes": 13819,
+      "sha256": "5cf93ccd6aff222897c2951e0cf3f320b9d4ab4ef1e6e4be9e3c0b745f62da64"
+    },
+    "synthetic_guide": {
+      "path": "assets/mist2026/SYNTHETIC_DATA_GUIDE.md",
+      "url": "https://zenodo.org/records/24964821/files/SYNTHETIC_DATA_GUIDE.md?download=1",
+      "size_bytes": 1946,
+      "sha256": "cd3a330d4e608c2085b82e75ff1df9a8ed422e72b80e952d2c660e89c55569a4"
+    },
+    "sour_paper_html": {
+      "path": "assets/mist2026/SOUR_2612_12176v1.html",
+      "url": "https://arxiv.org/html/2612.12176v1",
+      "size_bytes": 647893,
+      "sha256": "630ad8c99410049ae0d3c48ab267cbe88ffd842dcd51a1cb20b749a2280f1755"
+    }
+  },
+  "exact_quotes": [
+    {
+      "source": "sour_paper_html",
+      "anchor": "S5.SS1",
+      "paragraph": "S5.SS1.p1.1",
+      "quote": "In all settings, GLACIER is only trained on the provided labeled training datapoints;"
+    },
+    {
+      "source": "sour_paper_html",
+      "anchor": "A1.SS3",
+      "paragraph": "A1.SS3.p1.1",
+      "quote": "We train one simulator on each benchmark’s labeled training split and keep it fixed during encoder adaptation and decoder training."
+    },
+    {
+      "source": "sour_paper_html",
+      "anchor": "A1.SS3",
+      "paragraph": "A1.SS3.p2.1",
+      "quote": "NPLIB1 adds retrieval fine-tuning against formula-matched and graph-mutated decoys,"
+    }
+  ],
+  "paper_paragraphs": {
+    "S5.SS1.p1.1": "Following prior work, we evaluate on MassSpecGym and NPLIB1 and focus on the setting where molecular formula is provided (Bushuiev et al., 2024; Goldman et al., 2023). We evaluate (a) encoder improvements, by measuring Tanimoto similarity of predictions and candidate retrieval; as well as (b) decoder improvements via de novo evaluation, including exact structure recovery and generated structures’ fingerprint similarities. To demonstrate our encoder augmentation strategy, we focus on three different comparisons: (1) MISTSOUR versus MIST without synthetic data augmentation or with randomized-structure augmentation; (2) MISTSOUR adaptation considering all query spectra simultaneously versus independent single-query adaptation; and (3) additional evaluations of the encoder-based spectrum-side augmentation strategy with other encoders, namely MVP and FLARE. In all settings, GLACIER is only trained on the provided labeled training datapoints; and all simulated (structure, spectrum) pairs or unlabeled structures used during training exclude test structures. Further details on data splits, exclusions, and metric definitions are provided in Appendix A.",
+    "A1.SS3.p1.1": "GLACIER (y^=G⁡(x,a,u) in Section 3) predicts fragments and intensities from a molecular graph x, conditioned on molecular formula, adduct a, and acquisition conditions u (instrument and collision energy) (Wang et al., 2026). We train one simulator on each benchmark’s labeled training split and keep it fixed during encoder adaptation and decoder training. Each model uses hidden width 256, five graph-encoding layers, four fragment-decoder layers, and three layers in each intensity module. The fragment decoder has 200 slots and permits up to six broken bonds per fragment. Fragment atom assignments supply the structural evidence used in correction.",
+    "A1.SS3.p2.1": "Training combines cosine spectral loss with MAGMa fragment supervision weighted by 0.1. AdamW uses learning rate 4×10−4, zero weight decay, and per-device batch size 32. Annotated fragments supply intensity training during the first 2,500 updates; their contribution then decays by 0.9 every 2,500 updates. The learning rate warms up over 2,000 updates and decays by 0.9 every 5,000 updates thereafter. Training runs for at most 200 epochs, with validation-loss checkpoint selection and early-stopping patience five after epoch 20. NPLIB1 adds retrieval fine-tuning against formula-matched and graph-mutated decoys, using learning rate 2.7×10−4 and an entropy-based ranking loss. Architectural and optimization hyperparameters follow the standard GLACIER configuration (Wang et al., 2026) validated on held-out validation spectra. Because the simulator remains an imperfect predictor, agreement with its predicted fragments serves as structural guidance rather than a guarantee of correctness."
+  },
+  "source_binding_checks": {
+    "mist_and_sour_artifact_catalogs_identical": true,
+    "generator_bytes_match_published_sha256": true
+  },
+  "conclusion": {
+    "generator": "Official CANOPUS-specific glacier_canopus.ckpt, not the separate glacier_msg.ckpt",
+    "documented_measured_training_source": "CANOPUS/NPLIB1 labeled training split; NPLIB1 retrieval fine-tuning with formula-matched and graph-mutated decoys",
+    "msg_only": false,
+    "nist_use_found": false,
+    "nist_absence_evidence_level": "Primary-author statement that GLACIER only trains on provided benchmark labeled training data; exact same released generator catalog and scripts bind this statement to the MIST release",
+    "independent_full_training_lineage_verified": false,
+    "limitations": [
+      "Exported generator omits dataset identity, training-row manifest and initialization checkpoint history.",
+      "No original training checkpoint matching source_checkpoint_sha256 was available for an independent row/init audit.",
+      "The random-2M archive manifests were not fetched; release README maps that augmentation to this generator.",
+      "MIT distribution license does not itself establish competition eligibility or absence of NIST derivatives.",
+      "Previously measured CANOPUS compact/source row-count discrepancy remains unresolved.",
+      "Synthetic molecule overlap with the CASMI NP validation cohort remains unmeasured.",
+      "Legacy 2023 CANOPUS ICEBERG augmentation is a separate lineage, not resolved by this GLACIER audit."
+    ]
+  },
+  "synthetic_archive_bytes_downloaded_for_this_audit": 0,
+  "audit_script": {
+    "path": "artifacts/mist2026_eval/audit_modern_generator_provenance.py",
+    "url": "local-reproducibility-script",
+    "size_bytes": 8048,
+    "sha256": "2229a505eb5cf951f327c1f499e41f2d2cf7c084642bf5cf4fef244fb18f162c"
+  }
+}

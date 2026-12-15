@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-14T18:07:27.843073+00:00",
+  "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+  "id": 152158017,
+  "version": 2,
+  "push_sha256": "347f7e890da1d252a275f2117bf720092f0445026b3da7780a2ad535b6125a19",
+  "status": "RUNNING",
+  "folder": "artifacts/choice79_cpu_remote/20261214T180727Z",
+  "metadata_sha256": "4de562aee60486bd8ba8f910fdfcf79e0f981a3b17388c9dbd764a0710d60391",
+  "notebook_sha256": "ad180a137ed5e23bddf2ec059d4df7e36f037fc8971ef1c80cc8ff3683de7632",
+  "same_bytes": true,
+  "same_code_cells": 42,
+  "code_sha256": "a5a70092a49da20040dc6e745b8c5ec07a0b9fb7e755d31f6fcf448f8094abe5",
+  "receipt_sha256": "5d9076962442d58903b742bcab551f391bb2ca7f2ffb81f6e9e160b4b18a2076",
+  "same_sources": {
+    "dataset_sources": true,
+    "competition_sources": true,
+    "kernel_sources": true,
+    "model_sources": true
+  },
+  "private": true,
+  "device": "cpu",
+  "internet": false,
+  "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66"
+}

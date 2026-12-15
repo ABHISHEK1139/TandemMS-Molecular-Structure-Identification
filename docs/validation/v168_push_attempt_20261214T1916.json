@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-14T19:25:43.735725+00:00",
+  "kernel": "abhishek6545/casmi26-v168-sett79-strict-rescue",
+  "folder": "artifacts\\kaggle_v168_strict_kernel",
+  "notebook": "casmi26-v168-sett79-strict-rescue.ipynb",
+  "notebook_sha256": "7868def1aabf97cdc748afbed3c7098f7e59db4cb7ead40a0066c5c76385f84c",
+  "notebook_bytes": 1043643,
+  "status": "REJECTED_BEFORE_VERSION",
+  "error": "Maximum batch GPU session count of 2 reached.",
+  "title_warning": "Your kernel title does not resolve to the specified id.",
+  "official_submission_ref": null
+}

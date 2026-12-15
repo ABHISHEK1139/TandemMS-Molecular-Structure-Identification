@@ -1,0 +1,57 @@
+{
+  "utc": "2026-12-14T21:16:19.982975+00:00",
+  "change": "Rebuilt all three CPU deployment ports and reran packaging plus live measured-energy execution",
+  "decision": "KEEP for authenticated remote execution",
+  "builder": "scripts/build_cpu_ports_v164_v165_v168.py",
+  "builder_sha256": "8bbb3d3e5a330dba7fd26852ca00572c3a6b788b949fb6f65e529ddf56c33a61",
+  "dispatcher": "scripts/build_sota_submission_kernel.py",
+  "dispatcher_sha256": "f5f8acdff5333c1cb59134dc84455ba596d1a5f85b08d4f1ff33d22b58803b13",
+  "test": "tests/test_cpu_ports_v164_v165_v168.py",
+  "test_sha256": "2e982444f25cc305ea5a0e533aab15459d2820f2d6bef82b17e9aea31bc45165",
+  "junit": "artifacts/validation/cpu_ports_v164_v165_v168_live_20261214.xml",
+  "junit_sha256": "9d34a3be09712b718ff91f344702d3d3f5819d9e391096452afe5e80a7782bd9",
+  "test_result": {
+    "tests": 4,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "ports": {
+    "v168": {
+      "kernel": "abhishek6545/casmi26-v168-sett79-strict-cpu",
+      "notebook": "artifacts/kaggle_v168_strict_cpu_kernel/casmi26-v168-sett79-strict-cpu.ipynb",
+      "bytes": 1045523,
+      "sha256": "234120bbd7149179d61707e4b9e413a85e105c672ff571dddfeeb98b04d06688",
+      "metadata_sha256": "3cdf5edb02b8cd20dbfa01f517df25749b771354fc2f88ce3da90b18d49136fe",
+      "canonical_source_sha256": "d679736a37a5f3e597605f226003aeee16e4eaebe6f35b9dc776aa37860f5474",
+      "code_cells": 41,
+      "enable_gpu": false
+    },
+    "v165": {
+      "kernel": "abhishek6545/casmi26-v165-sett79-d2e1-cpu",
+      "notebook": "artifacts/kaggle_v165_cpu_kernel/casmi26-v165-sett79-d2e1-cpu.ipynb",
+      "bytes": 1028567,
+      "sha256": "35f23c24b711cda2313e7749df04df8f7b049494b15a260370a00b02b812767a",
+      "metadata_sha256": "18e367adaeabdb41fb593650464f5a5cd60a383c9e0db50250edd8c52b2e9f85",
+      "canonical_source_sha256": "f521e138d33cd6cfcb76574b66edbdc0c3bda98302ca1a3fdc8a14ff64108849",
+      "code_cells": 41,
+      "enable_gpu": false
+    },
+    "v164": {
+      "kernel": "abhishek6545/casmi26-v164-iter17-swap-d2-ens52-cpu",
+      "notebook": "artifacts/kaggle_v164_cpu_kernel/casmi26-v164-iter17-swap-d2-ens52-cpu.ipynb",
+      "bytes": 1024587,
+      "sha256": "8c364cc68832cdfee8094dd391fd62077f5ac2f0d106094ddc097ca80a9ef181",
+      "metadata_sha256": "c18822875e6c7a49b310554c90301762dd3ae5fd99314b81fc2ad61e0811fbcc",
+      "canonical_source_sha256": "5a2fd3a72f8c3bb1722a5318b2a8606462ce3b1f8554fddab90b5d0c7f581ca7",
+      "code_cells": 41,
+      "enable_gpu": false
+    }
+  },
+  "controls": [
+    "Each port is derived by the pinned builder and is under the 1 MiB Kaggle notebook limit.",
+    "The live suite executes v164, v165 and strict v168 on the same four measured-energy NP slates and checks channel health, score completion, self-tests and candidate-list invariants.",
+    "Kaggle current-source comparison must use canonical code-cell sources because the service reserializes notebook JSON.",
+    "No leaderboard score is assigned by this local receipt."
+  ]
+}

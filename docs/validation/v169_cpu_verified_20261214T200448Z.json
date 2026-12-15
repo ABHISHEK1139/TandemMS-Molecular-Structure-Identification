@@ -1,0 +1,170 @@
+{
+  "files": {
+    "submission.csv": "ba1e192c16abc1e121bec08d45a3c7774dba426498e1c568008eac7d1c12fe7f",
+    "000-v66ag-proof.json": "cb9abbbf1b0292b37518ef7e13c6150081c1be0d5cb7dfd14047f2b281a63f3b",
+    "v169_commit.json": "275072fb7046a8a40e610b08aa5bdd6bdfada9d3ba6575062b97c3c56bbb9404",
+    "v169_integrity.json": "f4fe6791ac101e70a88de40732f416597afc3a73381bd64b958de8f9841293b3",
+    "execution_receipt.json": "695fb928eddbfe74a0bb5aa0a7fb54aa833222ba69b8b64be563dbbf0afca082",
+    "v43_execution_receipt.json": "102fd55b8832a7731decf26c6cd60b94adfbf4930a01079b5bdd548ce9cb07ac",
+    "c2a_real_audit.json": "ed0c9c8b0201706e80fca6be180f9921f27ecb0073c433c3e9b4cf5acb16be71",
+    "e160_0524_strat_k1_6p_h1n1_audit.json": "5e73d7b7a72afeb051001df66cc2ffbff1bc982a103852bf429006f628c39d9d",
+    "ice_work/ice_out.json.meta.json": "1f57f2b24ee18ffc2e426eb73361e62f6425e3b1c3e2b1d6bc3ed0bc7d3f7eed",
+    "gl_work/gl_out.json.meta.json": "f4de9e2866979b9052875bca0663f4ec39147b059f2f069a6aae720f8cf4935e",
+    "cpu_forward_plan.json": "a55bdf9a0d8c776aec5181f8858b1970575f6782da118eb3c4be92debe0715f1",
+    "e004_verification.json": "b052e60b7a219bdb25be54fed2efb3df698d49d41e1df947eccb62871f769eb4",
+    "n1_work/n1_out.json.meta.json": "8f51b9b72cd3b1b6b0ac2ddcb815274cd9a33716338ec98cfaaffc8d8c763c7a"
+  },
+  "integrity": {
+    "source_digest": "a5a70092a49da20040dc6e745b8c5ec07a0b9fb7e755d31f6fcf448f8094abe5",
+    "rerun": false,
+    "rows": 400,
+    "sizes": {
+      "25": 12,
+      "1": 388
+    },
+    "sha256": "ba1e192c16abc1e121bec08d45a3c7774dba426498e1c568008eac7d1c12fe7f",
+    "analog_rows": 308,
+    "e160": {
+      "status": "applied",
+      "errors": 0,
+      "n_v10_scored": 12,
+      "n_v9_scored": 12,
+      "n_cp_scored": 12,
+      "n_v11_scored": 12,
+      "n_ice_scored": 11,
+      "n_gl_scored": 11,
+      "n_pos_fused": 11,
+      "n_neg_fused": 1
+    }
+  },
+  "selftest": {
+    "status": "written",
+    "device": "cpu",
+    "models_used": {
+      "em_fpformer": 0.19,
+      "specconv": 0.15,
+      "cross_attn": 0.1,
+      "isoset_crossattn": 0.07,
+      "molgraph_2d": 0.07,
+      "atompeak_bridge": 0.11,
+      "fragdiff_emformer": 0.21,
+      "fragdiff_bridge": 0.1
+    },
+    "crossattn_ckpt": "cross_attn_v3.pt",
+    "fragdiff_ckpt": "fragdiff_v2.pt",
+    "fragdiff_bridge_ckpt": "fragdiff_bridge_v1.pt",
+    "molgraph_ckpt": "molgraph_2d_v2.pt",
+    "isoset_ckpt": "isoset_crossattn_v2.pt",
+    "atompeak_ckpt": "atompeak_bridge_v1.pt",
+    "model_seconds": {
+      "em_fpformer": 6.27,
+      "specconv": 2.26,
+      "cross_attn": 1.0,
+      "isoset_crossattn": 1.36,
+      "molgraph_2d": 1.65,
+      "atompeak_bridge": 1.99,
+      "fragdiff_emformer": 2.67,
+      "fragdiff_bridge": 1.65
+    },
+    "fp_stats": {
+      "total_unique": 100,
+      "pool_hit": 16,
+      "rdkit_ok": 84,
+      "rdkit_fail": 0
+    },
+    "graph_feat_seconds": 0.11,
+    "graph_valid": 100,
+    "graph_fail": 0,
+    "all_eight_self_ok": true,
+    "jn4_cache_keys": {
+      "v10": 12,
+      "v9": 12,
+      "cp": 12,
+      "v11": 12
+    },
+    "n_jn4_used": 4,
+    "n_jn4_full4": 4,
+    "reranked": 4,
+    "top5_changed": 4,
+    "r1_moved": 2,
+    "seconds": 38.23,
+    "isomer_choice": {
+      "active": 4,
+      "locked": 0,
+      "changed": 4,
+      "dream_spectra": 15,
+      "status": "ready",
+      "merged": 6,
+      "cross_formula": 0,
+      "model_sha256": "d1002aed772161c13ecf3ebc554debd652c49758be8b1f7902380736b8759920",
+      "source_sha256": "7edb38cfee15b45d54bb7d873d7f52e9d30de3808e1317163520dcfcb7cc8d5b"
+    }
+  },
+  "forward": {
+    "ice": {
+      "n_mols_scored": [
+        11,
+        11
+      ],
+      "n_scored": [
+        798,
+        269
+      ],
+      "n_pred": [
+        1611,
+        539
+      ],
+      "seconds": [
+        1144.22,
+        397.4
+      ]
+    },
+    "gl": {
+      "n_mols_scored": [
+        11,
+        11
+      ],
+      "n_scored": [
+        798,
+        269
+      ],
+      "n_pred": [
+        1611,
+        539
+      ],
+      "seconds": [
+        212.84,
+        84.42
+      ]
+    }
+  },
+  "proxy_predictions": 1951,
+  "processed": 12,
+  "placeholders": 388,
+  "changed_firsts_vs_visible_control": 0,
+  "changed_lists_vs_visible_control": 8,
+  "pipeline_seconds": 3083.58,
+  "e160_seconds": 638.15,
+  "scope": "Visible commit with a separate four-list model self-test. Full runtime and scoring remain unobserved.",
+  "utc": "2026-12-14T20:05:21.456522+00:00",
+  "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+  "version": 2,
+  "remote": {
+    "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+    "version": 2,
+    "id": 152158017,
+    "private": true,
+    "notebook_sha256": "ad180a137ed5e23bddf2ec059d4df7e36f037fc8971ef1c80cc8ff3683de7632",
+    "mount_count": 26,
+    "internet": false,
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66"
+  },
+  "cpu_replay_sha256": "63263536a0910a1489a5f9e3af47084869e7276a27ad53af2757ef5b6bd2fadf",
+  "push_sha256": "347f7e890da1d252a275f2117bf720092f0445026b3da7780a2ad535b6125a19",
+  "pull_sha256": "211e13ad6b3d8aae551813069d135efac218d2ba0f4bf7c21fd8680dfdced7de",
+  "verified": true,
+  "folder": "artifacts/v169_cpu_commit_20261214T200448Z",
+  "verifier_sha256": "21fb621d84986a18f2db115adb32df8287aec52f344d2fbb841722b630199071",
+  "submission_ref": null,
+  "kaggle_score": null
+}

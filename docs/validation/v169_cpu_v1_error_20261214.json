@@ -1,0 +1,151 @@
+{
+  "utc": "2026-12-14T17:59:31.665085+00:00",
+  "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+  "version": 1,
+  "status": "ERROR",
+  "submission_ref": null,
+  "kaggle_score": null,
+  "reason": "Nested cell 48 rejected ICEBERG status budget after the visible 300s limit. No completed ICE chunk.",
+  "meta": {
+    "ice": {
+      "status": "budget",
+      "n_mols": 12,
+      "n_mols_scored": 0,
+      "n_mols_covered": 11,
+      "n_cands": 819,
+      "n_scored": 0,
+      "errors": [],
+      "rdkit": "2025.03.6",
+      "torch": "2.11.0+cpu",
+      "device": "cpu",
+      "t_load": 30.47,
+      "n_pred": 422,
+      "n_pred_fail": 0,
+      "t_pred": 267.28,
+      "n_bad_smiles": 0,
+      "pred_per_s": 1.58,
+      "seconds": 304.79,
+      "log_tail": [
+        "[ice     0.3s] stubbed (absent) modules: ['pygmtools']",
+        "[ice    29.5s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache",
+        "[ice    30.5s] model loaded on cpu (rdkit 2025.03.6, torch 2.11.0+cpu, numba True)"
+      ]
+    },
+    "gl": {
+      "model": "glacier",
+      "status": "ok",
+      "n_mols": 11,
+      "n_mols_scored": 11,
+      "n_mols_covered": 11,
+      "n_cands": 798,
+      "n_scored": 798,
+      "errors": [],
+      "rdkit": "2025.03.6",
+      "torch": "2.11.0+cpu",
+      "device": "cpu",
+      "t_load": 19.46,
+      "n_pred": 1611,
+      "n_pred_fail": 0,
+      "n_feat_fail": 0,
+      "t_pred": 176.81,
+      "n_bad_smiles": 0,
+      "pred_per_s": 9.11,
+      "bs_final": 32,
+      "seconds": 201.73,
+      "log_tail": [
+        "[gl     0.8s] site ready (marker matches): /kaggle/working/ice_site",
+        "[gl     0.9s] stubbed (absent) modules: ['pygmtools']",
+        "[gl    19.5s] GLACIER loaded: 15,108,154 params ",
+        "[gl    19.5s] model loaded on cpu (rdkit 2025.03.6, torch 2.11.0+cpu, numba True, threads 2)",
+        "[gl   201.7s] chunk: 11 mols 1611 jobs 177.3s (11/11 covered mols scored)"
+      ]
+    },
+    "n1": {
+      "model": "glacier-bench",
+      "status": "ok",
+      "fake": false,
+      "n_mols": 11,
+      "n_mols_done": 11,
+      "n_spec": 39,
+      "n_spec_covered": 39,
+      "n_spec_merged": 8,
+      "n_jobs": 1951,
+      "errors": [],
+      "done": [
+        "n1x:m_005e53",
+        "n1x:m_006153",
+        "n1x:m_00b5aa",
+        "n1x:m_01e922",
+        "n1x:m_0259d4",
+        "n1x:m_02d188",
+        "n1x:m_0318b5",
+        "n1x:m_043e86",
+        "n1x:m_050bf1",
+        "n1x:m_05b52e",
+        "n1x:m_068354"
+      ],
+      "seconds": 224.61,
+      "gl_runner_sha256": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca",
+      "rdkit": "2025.03.6",
+      "torch": "2.11.0+cpu",
+      "device": "cpu",
+      "t_load": 17.88,
+      "n_pred": 1951,
+      "n_pred_fail": 0,
+      "n_feat_fail": 0,
+      "t_pred": 201.03,
+      "pred_per_s": 9.71,
+      "bs_final": 32,
+      "n_bad_smiles": 0
+    }
+  },
+  "evidence": [
+    {
+      "file": "gl_work/gl_out.json.meta.json",
+      "bytes": 730,
+      "sha256": "9db9a397293779dee19075db64bc1583f0ff15618253d71c0f57228ac24f5b2a"
+    },
+    {
+      "file": "ice_work/ice_out.json.meta.json",
+      "bytes": 539,
+      "sha256": "06e1d5003e1d1f962039cd77a06183c2a73e8e07360ec53431aafab908d92d22"
+    },
+    {
+      "file": "n1_work/n1_out.json.meta.json",
+      "bytes": 673,
+      "sha256": "e32d4a7833dbb35b95b512adae8a63293cb60f1fd05609dcf7079cc95f5811be"
+    },
+    {
+      "file": "submission_pipeline.log",
+      "bytes": 15789,
+      "sha256": "d90c559f18b002298063a41752319bf29068c5619a767a27c26173ecbfc50f70"
+    }
+  ],
+  "suites": [
+    {
+      "file": "v169_remaining_20261214.xml",
+      "sha256": "109629a8e48eedda1f3959faae2fb1bde9a45a48e3e43e19c5cca04e0f316150",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "7",
+      "tests": "874",
+      "time": "401.917",
+      "timestamp": "2026-12-14T23:21:58.512668+05:30",
+      "hostname": "ABHISHEK"
+    },
+    {
+      "file": "v169_legacy_cases_20261214.xml",
+      "sha256": "2a73d374113eedc9c67575e1baec21b5ba67a05eeaa9b105573c93629783bb35",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "4",
+      "tests": "10",
+      "time": "11.136",
+      "timestamp": "2026-12-14T23:23:50.433493+05:30",
+      "hostname": "ABHISHEK"
+    }
+  ],
+  "decision": "REJECT CPU v1. Preserve checks and size CPU work for observed throughput."
+}

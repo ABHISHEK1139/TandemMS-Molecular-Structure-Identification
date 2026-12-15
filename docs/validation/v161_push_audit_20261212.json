@@ -1,0 +1,69 @@
+{
+  "created_utc": "2026-12-12T12:08:07.245657+00:00",
+  "kernel": "abhishek6545/casmi26-v161-mist2026-frontier",
+  "mode": "audit",
+  "response": {
+    "ref": "/code/abhishek6545/casmi26-v161-mist2026-frontier",
+    "url": "https://www.kaggle.com/code/abhishek6545/casmi26-v161-mist2026-frontier",
+    "versionNumber": 1,
+    "error": null,
+    "invalidTags": [],
+    "invalidDatasetSources": [],
+    "invalidCompetitionSources": [],
+    "invalidKernelSources": [],
+    "invalidModelSources": [],
+    "kernelId": 151559100
+  },
+  "build_manifest": {
+    "mode": "audit",
+    "model_id": "modern_canopus_aug",
+    "checkpoint_file": "mist_canopus_aug.ckpt",
+    "assets": {
+      "mist_canopus_aug.ckpt": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+      "MIST-main.zip.blob": "5fd7548531c4338758216f7deeddb1f599fcd5a766245b7d57140de0d5b92d08",
+      "mist_src.zip.blob": "13a9bf56f9dbda9e908ba4f644cf52913651cd734ef17aa4920a27e6382e430e",
+      "mist_min_infer.py": "fb7b2d2a6ec8dfe77118cf66698c62fb50d8c9fe6e1b0aa7710d46d024f74af4",
+      "LICENSE.md": "b0b902c0847833aee26472ee9c7fe61b97a9e15532c434c87f27d592beaba54b",
+      "NOTICE.md": "ef1b926c442ea35c1fb7ba5025c3c0aa02156dc603cc20321277489d013d7be4"
+    },
+    "baseline_notebook_sha256": "63f8d0b41a11d6f7534314fce8cebfacbc2cccf7b7b06ce6da0f8eaff2559e73",
+    "local_gate_required": false,
+    "one_mechanism": "same_formula_rrf60_top25_lib0825_pos_hplus8_v1",
+    "notebook": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\kaggle_v161_kernel\\casmi26-v161-mist2026-frontier.ipynb",
+    "notebook_sha256": "3b808959e205db24ac936bfd37ebd10d588c599b4b0e17ed9c58a33e21719e46",
+    "baseline_cells_preserved": 45,
+    "embedded_modules_sha256": {
+      "mist_channel.py": "d604a7090a70cda4f4d29fc188166525b3557164e8705ca1a383e1453cca50d2",
+      "mist_frontier_overlay.py": "f852500495980857718085beeb7ad72278bdf2210f535d98a2349d7588bf253c",
+      "mist_min_infer.py": "fb7b2d2a6ec8dfe77118cf66698c62fb50d8c9fe6e1b0aa7710d46d024f74af4",
+      "mist2026_predict.py": "2b2aee8ec02bc82fca83e1caebc3ff42f81785184460e936566f8e6038ac3d42"
+    },
+    "dataset_sources": [
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "sanpier/casmi-spectrum-model-v1",
+      "taeyangg4/casmi26-extlib-gnps-full",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "taeyangg4/casmi26-fr3to25-clean",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "bgunshui/casmi26-scorer-v2-model",
+      "ishankarnick/casmi-scorer-x1full",
+      "ishankarnick/casmi26-vt0",
+      "ishankarnick/casmi26-vtlp",
+      "ishankarnick/casmi26-vtpid",
+      "ahmedberatozer/casmi26-glacier",
+      "ahmedberatozer/casmi26-iceberg",
+      "sanpier/catalogue-experiment-saner",
+      "metric/rdkit-2026-3-3-wheel",
+      "abhishek6545/casmi26-mist2026-canopus-runtime"
+    ],
+    "kernel": "abhishek6545/casmi26-v161-mist2026-frontier",
+    "kaggle_version": null,
+    "submission_ref": null,
+    "kaggle_score": null
+  },
+  "local_promotion_decision": "REJECT",
+  "competition_submission_authorized_by_evidence": false
+}

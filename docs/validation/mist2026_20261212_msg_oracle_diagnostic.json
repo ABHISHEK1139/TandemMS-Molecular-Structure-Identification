@@ -1,0 +1,19 @@
+{
+  "experiment": "modern_MIST_MSG_noaug_v2_oracle_compatibility_diagnostic",
+  "date": "2026-12-12",
+  "baseline": "existing domain-fine-tuned legacy MIST predictions on the same 60 inputs and same frozen pool windows",
+  "change": "official coleygroup/MIST 72,296,996-parameter MSG measured-only EMA step12000 checkpoint; no tuning",
+  "checkpoint_sha256": "97859f2de0b7d73098a1196888b49e9ea2c2da86a1381eadab8cc01ea15c6447",
+  "cohort": {"queries": 60, "predicted": 60, "description": "legacy drug-enriched val cohort; not a natural-product promotion gate", "oracle_precursor_formula": true},
+  "leakage_controls": {"same_candidate_universe": true, "all_queries_denominator": true, "official_tautomer_key14": true, "rdkit": "2026.03.3", "fine_tuning_overlap": "cohort construction intended exclusion; not independently re-audited in this diagnostic", "pretrained_overlap": "unknown, not assumed absent"},
+  "adapter_validation": {"strict_checkpoint_load": true, "upstream_PeakFormula_parity_queries": ["v0000", "v0001", "v0002"], "cache_intensity_precision": "float16 -> float32", "raw_float32_vs_cache_roundtrip_ranking": "identical on all 60", "cpu_threads": 4, "prediction_seconds": 0.7809999999990396},
+  "candidate_coverage": 1.0,
+  "modern": {"mrr_at_25": 0.16740412193585563, "recall_at_1": 0.08333333333333333, "recall_at_5": 0.26666666666666666, "recall_at_10": 0.38333333333333336, "recall_at_25": 0.5333333333333333, "recall_at_100": 0.85, "recall_at_500": 1.0, "rank_distribution": {"1":5,"2":3,"3":2,"4":3,"5":3,"6":3,"7":2,"8":0,"9":0,"10":2,"11":1,"12":0,"13":0,"14":1,"15":0,"16":2,"17":1,"18":0,"19":1,"20":1,"21":1,"22":1,"23":0,"24":0,"25":0}, "missing_or_below_25": 28},
+  "legacy": {"mrr_at_25": 0.571458818958819, "recall_at_1": 0.38333333333333336, "recall_at_5": 0.7833333333333333, "recall_at_10": 0.8666666666666667, "recall_at_25": 0.95, "recall_at_100": 1.0, "recall_at_500": 1.0},
+  "paired_modern_vs_legacy": {"rescue_2_to_1":1,"rescue_3_to_1":0,"rescue_4_to_1":0,"rescue_5_to_1":0,"rank1_damage":19,"modern_better_rank":2,"modern_worse_rank":54,"mrr_at_25_delta":-0.40405469702296337},
+  "outputs": "artifacts/mist2026_eval/val_oracle_compactparity_20261212",
+  "original_float32_diagnostic_preserved": "artifacts/mist2026_eval/val_oracle_diagnostic_20261212",
+  "kernel_version": null, "submission_ref": null, "kaggle_score": null,
+  "conclusion": "CPU runtime and exact upstream feature compatibility proven. Newer measured-only MSG model is substantially weaker than domain-fine-tuned legacy on this oracle drug-enriched diagnostic. This does not measure NP performance or the frozen stack's DC/D1 promotion effect.",
+  "decision": "REJECT blind checkpoint replacement; KEEP adapter for controlled NP and CANOPUS comparator experiments"
+}

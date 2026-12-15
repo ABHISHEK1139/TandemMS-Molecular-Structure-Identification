@@ -1,0 +1,22 @@
+{
+  "source_selection_reproduced_exactly": true,
+  "checks": "60000row order, SMILES, precursor masses, formula, adduct and tXXXXXXnames match original recorded labels exactly",
+  "selection_script_sha256": "11eb14478c8d7a97d91a0a6320c094a6cc7cfdb9437254de0ffc1a72777283e6",
+  "original_rows": 60000,
+  "original_source_rows": {
+    "enveda-180": 60000
+  },
+  "filtered_rows": 31505,
+  "filtered_source_rows": {
+    "enveda-180": 31505
+  },
+  "actual_training_rows": 28345,
+  "actual_training_source_rows": {
+    "enveda-180": 28345
+  },
+  "training_unique_smiles": 14624,
+  "original_labels_sha256": "b64991b0e34978ed98b7a40dd651e188e2894fb3a65a71dac63d5cfac6bd30fb",
+  "filtered_labels_sha256": "33393037092d79c5b61cc3ed8fd335878dbeb42018cec0f6f298aeac20771bbc",
+  "train_split_sha256": "101cc1ccee87e902f4c559c827e173aefbd674cbcf384908f892db923a268e5c",
+  "interpretation": "fine-tuning training data selection exclusively enveda-180; other libraries share structures but were not selected as spectra in this fine-tuning run"
+}

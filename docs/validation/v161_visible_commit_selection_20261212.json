@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-12-12T12:36:19.169059+00:00",
+  "kind": "visible frontier commit overlay runtime check",
+  "source_audit": "artifacts\\v161_local_frontier_audit_20261212\\mist_overlay_audit.json",
+  "source_audit_sha256": "95024598b693eb1801e0facc30d0b0624a5e4832ce9cb4a8557f6311f1e3db18",
+  "selected_molecules": 0,
+  "neural_inference_exercised": false,
+  "reason": "388/400 molecules not processed by commit sample; all12 processed molecules shielded by library confidence",
+  "baseline_preserved": true,
+  "competition_score": null,
+  "followup": "Dedicated CPU Kaggle fixture probe requires five actual formula predictions and20 candidate-score parity checks."
+}

@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-12-12T12:41:59.277403+00:00",
+  "kernel": "abhishek6545/casmi26-mist2026-actual-runtime-parity-probe",
+  "version": 1,
+  "status": "ERROR",
+  "phase": "RDKit wheel selection before model load",
+  "reason": "four CPython wheels mounted; expected one without ABI filtering",
+  "log_path": "artifacts\\mist2026_probe_v1_output_20261212\\casmi26-mist2026-actual-runtime-parity-probe.log",
+  "log_sha256": "feb5b10d5833152a3400458e8ec54c1fdd2b1f27bfdcc5721e9ace99f995c7a6",
+  "old_build_manifest": {
+    "kernel": "abhishek6545/casmi26-mist2026-runtime-probe",
+    "cpu_only": true,
+    "competition_submission": false,
+    "script_sha256": "c5b780f18d432489416f10e7748277da0f5d546150ade86728b19df6045c5b1e",
+    "reference_sha256": "7587c26ed262b6890e27b929b1fa63e89043763195a7c2a488aa6396a6b5836d",
+    "assets_sha256": {
+      "mist_canopus_aug.ckpt": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+      "MIST-main.zip.blob": "5fd7548531c4338758216f7deeddb1f599fcd5a766245b7d57140de0d5b92d08",
+      "mist_src.zip.blob": "13a9bf56f9dbda9e908ba4f644cf52913651cd734ef17aa4920a27e6382e430e",
+      "mist_min_infer.py": "fb7b2d2a6ec8dfe77118cf66698c62fb50d8c9fe6e1b0aa7710d46d024f74af4",
+      "LICENSE.md": "b0b902c0847833aee26472ee9c7fe61b97a9e15532c434c87f27d592beaba54b",
+      "NOTICE.md": "ef1b926c442ea35c1fb7ba5025c3c0aa02156dc603cc20321277489d013d7be4"
+    },
+    "adapter_sha256": "2b2aee8ec02bc82fca83e1caebc3ff42f81785184460e936566f8e6038ac3d42",
+    "fixture_files_sha256": {
+      "candidate_plan.json": "753a6e3f1388fc1d83dcd6c6aec44bf32da812face3d69337a2cfb1f09c769f5",
+      "multi_labels.tsv": "71bb2d995bab001725c3412542deb108b0987ece9d4a9d1c975ad2fc1544efb7",
+      "subforms/m000000_f000.json": "c6a75ed0f160dbdbcefe87b9039799f931e40c0cf807fe0d66fabca5463d5175",
+      "subforms/m000001_f000.json": "c6a75ed0f160dbdbcefe87b9039799f931e40c0cf807fe0d66fabca5463d5175",
+      "subforms/m000002_f000.json": "c6a75ed0f160dbdbcefe87b9039799f931e40c0cf807fe0d66fabca5463d5175",
+      "subforms/m000003_f000.json": "7639de8d30d8f86b15b8211e6e47e54996811f07bf4ede85a8807f9ede1914c2",
+      "subforms/m000003_f001.json": "46d5e12ce24a9e14a0785f44dfd133bd5077aee8fe5f1d5679f09c30688e0c0c",
+      "mist2026_predict.py": "2b2aee8ec02bc82fca83e1caebc3ff42f81785184460e936566f8e6038ac3d42"
+    }
+  },
+  "fix": "Select exact running CPython major/minor ABI"
+}

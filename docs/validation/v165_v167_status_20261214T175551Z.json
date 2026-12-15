@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-14T17:55:51.234524+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "deadline": "2026-12-14 23:59:00",
+  "submissions_disabled": false,
+  "team_count": 7399,
+  "user_rank": 1868,
+  "leader": "0.595",
+  "limit": 5,
+  "kernels": {
+    "abhishek6545/casmi26-v163-iter17-swap-d2-cal": "COMPLETE",
+    "abhishek6545/casmi26-v164-iter17-swap-d2-ens52": "QUEUED",
+    "abhishek6545/casmi26-v165-sett79-d2e1-multitier": "HTTP 404",
+    "abhishek6545/casmi26-v166-multimodal-c3-fiora-sett": "HTTP 403",
+    "abhishek6545/casmi26-v167-class3-pool-rescue": "HTTP 404",
+    "abhishek6545/casmi26-v167-class3-pool-rescue-strict": "HTTP 403",
+    "abhishek6545/casmi26-v169-choice79": "HTTP 404",
+    "abhishek6545/casmi26-v169-choice79-cpu": "RUNNING"
+  },
+  "latest": [
+    {
+      "ref": 59848555,
+      "status": "COMPLETE",
+      "score": "0.532",
+      "date": "2026-12-14 05:47:59.143000"
+    },
+    {
+      "ref": 59604348,
+      "status": "COMPLETE",
+      "score": "0.523",
+      "date": "2026-12-09 13:43:41.083000"
+    },
+    {
+      "ref": 59604345,
+      "status": "COMPLETE",
+      "score": "0.524",
+      "date": "2026-12-09 13:43:35.247000"
+    },
+    {
+      "ref": 59421304,
+      "status": "COMPLETE",
+      "score": "0.508",
+      "date": "2026-12-06 03:55:40.167000"
+    },
+    {
+      "ref": 59421303,
+      "status": "COMPLETE",
+      "score": "0.524",
+      "date": "2026-12-06 03:55:36.557000"
+    }
+  ],
+  "today": 1
+}

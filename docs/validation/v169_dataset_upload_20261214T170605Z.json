@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-14T17:06:05.512678+00:00",
+  "dataset": "abhishek6545/casmi26-choice79-v169",
+  "private_requested": true,
+  "files": {
+    "choice79.npz": "d1002aed772161c13ecf3ebc554debd652c49758be8b1f7902380736b8759920",
+    "choice79.py": "7edb38cfee15b45d54bb7d873d7f52e9d30de3808e1317163520dcfcb7cc8d5b",
+    "dataset-metadata.json": "d2161c2d133cb87fe67b710a95a0aa82085a56a62ea8fe564194e878bcb39ce4"
+  },
+  "kernel": "abhishek6545/casmi26-v169-choice79",
+  "export_sha256": "4eba4444f62ddc25ca80e3fd7f69903fd1e6906a8ba628677473bbfee2606c91",
+  "submission_refs_today": [
+    59848555
+  ],
+  "rank": 1866,
+  "teams": 7395,
+  "submission_limit": 5,
+  "deadline": "2026-12-14 23:59:00",
+  "response": {
+    "ref": "/datasets/abhishek6545/casmi26-choice79-v169",
+    "url": "https://www.kaggle.com/datasets/abhishek6545/casmi26-choice79-v169",
+    "status": "Ok",
+    "error": null,
+    "invalidTags": []
+  }
+}

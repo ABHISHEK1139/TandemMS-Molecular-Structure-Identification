@@ -1,0 +1,63 @@
+{
+  "experiment": "fine-tuned MIST fingerprint as the weak-group mechanism",
+  "date": "2026-12-10",
+  "question": "The competition's binding constraint is the weak group: molecules with no usable library match, where library retrieval carries no information. The 60-query val cohort cannot test this (library alone scores MRR@25 0.888 there). Does the fine-tuned spectrum->fingerprint model rank the truth for molecules that have NO reference-library entry at all?",
+  "why_this_is_the_right_cohort": "Membership is defined by absence, not by score: the truth's inchikey14 appears nowhere in clean_v4_reference_library (274,514 keys). The library mechanism therefore cannot rank these molecules at all, so every unit of Recall@25 is attributable to the fingerprint model alone. This is the population that caps the public frontier at ~0.524.",
+
+  "cohort": {
+    "source": "dataset/train.parquet, timsTOF + [M+H]+ + num_peaks>=8",
+    "selection": "truth inchikey14 absent from clean_v4_reference_library, and not in the fine-tune set, and not one of the 60 val structures",
+    "n_queries": 1232,
+    "one_spectrum_per_structure": "richest (most peaks) kept",
+    "excluded": {"fine_tune_structures": true, "val_structures": true, "library_covered": true}
+  },
+
+  "protocol": {
+    "model": "train_set/ft_run/split_pos/best.ckpt (epoch 9)",
+    "candidate_universe": "artifacts/cache/pool.npz (774,943 structures) cut to 8.5 ppm of the query neutral mass -- the deployed retrieval window",
+    "median_candidates_per_query": 102,
+    "truth_survived_mass_window": 1.0,
+    "scorer": "cosine(predicted morgan4096 probability vector, candidate morgan4096 binary)",
+    "no_library_spectra_used": true,
+    "no_ranker_used": true
+  },
+
+  "results": {
+    "recall_at_1": 0.4456,
+    "recall_at_5": 0.7492,
+    "recall_at_10": 0.8498,
+    "recall_at_25": 0.9302,
+    "mrr_at_25": 0.5816,
+    "mrr": 0.5831,
+    "median_rank": 2
+  },
+
+  "comparison_to_val_cohort": {
+    "val_60_full_pool_mrr_at_25": 0.5640,
+    "val_60_library_mrr_at_25": 0.8878,
+    "weak_1232_full_pool_mrr_at_25": 0.5816,
+    "reading": "The model performs the SAME on weak molecules (0.5816) as on library-covered ones (0.5640). Its capability is independent of library coverage -- which is exactly the property the current stack lacks. On the val cohort the library beats it (0.888), so the two mechanisms are complementary by construction: library where the library has spectra, fingerprints where it does not."
+  },
+
+  "leakage_controls": {
+    "fine_tune_overlap": "0 by construction (inchikey14 excluded)",
+    "val_overlap": "0 by construction",
+    "library_overlap": "0 by construction -- this is the cohort definition",
+    "decoy_structures_in_finetune": "possible, and it can only help decoys, so the score is conservative"
+  },
+
+  "caveats": [
+    "These are train structures with train acquisition; the test set is more novel. Absolute numbers will drop, but the mechanism question (can fingerprints rank without library support) is answered.",
+    "Truth coverage in the pool is 100% here. On the real test some truths are outside the 774,943-structure pool, and those are unreachable by any ranker.",
+    "MRR@25 is not the leaderboard. Nothing here is a submission claim until the deployed stack is measured on the same cohort and the combined system is pushed."
+  ],
+
+  "conclusion": "KEEP. First mechanism in this campaign that produces a real signal on the weak group without any library spectrum. Next: measure the deployed stack on this same 1,232 cohort for a head-to-head, then decide fill vs feature vs rank-blend.",
+
+  "artifacts": [
+    "scripts/mist_build_weak_cohort.py",
+    "scripts/mist_rank_full_pool.py",
+    "temp_probe/mist/weak/fullpool_rank_casmi_weak_ft.csv",
+    "temp_probe/mist/weak/fp_preds_ft/fp_preds_casmi_weak_ft.p"
+  ]
+}

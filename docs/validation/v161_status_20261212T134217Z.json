@@ -1,0 +1,8 @@
+{
+  "checked_utc": "2026-12-12T13:42:17.508029+00:00",
+  "kernel": "abhishek6545/casmi26-v161-mist2026-frontier",
+  "accepted_version": 1,
+  "response": {},
+  "resolved_version_verified": false,
+  "version_limit": "Authenticated current status only; it does not verify a pinned output version. Compare immutable push and embedded runtime hashes before output attribution."
+}

@@ -1,0 +1,212 @@
+{
+  "task": "task-9",
+  "decision": "REJECT",
+  "model_id": "legacy_canopus_contrastive_pretrain",
+  "independent_verification_passed": true,
+  "report_local_links_checked": 25,
+  "no_missing_links": true,
+  "checkpoint_sha256": "5d05a34c58982d973869a0d7fdff1234a7c9b93c4a4fefdf03a12eec88533119",
+  "scores_sha256": "0c2d0522974d0caf4f012b437ce88328b92c98e149e04f38ec8aaa03803ad1af",
+  "no_activation_or_external_push": true,
+  "license_limit": "Zenodo Other Open; legacy ICEBERG generator lineage unresolved",
+  "summary": {
+    "by_tier": {
+      "DC": {
+        "n": 612,
+        "baseline_MRR@25": 0.37239431859414757,
+        "contrastive_fused_MRR@25": 0.3725414766009603,
+        "delta_MRR@25": 0.00014715800681275315,
+        "rescues": {
+          "2->1": 8,
+          "3->1": 2,
+          "4->1": 1,
+          "5->1": 0
+        },
+        "rank1_damage": 10
+      },
+      "D1": {
+        "n": 612,
+        "baseline_MRR@25": 0.8587703326214828,
+        "contrastive_fused_MRR@25": 0.8655050172360695,
+        "delta_MRR@25": 0.006734684614586706,
+        "rescues": {
+          "2->1": 11,
+          "3->1": 3,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 8
+      },
+      "D2": {
+        "n": 612,
+        "baseline_MRR@25": 0.7737117162487333,
+        "contrastive_fused_MRR@25": 0.7779898634742546,
+        "delta_MRR@25": 0.004278147225521334,
+        "rescues": {
+          "2->1": 14,
+          "3->1": 3,
+          "4->1": 0,
+          "5->1": 1
+        },
+        "rank1_damage": 14
+      }
+    },
+    "identity_stable_sensitivity": {
+      "DC": {
+        "n": 580,
+        "baseline_MRR@25": 0.34727108231297077,
+        "contrastive_fused_MRR@25": 0.351305669727056,
+        "delta_MRR@25": 0.0040345874140852445,
+        "rescues": {
+          "2->1": 8,
+          "3->1": 2,
+          "4->1": 1,
+          "5->1": 0
+        },
+        "rank1_damage": 6
+      },
+      "D1": {
+        "n": 580,
+        "baseline_MRR@25": 0.856007086605197,
+        "contrastive_fused_MRR@25": 0.8634417472510646,
+        "delta_MRR@25": 0.007434660645867619,
+        "rescues": {
+          "2->1": 10,
+          "3->1": 3,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 7
+      },
+      "D2": {
+        "n": 580,
+        "baseline_MRR@25": 0.7695807042059705,
+        "contrastive_fused_MRR@25": 0.7774405357447554,
+        "delta_MRR@25": 0.00785983153878489,
+        "rescues": {
+          "2->1": 14,
+          "3->1": 3,
+          "4->1": 0,
+          "5->1": 1
+        },
+        "rank1_damage": 11
+      }
+    },
+    "no_measured_canopus_source_overlap": {
+      "DC": {
+        "n": 212,
+        "baseline_MRR@25": 0.2942016466483782,
+        "contrastive_fused_MRR@25": 0.2798913064894941,
+        "delta_MRR@25": -0.014310340158884105,
+        "rescues": {
+          "2->1": 3,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 7
+      },
+      "D1": {
+        "n": 212,
+        "baseline_MRR@25": 0.8135124042996875,
+        "contrastive_fused_MRR@25": 0.8061177876479954,
+        "delta_MRR@25": -0.007394616651692165,
+        "rescues": {
+          "2->1": 3,
+          "3->1": 1,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 6
+      },
+      "D2": {
+        "n": 212,
+        "baseline_MRR@25": 0.72797359162936,
+        "contrastive_fused_MRR@25": 0.7041968203648938,
+        "delta_MRR@25": -0.0237767712644662,
+        "rescues": {
+          "2->1": 6,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 11
+      }
+    },
+    "no_measured_canopus_source_overlap_and_identity_stable": {
+      "DC": {
+        "n": 199,
+        "baseline_MRR@25": 0.258144467786212,
+        "contrastive_fused_MRR@25": 0.24876192785145443,
+        "delta_MRR@25": -0.009382539934757544,
+        "rescues": {
+          "2->1": 3,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 5
+      },
+      "D1": {
+        "n": 199,
+        "baseline_MRR@25": 0.8050986417665011,
+        "contrastive_fused_MRR@25": 0.8015282102438084,
+        "delta_MRR@25": -0.003570431522692763,
+        "rescues": {
+          "2->1": 3,
+          "3->1": 1,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 5
+      },
+      "D2": {
+        "n": 199,
+        "baseline_MRR@25": 0.7177407106805241,
+        "contrastive_fused_MRR@25": 0.7000680172922965,
+        "delta_MRR@25": -0.017672693388227634,
+        "rescues": {
+          "2->1": 6,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 9
+      }
+    }
+  },
+  "files": {
+    "scripts/experiment_mist_contrastive.py": {
+      "sha256": "7445de54c104d66c58594b1a516216634eda27a53b9afa72012fd354a46febd5",
+      "size_bytes": 33697
+    },
+    "docs/CASMI_EXTERNAL_RESEARCH_20261212.md": {
+      "sha256": "0766cf8c22de14ab68e9cf302f24b0bbc2365110c3805381c9c89dc5334297e1",
+      "size_bytes": 40607
+    },
+    "artifacts/mist_contrastive_eval_20261212/checkpoint_inspection.json": {
+      "sha256": "9cb2b9bff094f6ab858a74f3367441c50a8047d5f3a5a7058cbbb59698b69280",
+      "size_bytes": 4492
+    },
+    "artifacts/mist_contrastive_eval_20261212/zenodo_8316682.json": {
+      "sha256": "1294bed04abae545575b5a93d66dcbc0dae566f981c4dcb7f6876e314d64f4bf",
+      "size_bytes": 4315
+    },
+    "artifacts/mist_contrastive_eval_20261212/cpu_smoke_passed/smoke.json": {
+      "sha256": "df7e27ff6b82a352effc9fbe6bd3c271a9c44b98420f41a9a17ecd84efe2f3a7",
+      "size_bytes": 9260
+    },
+    "artifacts/mist_contrastive_eval_20261212/full_gpu/independent_verification.json": {
+      "sha256": "8c4826319518bd7ca0e63b5e288a22cf589857dd2f848ece2e03829e13a1fa9c",
+      "size_bytes": 1830
+    },
+    "artifacts/mist_contrastive_eval_20261212/full_gpu/paired_gate.json": {
+      "sha256": "e53c81d57e85e18b618f1345ce814025db3f0eb88bde50d63644bf8179b358b9",
+      "size_bytes": 784715
+    },
+    "artifacts/mist_contrastive_eval_20261212/full_gpu/standalone.json": {
+      "sha256": "0aeb6516588472f7af18aea7c7e68042c67fe91140bb394a8be5ad499e031874",
+      "size_bytes": 1377120
+    }
+  }
+}

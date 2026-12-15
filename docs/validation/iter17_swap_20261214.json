@@ -1,0 +1,572 @@
+{
+  "utc": "2026-12-14T05:55:02.930609+00:00",
+  "baseline": "legacy 31 features / 12 rankers / 2 FPNet",
+  "change": "Keep the same blind-proxy picks. Exchange only rank one and the challenger.",
+  "baseline_sha256": "876324448d9fef21cc07f4dd7c4273408cd20b1e50ce303b775b9990c73c7052",
+  "prior_receipt_sha256": "d377409789cae52398c7c0d3861e92e473118059437c6b19406525053a1f0ec9",
+  "script_sha256": "5cb08a7d9ecf25fcf6ccb1dbc904727f8d1c02f93db391ade049346f9f7cffc4",
+  "limitations": [
+    "DC removes truths by construction. D1 includes query references.",
+    "Spectrum selection uses known mass. The frozen export lacks collision energy.",
+    "Adduct exclusion approximates missing ICEBERG and GLACIER. No budget failures simulated.",
+    "Published scorer training overlap unknown. Identity stability cannot exclude training exposure.",
+    "No re-estimation of published parameters. Confidence intervals condition on selected moves.",
+    "Post-hoc response to observed D1 displacement.",
+    "The prior leader falls to the full challenger depth if the swap is wrong."
+  ],
+  "kernel_version": null,
+  "submission_ref": null,
+  "kaggle_score": null,
+  "tiers": {
+    "DC": {
+      "all": {
+        "baseline": {
+          "n": 612,
+          "MRR@25": 0.37239431859414757,
+          "candidate_coverage": 0.5,
+          "Recall@1": 0.3104575163398693,
+          "Recall@5": 0.45098039215686275,
+          "Recall@10": 0.46895424836601307,
+          "Recall@25": 0.49019607843137253,
+          "Recall@100": 0.5,
+          "Recall@500": 0.5,
+          "rank_distribution": {
+            "absent": 306,
+            "1": 190,
+            "6-25": 24,
+            "2-5": 86,
+            "26-100": 6
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 2,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 13,
+        "eligible": 37,
+        "delta_MRR@25": 0.006438686585745423,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0014005602240896359,
+          0.012683337223778398
+        ],
+        "variant": {
+          "n": 612,
+          "MRR@25": 0.378833005179893,
+          "candidate_coverage": 0.5,
+          "Recall@1": 0.31862745098039214,
+          "Recall@5": 0.45588235294117646,
+          "Recall@10": 0.47058823529411764,
+          "Recall@25": 0.49019607843137253,
+          "Recall@100": 0.5,
+          "Recall@500": 0.5,
+          "rank_distribution": {
+            "absent": 306,
+            "1": 195,
+            "6-25": 21,
+            "2-5": 84,
+            "26-100": 6
+          }
+        },
+        "rescues_from_6_25": 3,
+        "vs_move_to_front": 0.00021786492374731292
+      },
+      "identity_stable": {
+        "baseline": {
+          "n": 580,
+          "MRR@25": 0.34727108231297077,
+          "candidate_coverage": 0.47413793103448276,
+          "Recall@1": 0.28620689655172415,
+          "Recall@5": 0.4241379310344828,
+          "Recall@10": 0.44310344827586207,
+          "Recall@25": 0.46379310344827585,
+          "Recall@100": 0.47413793103448276,
+          "Recall@500": 0.47413793103448276,
+          "rank_distribution": {
+            "absent": 305,
+            "1": 166,
+            "6-25": 23,
+            "2-5": 80,
+            "26-100": 6
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 1,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 12,
+        "eligible": 32,
+        "delta_MRR@25": 0.005644499178981965,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.001149425287356322,
+          0.011762110016420356
+        ],
+        "variant": {
+          "n": 580,
+          "MRR@25": 0.35291558149195273,
+          "candidate_coverage": 0.47413793103448276,
+          "Recall@1": 0.29310344827586204,
+          "Recall@5": 0.42931034482758623,
+          "Recall@10": 0.44482758620689655,
+          "Recall@25": 0.46379310344827585,
+          "Recall@100": 0.47413793103448276,
+          "Recall@500": 0.47413793103448276,
+          "rank_distribution": {
+            "absent": 305,
+            "1": 170,
+            "6-25": 20,
+            "2-5": 79,
+            "26-100": 6
+          }
+        },
+        "rescues_from_6_25": 3,
+        "vs_move_to_front": 0.00022988505747129073
+      },
+      "moves": [
+        {
+          "mid": "AMOGMTLMADGEOQ_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 7,
+          "mist_rank": 1
+        },
+        {
+          "mid": "BDCDNTVZSILEOY_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": -1,
+          "mist_rank": -1
+        },
+        {
+          "mid": "FVYXIJYOAGAUQK_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": -1,
+          "mist_rank": -1
+        },
+        {
+          "mid": "HEYZWPRKKUGDCR_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": -1,
+          "mist_rank": -1
+        },
+        {
+          "mid": "JUVIOZPCNVVQFO_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": -1,
+          "mist_rank": -1
+        },
+        {
+          "mid": "SGEWCQFRYRRZDC_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 3,
+          "mist_rank": 3
+        },
+        {
+          "mid": "SQOJOAFXDQDRGF_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 6,
+          "mist_rank": 1
+        },
+        {
+          "mid": "UEDUENGHJMELGK_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": -1,
+          "mist_rank": -1
+        },
+        {
+          "mid": "VHRSUDSXCMQTMA_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": false,
+          "baseline_rank": 3,
+          "mist_rank": 1
+        },
+        {
+          "mid": "XFZJEEAOWLFHDH_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": -1,
+          "mist_rank": -1
+        },
+        {
+          "mid": "XOJVHLIYNSOZOO_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 4,
+          "mist_rank": 4
+        },
+        {
+          "mid": "XUCIJNAGGSZNQT_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 3,
+          "mist_rank": 1
+        },
+        {
+          "mid": "YRRAGUMVDQQZIY_DC",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 12,
+          "mist_rank": 1
+        }
+      ]
+    },
+    "D1": {
+      "all": {
+        "baseline": {
+          "n": 612,
+          "MRR@25": 0.8587703326214828,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.8006535947712419,
+          "Recall@5": 0.934640522875817,
+          "Recall@10": 0.9591503267973857,
+          "Recall@25": 0.9820261437908496,
+          "Recall@100": 0.9967320261437909,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 82,
+            "1": 490,
+            "6-25": 29,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 1,
+        "eligible": 5,
+        "delta_MRR@25": 0.0,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0,
+          0.0
+        ],
+        "variant": {
+          "n": 612,
+          "MRR@25": 0.8587703326214828,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.8006535947712419,
+          "Recall@5": 0.934640522875817,
+          "Recall@10": 0.9591503267973857,
+          "Recall@25": 0.9820261437908496,
+          "Recall@100": 0.9967320261437909,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 82,
+            "1": 490,
+            "6-25": 29,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "rescues_from_6_25": 0,
+        "vs_move_to_front": 0.00027233115468383584
+      },
+      "identity_stable": {
+        "baseline": {
+          "n": 580,
+          "MRR@25": 0.856007086605197,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.7982758620689655,
+          "Recall@5": 0.9310344827586207,
+          "Recall@10": 0.9568965517241379,
+          "Recall@25": 0.9810344827586207,
+          "Recall@100": 0.996551724137931,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 77,
+            "1": 463,
+            "6-25": 29,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 1,
+        "eligible": 5,
+        "delta_MRR@25": 0.0,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0,
+          0.0
+        ],
+        "variant": {
+          "n": 580,
+          "MRR@25": 0.856007086605197,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.7982758620689655,
+          "Recall@5": 0.9310344827586207,
+          "Recall@10": 0.9568965517241379,
+          "Recall@25": 0.9810344827586207,
+          "Recall@100": 0.996551724137931,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 77,
+            "1": 463,
+            "6-25": 29,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "rescues_from_6_25": 0,
+        "vs_move_to_front": 0.0002873563218390718
+      },
+      "moves": [
+        {
+          "mid": "XFZJEEAOWLFHDH_D1",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 2,
+          "mist_rank": 2
+        }
+      ]
+    },
+    "D2": {
+      "all": {
+        "baseline": {
+          "n": 612,
+          "MRR@25": 0.7737117162487333,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.6633986928104575,
+          "Recall@5": 0.9084967320261438,
+          "Recall@10": 0.946078431372549,
+          "Recall@25": 0.9869281045751634,
+          "Recall@100": 0.9950980392156863,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 150,
+            "1": 406,
+            "6-25": 48,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 2,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 1,
+        "changed": 12,
+        "eligible": 38,
+        "delta_MRR@25": 0.006585326438267702,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          7.780890133831319e-05,
+          0.013846617706911793
+        ],
+        "variant": {
+          "n": 612,
+          "MRR@25": 0.780297042687001,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.6715686274509803,
+          "Recall@5": 0.9133986928104575,
+          "Recall@10": 0.9493464052287581,
+          "Recall@25": 0.9869281045751634,
+          "Recall@100": 0.9950980392156863,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 148,
+            "1": 411,
+            "6-25": 45,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "rescues_from_6_25": 4,
+        "vs_move_to_front": 0.00021786492374731292
+      },
+      "identity_stable": {
+        "baseline": {
+          "n": 580,
+          "MRR@25": 0.7695807042059705,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.6586206896551724,
+          "Recall@5": 0.9051724137931034,
+          "Recall@10": 0.9448275862068966,
+          "Recall@25": 0.9862068965517241,
+          "Recall@100": 0.9948275862068966,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 143,
+            "1": 382,
+            "6-25": 47,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 1,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 1,
+        "changed": 11,
+        "eligible": 32,
+        "delta_MRR@25": 0.005799229506126102,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          -0.0002873563218390804,
+          0.013322873247442212
+        ],
+        "variant": {
+          "n": 580,
+          "MRR@25": 0.7753799337120966,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.6655172413793103,
+          "Recall@5": 0.9103448275862069,
+          "Recall@10": 0.9482758620689655,
+          "Recall@25": 0.9862068965517241,
+          "Recall@100": 0.9948275862068966,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 142,
+            "1": 386,
+            "6-25": 44,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "rescues_from_6_25": 4,
+        "vs_move_to_front": 0.00022988505747123522
+      },
+      "moves": [
+        {
+          "mid": "AMOGMTLMADGEOQ_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 7,
+          "mist_rank": 1
+        },
+        {
+          "mid": "BDCDNTVZSILEOY_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 1,
+          "mist_rank": 6
+        },
+        {
+          "mid": "FVYXIJYOAGAUQK_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 2,
+          "mist_rank": 2
+        },
+        {
+          "mid": "HEYZWPRKKUGDCR_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 13,
+          "mist_rank": 1
+        },
+        {
+          "mid": "JUVIOZPCNVVQFO_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 31,
+          "mist_rank": 31
+        },
+        {
+          "mid": "SGEWCQFRYRRZDC_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 3,
+          "mist_rank": 3
+        },
+        {
+          "mid": "SQOJOAFXDQDRGF_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 6,
+          "mist_rank": 1
+        },
+        {
+          "mid": "UEDUENGHJMELGK_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 2,
+          "mist_rank": 2
+        },
+        {
+          "mid": "VHRSUDSXCMQTMA_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": false,
+          "baseline_rank": 3,
+          "mist_rank": 1
+        },
+        {
+          "mid": "XOJVHLIYNSOZOO_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 4,
+          "mist_rank": 4
+        },
+        {
+          "mid": "XUCIJNAGGSZNQT_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 3,
+          "mist_rank": 1
+        },
+        {
+          "mid": "YRRAGUMVDQQZIY_D2",
+          "eligible": true,
+          "changed": true,
+          "stable": true,
+          "baseline_rank": 12,
+          "mist_rank": 1
+        }
+      ]
+    }
+  },
+  "local_gate": true,
+  "decision": "REJECT for deployment pending independent validation"
+}

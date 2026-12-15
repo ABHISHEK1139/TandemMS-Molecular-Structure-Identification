@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-14T17:07:27.755504+00:00",
+  "dataset": "abhishek6545/casmi26-choice79-v169",
+  "private_version": [
+    [
+      "abhishek6545/casmi26-choice79-v169",
+      true,
+      1
+    ]
+  ],
+  "status": "ready",
+  "files": {
+    "choice79.npz": 3410892,
+    "choice79.py": 17968
+  },
+  "sha256": {
+    "choice79.npz": "d1002aed772161c13ecf3ebc554debd652c49758be8b1f7902380736b8759920",
+    "choice79.py": "7edb38cfee15b45d54bb7d873d7f52e9d30de3808e1317163520dcfcb7cc8d5b"
+  }
+}

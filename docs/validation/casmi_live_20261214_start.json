@@ -1,0 +1,918 @@
+{
+  "checked_utc": "2026-12-14T04:48:11.503750+00:00",
+  "competition": {
+    "ref": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra",
+    "user_has_entered": "True",
+    "user_rank": "2490",
+    "team_count": "7358",
+    "deadline": "2026-12-14 23:59:00",
+    "max_daily_submissions": "5",
+    "submissions_disabled": "False",
+    "is_kernels_submissions_only": "True"
+  },
+  "leaderboard": [
+    {
+      "score": "0.591",
+      "team_name": "Aneesh & Yash & Vamshi",
+      "submission_date": "2026-12-13 08:33:16.253000"
+    },
+    {
+      "score": "0.587",
+      "team_name": "Shehab Alshehabi",
+      "submission_date": "2026-12-13 18:25:40.216000"
+    },
+    {
+      "score": "0.582",
+      "team_name": "Terry and democat",
+      "submission_date": "2026-12-13 17:51:39.526000"
+    },
+    {
+      "score": "0.575",
+      "team_name": "pjmathematician",
+      "submission_date": "2026-12-13 14:50:01.633000"
+    },
+    {
+      "score": "0.569",
+      "team_name": "tu tu tu du",
+      "submission_date": "2026-12-13 00:20:11.683000"
+    },
+    {
+      "score": "0.569",
+      "team_name": "Ignis in Specu",
+      "submission_date": "2026-12-13 22:33:13.696000"
+    },
+    {
+      "score": "0.569",
+      "team_name": "24/365",
+      "submission_date": "2026-12-13 19:03:57.543000"
+    },
+    {
+      "score": "0.566",
+      "team_name": "SpectraAI",
+      "submission_date": "2026-12-13 18:56:26.356000"
+    },
+    {
+      "score": "0.564",
+      "team_name": "Rafi Hai",
+      "submission_date": "2026-12-13 17:16:25.136000"
+    },
+    {
+      "score": "0.563",
+      "team_name": "minhtu.mt.mt",
+      "submission_date": "2026-12-13 07:17:03.933000"
+    },
+    {
+      "score": "0.562",
+      "team_name": "trust CV !!",
+      "submission_date": "2026-12-14 00:24:33.736000"
+    },
+    {
+      "score": "0.561",
+      "team_name": "Oikantik Basu",
+      "submission_date": "2026-12-12 22:33:07.966000"
+    },
+    {
+      "score": "0.561",
+      "team_name": "Roman Katasonov",
+      "submission_date": "2026-12-13 20:36:25.236000"
+    },
+    {
+      "score": "0.560",
+      "team_name": "RangerSnow",
+      "submission_date": "2026-12-13 14:46:10.656000"
+    },
+    {
+      "score": "0.560",
+      "team_name": "Camaro",
+      "submission_date": "2026-12-13 14:38:55.576000"
+    },
+    {
+      "score": "0.559",
+      "team_name": "goonew",
+      "submission_date": "2026-12-13 12:47:30.910000"
+    },
+    {
+      "score": "0.559",
+      "team_name": "Seonghyun Ban",
+      "submission_date": "2026-12-13 00:11:42.890000"
+    },
+    {
+      "score": "0.559",
+      "team_name": "Allen",
+      "submission_date": "2026-12-13 19:50:36.256000"
+    },
+    {
+      "score": "0.557",
+      "team_name": "Gor Gor",
+      "submission_date": "2026-12-13 00:17:47.610000"
+    },
+    {
+      "score": "0.557",
+      "team_name": "Sergey Bryansky",
+      "submission_date": "2026-12-13 16:49:03.753000"
+    }
+  ],
+  "submissions": [
+    {
+      "ref": "59604348",
+      "date": "2026-12-09 13:43:41.083000",
+      "description": "v159: STRAT weak revert to pre-ICE/GL (keep overlay+AN2, drop ICE/GL)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.523",
+      "url": "/code/abhishek6545/casmi26-v159-strat-preicegl2?scriptVersionId=379673327"
+    },
+    {
+      "ref": "59604345",
+      "date": "2026-12-09 13:43:35.247000",
+      "description": "v158: STRAT weak revert to pre-AN2 (keep formula-consensus overlay, drop AN2+ICE/GL)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.524",
+      "url": "/code/abhishek6545/casmi26-v158-strat-prean2?scriptVersionId=379673244"
+    },
+    {
+      "ref": "59421304",
+      "date": "2026-12-06 03:55:40.167000",
+      "description": "v157: frontier 0.530 superset (+ NLC + C1 + FCLC + SDR) on the 0.524 lineage",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.508",
+      "url": "/code/abhishek6545/casmi26-v157-frontier-530-fclc-sdr?scriptVersionId=378596013"
+    },
+    {
+      "ref": "59421303",
+      "date": "2026-12-06 03:55:36.557000",
+      "description": "v156: frontier 0.524 replay (V66AG base + formula-consensus overlay + AN2 + guarded ICE+GL + STRAT weak revert)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.524",
+      "url": "/code/abhishek6545/casmi26-v156-frontier-0-524-replay?scriptVersionId=378591037"
+    },
+    {
+      "ref": "59421300",
+      "date": "2026-12-06 03:55:35.113000",
+      "description": "v157: frontier 0.530 superset (+ NLC + C1 + FCLC + SDR) on the 0.524 lineage",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.508",
+      "url": "/code/abhishek6545/casmi26-v157-frontier-530-fclc-sdr?scriptVersionId=378596013"
+    },
+    {
+      "ref": "59421298",
+      "date": "2026-12-06 03:55:30.217000",
+      "description": "v156: public-frontier 0.524 replay (V66AG base + formula-consensus overlay + AN2 + guarded ICE+GL + STRAT)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.524",
+      "url": "/code/abhishek6545/casmi26-v156-frontier-0-524-replay?scriptVersionId=378591037"
+    },
+    {
+      "ref": "59316750",
+      "date": "2026-12-03 20:07:11.533000",
+      "description": "CASMI26 SOTA v155 (v2): Clean Synergy V2 (VT Stage-2 D2 + Clean Main 3way+D2 + RR8 lock1 a0.50 + TrainRet mp>=4)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.497",
+      "url": "/code/abhishek6545/casmi26-sota-v155-clean-synergy-v2?scriptVersionId=377800009"
+    },
+    {
+      "ref": "59316475",
+      "date": "2026-12-03 19:55:53.810000",
+      "description": "CASMI26 SOTA v154 (v2): Isolated Calibrated RR8 Isomer Reranker (V8=BOTH, lock1=True, alpha=0.50)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.508",
+      "url": "/code/abhishek6545/casmi26-sota-v154-rr8-lock1-alpha050?scriptVersionId=377797228"
+    },
+    {
+      "ref": "59316032",
+      "date": "2026-12-03 19:39:44.587000",
+      "description": "CASMI26 SOTA v153: Isolated Post-VT Monotonic TrainRet (mp>=4, 0.97->1, 0.90->2, 0.85->4, excl_e180)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.509",
+      "url": "/code/abhishek6545/casmi26-sota-v153-trainret-mp4-monotonic?scriptVersionId=377793290"
+    },
+    {
+      "ref": "59315931",
+      "date": "2026-12-03 19:35:07.293000",
+      "description": "CASMI26 SOTA v152: Isolated Clean Scale-Locked Main 3way(v1+v80+x1)+D2(tan+cos), per-row neural_ok, no s2m_ct",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.502",
+      "url": "/code/abhishek6545/casmi26-sota-v152-main-3way-d2-clean?scriptVersionId=377790027"
+    },
+    {
+      "ref": "59315930",
+      "date": "2026-12-03 19:35:04.233000",
+      "description": "CASMI26 SOTA v151: Isolated Clean VT Stage-2 D2(tan+cos)+x1full (Stage-1 fpnet untouched, no s2m_ct)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.503",
+      "url": "/code/abhishek6545/casmi26-sota-v151-vt-d2tancos-clean?scriptVersionId=377789986"
+    },
+    {
+      "ref": "59239537",
+      "date": "2026-12-02 06:02:26.747000",
+      "description": "CASMI26 SOTA v150: Clean synergy (v146 VT + v148 Main contrastive/D2Cal + v149 scale-locked PC on 0.509 base)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.468",
+      "url": "/code/abhishek6545/casmi26-sota-v150-clean-synergy-s2m-d2?scriptVersionId=377011516"
+    },
+    {
+      "ref": "59239128",
+      "date": "2026-12-02 05:47:10.677000",
+      "description": "CASMI26 SOTA v149: Isolated scale-locked PubChem DreamsFP D2 (drop_fold0=False, cal_factor=0.91; Main & VT untouched)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.482",
+      "url": "/code/abhishek6545/casmi26-sota-v149-pc-scalelocked-d2?scriptVersionId=377006342"
+    },
+    {
+      "ref": "59239072",
+      "date": "2026-12-02 05:45:16.960000",
+      "description": "CASMI26 SOTA v148: Isolated Main contrastive + calibrated D2 (0.50 v1+v80 + 0.20 x1 + 0.15 s2m_ct + 0.10 D2_tan + 0.10 D2_cos; PC & VT untouched)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.498",
+      "url": "/code/abhishek6545/casmi26-sota-v148-main-contrastive-d2cal?scriptVersionId=377006113"
+    },
+    {
+      "ref": "59238622",
+      "date": "2026-12-02 05:28:34.037000",
+      "description": "CASMI26 SOTA v147: Isolated Main pure-contrastive (0.55 v1+v80 + 0.25 x1full + 0.20 Spec2MolNP ct; zero D2/FPA; PC & VT untouched)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.497",
+      "url": "/code/abhishek6545/casmi26-sota-v147-main-contrastive-only?scriptVersionId=377000508"
+    },
+    {
+      "ref": "59238609",
+      "date": "2026-12-02 05:27:58.450000",
+      "description": "CASMI26 SOTA v146: Isolated VT upgrade (scale-locked D2 + v2/x1 + 0.20 Spec2MolNP ct; Main v1+v80 & PC untouched)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.502",
+      "url": "/code/abhishek6545/casmi26-sota-v146-vt-d2-s2m-isolated?scriptVersionId=377000478"
+    },
+    {
+      "ref": "59190293",
+      "date": "2026-12-01 04:59:33.970000",
+      "description": "Research SOTA v145-fixed: Ozertuu Gold + calibrated DreamsFP D2 + Spec2Mol-NP contrastive + x1full",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.466",
+      "url": "/code/abhishek6545/casmi26-sota-v145-gold-spec2mol-apex?scriptVersionId=376500738"
+    },
+    {
+      "ref": "59189353",
+      "date": "2026-12-01 04:29:35.497000",
+      "description": "Research SOTA v142-fixed: DreamsFP D2(dot+tan+dn) + FPA(dot+tan) + x1full + Spec2Mol-NP contrastive",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.466",
+      "url": "/code/abhishek6545/casmi26-sota-v142-spec2mol-np-full?scriptVersionId=376500690"
+    },
+    {
+      "ref": "59117681",
+      "date": "2026-11-29 18:37:11.037000",
+      "description": "v141: DreamsFP D2 + x1full + FPNet A/B core upgrade across Main+Outsiders, PubChem, and 47.7M VT (drop v80/v2/fold0)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.462",
+      "url": "/code/abhishek6545/casmi26-sota-v141-dreams-d2-x1full-vt?scriptVersionId=375864645"
+    },
+    {
+      "ref": "59117515",
+      "date": "2026-11-29 18:32:14.553000",
+      "description": "Research SOTA v141: DreamsFP D2 + x1full + FPNet A/B Core (Main, PubChem, 47.7M VT)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.462",
+      "url": "/code/abhishek6545/casmi26-sota-v141-dreams-d2-x1full-vt?scriptVersionId=375864645"
+    },
+    {
+      "ref": "59117499",
+      "date": "2026-11-29 18:31:50.340000",
+      "description": "Research SOTA v141: DreamsFP D2 + x1full + FPNet A/B Core (Main, PubChem, 47.7M VT)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.462",
+      "url": "/code/abhishek6545/casmi26-sota-v141-dreams-d2-x1full-vt?scriptVersionId=375864645"
+    },
+    {
+      "ref": "58961923",
+      "date": "2026-11-26 18:54:44.913000",
+      "description": "Apex SOTA v140: Sovereign Gold 0.515+ (Dual-Neural v1+v80 + MassSync + Tier2 + LOTUS + NPX 0.38 + E270 + E180X 1.1 + VT)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.509",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v140-ozertuu-gold-apex?scriptVersionId=374511092"
+    },
+    {
+      "ref": "58960559",
+      "date": "2026-11-26 18:16:40.510000",
+      "description": "Apex SOTA v139: Adduct-Gated Virtual Rank-1 (AXV) + NPF + APRIOR (0.65) + E180X 1.1.0",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.509",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v139-vt509-axv-npf?scriptVersionId=374508265"
+    },
+    {
+      "ref": "58960552",
+      "date": "2026-11-26 18:16:30.063000",
+      "description": "Apex SOTA v138: 0.509 VT + NPF Biosynthetic Family Prior + c1=1.25 + E180X 1.1.0",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.509",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v138-vt509-npf-c125?scriptVersionId=374507933"
+    },
+    {
+      "ref": "58960225",
+      "date": "2026-11-26 18:07:26.620000",
+      "description": "Apex SOTA v137: 0.509 VT + Tuned APRIOR (lam=0.70) + E270 s_max (tau=0.45) + E180X 1.1.0",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.509",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v137-vt509-aprior-smax?scriptVersionId=374505342"
+    },
+    {
+      "ref": "58960182",
+      "date": "2026-11-26 18:06:24.470000",
+      "description": "Apex SOTA v136: Verified 0.509 Core (47.7M Virtual NPs + NPX + E180X 1.1.0)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.509",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v136-vt509-e180x11?scriptVersionId=374505299"
+    },
+    {
+      "ref": "58775134",
+      "date": "2026-11-23 11:14:42.110000",
+      "description": "Apex SOTA v134: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 s_max (tau=0.40 relaxed)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.499",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v134-aprior-uniq-smax040?scriptVersionId=372922781"
+    },
+    {
+      "ref": "58773909",
+      "date": "2026-11-23 10:39:39.303000",
+      "description": "Apex SOTA v132: APRIOR (lam=0.70) + E270 s_max (tau=0.45) before UNIQ 1.1",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.499",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v132-aprior-smax045-uniq?scriptVersionId=372917524"
+    },
+    {
+      "ref": "58764382",
+      "date": "2026-11-23 06:42:26.783000",
+      "description": "Apex SOTA v133: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 s_max (tau=0.50 high-precision)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.499",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v133-aprior-uniq-smax050?scriptVersionId=372920182"
+    },
+    {
+      "ref": "58764092",
+      "date": "2026-11-23 06:34:55.067000",
+      "description": "Apex SOTA v131: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 s_max (tau=0.45)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.499",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v131-aprior-uniq-smax045?scriptVersionId=372917468"
+    },
+    {
+      "ref": "58701366",
+      "date": "2026-11-22 04:14:14.253000",
+      "description": "Apex SOTA v130: Grand Zenith 0.498+ (Core + MEGx + LOTUS Synergy)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.498",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v130-zenith-498-apex?scriptVersionId=372447802"
+    },
+    {
+      "ref": "58701132",
+      "date": "2026-11-22 04:07:37.437000",
+      "description": "Apex SOTA v128: APRIOR + UNIQ + LOTUS Phytochemical Prior (ranks 3-25)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.498",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v128-aprior-uniq-lotus?scriptVersionId=372446114"
+    },
+    {
+      "ref": "58701098",
+      "date": "2026-11-22 04:06:32.720000",
+      "description": "Apex SOTA v129: Tuned APRIOR (lambda=0.70) + UNIQ 1.1 Dispute Resolution",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.499",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v129-aprior-lam07-uniq?scriptVersionId=372446133"
+    },
+    {
+      "ref": "58700847",
+      "date": "2026-11-22 03:59:31.263000",
+      "description": "Apex SOTA v127: APRIOR + UNIQ + Calibrated MEGx Secondary Metabolites (ranks 3-25)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.498",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v127-aprior-uniq-megx?scriptVersionId=372444338"
+    },
+    {
+      "ref": "58700833",
+      "date": "2026-11-22 03:59:17.327000",
+      "description": "Apex SOTA v126: APRIOR + UNIQ 1.1 Core (Verified 0.498 SOTA)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.498",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v126-aprior-uniq-0498?scriptVersionId=372444263"
+    },
+    {
+      "ref": "58591145",
+      "date": "2026-11-20 02:44:43.857000",
+      "description": "Apex SOTA v125: Grand SOTA Zenith (20 Anchors + FR 3-25 + UNIQ + Calibrated MEGx)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v125-grand-sota-zenith?scriptVersionId=371640607"
+    },
+    {
+      "ref": "58591117",
+      "date": "2026-11-20 02:43:49.197000",
+      "description": "Apex SOTA v124: UNIQ Test-Set Dispute Resolution Overlay (MS/MS cosine lead)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v124-uniq-dispute-resolution?scriptVersionId=371640552"
+    },
+    {
+      "ref": "58590952",
+      "date": "2026-11-20 02:38:52.060000",
+      "description": "Apex SOTA v123: FR 3-25 Learned Fragment Re-Ranker (ranks 1-2 locked, W=3.0)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v123-fr-3-25-learned-fragment?scriptVersionId=371639350"
+    },
+    {
+      "ref": "58590927",
+      "date": "2026-11-20 02:38:31.200000",
+      "description": "Apex SOTA v122: 20 Train Anchors Spectral Network (L1-1.1.0 Arm D, K=20)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.491",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v122-20-train-anchors?scriptVersionId=371639310"
+    },
+    {
+      "ref": "58590016",
+      "date": "2026-11-20 02:14:39.360000",
+      "description": "Apex SOTA v118b: RR3 Graph-Transformer Isomer Reranker (fixed bundle fallback)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.407",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer?scriptVersionId=371501814"
+    },
+    {
+      "ref": "58537524",
+      "date": "2026-11-19 02:51:32.177000",
+      "description": "Apex SOTA v118: RR3 Graph-Transformer Isomer Reranker (casmi26-rr-v3 + training-structure correction + FRIGID GPU1 + Sovereign Shield)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer?scriptVersionId=371241972"
+    },
+    {
+      "ref": "58537439",
+      "date": "2026-11-19 02:48:41.570000",
+      "description": "Apex SOTA v121: Calibrated Synergy (Sovereign Shield 0.85 + MEGx NP Prior + Calibrated FRIGID min_sim=0.65 + N-1c Network)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v121-calibrated-synergy?scriptVersionId=371240653"
+    },
+    {
+      "ref": "58537164",
+      "date": "2026-11-19 02:40:24.510000",
+      "description": "Apex SOTA v120: Grand Frontier Apex (MEGx NP Prior + FRIGID De-Novo Rank-2 Hedge + Sovereign Shield + N-1c Network)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v120-grand-frontier-apex?scriptVersionId=371238751"
+    },
+    {
+      "ref": "58536967",
+      "date": "2026-11-19 02:34:55.570000",
+      "description": "Apex SOTA v119: FRIGID De-Novo Class-3 Engine (E1 predicted fingerprints, Rank-2 hedge for lib_max<0.90)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v119-frigid-denovo-class3?scriptVersionId=370767634"
+    },
+    {
+      "ref": "58536938",
+      "date": "2026-11-19 02:34:17.677000",
+      "description": "Test submit v117",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v117-megx-natural-product-prior?scriptVersionId=370766430"
+    },
+    {
+      "ref": "58461916",
+      "date": "2026-11-17 08:06:44.940000",
+      "description": "Apex SOTA v116: Train-Spectrum Retrieval Frontier (1.15M train spectra cosine>=0.97 + Sovereign Shield + N-1c Network)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v116-train-retrieval-frontier?scriptVersionId=370583626"
+    },
+    {
+      "ref": "58436137",
+      "date": "2026-11-16 15:48:08.550000",
+      "description": "Apex SOTA v114: Fragment Consistency Verification (Major Neutral Losses H2O/CO/CO2/Hexose on R2-25)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v114-frag-consistency?scriptVersionId=370337547"
+    },
+    {
+      "ref": "58436081",
+      "date": "2026-11-16 15:47:10.720000",
+      "description": "Apex SOTA v113: Hub-Damped Network (K_max=8 neighbors, p=3.5, LAM=0.38, Sovereign Shielded R1)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.490",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v113-hub-damped-network?scriptVersionId=370337392"
+    },
+    {
+      "ref": "58435818",
+      "date": "2026-11-16 15:36:59.853000",
+      "description": "Apex SOTA v115: Apex Grand Synergy (Bipartite Network + Hub Damping + timsTOF Mass Offset -1.5ppm + Sovereign Shield)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v115-apex-grand-synergy?scriptVersionId=370218154"
+    },
+    {
+      "ref": "58435745",
+      "date": "2026-11-16 15:34:40.923000",
+      "description": "Apex SOTA v112: Dual Spectrum Model Ensemble (Saner v1 + Ahmed Berat Long-Schedule 40x2000, LAM=0.35)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v112-dual-spectrum-model?scriptVersionId=370220514"
+    },
+    {
+      "ref": "58425238",
+      "date": "2026-11-16 09:33:03.490000",
+      "description": "Apex SOTA v111: Bipartite Network (N-1c LAM=0.35, ExtLib Reference Scaffold Consensus BETA=0.45, Shielded R1)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v111-bipartite-network?scriptVersionId=370219404"
+    },
+    {
+      "ref": "58398600",
+      "date": "2026-11-15 19:32:31.500000",
+      "description": "Apex SOTA v110: Triple Synergy (Network Consensus LAM=0.35 + Gate-0.78 Learned Reranker + Mass-Offset Filter)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v110-triple-synergy?scriptVersionId=369985705"
+    },
+    {
+      "ref": "58394907",
+      "date": "2026-11-15 17:30:53.207000",
+      "description": "Apex SOTA v108: Network Calibrated (LAM=0.32, TAU=0.60, RDKit 2026.03.3 Tautomer Dedup on R2-25)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.488",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v108-network-calibrated?scriptVersionId=369973357"
+    },
+    {
+      "ref": "58394806",
+      "date": "2026-11-15 17:27:45.590000",
+      "description": "Apex SOTA v107: Network + Rehearsal Logistic Reranker (24 cross-engine features for lib_max<0.90)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.099",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v107-network-learned-reranker?scriptVersionId=369972814"
+    },
+    {
+      "ref": "58394753",
+      "date": "2026-11-15 17:25:40.523000",
+      "description": "Apex SOTA v106: Network Sovereign Match Shield (LAM=0.35, R1 Frozen on lib_max>=0.85, R2-25 Reranked)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v106-network-sovereign-shield?scriptVersionId=369972185"
+    },
+    {
+      "ref": "58394695",
+      "date": "2026-11-15 17:23:42.007000",
+      "description": "Apex SOTA v105: Frontier Network Base 0.492 (N-1c LAM=0.35, TAU=0.60, Dual ExtLib TAU=0.80, K=4)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.492",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v105-frontier-network-0492?scriptVersionId=369971697"
+    },
+    {
+      "ref": "58317370",
+      "date": "2026-11-13 18:00:13.077000",
+      "description": "Apex SOTA v103: Grand ExtLib + Pure-PyTorch Reranker v2.2 (Ranks 2-25 lam=0.25, Rank 1 100% Frozen Immutable)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.468",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v103-extlib-reranker-v22?scriptVersionId=369245610"
+    },
+    {
+      "ref": "58317340",
+      "date": "2026-11-13 17:59:12.240000",
+      "description": "Apex SOTA v104: Grand ExtLib Balanced (TAU=0.825, K=4, -1.4 ppm timsTOF Precursor Centering, Tautomer Dedup)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.470",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v104-extlib-timstof-centered?scriptVersionId=369245648"
+    },
+    {
+      "ref": "58315530",
+      "date": "2026-11-13 16:44:50.887000",
+      "description": "Apex SOTA v101: Frontier ExtLib SOTA (863k spectra, TAU=0.80, K=4, LIB_TAU=0.90, Reproduction of 0.487 Breakthrough)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.468",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v101-frontier-extlib-sota?scriptVersionId=369222773"
+    },
+    {
+      "ref": "58315398",
+      "date": "2026-11-13 16:39:24.430000",
+      "description": "Apex SOTA v102: Deep Peak ExtLib (863k spectra, TAU=0.78, K=6, LIB_TAU=0.85, High-Information Noise Shield)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.470",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v102-deep-peak-extlib?scriptVersionId=369223802"
+    },
+    {
+      "ref": "58315304",
+      "date": "2026-11-13 16:35:17.780000",
+      "description": "Apex SOTA v100: Grand ExtLib Conservative (863k spectra, TAU=0.85, K=4, LIB_TAU=0.90, RDKit 2026.03.3 Tautomer Dedup)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.474",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v100-grand-extlib-conservative?scriptVersionId=369222701"
+    },
+    {
+      "ref": "58281186",
+      "date": "2026-11-12 18:07:42.527000",
+      "description": "Apex SOTA v99: Frontier Apex Sovereign v93 + Max-Gain Frag25 (w=1.0) + TimsTOF v2.2 (+0.042 holdout, 6 rescues)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.461",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v99-frag25-apex?scriptVersionId=368885698"
+    },
+    {
+      "ref": "58281184",
+      "date": "2026-11-12 18:07:38.917000",
+      "description": "Apex SOTA v98: Sovereign v93 + Reranker v2.2 + Frag25 Pure R2-25 (Rank 1 strictly frozen, 0 damage, +0.032 holdout)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.481",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v98-frag25-r225?scriptVersionId=368885270"
+    },
+    {
+      "ref": "58281049",
+      "date": "2026-11-12 18:01:33.317000",
+      "description": "Apex SOTA v97: Sovereign v93 + Fixed v2.2 Reranker (MZ=20) + Dual-Gated Frag25 (w=0.75, mg=1.0, +0.034 holdout)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.481",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v97-frag25-v22?scriptVersionId=368884541"
+    },
+    {
+      "ref": "58270165",
+      "date": "2026-11-12 10:50:37.537000",
+      "description": "Apex SOTA v96: Sovereign v93 + Reranker v2.2 RRF-3 (lam=0.75, +0.0047 timsTOF holdout, 0 R1 damage)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.480",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v96-rrf3-rerank?scriptVersionId=368762144"
+    },
+    {
+      "ref": "58269645",
+      "date": "2026-11-12 10:29:03.010000",
+      "description": "Apex SOTA v95: Sovereign v93 + Pure-PyTorch TimsTOF Reranker v2.2 (lambda=0.35, Rank-2-25 + Shield Locked)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.483",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v95-reranker-v22?scriptVersionId=368755609"
+    },
+    {
+      "ref": "58222975",
+      "date": "2026-11-11 03:07:04.730000",
+      "description": "Apex SOTA v94: Grand Sovereign Frontier Apex (-1.5 ppm timsTOF Centering, Multi-CE Boost, TAU 0.78, K 10, Tautomer Dedup)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.474",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v94-frontier-apex?scriptVersionId=368270385"
+    },
+    {
+      "ref": "58222945",
+      "date": "2026-11-11 03:05:46.570000",
+      "description": "Apex SOTA v93: High-Precision ExtLib Rank-1 Rescue (TAU 0.78, K 10, LIB_TAU 0.825, Clean 7 Adducts, Tautomer Dedup)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.483",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v93-extlib-rescue?scriptVersionId=368270345"
+    },
+    {
+      "ref": "58222092",
+      "date": "2026-11-11 02:27:58.500000",
+      "description": "Apex SOTA v92: Frontier Consensus Apex (Sovereign Apex Lock, Multi-Track RRF, RDKit 2026.03.3 Tautomer Canonical Deduplication)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.474",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v92-frontier-consensus?scriptVersionId=368261670"
+    },
+    {
+      "ref": "58222063",
+      "date": "2026-11-11 02:26:23.330000",
+      "description": "Apex SOTA v91: Multi-Spectrum Coherence (-1.5 ppm timsTOF Centering, Multi-CE Diagnostic Boost, TAU 0.825, Dual Outsider 0.65/0.35)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.474",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v91-spectral-coherence?scriptVersionId=368197639"
+    },
+    {
+      "ref": "58222025",
+      "date": "2026-11-11 02:24:39.890000",
+      "description": "Apex SOTA v90: Conservative Sovereign Shield (TAU 0.85, K 4, LIB_TAU 0.825, Clean 7 Adducts, Zero Silver Tier)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v90-sovereign-shield?scriptVersionId=368197367"
+    },
+    {
+      "ref": "58193376",
+      "date": "2026-11-10 08:24:50.617000",
+      "description": "Apex SOTA v87: Deep ExtLib v5 (TAU 0.825) + Prior Resonance (POP 0.12, SPEC 0.12, NP 0.12)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v87-deep-extlib-sota?scriptVersionId=367980155"
+    },
+    {
+      "ref": "58193305",
+      "date": "2026-11-10 08:23:04.707000",
+      "description": "Apex SOTA v86: Two-Tier ExtLib (Gold 0.80 / Silver 0.72) + Complete 11-Adduct Mass Prior",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v86-top-tier-breakthrough?scriptVersionId=367978819"
+    },
+    {
+      "ref": "58151265",
+      "date": "2026-11-09 04:30:11.087000",
+      "description": "Apex SOTA v85: Frontier SOTA Architecture (Dual Neural Ensemble + timsTOF Mass Prior + MSI-1 Library Promo + NP Promo + Takumu Hata extlib + MassBank Dual-Band Overlay)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.482",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v85-frontier-sota?scriptVersionId=367163716"
+    },
+    {
+      "ref": "58115248",
+      "date": "2026-11-08 04:51:55.230000",
+      "description": "Apex SOTA v84: Grand Sovereign Consensus (Gated Promotion + Quad Synergy + Tautomer Deduplication)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.455",
+      "url": "/code/abhishek6545/casmi26-apex-v84-grand-sovereign-consensus?scriptVersionId=366810015"
+    },
+    {
+      "ref": "58114702",
+      "date": "2026-11-08 04:32:24.173000",
+      "description": "Apex SOTA v82: Same-Formula Isomer Tournament Reranker (verified identical formula + rk_margin >= 1.20 std) + Sovereign Shield",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.462",
+      "url": "/code/abhishek6545/casmi26-apex-v82-same-formula-tournament?scriptVersionId=366805590"
+    },
+    {
+      "ref": "58114604",
+      "date": "2026-11-08 04:28:34.830000",
+      "description": "Apex SOTA v83: Frontier Quad Synergy SOTA (Base Prior + Reranker + Neutral Loss + Cleavage Fragments) + Sovereign Shield",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.470",
+      "url": "/code/abhishek6545/casmi26-apex-v83-frontier-quad-synergy-sota?scriptVersionId=366805603"
+    },
+    {
+      "ref": "58114064",
+      "date": "2026-11-08 04:05:46.263000",
+      "description": "Apex SOTA v80: Pure CrossModalRerankerV2.1 + Complete Base Prior + Sovereign Match Shield (Rank 1 Locked)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.472",
+      "url": "/code/abhishek6545/casmi26-apex-v80-reranker-sovereign-sota?scriptVersionId=366800712"
+    },
+    {
+      "ref": "58114042",
+      "date": "2026-11-08 04:04:36.750000",
+      "description": "Apex SOTA v81: Gated Neural Leader Promotion (lib_max < 0.90, rk_margin >= 1.50 std) + Sovereign Match Shield",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.458",
+      "url": "/code/abhishek6545/casmi26-apex-v81-gated-leader-promotion?scriptVersionId=366800770"
+    },
+    {
+      "ref": "58089242",
+      "date": "2026-11-07 10:50:18.767000",
+      "description": "Apex SOTA v79: Frontier Three-Way Synergy (CrossModalRerankerV2.1 + Substructure Neutral Loss + Diagnostic Fragment Tournament)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.477",
+      "url": "/code/abhishek6545/casmi26-apex-v79-frontier-synergy-sota?scriptVersionId=366566779"
+    },
+    {
+      "ref": "58088887",
+      "date": "2026-11-07 10:36:01.927000",
+      "description": "Apex SOTA v78: Authentic CrossModalRerankerV2.1 + Soft-Rank MRR + Sovereign Match Shield + Canonical Tautomer Dedup",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.477",
+      "url": "/code/abhishek6545/casmi26-apex-v78-reranker-v2-1-sota?scriptVersionId=366566704"
+    },
+    {
+      "ref": "58077851",
+      "date": "2026-11-07 03:40:29.957000",
+      "description": "Apex SOTA v77: CrossModalRerankerV2.1 + Substructure Neutral Loss Channel + Diagnostic Fragment Tournament",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.477",
+      "url": "/code/abhishek6545/casmi26-apex-v77-reranker-nl-sota?scriptVersionId=366464473"
+    },
+    {
+      "ref": "58076836",
+      "date": "2026-11-07 02:50:25.437000",
+      "description": "Apex SOTA v76: CrossModalRerankerV2.1 + Soft-Rank MRR + Sovereign Match Shield + Canonical Tautomer Dedup",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-v76-reranker-v2-1-sota?scriptVersionId=365842433"
+    },
+    {
+      "ref": "58007525",
+      "date": "2026-11-05 03:08:42.800000",
+      "description": "Apex SOTA v72: Pure V2 Consensus Leader Order + Sovereign Match Shield (lib_max >= 0.90) + CUSTOM (0.25/0.75) Ranks 2-25",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-v72-pure-v2-482?scriptVersionId=365807204"
+    },
+    {
+      "ref": "58007514",
+      "date": "2026-11-05 03:08:06.223000",
+      "description": "Apex SOTA v73: Variant M Physical Leader Merge with Hedged Leader Pinning [p[0], v[0]] + Sovereign Match Shield (lib_max >= 0.90)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-v73-481-physical-merge?scriptVersionId=365807247"
+    },
+    {
+      "ref": "58007031",
+      "date": "2026-11-05 02:51:09.353000",
+      "description": "Apex SOTA v75: Class-2/3 Conditional Weight Policy + Sovereign Match Shield + In-Pool Canonical Tautomer Dedup",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.475",
+      "url": "/code/abhishek6545/casmi26-apex-v75-class3-conditional?scriptVersionId=365727510"
+    },
+    {
+      "ref": "58007026",
+      "date": "2026-11-05 02:50:55.350000",
+      "description": "Apex SOTA v74: LOTUS NP-Augmented Prior + Sovereign Match Shield + In-Pool Canonical Tautomer Dedup",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-v74-np-library-conditional?scriptVersionId=365720988"
+    },
+    {
+      "ref": "58006864",
+      "date": "2026-11-05 02:44:46.123000",
+      "description": "Apex SOTA v71: 0.480 Neural Ensemble + Unblocked Hedged Moves + Canonical Tautomer Dedup + Outsider Fill",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.479",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v71-ensemble-tautomer-sota?scriptVersionId=365562540"
+    },
+    {
+      "ref": "57979914",
+      "date": "2026-11-04 09:34:46.660000",
+      "description": "Apex SOTA v70: Authentic 0.480 Neural Ensemble (0.5*z_pub + 0.5*z_ours) + Unblocked MetFrag-lite + Hedged Leader Pinning + Outsider Fill",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.479",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v70-480-neural-ensemble?scriptVersionId=365562400"
+    },
+    {
+      "ref": "57968019",
+      "date": "2026-11-04 02:30:10.193000",
+      "description": "Apex SOTA v69: Upstream Neural Ensemble + Hedged Leader Pinning (v[0] at rank 2) + Neural Outsider Slot Recovery + Gated Library Match Bonus",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v69-neural-ensemble-hedged?scriptVersionId=365456340"
+    },
+    {
+      "ref": "57968016",
+      "date": "2026-11-04 02:30:04.223000",
+      "description": "Apex SOTA v69: Upstream Neural Ensemble + Hedged Leader Pinning (v[0] at rank 2) + Neural Outsider Slot Recovery + Gated Library Match Bonus",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v69-neural-ensemble-hedged?scriptVersionId=365456340"
+    },
+    {
+      "ref": "57967880",
+      "date": "2026-11-04 02:23:18.227000",
+      "description": "Apex SOTA v68: Upstream Neural Ensemble (0.5*z_pub + 0.5*z_retrained) + Sovereign Match Shield (lib_max >= 0.90) + Canonical Tautomer Dedup",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v68-neural-ensemble-sovereign?scriptVersionId=365454553"
+    },
+    {
+      "ref": "57967872",
+      "date": "2026-11-04 02:22:52.403000",
+      "description": "Apex SOTA v68: Upstream Neural Ensemble (0.5*z_pub + 0.5*z_retrained) + Sovereign Match Shield (lib_max >= 0.90) + Canonical Tautomer Dedup",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v68-neural-ensemble-sovereign?scriptVersionId=365454553"
+    },
+    {
+      "ref": "57933083",
+      "date": "2026-11-03 04:43:36.093000",
+      "description": "Apex SOTA v67: Strict 5-Gate Orthogonally-Gated Class-2 Leader Promotion + Canonical Tautomer Dedup",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.472",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v67-5gate-leader-promotion?scriptVersionId=365116252"
+    },
+    {
+      "ref": "57933072",
+      "date": "2026-11-03 04:43:21.697000",
+      "description": "Apex SOTA v66: Canonical Tautomer-Skeletal Deduplication + Formula-Consistent Slot Reclaim",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v66-canonical-tautomer-dedup?scriptVersionId=365115957"
+    },
+    {
+      "ref": "57904253",
+      "date": "2026-11-02 09:52:01.587000",
+      "description": "Apex SOTA v65: Restored 0.478 v55 Base + Clean Depth-3 Physical Cleavage & Continuous Fusion Refinement (w_fwd=0.03, tanh neural confidence w_nz=0.02, continuous E2 RRF w_e2=0.08) + In-Pool Dedup on (CUSTOM, V2)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v65-depth3-continuous-fusion?scriptVersionId=364825565"
+    },
+    {
+      "ref": "57904104",
+      "date": "2026-11-02 09:46:12.843000",
+      "description": "Apex SOTA v64: Restored 0.478 v55 Base + Authentic Reference Library Donor Retrieval Fix (spec_map > 0, Anti-Self-Referential Rule, Quadratic Smooth Bonus in [0, 0.015]) + In-Pool Dedup on (CUSTOM, V2)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.476",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v64-donor-analog-fix?scriptVersionId=364825504"
+    },
+    {
+      "ref": "57903463",
+      "date": "2026-11-02 09:23:14.277000",
+      "description": "Apex SOTA v63: Restored 0.478 v55 Base + Calibrated Algebraic Sigmoid Vendor Density Suppression (Soft Knee at 2.0, NP Propensity Shield, Bounded Attenuation in [0.96, 1.00]) + In-Pool Dedup on (CUSTOM, V2)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v63-vendor-suppression?scriptVersionId=364810663"
+    },
+    {
+      "ref": "57903449",
+      "date": "2026-11-02 09:22:51.240000",
+      "description": "Apex SOTA v62: Restored 0.478 v55 Base + Continuous Gaussian Neutral Loss Matching (Bounded Scale <= 0.035, Soft Hinge 0.15, Stoichiometric Feasibility) + In-Pool Dedup on (CUSTOM, V2)",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.478",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v62-continuous-neutral-loss?scriptVersionId=364809467"
+    },
+    {
+      "ref": "57895201",
+      "date": "2026-11-02 04:32:32.343000",
+      "description": "Apex SOTA v61 test",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.476",
+      "url": "/code/abhishek6545/casmi26-apex-sota-v61-calibrated-continuous-fusion?scriptVersionId=364571786"
+    }
+  ],
+  "v161_status": "KernelWorkerStatus.COMPLETE"
+}

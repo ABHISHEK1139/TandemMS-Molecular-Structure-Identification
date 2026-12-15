@@ -1,0 +1,52 @@
+{
+  "experiment": "modern_MIST_CANOPUS_aug_frozen_NP_candidateplan_inference",
+  "date": "2026-12-12",
+  "baseline": "root's unchanged pure-NP query and candidate plan; legacy baseline and fixed fusion evaluated separately by root",
+  "change": "official CANOPUS measured plus random2M synthetic ScaledMIST EMA166022 fingerprints; no tuning",
+  "checkpoint_sha256": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+  "candidate_plan_sha256": "1de5d8ede7118483926dbaadd231383ec0c25e9148dcbfece56cbd727e027c08",
+  "scores_sha256": "49b5a118fe3ff74101611471b5d339431b9546e50d64ec26182d0e96700a3a41",
+  "outputs": "artifacts/mist2026_eval/np_canopusaug_candidateplan_20261212",
+  "cohort": {
+    "official_unique_NP_structures": 612,
+    "active_molecule_tier_records": 1619,
+    "requested_formula_pairs": 6282,
+    "predicted_formula_pairs": 6282,
+    "scored_candidates": 98624,
+    "rejected_formula_inputs": 0,
+    "metric_denominator": "all612structures per tier in root evaluator, including unsupported and absent;1619active exports are not the denominator"
+  },
+  "leakage_controls": {
+    "truth_read_by_adapter_or_score_export": false,
+    "formula_source": "frozen candidate_pool",
+    "candidate_universe_preserved": true,
+    "all_plan_records_and_keys_preserved": true,
+    "all_formula_names_and_label_formulas_validated": true,
+    "canonical_keys": "official root plan; format checked, no redundant tautomer enumeration",
+    "rdkit": "2026.03.3",
+    "upstream_PeakFormula_exact_parity": "first3realpairs",
+    "compact_intensity_precision": "float16 -> float32"
+  },
+  "runtime": {
+    "device": "CPU", "torch": "2.15.0+cpu", "threads": 2,
+    "batch_loop_seconds": 158.3,
+    "persisted_prediction_seconds_including_completion": 164.1720000000023
+  },
+  "overlap": {
+    "audit": "artifacts/validation/mist2026_20261212_canopus_np_training_overlap.json",
+    "known_measured_compact_training_overlap": 331,
+    "any_measured_CANOPUS_source_overlap": 400,
+    "no_measured_source_overlap_slice": 212,
+    "synthetic_molecule_overlap": "unmeasured, including on212source-disjoint slice",
+    "released_compact_vs_published_training_rows": "verified6810 vs published9181; exact checkpoint selection is not certified"
+  },
+  "candidate_coverage": null,
+  "MRR_at_25": null,
+  "Recall_at_1_5_10_25_100_500": null,
+  "rank_distribution": null,
+  "metrics_status": "root-owned paired fixed-fusion evaluation pending; inference export success is not a ranking gain",
+  "required_slices": ["full612", "580identity-stable", "212absent_from_all_measured_CANOPUS_source", "identity-stable_and_no_measured_source_overlap_intersection"],
+  "kernel_version": null, "submission_ref": null, "kaggle_score": null,
+  "conclusion": "All frozen formula predictions and candidate scores exported successfully at practical CPU cost. Training overlap prevents treating full-cohort improvement as independent model generalization. No ranking or leaderboard conclusion from inference alone.",
+  "decision": "KEEP exact adapter and complete paired evaluation; no checkpoint promotion from inference-only result"
+}

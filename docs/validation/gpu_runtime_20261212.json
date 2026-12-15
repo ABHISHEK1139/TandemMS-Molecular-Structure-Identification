@@ -1,0 +1,247 @@
+{
+  "created_utc": "2026-12-12T11:55:07.600500+00:00",
+  "status": "PASS",
+  "python": "3.12.14",
+  "interpreter": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\venv_gpu\\Scripts\\python.exe",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "torch_file": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\venv_gpu\\Lib\\site-packages\\torch\\__init__.py",
+  "rdkit": "2026.03.3",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "device_capability": [
+    8,
+    6
+  ],
+  "total_vram_bytes": 4294443008,
+  "driver_query": "NVIDIA GeForce RTX 3050 Laptop GPU, 621.47, 4096 MiB, 2001 MiB",
+  "peak_allocated_bytes": 313992192,
+  "peak_reserved_bytes": 335544320,
+  "input_plan_rows": 16,
+  "predicted_formula_pairs": 38,
+  "parameter_count": 72296996,
+  "checkpoint_state": "strict ema_model",
+  "checkpoint_sha256": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+  "adapter_sha256": "2b2aee8ec02bc82fca83e1caebc3ff42f81785184460e936566f8e6038ac3d42",
+  "candidate_plan_sha256": "1de5d8ede7118483926dbaadd231383ec0c25e9148dcbfece56cbd727e027c08",
+  "wheel_manifest": {
+    "created_utc": "2026-12-12T11:48:28.551909+00:00",
+    "index": "https://download.pytorch.org/whl/cu130/torch/",
+    "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.1%2Bcu130-cp312-cp312-win_amd64.whl",
+    "filename": "torch-2.14.1+cu130-cp312-cp312-win_amd64.whl",
+    "bytes": 1990608063,
+    "sha256": "0a09031e93632d14ef49553acd6211ece3ae9cdc0969a369b8c24e3cc4d15be9",
+    "workers": 4,
+    "chunk_bytes": 33554432,
+    "status": "verified",
+    "actual_sha256": "0a09031e93632d14ef49553acd6211ece3ae9cdc0969a369b8c24e3cc4d15be9",
+    "seconds": 211.56300000000192
+  },
+  "batch_size": 8,
+  "float_precision": "FP32; TF32 disabled",
+  "prediction_seconds": 0.7959999999984575,
+  "load_feature_prediction_wall_seconds": 2.25,
+  "max_absolute_prediction_delta": 3.0994415283203125e-06,
+  "mean_absolute_prediction_delta": 6.542440687628377e-09,
+  "prediction_comparison": {
+    "rtol": 0.0001,
+    "atol": 2e-05,
+    "passed": true
+  },
+  "cpu_reference_inference": {
+    "schema_version": 1,
+    "checkpoint": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\assets\\mist2026\\mist_canopus_aug.ckpt",
+    "checkpoint_sha256": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+    "checkpoint_step": 166022,
+    "checkpoint_dataset": "canopus_all",
+    "checkpoint_state": "ema_model",
+    "parameter_count": 72296996,
+    "model_config": {
+      "hidden_size": 1024,
+      "peak_attn_layers": 4,
+      "num_heads": 16,
+      "refine_layers": 4,
+      "spectra_dropout": 0.1,
+      "pairwise_featurization": true,
+      "no_diffs": true,
+      "form_embedder": "pos-cos",
+      "output_size": 4096
+    },
+    "labels": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\artifacts\\mist_np_gate_20261212\\inference\\multi_labels.tsv",
+    "labels_sha256": "ea1251048a7bac3f0faec80da802715b8359dbdc3b4829f387785fd2fec0084e",
+    "subform_combined_sha256": "e8acb75f831edb29796c715711083f101576881731a1f17c001606c5c42367d4",
+    "formula_source": "candidate_pool",
+    "requested_pairs": 6282,
+    "predicted_pairs": 6282,
+    "requested_queries": 1619,
+    "candidate_plan_sha256": "1de5d8ede7118483926dbaadd231383ec0c25e9148dcbfece56cbd727e027c08",
+    "rejected_inputs": [],
+    "max_fragments": 10,
+    "device": "cpu",
+    "threads": 2,
+    "intensity_storage_roundtrip": "float16 -> float32, matching released compact cache collation",
+    "official_feature_parity_checked_inputs": [
+      "m000000_f000",
+      "m000001_f000",
+      "m000002_f000"
+    ],
+    "adapter_source_sha256": "2b2aee8ec02bc82fca83e1caebc3ff42f81785184460e936566f8e6038ac3d42",
+    "official_model_source_sha256": "39bf6f2834e0e32de45c309ee521ed3f1b91983a6ef324f36db9405e949dde81",
+    "prediction_seconds": 164.1720000000023,
+    "pretrained_training_overlap": "not yet independently measured; not assumed absent",
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "rdkit": "2026.03.3",
+    "numpy": "2.5.4",
+    "interpretation": "not a Kaggle score; paired held-out validation required"
+  },
+  "cpu_reference_predictions_sha256": "a928afdf82da2cd65293253a91c55b57a925ec49b10d1bab3d2c90f0b03913e6",
+  "cpu_reference_scores_sha256": "49b5a118fe3ff74101611471b5d339431b9546e50d64ec26182d0e96700a3a41",
+  "max_absolute_candidate_score_delta": 3.161927193962022e-07,
+  "rank_parity": [
+    {
+      "mid": "AAEVYOVXGOFMJO_DC",
+      "candidate_count": 1,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AAEVYOVXGOFMJO_D1",
+      "candidate_count": 2,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AAEVYOVXGOFMJO_D2",
+      "candidate_count": 2,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AAWZDTNXLSGCEK_DC",
+      "candidate_count": 15,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AAWZDTNXLSGCEK_D1",
+      "candidate_count": 15,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AAWZDTNXLSGCEK_D2",
+      "candidate_count": 15,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "ACWBQPMHZXGDFX_DC",
+      "candidate_count": 35,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "ACWBQPMHZXGDFX_D1",
+      "candidate_count": 35,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "ACWBQPMHZXGDFX_D2",
+      "candidate_count": 35,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "ADEBPBSSDYVVLD_DC",
+      "candidate_count": 38,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "ADEBPBSSDYVVLD_D1",
+      "candidate_count": 39,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "ADEBPBSSDYVVLD_D2",
+      "candidate_count": 39,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AGOYDEPGAOXOCK_DC",
+      "candidate_count": 6,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AGOYDEPGAOXOCK_D1",
+      "candidate_count": 6,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AGOYDEPGAOXOCK_D2",
+      "candidate_count": 6,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    },
+    {
+      "mid": "AHOUBRCZNHFOSL_DC",
+      "candidate_count": 119,
+      "full_order_equal": true,
+      "top1_equal": true,
+      "top25_equal": true
+    }
+  ],
+  "full_candidate_order_parity": true,
+  "top1_parity": true,
+  "top25_parity": true,
+  "cpu_environment_before": {
+    "torch": "2.15.0+cpu",
+    "torch_file": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\venv\\Lib\\site-packages\\torch\\__init__.py",
+    "torch_init_sha256": "2399a5577a0292fb99cbf13e859fc17e5c51614d5536d9c67352fbc12be748ed",
+    "cuda_available": false,
+    "interpreter": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\venv\\Scripts\\python.exe",
+    "created_utc": "2026-12-12T11:51:57.372866+00:00"
+  },
+  "cpu_torch_unchanged": true,
+  "cpu_torch_init_sha256_after": "2399a5577a0292fb99cbf13e859fc17e5c51614d5536d9c67352fbc12be748ed",
+  "output_directory": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\artifacts\\cuda_wheels\\mist_verification\\gpu_20261212T115442Z",
+  "gpu_scores_audit": {
+    "scored_molecules": 16,
+    "scored_candidates": 408,
+    "candidate_plan_sha256": "1de5d8ede7118483926dbaadd231383ec0c25e9148dcbfece56cbd727e027c08",
+    "scores_sha256": "c3c706ab763a346d135b720cedadd426a6746b8570ff87bc6a9a8840bd853701",
+    "prediction_pairs": 38,
+    "expected_formula_pairs": 38,
+    "all_formula_pairs_predicted": true,
+    "all_plan_molecules_scored": true,
+    "canonical_key_format_validated": true,
+    "canonical_identity_source": "root's authoritative frozen candidate plan; not re-enumerated",
+    "no_oracle_formula": true,
+    "rdkit": "2026.03.3",
+    "identity": "RDKit TautomerEnumerator.Canonicalize -> InChIKey first14 inherited from root plan",
+    "scoring": "cosine(predicted probability, radius2 Morgan4096 without chirality)",
+    "truth_read": false,
+    "candidate_universe_preserved": true
+  },
+  "limitation": "Runtime/parity smoke test, not a model quality or Kaggle score improvement; CPU reference uses torch2.15+cpu, GPU uses torch2.14.1+cu130."
+}

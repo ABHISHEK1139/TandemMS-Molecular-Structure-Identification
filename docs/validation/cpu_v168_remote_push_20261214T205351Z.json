@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-14T20:53:51.040581+00:00",
+  "kernel": "abhishek6545/casmi26-v168-sett79-strict-cpu",
+  "saved_without_run_version": 3,
+  "executed_version": 4,
+  "local_notebook_sha256": "234120bbd7149179d61707e4b9e413a85e105c672ff571dddfeeb98b04d06688",
+  "local_notebook_bytes": 1045523,
+  "remote_pulled_notebook_sha256": "b0c6edc4e9c78de32e2a60b26dbe90f20c88b5ad6e14a4344d6ce28242c766ff",
+  "remote_pulled_notebook_bytes": 1045435,
+  "canonical_cell_source_sha256": "aac7b93a0ccf5a5f1674ef2627421e4b331d305a14c9130412aaa54cda5c7d27",
+  "canonical_source_equal": true,
+  "local_metadata_sha256": "3cdf5edb02b8cd20dbfa01f517df25749b771354fc2f88ce3da90b18d49136fe",
+  "remote_metadata_sha256": "44c0833fff5d3d493eda4189420320bddc521e6aaa9456096959e5d8b3e3a77d",
+  "test_receipt": "artifacts/validation/cpu_ports_v164_v165_v168_20261214.xml",
+  "test_sha256": "381023d996708328b5b5921e52671bb4124519e1bb228b91cee73d95c4172e44",
+  "builder_sha256": "8bbb3d3e5a330dba7fd26852ca00572c3a6b788b949fb6f65e529ddf56c33a61",
+  "status": "RUNNING",
+  "output_verified": false,
+  "competition_submission_ref": null,
+  "limitations": [
+    "Kaggle reserialized notebook source lists and metadata, so raw notebook bytes differ while every canonical cell source is identical.",
+    "Execution output is not yet attached; do not assign a score or treat this as an official result."
+  ]
+}

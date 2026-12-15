@@ -1,0 +1,1140 @@
+{
+  "utc": "2026-12-14T06:02:17.171015+00:00",
+  "baseline": "frozen 31 features, 12 rankers and 2 FPNet",
+  "change": "Published Iter17 ranks 2-25 only, original first choice protected, library below 0.80",
+  "limitations": [
+    "Local baseline differs from live notebook. No C2a or STRAT applied here.",
+    "DC removes truths. D1 includes self evidence. D2 removes reference truth by raw identity.",
+    "Published model training overlaps unknown. Spectrum selection used known mass.",
+    "Collision energy missing. All fingerprints recomputed with local RDKit. Reduced GPU batches."
+  ],
+  "inputs": {
+    "baseline": "876324448d9fef21cc07f4dd7c4273408cd20b1e50ce303b775b9990c73c7052",
+    "spectra": "da8853e6e49730436154e9d587bfe90e8129722ace7c0f24db04e1bf2165e19c",
+    "parent": "bbe7f570dbf5c138b33e2afedfb49188bb70c9cb2b53bd594b620e52e34810d8",
+    "four": "bc8a2fd9775f68e827c1527c6156b3b7a8a491611d3e9a6a3b860943613cc3b4",
+    "extension": "845caed5fa8c4b6b4438ed859ebba1c7ffcf06f382ad4e59be1113543bf73927",
+    "assets": "bcf48493e974d919b2da3581146e6e4b4bef3215bdb682698eac4a2d230d7c45",
+    "script": "ce03f699df148efefef4e62cc339b2a3aa99b2c42ce4c832231afd5801f0d3d3",
+    "inference": "e58df05ec8dc5d92182f8ec03b03036a2804c8c96d10595a6d2b2ff9bf35a475",
+    "features": {
+      "artifacts\\ref_datasets\\v2_pool\\fp_bits.npy": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+      "artifacts\\ref_datasets\\v4b\\code\\casmi\\chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+      "artifacts\\ref_datasets\\v4b\\code\\casmi\\fpnet6.py": "32542bb0039b2d24d9911030559f13221e630cef7df0d10c7d65f54424da2633",
+      "artifacts\\ref_datasets\\v4b\\code\\casmi\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "export_sha256": "df4475e5deb43a083c1f40e65d8d7af45a6710eb184c6627626dd6c2d393b356",
+  "evaluation_sha256": "fb79f5bb4eff1988cbab8dd2bc2659d719c784c7c81f4296948679827623c9f0",
+  "audit": {
+    "status": "written",
+    "alpha_jn": 0.45,
+    "w_log": 0.31,
+    "rrf_alpha": 0.25,
+    "lib_shield_tau": 0.8,
+    "keep1": true,
+    "device": "cuda",
+    "lib_shield_entries": 1097,
+    "n_sub_mols": 1097,
+    "n_lib_shielded": 0,
+    "n_active": 1097,
+    "fp_stats": {
+      "total_unique": 11535,
+      "pool_hit": 0,
+      "rdkit_ok": 11535,
+      "rdkit_fail": 0
+    },
+    "fp_seconds": 38.28,
+    "graph_feat_seconds": 9.39,
+    "graph_valid": 11535,
+    "graph_fail": 0,
+    "n_single_specs": 2435,
+    "n_merged_specs": 757,
+    "crossattn_ckpt": "cross_attn_v3.pt",
+    "fragdiff_ckpt": "fragdiff_v2.pt",
+    "molgraph_ckpt": "molgraph_2d_v2.pt",
+    "isoset_ckpt": "isoset_crossattn_v2.pt",
+    "atompeak_ckpt": "atompeak_bridge_v1.pt",
+    "fragdiff_bridge_ckpt": "fragdiff_bridge_v1.pt",
+    "models_used": {
+      "em_fpformer": 0.19,
+      "specconv": 0.15,
+      "cross_attn": 0.1,
+      "isoset_crossattn": 0.07,
+      "molgraph_2d": 0.07,
+      "atompeak_bridge": 0.11,
+      "fragdiff_emformer": 0.21,
+      "fragdiff_bridge": 0.1
+    },
+    "model_seconds": {
+      "em_fpformer": 7.24,
+      "specconv": 4.85,
+      "cross_attn": 5.85,
+      "isoset_crossattn": 6.27,
+      "molgraph_2d": 9.46,
+      "atompeak_bridge": 22.02,
+      "fragdiff_emformer": 9.8,
+      "fragdiff_bridge": 9.3
+    },
+    "all_eight_self_ok": true,
+    "jn4_cache_keys": {
+      "v10": 1097,
+      "v9": 1097,
+      "cp": 1097,
+      "v11": 1097
+    },
+    "n_jn4_used": 1095,
+    "n_jn4_full4": 1085,
+    "reranked": 1012,
+    "top5_changed": 659,
+    "r1_moved": 0,
+    "seconds": 124.74
+  },
+  "peak_bytes": 724858368,
+  "verification": {
+    "distinct_lists": 1097,
+    "tier_lists": 1380,
+    "max_signal_error": 0.0,
+    "matched_orders": 1380,
+    "channels_by_tier_record": {
+      "0": 5,
+      "1": 2,
+      "2": 8,
+      "3": 4,
+      "4": 1361
+    }
+  },
+  "tiers": {
+    "DC": {
+      "all": {
+        "baseline": {
+          "n": 612,
+          "MRR@25": 0.37239431859414757,
+          "candidate_coverage": 0.5,
+          "Recall@1": 0.3104575163398693,
+          "Recall@5": 0.45098039215686275,
+          "Recall@10": 0.46895424836601307,
+          "Recall@25": 0.49019607843137253,
+          "Recall@100": 0.5,
+          "Recall@500": 0.5,
+          "rank_distribution": {
+            "absent": 306,
+            "1": 190,
+            "6-25": 24,
+            "2-5": 86,
+            "26-100": 6
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 494,
+        "eligible": 534,
+        "delta_MRR@25": 0.003387956620139576,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0016379771208031846,
+          0.005373189779633278
+        ],
+        "variant": {
+          "n": 612,
+          "MRR@25": 0.37578227521428714,
+          "candidate_coverage": 0.5,
+          "Recall@1": 0.3104575163398693,
+          "Recall@5": 0.4591503267973856,
+          "Recall@10": 0.4803921568627451,
+          "Recall@25": 0.49019607843137253,
+          "Recall@100": 0.5,
+          "Recall@500": 0.5,
+          "rank_distribution": {
+            "absent": 306,
+            "1": 190,
+            "6-25": 19,
+            "2-5": 91,
+            "26-100": 6
+          }
+        },
+        "truth_improved": 28,
+        "truth_worsened": 4,
+        "oracle_delta": 0.026761454826331743
+      },
+      "identity_stable": {
+        "baseline": {
+          "n": 580,
+          "MRR@25": 0.34727108231297077,
+          "candidate_coverage": 0.47413793103448276,
+          "Recall@1": 0.28620689655172415,
+          "Recall@5": 0.4241379310344828,
+          "Recall@10": 0.44310344827586207,
+          "Recall@25": 0.46379310344827585,
+          "Recall@100": 0.47413793103448276,
+          "Recall@500": 0.47413793103448276,
+          "rank_distribution": {
+            "absent": 305,
+            "1": 166,
+            "6-25": 23,
+            "2-5": 80,
+            "26-100": 6
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 468,
+        "eligible": 504,
+        "delta_MRR@25": 0.0030945827981966323,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0013332930777216567,
+          0.005146930281902124
+        ],
+        "variant": {
+          "n": 580,
+          "MRR@25": 0.3503656651111674,
+          "candidate_coverage": 0.47413793103448276,
+          "Recall@1": 0.28620689655172415,
+          "Recall@5": 0.43275862068965515,
+          "Recall@10": 0.453448275862069,
+          "Recall@25": 0.46379310344827585,
+          "Recall@100": 0.47413793103448276,
+          "Recall@500": 0.47413793103448276,
+          "rank_distribution": {
+            "absent": 305,
+            "1": 166,
+            "6-25": 18,
+            "2-5": 85,
+            "26-100": 6
+          }
+        },
+        "truth_improved": 25,
+        "truth_worsened": 4,
+        "oracle_delta": 0.026493285503121144
+      },
+      "truth_changes": [
+        {
+          "mid": "ACNHBCIZLNNLRS_DC",
+          "before": 14,
+          "after": 8
+        },
+        {
+          "mid": "AMOGMTLMADGEOQ_DC",
+          "before": 7,
+          "after": 4
+        },
+        {
+          "mid": "CMKFQVZJOWHHDV_DC",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "CQLOYHZZZCWHSG_DC",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "CTRLABGOLIVAIY_DC",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "FYZBOYWSHKHDMT_DC",
+          "before": 5,
+          "after": 2
+        },
+        {
+          "mid": "GNXFOGHNGIVQEH_DC",
+          "before": 2,
+          "after": 3
+        },
+        {
+          "mid": "HSMVPDGQOIQYSR_DC",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "HUSISCNTLUEZCN_DC",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "IECPWNUMDGFDKC_DC",
+          "before": 6,
+          "after": 4
+        },
+        {
+          "mid": "IENZQIKPVFGBNW_DC",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "ILEDWLMCKZNDJK_DC",
+          "before": 17,
+          "after": 12
+        },
+        {
+          "mid": "LVVKXRQZSRUVPY_DC",
+          "before": 12,
+          "after": 8
+        },
+        {
+          "mid": "MPDGHEJMBKOTSU_DC",
+          "before": 14,
+          "after": 10
+        },
+        {
+          "mid": "NODILNFGTFIURN_DC",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "OIGNJSKKLXVSLS_DC",
+          "before": 12,
+          "after": 8
+        },
+        {
+          "mid": "PHOQVHQSTUBQQK_DC",
+          "before": 9,
+          "after": 6
+        },
+        {
+          "mid": "PMTMAFAPLCGXGK_DC",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "RPTUSVTUFVMDQK_DC",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "SDIVYZXRQHWCKF_DC",
+          "before": 8,
+          "after": 6
+        },
+        {
+          "mid": "SEEGHKWOBVVBTQ_DC",
+          "before": 8,
+          "after": 7
+        },
+        {
+          "mid": "SGUAFYQXFOLMHL_DC",
+          "before": 4,
+          "after": 2
+        },
+        {
+          "mid": "SQOJOAFXDQDRGF_DC",
+          "before": 6,
+          "after": 3
+        },
+        {
+          "mid": "TZBJGXHYKVUXJN_DC",
+          "before": 12,
+          "after": 10
+        },
+        {
+          "mid": "UZCXPYDBYUEZCV_DC",
+          "before": 6,
+          "after": 4
+        },
+        {
+          "mid": "VHRSUDSXCMQTMA_DC",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "XEGGRYVFLWGFHI_DC",
+          "before": 19,
+          "after": 21
+        },
+        {
+          "mid": "YCIMNLLNPGFGHC_DC",
+          "before": 7,
+          "after": 8
+        },
+        {
+          "mid": "YFBPRJGDJKVWAH_DC",
+          "before": 11,
+          "after": 10
+        },
+        {
+          "mid": "YRRAGUMVDQQZIY_DC",
+          "before": 12,
+          "after": 8
+        },
+        {
+          "mid": "ZDQWESQEGGJUCH_DC",
+          "before": 3,
+          "after": 4
+        },
+        {
+          "mid": "ZRJBHWIHUMBLCN_DC",
+          "before": 6,
+          "after": 5
+        }
+      ]
+    },
+    "D1": {
+      "all": {
+        "baseline": {
+          "n": 612,
+          "MRR@25": 0.8587703326214828,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.8006535947712419,
+          "Recall@5": 0.934640522875817,
+          "Recall@10": 0.9591503267973857,
+          "Recall@25": 0.9820261437908496,
+          "Recall@100": 0.9967320261437909,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 82,
+            "1": 490,
+            "6-25": 29,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 277,
+        "eligible": 305,
+        "delta_MRR@25": 0.0034199256625727648,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0012477510915010913,
+          0.0058038817877407905
+        ],
+        "variant": {
+          "n": 612,
+          "MRR@25": 0.8621902582840556,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.8006535947712419,
+          "Recall@5": 0.9330065359477124,
+          "Recall@10": 0.9624183006535948,
+          "Recall@25": 0.9820261437908496,
+          "Recall@100": 0.9967320261437909,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 81,
+            "1": 490,
+            "6-25": 30,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "truth_improved": 31,
+        "truth_worsened": 12,
+        "oracle_delta": 0.029747819737499823
+      },
+      "identity_stable": {
+        "baseline": {
+          "n": 580,
+          "MRR@25": 0.856007086605197,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.7982758620689655,
+          "Recall@5": 0.9310344827586207,
+          "Recall@10": 0.9568965517241379,
+          "Recall@25": 0.9810344827586207,
+          "Recall@100": 0.996551724137931,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 77,
+            "1": 463,
+            "6-25": 29,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 262,
+        "eligible": 290,
+        "delta_MRR@25": 0.0037522893772893307,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0015650707429291824,
+          0.0061549710466736315
+        ],
+        "variant": {
+          "n": 580,
+          "MRR@25": 0.8597593759824863,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.7982758620689655,
+          "Recall@5": 0.9310344827586207,
+          "Recall@10": 0.9603448275862069,
+          "Recall@25": 0.9810344827586207,
+          "Recall@100": 0.996551724137931,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 77,
+            "1": 463,
+            "6-25": 29,
+            "26-100": 9,
+            "absent": 2
+          }
+        },
+        "truth_improved": 31,
+        "truth_worsened": 11,
+        "oracle_delta": 0.03067068795290211
+      },
+      "truth_changes": [
+        {
+          "mid": "AQOKCDNYWBIDND_D1",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "AYXYPKUFHZROOJ_D1",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "BCTQJXQXJVLSIG_D1",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "BHQCQFFYRZLCQQ_D1",
+          "before": 8,
+          "after": 9
+        },
+        {
+          "mid": "BSYNRYMUTXBXSQ_D1",
+          "before": 24,
+          "after": 16
+        },
+        {
+          "mid": "DHHVAGZRUROJKS_D1",
+          "before": 8,
+          "after": 5
+        },
+        {
+          "mid": "DMYHGDXADUDKCQ_D1",
+          "before": 7,
+          "after": 6
+        },
+        {
+          "mid": "DSSYKIVIOFKYAU_D1",
+          "before": 3,
+          "after": 4
+        },
+        {
+          "mid": "DTERQYGMUDWYAZ_D1",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "DWFZBUWUXWZWKD_D1",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "GHMLBKRAJCXXBS_D1",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "GNXFOGHNGIVQEH_D1",
+          "before": 2,
+          "after": 3
+        },
+        {
+          "mid": "HSMVPDGQOIQYSR_D1",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "HSRJKNPTNIJEKV_D1",
+          "before": 10,
+          "after": 8
+        },
+        {
+          "mid": "HUSISCNTLUEZCN_D1",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "IENZQIKPVFGBNW_D1",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "IYXGSMUGOJNHAZ_D1",
+          "before": 14,
+          "after": 12
+        },
+        {
+          "mid": "JWUCHKBSVLQQCO_D1",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "KBOPZPXVLCULAV_D1",
+          "before": 19,
+          "after": 18
+        },
+        {
+          "mid": "MBUVEWMHONZEQD_D1",
+          "before": 7,
+          "after": 4
+        },
+        {
+          "mid": "NOEGNKMFWQHSLB_D1",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "NWUWYYSKZYIQAE_D1",
+          "before": 11,
+          "after": 6
+        },
+        {
+          "mid": "PRAUVHZJPXOEIF_D1",
+          "before": 20,
+          "after": 14
+        },
+        {
+          "mid": "QCDYQQDYXPDABM_D1",
+          "before": 9,
+          "after": 11
+        },
+        {
+          "mid": "QYSXJUFSXHHAJI_D1",
+          "before": 21,
+          "after": 19
+        },
+        {
+          "mid": "QZAYGJVTTNCVMB_D1",
+          "before": 2,
+          "after": 3
+        },
+        {
+          "mid": "SEEGHKWOBVVBTQ_D1",
+          "before": 8,
+          "after": 7
+        },
+        {
+          "mid": "SGUAFYQXFOLMHL_D1",
+          "before": 4,
+          "after": 2
+        },
+        {
+          "mid": "SHIBSTMRCDJXLN_D1",
+          "before": 12,
+          "after": 13
+        },
+        {
+          "mid": "SLYDIPAXCVVRNY_D1",
+          "before": 4,
+          "after": 2
+        },
+        {
+          "mid": "SNICXCGAKADSCV_D1",
+          "before": 5,
+          "after": 6
+        },
+        {
+          "mid": "VXPLXMJHHKHSOA_D1",
+          "before": 7,
+          "after": 9
+        },
+        {
+          "mid": "WTOYNNBCKUYIKC_D1",
+          "before": 4,
+          "after": 6
+        },
+        {
+          "mid": "WURBVZBTWMNKQT_D1",
+          "before": 20,
+          "after": 8
+        },
+        {
+          "mid": "XMGQYMWWDOXHJM_D1",
+          "before": 14,
+          "after": 15
+        },
+        {
+          "mid": "XXOYNJXVWVNOOJ_D1",
+          "before": 6,
+          "after": 8
+        },
+        {
+          "mid": "YCIMNLLNPGFGHC_D1",
+          "before": 5,
+          "after": 9
+        },
+        {
+          "mid": "YFBPRJGDJKVWAH_D1",
+          "before": 12,
+          "after": 10
+        },
+        {
+          "mid": "YNEVBPNZHBAYOA_D1",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "YOSHYTLCDANDAN_D1",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "YZMKFMIZNSOPSN_D1",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "ZLIBICFPKPWGIZ_D1",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "ZRJBHWIHUMBLCN_D1",
+          "before": 9,
+          "after": 6
+        }
+      ]
+    },
+    "D2": {
+      "all": {
+        "baseline": {
+          "n": 612,
+          "MRR@25": 0.7737117162487333,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.6633986928104575,
+          "Recall@5": 0.9084967320261438,
+          "Recall@10": 0.946078431372549,
+          "Recall@25": 0.9869281045751634,
+          "Recall@100": 0.9950980392156863,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 150,
+            "1": 406,
+            "6-25": 48,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 492,
+        "eligible": 541,
+        "delta_MRR@25": 0.006482887237024948,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.0040983760088233005,
+          0.009202440571892668
+        ],
+        "variant": {
+          "n": 612,
+          "MRR@25": 0.7801946034857582,
+          "candidate_coverage": 0.9967320261437909,
+          "Recall@1": 0.6633986928104575,
+          "Recall@5": 0.9215686274509803,
+          "Recall@10": 0.9591503267973857,
+          "Recall@25": 0.9869281045751634,
+          "Recall@100": 0.9950980392156863,
+          "Recall@500": 0.9967320261437909,
+          "rank_distribution": {
+            "2-5": 158,
+            "1": 406,
+            "6-25": 40,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "truth_improved": 53,
+        "truth_worsened": 8,
+        "oracle_delta": 0.04502183467651005
+      },
+      "identity_stable": {
+        "baseline": {
+          "n": 580,
+          "MRR@25": 0.7695807042059705,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.6586206896551724,
+          "Recall@5": 0.9051724137931034,
+          "Recall@10": 0.9448275862068966,
+          "Recall@25": 0.9862068965517241,
+          "Recall@100": 0.9948275862068966,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 143,
+            "1": 382,
+            "6-25": 47,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 466,
+        "eligible": 511,
+        "delta_MRR@25": 0.006375942188928674,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          0.003844551559869065,
+          0.009230999310674618
+        ],
+        "variant": {
+          "n": 580,
+          "MRR@25": 0.7759566463948991,
+          "candidate_coverage": 0.996551724137931,
+          "Recall@1": 0.6586206896551724,
+          "Recall@5": 0.9189655172413793,
+          "Recall@10": 0.9586206896551724,
+          "Recall@25": 0.9862068965517241,
+          "Recall@100": 0.9948275862068966,
+          "Recall@500": 0.996551724137931,
+          "rank_distribution": {
+            "2-5": 151,
+            "1": 382,
+            "6-25": 39,
+            "26-100": 5,
+            "101-500": 1,
+            "absent": 2
+          }
+        },
+        "truth_improved": 50,
+        "truth_worsened": 8,
+        "oracle_delta": 0.04604849090825182
+      },
+      "truth_changes": [
+        {
+          "mid": "ACNHBCIZLNNLRS_D2",
+          "before": 14,
+          "after": 8
+        },
+        {
+          "mid": "AMOGMTLMADGEOQ_D2",
+          "before": 7,
+          "after": 4
+        },
+        {
+          "mid": "ASUTZQLVASHGKV_D2",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "BBMULGJBVDDDNI_D2",
+          "before": 4,
+          "after": 2
+        },
+        {
+          "mid": "BMLIIPOXVWESJG_D2",
+          "before": 6,
+          "after": 5
+        },
+        {
+          "mid": "BSYNRYMUTXBXSQ_D2",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "CMKFQVZJOWHHDV_D2",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "CQLOYHZZZCWHSG_D2",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "CTRLABGOLIVAIY_D2",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "DTERQYGMUDWYAZ_D2",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "FKRCODPIKNYEAC_D2",
+          "before": 6,
+          "after": 3
+        },
+        {
+          "mid": "FYZBOYWSHKHDMT_D2",
+          "before": 5,
+          "after": 2
+        },
+        {
+          "mid": "GMBQZIIUCVWOCD_D2",
+          "before": 13,
+          "after": 14
+        },
+        {
+          "mid": "GNXFOGHNGIVQEH_D2",
+          "before": 2,
+          "after": 3
+        },
+        {
+          "mid": "GOLXNESZZPUPJE_D2",
+          "before": 22,
+          "after": 12
+        },
+        {
+          "mid": "HEYZWPRKKUGDCR_D2",
+          "before": 13,
+          "after": 8
+        },
+        {
+          "mid": "HSMVPDGQOIQYSR_D2",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "mid": "HSRJKNPTNIJEKV_D2",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "HUSISCNTLUEZCN_D2",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "IECPWNUMDGFDKC_D2",
+          "before": 6,
+          "after": 4
+        },
+        {
+          "mid": "IENZQIKPVFGBNW_D2",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "IUNBHEGRIBDSIH_D2",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "IYXGSMUGOJNHAZ_D2",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "JXSVIVRDWWRQRT_D2",
+          "before": 24,
+          "after": 23
+        },
+        {
+          "mid": "KBDSLGBFQAGHBE_D2",
+          "before": 10,
+          "after": 7
+        },
+        {
+          "mid": "LVVKXRQZSRUVPY_D2",
+          "before": 12,
+          "after": 8
+        },
+        {
+          "mid": "MPDGHEJMBKOTSU_D2",
+          "before": 14,
+          "after": 11
+        },
+        {
+          "mid": "NODILNFGTFIURN_D2",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "NWUWYYSKZYIQAE_D2",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "OIGNJSKKLXVSLS_D2",
+          "before": 12,
+          "after": 8
+        },
+        {
+          "mid": "OQIQSTLJSLGHID_D2",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "OZWKMVRBQXNZKK_D2",
+          "before": 6,
+          "after": 5
+        },
+        {
+          "mid": "PMTMAFAPLCGXGK_D2",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "mid": "PRAUVHZJPXOEIF_D2",
+          "before": 10,
+          "after": 7
+        },
+        {
+          "mid": "QBSJMKIUCUGGNG_D2",
+          "before": 6,
+          "after": 7
+        },
+        {
+          "mid": "RHMXXJGYXNZAPX_D2",
+          "before": 14,
+          "after": 13
+        },
+        {
+          "mid": "RMMXLENWKUUMAY_D2",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "RXPRRQLKFXBCSJ_D2",
+          "before": 19,
+          "after": 15
+        },
+        {
+          "mid": "RZGFUGXQKMEMOO_D2",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "mid": "SDIVYZXRQHWCKF_D2",
+          "before": 8,
+          "after": 6
+        },
+        {
+          "mid": "SEEGHKWOBVVBTQ_D2",
+          "before": 8,
+          "after": 7
+        },
+        {
+          "mid": "SGUAFYQXFOLMHL_D2",
+          "before": 4,
+          "after": 2
+        },
+        {
+          "mid": "SLYDIPAXCVVRNY_D2",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "SQOJOAFXDQDRGF_D2",
+          "before": 6,
+          "after": 3
+        },
+        {
+          "mid": "TWDKBDSVUUKABK_D2",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "TZBJGXHYKVUXJN_D2",
+          "before": 12,
+          "after": 10
+        },
+        {
+          "mid": "UZCXPYDBYUEZCV_D2",
+          "before": 6,
+          "after": 4
+        },
+        {
+          "mid": "UZVHFVZFNXBMQJ_D2",
+          "before": 13,
+          "after": 12
+        },
+        {
+          "mid": "VAOCPAMSLUNLGC_D2",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "VHRSUDSXCMQTMA_D2",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "mid": "VXPLXMJHHKHSOA_D2",
+          "before": 7,
+          "after": 9
+        },
+        {
+          "mid": "WSQWAMGRHJQANC_D2",
+          "before": 19,
+          "after": 17
+        },
+        {
+          "mid": "WURBVZBTWMNKQT_D2",
+          "before": 16,
+          "after": 6
+        },
+        {
+          "mid": "XEGGRYVFLWGFHI_D2",
+          "before": 19,
+          "after": 21
+        },
+        {
+          "mid": "XEVQXKKKAVVSMW_D2",
+          "before": 24,
+          "after": 12
+        },
+        {
+          "mid": "XXOYNJXVWVNOOJ_D2",
+          "before": 6,
+          "after": 8
+        },
+        {
+          "mid": "YCIMNLLNPGFGHC_D2",
+          "before": 3,
+          "after": 5
+        },
+        {
+          "mid": "YFBPRJGDJKVWAH_D2",
+          "before": 11,
+          "after": 10
+        },
+        {
+          "mid": "YRRAGUMVDQQZIY_D2",
+          "before": 12,
+          "after": 8
+        },
+        {
+          "mid": "ZDQWESQEGGJUCH_D2",
+          "before": 3,
+          "after": 4
+        },
+        {
+          "mid": "ZRJBHWIHUMBLCN_D2",
+          "before": 6,
+          "after": 5
+        }
+      ]
+    }
+  },
+  "kernel_version": null,
+  "submission_ref": null,
+  "kaggle_score": null,
+  "local_gate": true,
+  "decision": "KEEP for further validation"
+}

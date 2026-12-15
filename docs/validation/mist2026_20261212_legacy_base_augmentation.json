@@ -1,0 +1,18 @@
+{
+  "scope": "actual public legacy base checkpoint hyperparameters; inspect separately from fine-tuning composition",
+  "model_path": "temp_probe/mist/pretrained_models/mist_fp_canopus_pretrain.ckpt",
+  "sha256": "a5a37e2b269f9a5ec483bd7fd2d3402257ce5f223270d534610fe41c7c4c5dea",
+  "verified_public_md5": "949947d5af162d6aeefbf698262167e7",
+  "public_release": "https://zenodo.org/records/8316682",
+  "public_release_license": "Other (Open), No further description; API id other-open",
+  "actual_hyper_parameters": {
+    "labels_file": "data/paired_spectra/canopus_train/labels.tsv",
+    "split_file": "data/paired_spectra/canopus_train/splits/canopus_hplus_100_0.tsv",
+    "augment_data": true,
+    "augment_prob": 0.5,
+    "forward_labels": "data/paired_spectra/canopus_train/aug_iceberg_canopus_train/biomols_filtered_smiles_canopus_train_labels.tsv",
+    "forward_aug_folder": "data/paired_spectra/canopus_train/aug_iceberg_canopus_train/canopus_hplus_100_0/subforms/",
+    "frac_orig": 0.6
+  },
+  "conclusion": "verified public legacy base includes ICEBERG synthetic augmentation; exact synthetic molecule overlap and forward-model training provenance not independently traced. Source-code MIT license does not establish separately released weights are CC0. Fine-tuning solely on enveda-180 does not erase pretraining provenance."
+}

@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-14T15:39:24.187333+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "rank": 1866,
+  "teams": 7388,
+  "deadline": "2026-12-14 23:59:00",
+  "daily_limit": 5,
+  "submitted_today": 1,
+  "submissions_disabled": false,
+  "leader": "0.595",
+  "previous_best": 0.524,
+  "ref": 59848555,
+  "status": "SubmissionStatus.COMPLETE",
+  "score": "0.532",
+  "kernel": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+  "submitted_utc": "2026-12-14T05:47:59.143000",
+  "error": ""
+}

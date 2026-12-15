@@ -1,0 +1,155 @@
+{
+  "utc": "2026-12-14T05:47:55.271070+00:00",
+  "kernel": "abhishek6545/casmi26-v162-iter17-control",
+  "kernel_version": 1,
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "message": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+  "used_today_before": 0,
+  "daily_limit": 5,
+  "deadline": "2026-12-14 23:59:00",
+  "rank_before": 2496,
+  "teams_before": 7360,
+  "verified_best_before": 0.524,
+  "integrity": {
+    "source_digest": "bbe7f570dbf5c138b33e2afedfb49188bb70c9cb2b53bd594b620e52e34810d8",
+    "rerun": false,
+    "rows": 400,
+    "sizes": {
+      "25": 12,
+      "1": 388
+    },
+    "sha256": "02d821754b4abfb69f2820c898d1e36b9f87fea8c13a4c6310beb74295ad050e",
+    "analog_rows": 308,
+    "e160": {
+      "status": "applied",
+      "errors": 0,
+      "n_v10_scored": 12,
+      "n_v9_scored": 12,
+      "n_cp_scored": 12,
+      "n_v11_scored": 12,
+      "n_ice_scored": 11,
+      "n_gl_scored": 11,
+      "n_pos_fused": 11,
+      "n_neg_fused": 1
+    }
+  },
+  "gpu_test": {
+    "status": "no active molecules (all shielded or <3 cands): submission unchanged",
+    "alpha_jn": 0.45,
+    "w_log": 0.31,
+    "rrf_alpha": 0.25,
+    "lib_shield_tau": 0.8,
+    "keep1": true,
+    "device": "cuda",
+    "lib_shield_entries": 400,
+    "n_sub_mols": 400,
+    "n_lib_shielded": 12,
+    "n_active": 0,
+    "seconds": 21.57,
+    "commit_selftest": {
+      "status": "written",
+      "device": "cuda",
+      "models_used": {
+        "em_fpformer": 0.19,
+        "specconv": 0.15,
+        "cross_attn": 0.1,
+        "isoset_crossattn": 0.07,
+        "molgraph_2d": 0.07,
+        "atompeak_bridge": 0.11,
+        "fragdiff_emformer": 0.21,
+        "fragdiff_bridge": 0.1
+      },
+      "crossattn_ckpt": "cross_attn_v3.pt",
+      "fragdiff_ckpt": "fragdiff_v2.pt",
+      "fragdiff_bridge_ckpt": "fragdiff_bridge_v1.pt",
+      "molgraph_ckpt": "molgraph_2d_v2.pt",
+      "isoset_ckpt": "isoset_crossattn_v2.pt",
+      "atompeak_ckpt": "atompeak_bridge_v1.pt",
+      "model_seconds": {
+        "em_fpformer": 1.44,
+        "specconv": 4.03,
+        "cross_attn": 0.68,
+        "isoset_crossattn": 0.97,
+        "molgraph_2d": 0.72,
+        "atompeak_bridge": 0.46,
+        "fragdiff_emformer": 1.43,
+        "fragdiff_bridge": 0.52
+      },
+      "fp_stats": {
+        "total_unique": 100,
+        "pool_hit": 16,
+        "rdkit_ok": 84,
+        "rdkit_fail": 0
+      },
+      "graph_feat_seconds": 0.09,
+      "graph_valid": 100,
+      "graph_fail": 0,
+      "all_eight_self_ok": true,
+      "jn4_cache_keys": {
+        "v10": 12,
+        "v9": 12,
+        "cp": 12,
+        "v11": 12
+      },
+      "n_jn4_used": 4,
+      "n_jn4_full4": 4,
+      "reranked": 4,
+      "top5_changed": 2,
+      "r1_moved": 0,
+      "seconds": 12.25
+    }
+  },
+  "remote_metadata": {
+    "id": "abhishek6545/casmi26-v162-iter17-control",
+    "id_no": 152008623,
+    "title": "CASMI26 v162 Iter17 control",
+    "code_file": "casmi26-v162-iter17-control.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "keywords": [
+      "gpu"
+    ],
+    "dataset_sources": [
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "sanpier/casmi-spectrum-model-v1",
+      "sanpier/catalogue-experiment-saner",
+      "taeyangg4/casmi26-extlib-gnps-full",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "taeyangg4/casmi26-fr3to25-clean",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "cosmorin/casmi26-neon-3neural-scorers",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "jnliang/casmi26-scorer-v10-fwdfrag",
+      "jnliang/casmi26-scorer-v11-isomercross",
+      "bgunshui/casmi26-scorer-v2-model",
+      "jnliang/casmi26-scorer-v7-crossphys",
+      "jnliang/casmi26-scorer-v7-xinst",
+      "ishankarnick/casmi-scorer-x1full",
+      "ishankarnick/casmi26-vt0",
+      "ishankarnick/casmi26-vtlp",
+      "ishankarnick/casmi26-vtpid",
+      "ahmedberatozer/casmi26-glacier",
+      "ahmedberatozer/casmi26-iceberg",
+      "jnliang/casmi26-scorer-v9-fwdfrag",
+      "metric/rdkit-2026-3-3-wheel"
+    ],
+    "kernel_sources": [
+      "popwenman/casmi26-scorer-train-v80"
+    ],
+    "competition_sources": [
+      "enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "remote_inference_match": true,
+  "remote_receipt_match": true,
+  "output_version_limit": "current-output endpoint, also matched push and downloaded code"
+}

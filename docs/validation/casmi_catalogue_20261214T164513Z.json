@@ -1,0 +1,4928 @@
+{
+  "utc": "2026-12-14T16:45:13.876555+00:00",
+  "baseline": "COCONUT September 2026, no TRAIN deduplication",
+  "change": "Add PubChemLite and non-pool natural products at fixed observed mass",
+  "leakage_controls": "No reference spectra, truth deletion or answer-dependent retrieval. Official RDKit 2026.03.3 identity.",
+  "sdf_records": 738823,
+  "sdf_sha256": "35d36fd938248afa8c79b7cde232d535a007819ac0f58d254e4119234529eca8",
+  "slates": "artifacts\\scratch\\catalogue_slates_35d36fd93824.json",
+  "slates_sha256": "d0cd5d3c6bba7d4ca0afb581bdd3b5715aac75f29bb4726cde2b6a903608bafe",
+  "coverage": {
+    "n": 612,
+    "coconut": 548,
+    "pcl": 579,
+    "np": 0,
+    "new_truths": 59,
+    "missing_union": 5,
+    "median_base_size": 19.0
+  },
+  "massbank": {
+    "raw_disjoint": 11,
+    "missing_union": 5,
+    "added_pcl": 0,
+    "scope": "Connectivity screen only. Insufficient independent MS2 positives for assessing promotion."
+  },
+  "rows": [
+    {
+      "raw": "AAEVYOVXGOFMJO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "AAWZDTNXLSGCEK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 15
+    },
+    {
+      "raw": "ACNHBCIZLNNLRS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 22,
+      "n_union": 24
+    },
+    {
+      "raw": "ACWBQPMHZXGDFX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 31,
+      "n_union": 32
+    },
+    {
+      "raw": "ADEBPBSSDYVVLD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 21,
+      "n_union": 24
+    },
+    {
+      "raw": "AGOYDEPGAOXOCK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 6
+    },
+    {
+      "raw": "AHOUBRCZNHFOSL",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 17
+    },
+    {
+      "raw": "AIONOLUJZLIMTK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 225,
+      "n_union": 231
+    },
+    {
+      "raw": "ALEXXDVDDISNDU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 152,
+      "n_union": 155
+    },
+    {
+      "raw": "AMOGMTLMADGEOQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 21,
+      "n_union": 24
+    },
+    {
+      "raw": "AMRQXHFXNZFDCH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 26,
+      "n_union": 32
+    },
+    {
+      "raw": "ANJTVLIZGCUXLD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 37
+    },
+    {
+      "raw": "APAJFZPFBHMFQR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 16
+    },
+    {
+      "raw": "AQCHWTWZEMGIFD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 11
+    },
+    {
+      "raw": "AQOKCDNYWBIDND",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 19
+    },
+    {
+      "raw": "ASUTZQLVASHGKV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 71,
+      "n_union": 76
+    },
+    {
+      "raw": "ATBZZQPALSPNMF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 70,
+      "n_union": 78
+    },
+    {
+      "raw": "AUVVAXYIELKVAI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 13
+    },
+    {
+      "raw": "AUYYCJSJGJYCDS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "AYXYPKUFHZROOJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 21,
+      "n_union": 32
+    },
+    {
+      "raw": "AZQWKYJCGOJGHM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "BBMULGJBVDDDNI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 38,
+      "n_union": 38
+    },
+    {
+      "raw": "BBNQQADTFFCFGB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 21
+    },
+    {
+      "raw": "BBXXLROWFHWFQY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 16
+    },
+    {
+      "raw": "BCTQJXQXJVLSIG",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 60,
+      "n_union": 65
+    },
+    {
+      "raw": "BDCDNTVZSILEOY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 39,
+      "n_union": 39
+    },
+    {
+      "raw": "BHHGXPLMPWCGHP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 32,
+      "n_union": 48
+    },
+    {
+      "raw": "BHQCQFFYRZLCQQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 65,
+      "n_union": 66
+    },
+    {
+      "raw": "BJRNKVDFDLYUGJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 27
+    },
+    {
+      "raw": "BLGXFZZNTVWLAY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 142,
+      "n_union": 145
+    },
+    {
+      "raw": "BLJRIMJGRPQVNF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 19
+    },
+    {
+      "raw": "BLUAFEHZUWYNDE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 197,
+      "n_union": 198
+    },
+    {
+      "raw": "BMLIIPOXVWESJG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 35,
+      "n_union": 36
+    },
+    {
+      "raw": "BNRNXUUZRGQAQC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 19
+    },
+    {
+      "raw": "BOVGTQGAOIONJV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 10
+    },
+    {
+      "raw": "BPRHUIZQVSMCRT",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 14
+    },
+    {
+      "raw": "BPZSYCZIITTYBL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 44,
+      "n_union": 52
+    },
+    {
+      "raw": "BSYNRYMUTXBXSQ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 65,
+      "n_union": 75
+    },
+    {
+      "raw": "BUGYDGFZZOZRHP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 12
+    },
+    {
+      "raw": "BXNJHAXVSOCGBA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 28,
+      "n_union": 47
+    },
+    {
+      "raw": "BXPMAGSOWXBZHS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 16
+    },
+    {
+      "raw": "BZMIHNKNQJJVRO",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 13,
+      "n_union": 16
+    },
+    {
+      "raw": "CBGUOGMQLZIXBE",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 22,
+      "n_union": 23
+    },
+    {
+      "raw": "CBPNZQVSJQDFBE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 5
+    },
+    {
+      "raw": "CCGPUGMWYLICGL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 10
+    },
+    {
+      "raw": "CEUORZQYGODEFX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 23
+    },
+    {
+      "raw": "CFRPSFYHXJZSBI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 158,
+      "n_union": 177
+    },
+    {
+      "raw": "CGIGDMFJXJATDK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 32
+    },
+    {
+      "raw": "CGTADGCBEXYWNE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "CHJJGSNFBQVOTG",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "CIFWZNRJIBNXRE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 10
+    },
+    {
+      "raw": "CJDRUOGAGYHKKD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 66,
+      "n_union": 70
+    },
+    {
+      "raw": "CJDWRQLODFKPEL",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 5
+    },
+    {
+      "raw": "CJHYKSSBQRABTM",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 59,
+      "n_union": 60
+    },
+    {
+      "raw": "CJPQIRJHIZUAQP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 51,
+      "n_union": 56
+    },
+    {
+      "raw": "CKEXCBVNKRHAMX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 226,
+      "n_union": 228
+    },
+    {
+      "raw": "CKLJMWTZIZZHCS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 10
+    },
+    {
+      "raw": "CLEXYFLHGFJONT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 16
+    },
+    {
+      "raw": "CLSVJBIHYWPGQY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 61,
+      "n_union": 61
+    },
+    {
+      "raw": "CMKFQVZJOWHHDV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 67,
+      "n_union": 73
+    },
+    {
+      "raw": "CMWTZPSULFXXJA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 89,
+      "n_union": 95
+    },
+    {
+      "raw": "CNIIGCLFLJGOGP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 19
+    },
+    {
+      "raw": "CQLOYHZZZCWHSG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 16,
+      "n_union": 24
+    },
+    {
+      "raw": "CRSFLLTWRCYNNX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 23
+    },
+    {
+      "raw": "CTRLABGOLIVAIY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 32,
+      "n_union": 39
+    },
+    {
+      "raw": "CWVRJTMFETXNAD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 40,
+      "n_union": 40
+    },
+    {
+      "raw": "CXEGAUYXQAKHKJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 6
+    },
+    {
+      "raw": "CZMRCDWAGMRECN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 66,
+      "n_union": 68
+    },
+    {
+      "raw": "DATAGRPVKZEWHA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 16,
+      "n_union": 19
+    },
+    {
+      "raw": "DBEPLOCGEIEOCV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 7
+    },
+    {
+      "raw": "DDUIUBPJPOKOMV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "DFMAXQKDIGCMTL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 43,
+      "n_union": 48
+    },
+    {
+      "raw": "DHHVAGZRUROJKS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 62
+    },
+    {
+      "raw": "DIRFUJHNVNOBMY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 65,
+      "n_union": 93
+    },
+    {
+      "raw": "DJBNUMBKLMJRSA",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 40,
+      "n_union": 43
+    },
+    {
+      "raw": "DKHGMERMDICWDU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "DKNWSYNQZKUICI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 19
+    },
+    {
+      "raw": "DMYHGDXADUDKCQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 35,
+      "n_union": 38
+    },
+    {
+      "raw": "DOFJNFPSMUCECH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 125,
+      "n_union": 127
+    },
+    {
+      "raw": "DOUMFZQKYFQNTF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 121,
+      "n_union": 123
+    },
+    {
+      "raw": "DQFBYFPFKXHELB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 16
+    },
+    {
+      "raw": "DQMZLTXERSFNPB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 50,
+      "n_union": 60
+    },
+    {
+      "raw": "DQZCVNGCTZLGAQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 10
+    },
+    {
+      "raw": "DSKJPMWIHSOYEA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 19
+    },
+    {
+      "raw": "DSSYKIVIOFKYAU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 172,
+      "n_union": 212
+    },
+    {
+      "raw": "DTDSAWVUFPGDMX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 13
+    },
+    {
+      "raw": "DTERQYGMUDWYAZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 22
+    },
+    {
+      "raw": "DUXQKCCELUKXOE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 37,
+      "n_union": 38
+    },
+    {
+      "raw": "DVGGLGXQSFURLP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 48,
+      "n_union": 50
+    },
+    {
+      "raw": "DWFZBUWUXWZWKD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 21
+    },
+    {
+      "raw": "DWTTZBARDOXEAM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 69,
+      "n_union": 72
+    },
+    {
+      "raw": "DXDRHHKMWQZJHT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 137,
+      "n_union": 146
+    },
+    {
+      "raw": "FASDKYOPVNHBLU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "FBOUIAKEJMZPQG",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 6
+    },
+    {
+      "raw": "FBPFZTCFMRRESA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 6
+    },
+    {
+      "raw": "FBWWXAGANVJTLU",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 225,
+      "n_union": 231
+    },
+    {
+      "raw": "FELGMEQIXOGIFQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 27
+    },
+    {
+      "raw": "FFGPTBGBLSHEPO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 20
+    },
+    {
+      "raw": "FGXWKSZFVQUSTL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 64,
+      "n_union": 67
+    },
+    {
+      "raw": "FJKROLUGYXJWQN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 22,
+      "n_union": 22
+    },
+    {
+      "raw": "FKRCODPIKNYEAC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 26,
+      "n_union": 49
+    },
+    {
+      "raw": "FNYLWPVRPXGIIP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 12
+    },
+    {
+      "raw": "FOXFZRUHNHCZPX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 4
+    },
+    {
+      "raw": "FQKUGOMFVDPBIZ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 12
+    },
+    {
+      "raw": "FSASIHFSFGAIJM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 9
+    },
+    {
+      "raw": "FSNCEEGOMTYXKY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 42,
+      "n_union": 58
+    },
+    {
+      "raw": "FTVWIRXFELQLPI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 159,
+      "n_union": 164
+    },
+    {
+      "raw": "FVYXIJYOAGAUQK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 39,
+      "n_union": 46
+    },
+    {
+      "raw": "FXFYOPQLGGEACP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 40,
+      "n_union": 45
+    },
+    {
+      "raw": "FXNFHKRTJBSTCS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 130,
+      "n_union": 132
+    },
+    {
+      "raw": "FYZBOYWSHKHDMT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 18
+    },
+    {
+      "raw": "GBBSUAFBMRNDJC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 27
+    },
+    {
+      "raw": "GBOGMAARMMDZGR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 28
+    },
+    {
+      "raw": "GBXSMTUPTTWBMN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 26,
+      "n_union": 27
+    },
+    {
+      "raw": "GEPDYQSQVLXLEU",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 11
+    },
+    {
+      "raw": "GFNANZIMVAIWHM",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 61,
+      "n_union": 65
+    },
+    {
+      "raw": "GGJRAQULURVTAJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 63,
+      "n_union": 69
+    },
+    {
+      "raw": "GGXICVAJURFBLW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 50,
+      "n_union": 51
+    },
+    {
+      "raw": "GHMLBKRAJCXXBS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 12
+    },
+    {
+      "raw": "GHXZTYHSJHQHIJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 64,
+      "n_union": 64
+    },
+    {
+      "raw": "GIJXKZJWITVLHI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 10
+    },
+    {
+      "raw": "GJSURZIOUXUGAL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "GKTWGGQPFAXNFI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 7
+    },
+    {
+      "raw": "GLKCOBIIZKYKFN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 9
+    },
+    {
+      "raw": "GMAUQNJOSOMMHI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 57,
+      "n_union": 58
+    },
+    {
+      "raw": "GMBQZIIUCVWOCD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 100,
+      "n_union": 103
+    },
+    {
+      "raw": "GNXFOGHNGIVQEH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 20
+    },
+    {
+      "raw": "GOLXNESZZPUPJE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 64,
+      "n_union": 68
+    },
+    {
+      "raw": "GPXLRLUVLMHHIK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 12
+    },
+    {
+      "raw": "GRBXNADBNJGZRK",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 141,
+      "n_union": 142
+    },
+    {
+      "raw": "GSDSWSVVBLHKDQ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 57,
+      "n_union": 62
+    },
+    {
+      "raw": "GYSCAQFHASJXRS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 5
+    },
+    {
+      "raw": "GYSSRZJIHXQEHQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 5
+    },
+    {
+      "raw": "GZSOSUNBTXMUFQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 101,
+      "n_union": 102
+    },
+    {
+      "raw": "GZYPWOGIYAIIPV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 20
+    },
+    {
+      "raw": "HAORKNGNJCEJBX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 9
+    },
+    {
+      "raw": "HAWJXYBZNNRMNO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 22
+    },
+    {
+      "raw": "HBPDKDSFLXWOAE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 2
+    },
+    {
+      "raw": "HDACQVRGBOVJII",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 21,
+      "n_union": 23
+    },
+    {
+      "raw": "HDOVUKNUBWVHOX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 92,
+      "n_union": 94
+    },
+    {
+      "raw": "HEBKCHPVOIAQTA",
+      "coconut": false,
+      "pcl": false,
+      "np": false,
+      "n_base": 2,
+      "n_union": 4
+    },
+    {
+      "raw": "HELXLJCILKEWJH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 8
+    },
+    {
+      "raw": "HEYZWPRKKUGDCR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 35
+    },
+    {
+      "raw": "HFCYZXMHUIHAQI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 15
+    },
+    {
+      "raw": "HGJXAVROWQLCTP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 25
+    },
+    {
+      "raw": "HHJUWIANJFBDHT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "HJCMDXDYPOUFDY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 7
+    },
+    {
+      "raw": "HJFZAYHYIWGLNL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 28
+    },
+    {
+      "raw": "HJUFTIJOISQSKQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 102,
+      "n_union": 106
+    },
+    {
+      "raw": "HNDVDQJCIGZPNO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 19
+    },
+    {
+      "raw": "HOKKHZGPKSLGJE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 26
+    },
+    {
+      "raw": "HOKKPVIRMVDYPB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 9
+    },
+    {
+      "raw": "HPHUVLMMVZITSG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 11
+    },
+    {
+      "raw": "HPNSFSBZBAHARI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 129,
+      "n_union": 135
+    },
+    {
+      "raw": "HSHNITRMYYLLCV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 52,
+      "n_union": 57
+    },
+    {
+      "raw": "HSMPDPBYAYSOBC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 56,
+      "n_union": 61
+    },
+    {
+      "raw": "HSMVPDGQOIQYSR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 12
+    },
+    {
+      "raw": "HSRJKNPTNIJEKV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 117,
+      "n_union": 136
+    },
+    {
+      "raw": "HSUGRBWQSSZJOP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 57,
+      "n_union": 60
+    },
+    {
+      "raw": "HTIQEAQVCYTUBX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 59,
+      "n_union": 62
+    },
+    {
+      "raw": "HTQMVQVXFRQIKW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 62,
+      "n_union": 63
+    },
+    {
+      "raw": "HUSISCNTLUEZCN",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 13,
+      "n_union": 13
+    },
+    {
+      "raw": "HYAFETHFCAUJAY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 15
+    },
+    {
+      "raw": "HYBRYAPKQCZIAE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 108,
+      "n_union": 111
+    },
+    {
+      "raw": "HYFHYPWGAURHIV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 15
+    },
+    {
+      "raw": "HZJKXKUJVSEEFU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 23
+    },
+    {
+      "raw": "HZRSNVGNWUDEFX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 24
+    },
+    {
+      "raw": "IAKHMKGGTNLKSZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 98,
+      "n_union": 98
+    },
+    {
+      "raw": "IAVUPMFITXYVAF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 7
+    },
+    {
+      "raw": "IBSNKSODLGJUMQ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 62,
+      "n_union": 67
+    },
+    {
+      "raw": "IECPWNUMDGFDKC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 71,
+      "n_union": 71
+    },
+    {
+      "raw": "IEDVJHCEMCRBQM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 26
+    },
+    {
+      "raw": "IENZQIKPVFGBNW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 26
+    },
+    {
+      "raw": "IFIQVSCCFRXSJV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 109,
+      "n_union": 110
+    },
+    {
+      "raw": "IKGXIBQEEMLURG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 157,
+      "n_union": 160
+    },
+    {
+      "raw": "IKIIZLYTISPENI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 42
+    },
+    {
+      "raw": "IKMDFBPHZNJCSN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 37,
+      "n_union": 38
+    },
+    {
+      "raw": "ILEDWLMCKZNDJK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 21
+    },
+    {
+      "raw": "IMIDOCRTMDIQIJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 32
+    },
+    {
+      "raw": "INJOMKTZOLKMBF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "INNPZTGYZSAJFN",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 12
+    },
+    {
+      "raw": "IOUVKUPGCMBWBT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 55,
+      "n_union": 58
+    },
+    {
+      "raw": "IPVQLZZIHOAWMC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 19
+    },
+    {
+      "raw": "IQHUITKNHOKGFC",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 38,
+      "n_union": 48
+    },
+    {
+      "raw": "IQVNEKKDSLOHHK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 20
+    },
+    {
+      "raw": "IRCMYGHHKLLGHV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 11
+    },
+    {
+      "raw": "ISEUFVQQFVOBCY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 5
+    },
+    {
+      "raw": "ISRUGXGCCGIOQO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 41,
+      "n_union": 53
+    },
+    {
+      "raw": "IUBSYMUCCVWXPE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 17
+    },
+    {
+      "raw": "IUNBHEGRIBDSIH",
+      "coconut": false,
+      "pcl": false,
+      "np": false,
+      "n_base": 7,
+      "n_union": 10
+    },
+    {
+      "raw": "IVOMOUWHDPKRLL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 8
+    },
+    {
+      "raw": "IVUXTESCPZUGJC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 10
+    },
+    {
+      "raw": "IXSZQYVWNJNRAL",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 10
+    },
+    {
+      "raw": "IYGYMKDQCDOMRE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 71,
+      "n_union": 74
+    },
+    {
+      "raw": "IYIKLHRQXLHMJQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "IYXGSMUGOJNHAZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 53
+    },
+    {
+      "raw": "IZEKFCXSFNUWAM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 5
+    },
+    {
+      "raw": "JBIMVDZLSHOPLA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 46,
+      "n_union": 53
+    },
+    {
+      "raw": "JCCNYMKQOSZNPW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 26
+    },
+    {
+      "raw": "JDUWHZOLEDOQSR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 6
+    },
+    {
+      "raw": "JEDYYFXHPAIBGR",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 10
+    },
+    {
+      "raw": "JGSARLDLIJGVTE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 17
+    },
+    {
+      "raw": "JLKIGFTWXXRPMT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 9
+    },
+    {
+      "raw": "JSDBKAHWADVXFU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 36
+    },
+    {
+      "raw": "JSDRRTOADPPCHY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 57,
+      "n_union": 59
+    },
+    {
+      "raw": "JURKNVYFZMSNLP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "JUVIOZPCNVVQFO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 118,
+      "n_union": 119
+    },
+    {
+      "raw": "JWUCHKBSVLQQCO",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 6
+    },
+    {
+      "raw": "JXCGFZXSOMJFOA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 11
+    },
+    {
+      "raw": "JXLYSJRDGCGARV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 13
+    },
+    {
+      "raw": "JXSVIVRDWWRQRT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 215,
+      "n_union": 215
+    },
+    {
+      "raw": "JXVIIQLNUPXOII",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 27
+    },
+    {
+      "raw": "JYGXADMDTFJGBT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 222,
+      "n_union": 228
+    },
+    {
+      "raw": "JYXSWDCPHRTYGU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 176,
+      "n_union": 177
+    },
+    {
+      "raw": "JZUFKLXOESDKRF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 7
+    },
+    {
+      "raw": "KBDSLGBFQAGHBE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 75,
+      "n_union": 76
+    },
+    {
+      "raw": "KBOPZPXVLCULAV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 33,
+      "n_union": 54
+    },
+    {
+      "raw": "KDLRVYVGXIQJDK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 24
+    },
+    {
+      "raw": "KDXKERNSBIXSRK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 17
+    },
+    {
+      "raw": "KIQQMECNKUGGKA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 40,
+      "n_union": 41
+    },
+    {
+      "raw": "KJPRLNWUNMBNBZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 25
+    },
+    {
+      "raw": "KKRXDNYRUZGPFM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 19
+    },
+    {
+      "raw": "KLLGGGQNRTVBSU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 99,
+      "n_union": 106
+    },
+    {
+      "raw": "KOHIRBRYDXPAMZ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 22
+    },
+    {
+      "raw": "KPUREKXXPHOJQT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 4
+    },
+    {
+      "raw": "KPYSYYIEGFHWSV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 13
+    },
+    {
+      "raw": "KQKPFRSPSRPDEB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "KQNZDYYTLMIZCT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 144,
+      "n_union": 152
+    },
+    {
+      "raw": "KRTSDMXIXPKRQR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 6
+    },
+    {
+      "raw": "KSMRODHGGIIXDV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 12
+    },
+    {
+      "raw": "KSQNKZMAMGACTL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 36,
+      "n_union": 42
+    },
+    {
+      "raw": "KTGFOCFYOZQVRJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 16
+    },
+    {
+      "raw": "KTZNZCYTXQYEHT",
+      "coconut": false,
+      "pcl": false,
+      "np": false,
+      "n_base": 10,
+      "n_union": 10
+    },
+    {
+      "raw": "KVWDHTXUZHCGIO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 10
+    },
+    {
+      "raw": "KWBPKUMWVXUSCA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 28,
+      "n_union": 28
+    },
+    {
+      "raw": "KYWSCMDFVARMPN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 60,
+      "n_union": 60
+    },
+    {
+      "raw": "LCQLHJZYVOQKHU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 17
+    },
+    {
+      "raw": "LEHOTFFKMJEONL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 7
+    },
+    {
+      "raw": "LESVOLZBIFDZGS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 8
+    },
+    {
+      "raw": "LESXFEZIFXFIQR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 22
+    },
+    {
+      "raw": "LEVWYRKDKASIDU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 5
+    },
+    {
+      "raw": "LJUQGASMPRMWIW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 21
+    },
+    {
+      "raw": "LKJPSUCKSLORMF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "LKYQLAWMNBFNJT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 35,
+      "n_union": 39
+    },
+    {
+      "raw": "LLQCRTZROWMVOL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 373,
+      "n_union": 385
+    },
+    {
+      "raw": "LMEKQMALGUDUQG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 7
+    },
+    {
+      "raw": "LMVPQMGRYSRMIW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 7
+    },
+    {
+      "raw": "LNEPOXFFQSENCJ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 20
+    },
+    {
+      "raw": "LNJNFVJKDJYTEU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 38,
+      "n_union": 41
+    },
+    {
+      "raw": "LOIYMIARKYCTBW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 27
+    },
+    {
+      "raw": "LPMXVESGRSUGHW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 6
+    },
+    {
+      "raw": "LPQZKKCYTLCDGQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 20
+    },
+    {
+      "raw": "LQDARGUHUSPFNL",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 4
+    },
+    {
+      "raw": "LSQZJLSUYDQPKJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 24
+    },
+    {
+      "raw": "LTXREWYXXSTFRX",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 16
+    },
+    {
+      "raw": "LUZSWWYKKLTDHU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 99,
+      "n_union": 106
+    },
+    {
+      "raw": "LVQDKIWDGQRHTE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "LVVKXRQZSRUVPY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 79,
+      "n_union": 89
+    },
+    {
+      "raw": "LXNHXLLTXMVWPM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 18
+    },
+    {
+      "raw": "LZFZMUMEGBBDTC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 33,
+      "n_union": 34
+    },
+    {
+      "raw": "MAEIEVLCKWDQJH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 18
+    },
+    {
+      "raw": "MAFMQEKGGFWBAB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 9
+    },
+    {
+      "raw": "MALFODICFSIXPO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 14
+    },
+    {
+      "raw": "MATGKVZWFZHCLI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 277,
+      "n_union": 283
+    },
+    {
+      "raw": "MBLBDJOUHNCFQT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 16,
+      "n_union": 20
+    },
+    {
+      "raw": "MBNGWHIJMBWFHU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 250,
+      "n_union": 253
+    },
+    {
+      "raw": "MBRLOUHOWLUMFF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 164,
+      "n_union": 170
+    },
+    {
+      "raw": "MBUVEWMHONZEQD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 12
+    },
+    {
+      "raw": "MCWXGJITAZMZEV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "METKIMKYRPQLGS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 21,
+      "n_union": 28
+    },
+    {
+      "raw": "MFWNKCLOYSRHCJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 62,
+      "n_union": 64
+    },
+    {
+      "raw": "MGJLSBDCWOSMHL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 80,
+      "n_union": 81
+    },
+    {
+      "raw": "MGLWZSOBALDPEK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 4
+    },
+    {
+      "raw": "MIFOMMKAVSCNKQ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 16,
+      "n_union": 19
+    },
+    {
+      "raw": "MINDHVHHQZYEEK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 24
+    },
+    {
+      "raw": "MJIHNNLFOKEZEW",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 9
+    },
+    {
+      "raw": "MKUXAQIIEYXACX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "MLKCGVHIFJBRCD",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 3
+    },
+    {
+      "raw": "MPDGHEJMBKOTSU",
+      "coconut": false,
+      "pcl": false,
+      "np": false,
+      "n_base": 308,
+      "n_union": 308
+    },
+    {
+      "raw": "MQTOSJVFKKJCRP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 38
+    },
+    {
+      "raw": "MSWZFWKMSRAUBD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 29,
+      "n_union": 32
+    },
+    {
+      "raw": "MVWVFYHBGMAFLY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 70,
+      "n_union": 70
+    },
+    {
+      "raw": "MXYUKLILVYORSK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 15
+    },
+    {
+      "raw": "MYSWGUAQZAJSOK",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 36,
+      "n_union": 44
+    },
+    {
+      "raw": "NDAUXUAQIAJITI",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 29
+    },
+    {
+      "raw": "NDDAHWYSQHTHNT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 11
+    },
+    {
+      "raw": "NFACJZMKEDPNKN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "NGBFQHCMQULJNZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 31,
+      "n_union": 36
+    },
+    {
+      "raw": "NGOLMNWQNHWEKU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 97,
+      "n_union": 98
+    },
+    {
+      "raw": "NGSWKAQJJWESNS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 42,
+      "n_union": 51
+    },
+    {
+      "raw": "NHDHVHZZCFYRSB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 57,
+      "n_union": 59
+    },
+    {
+      "raw": "NHOWDZOIZKMVAI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 2
+    },
+    {
+      "raw": "NJPPVKZQTLUDBO",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 3
+    },
+    {
+      "raw": "NKANXQFJJICGDU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "NNJVILVZKWQKPM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 18
+    },
+    {
+      "raw": "NNKVPIKMPCQWCG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 2
+    },
+    {
+      "raw": "NODILNFGTFIURN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 24
+    },
+    {
+      "raw": "NOEGNKMFWQHSLB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 37,
+      "n_union": 41
+    },
+    {
+      "raw": "NTBUBTCXACOEEC",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 144,
+      "n_union": 155
+    },
+    {
+      "raw": "NTYJJOPFIAHURM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 5
+    },
+    {
+      "raw": "NWBJYWHLCVSVIJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 39
+    },
+    {
+      "raw": "NWUWYYSKZYIQAE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 18
+    },
+    {
+      "raw": "NWWZPOKUUAIXIW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 5
+    },
+    {
+      "raw": "NYHBQMYGNKIUIF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 13
+    },
+    {
+      "raw": "NYOXRYYXRWJDKP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 51,
+      "n_union": 51
+    },
+    {
+      "raw": "OCJYIGYOJCODJL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 12
+    },
+    {
+      "raw": "ODHCTXKNWHHXJC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 19
+    },
+    {
+      "raw": "ODKSFYDXXFIFQN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 7
+    },
+    {
+      "raw": "ODQWQRRAPPTVAG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 15
+    },
+    {
+      "raw": "OFCNXPDARWKPPY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 16,
+      "n_union": 19
+    },
+    {
+      "raw": "OFOBLEOULBTSOW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "OGHNVEJMJSYVRP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 82,
+      "n_union": 83
+    },
+    {
+      "raw": "OGWKCGZFUXNPDA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 7
+    },
+    {
+      "raw": "OGYFATSSENRIKG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 18
+    },
+    {
+      "raw": "OIGNJSKKLXVSLS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 195,
+      "n_union": 198
+    },
+    {
+      "raw": "ONCZDRURRATYFI",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 50,
+      "n_union": 52
+    },
+    {
+      "raw": "ONIBWKKTOPOVIA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 42
+    },
+    {
+      "raw": "OOGJQPCLVADCPB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 11
+    },
+    {
+      "raw": "OQIQSTLJSLGHID",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 91,
+      "n_union": 93
+    },
+    {
+      "raw": "ORJVQPIHKOARKV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 43,
+      "n_union": 52
+    },
+    {
+      "raw": "OZWKMVRBQXNZKK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 41,
+      "n_union": 43
+    },
+    {
+      "raw": "PCZOHLXUXFIOCF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 111,
+      "n_union": 112
+    },
+    {
+      "raw": "PFTAWBLQPZVEMU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 114,
+      "n_union": 115
+    },
+    {
+      "raw": "PGOOBECODWQEAB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 3
+    },
+    {
+      "raw": "PHLBKPHSAVXXEF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 44,
+      "n_union": 48
+    },
+    {
+      "raw": "PHOQVHQSTUBQQK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 22,
+      "n_union": 29
+    },
+    {
+      "raw": "PHVGLTMQBUFIQQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 11
+    },
+    {
+      "raw": "PJVWKTKQMONHTI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 70,
+      "n_union": 70
+    },
+    {
+      "raw": "PLAPMLGJVGLZOV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 148,
+      "n_union": 148
+    },
+    {
+      "raw": "PLIKAWJENQZMHA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 29
+    },
+    {
+      "raw": "PLVPPLCLBIEYEA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 34
+    },
+    {
+      "raw": "PMRYVIKBURPHAH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 6
+    },
+    {
+      "raw": "PMTMAFAPLCGXGK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 89,
+      "n_union": 92
+    },
+    {
+      "raw": "PNMUAGGSDZXTHX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 10
+    },
+    {
+      "raw": "PNVNVHUZROJLTJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 36,
+      "n_union": 41
+    },
+    {
+      "raw": "PPDBOQMNKNNODG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 14
+    },
+    {
+      "raw": "PRAUVHZJPXOEIF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 109,
+      "n_union": 110
+    },
+    {
+      "raw": "PRLVTUNWOQKEAI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 5
+    },
+    {
+      "raw": "PSGAAPLEWMOORI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 88,
+      "n_union": 88
+    },
+    {
+      "raw": "PSIFNNKUMBGKDQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 50,
+      "n_union": 51
+    },
+    {
+      "raw": "PSOVNZZNOMJUBI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "PTCGDEVVHUXTMP",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 101,
+      "n_union": 105
+    },
+    {
+      "raw": "PUIYMUZLKQOUOZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 24
+    },
+    {
+      "raw": "PUYXTUJWRLOUCW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 20
+    },
+    {
+      "raw": "PWPJGUXAGUPAHP",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 0,
+      "n_union": 2
+    },
+    {
+      "raw": "PWWVAXIEGOYWEE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 9
+    },
+    {
+      "raw": "PXMNMQRDXWABCY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 19
+    },
+    {
+      "raw": "PYZRQGJRPPTADH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 4
+    },
+    {
+      "raw": "PZPPOCZWRGNKIR",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 4,
+      "n_union": 4
+    },
+    {
+      "raw": "PZXOQEXFMJCDPG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 2
+    },
+    {
+      "raw": "QAIPRVGONGVQAS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 65,
+      "n_union": 75
+    },
+    {
+      "raw": "QANMHLXAZMSUEX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 17
+    },
+    {
+      "raw": "QBSJMKIUCUGGNG",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 62,
+      "n_union": 97
+    },
+    {
+      "raw": "QCAWEPFNJXQPAN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 82,
+      "n_union": 88
+    },
+    {
+      "raw": "QCDYQQDYXPDABM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 37,
+      "n_union": 41
+    },
+    {
+      "raw": "QCHFTSOMWOSFHM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 31
+    },
+    {
+      "raw": "QEVHRUUCFGRFIF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 8
+    },
+    {
+      "raw": "QFJCIRLUMZQUOT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "QGXBDMJGAMFCBF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 80,
+      "n_union": 89
+    },
+    {
+      "raw": "QHMTXANCGGJZRX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 16
+    },
+    {
+      "raw": "QHTQREMOGMZHJV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 9
+    },
+    {
+      "raw": "QIVBCDIJIAJPQS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 31,
+      "n_union": 42
+    },
+    {
+      "raw": "QJPCKAJTLHDNCS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 138,
+      "n_union": 140
+    },
+    {
+      "raw": "QKXGRPHIBLICSC",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 131,
+      "n_union": 133
+    },
+    {
+      "raw": "QNAYBMKLOCPYGJ",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 9,
+      "n_union": 9
+    },
+    {
+      "raw": "QNBTYORWCCMPQP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 35
+    },
+    {
+      "raw": "QPCYNIYZPDJCMB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 133,
+      "n_union": 137
+    },
+    {
+      "raw": "QQQYTWIFVNKMRW",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 5
+    },
+    {
+      "raw": "QQTZGKRXYRFKIF",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 133,
+      "n_union": 135
+    },
+    {
+      "raw": "QWCRAEMEVRGPNT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 11
+    },
+    {
+      "raw": "QWXDTDWOYQPERX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 5
+    },
+    {
+      "raw": "QXKHYNVANLEOEG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 26
+    },
+    {
+      "raw": "QYIYFLOTGYLRGG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 3
+    },
+    {
+      "raw": "QYPPJABKJHAVHS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 6
+    },
+    {
+      "raw": "QYSXJUFSXHHAJI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 51,
+      "n_union": 51
+    },
+    {
+      "raw": "QZAYGJVTTNCVMB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 37
+    },
+    {
+      "raw": "RAPZEAPATHNIPO",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 85,
+      "n_union": 88
+    },
+    {
+      "raw": "RCFGIEPQSDGMJJ",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 158,
+      "n_union": 159
+    },
+    {
+      "raw": "RCINICONZNJXQF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 5
+    },
+    {
+      "raw": "RDOIQAHITMMDAJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 28
+    },
+    {
+      "raw": "RFDAIACWWDREDC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 11
+    },
+    {
+      "raw": "RFHAOTPXVQNOHP",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 21
+    },
+    {
+      "raw": "RGNPBRKPHBKNKX",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 0,
+      "n_union": 2
+    },
+    {
+      "raw": "RGNXWPVNPFAADO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 130,
+      "n_union": 132
+    },
+    {
+      "raw": "RHMXXJGYXNZAPX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 130,
+      "n_union": 132
+    },
+    {
+      "raw": "RHSUJRQZTQNSLL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 49,
+      "n_union": 60
+    },
+    {
+      "raw": "RJKFOVLPORLFTN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 105,
+      "n_union": 108
+    },
+    {
+      "raw": "RKUNBYITZUJHSG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 47,
+      "n_union": 51
+    },
+    {
+      "raw": "RLQJEEJISHYWON",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 2
+    },
+    {
+      "raw": "RLSSMJSEOOYNOY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 10
+    },
+    {
+      "raw": "RMFNNCGOSPBBAD",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 6
+    },
+    {
+      "raw": "RMMXLENWKUUMAY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 10
+    },
+    {
+      "raw": "RMOGWMIKYWRTKW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 9
+    },
+    {
+      "raw": "RNKMOGIPOMVCHO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 22,
+      "n_union": 22
+    },
+    {
+      "raw": "RODXRVNMMDRFIK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 67,
+      "n_union": 74
+    },
+    {
+      "raw": "RONZAEMNMFQXRA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 8
+    },
+    {
+      "raw": "RPTUSVTUFVMDQK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 9
+    },
+    {
+      "raw": "RQDJADAKIFFEKQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 23
+    },
+    {
+      "raw": "RQVYBGPQFYCBGX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "RRVIAQKBTUQODI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 8
+    },
+    {
+      "raw": "RTHCYVBBDHJXIQ",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 108,
+      "n_union": 113
+    },
+    {
+      "raw": "RTIXKCRFFJGDFG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 95,
+      "n_union": 95
+    },
+    {
+      "raw": "RTXOFQZKPXMALH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 8
+    },
+    {
+      "raw": "RUDATBOHQWOJDD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 42,
+      "n_union": 42
+    },
+    {
+      "raw": "RUZYUOTYCVRMRZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 16
+    },
+    {
+      "raw": "RWQKHEORZBHNRI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 8
+    },
+    {
+      "raw": "RWTNPBWLLIMQHL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 28,
+      "n_union": 29
+    },
+    {
+      "raw": "RWZYAGGXGHYGMB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 29,
+      "n_union": 45
+    },
+    {
+      "raw": "RXGUTQNKCXHALN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 68,
+      "n_union": 72
+    },
+    {
+      "raw": "RXPRRQLKFXBCSJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 143,
+      "n_union": 146
+    },
+    {
+      "raw": "RYAUSSKQMZRMAI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 13
+    },
+    {
+      "raw": "RYLHNOVXKPXDIP",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 0,
+      "n_union": 2
+    },
+    {
+      "raw": "RYMZZMVNJRMUDD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 85,
+      "n_union": 86
+    },
+    {
+      "raw": "RYWSYCQQUDFMAU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 183,
+      "n_union": 195
+    },
+    {
+      "raw": "RYYVLZVUVIJVGH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 46,
+      "n_union": 51
+    },
+    {
+      "raw": "RZEKVGVHFLEQIL",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 11
+    },
+    {
+      "raw": "RZGFUGXQKMEMOO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 83,
+      "n_union": 100
+    },
+    {
+      "raw": "RZILCCPWPBTYDO",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 5
+    },
+    {
+      "raw": "RZJQGNCSTQAWON",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 21,
+      "n_union": 26
+    },
+    {
+      "raw": "RZVAJINKPMORJF",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 53,
+      "n_union": 102
+    },
+    {
+      "raw": "SAPGTCDSBGMXCD",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 16,
+      "n_union": 19
+    },
+    {
+      "raw": "SDIVYZXRQHWCKF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 37,
+      "n_union": 46
+    },
+    {
+      "raw": "SEEGHKWOBVVBTQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 194,
+      "n_union": 195
+    },
+    {
+      "raw": "SGEWCQFRYRRZDC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 142,
+      "n_union": 148
+    },
+    {
+      "raw": "SGTNSNPWRIOYBX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 14
+    },
+    {
+      "raw": "SGUAFYQXFOLMHL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 51,
+      "n_union": 52
+    },
+    {
+      "raw": "SHIBSTMRCDJXLN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 144,
+      "n_union": 145
+    },
+    {
+      "raw": "SLXKOJJOQWFEFD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 30,
+      "n_union": 49
+    },
+    {
+      "raw": "SLYDIPAXCVVRNY",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 29,
+      "n_union": 29
+    },
+    {
+      "raw": "SNGHLUWTFLYPMT",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 24,
+      "n_union": 26
+    },
+    {
+      "raw": "SNICXCGAKADSCV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 18
+    },
+    {
+      "raw": "SNPPWIUOZRMYNY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 13
+    },
+    {
+      "raw": "SOUGWDPPRBKJEX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "SPJFYYJXNPEZDW",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 4,
+      "n_union": 4
+    },
+    {
+      "raw": "SQFSKOYWJBQGKQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 250,
+      "n_union": 253
+    },
+    {
+      "raw": "SQOJOAFXDQDRGF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 30,
+      "n_union": 32
+    },
+    {
+      "raw": "SRJQTHAZUNRMPR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 9
+    },
+    {
+      "raw": "STECJAGHUSJQJN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 71,
+      "n_union": 77
+    },
+    {
+      "raw": "STJLVHWMYQXCPB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 8
+    },
+    {
+      "raw": "STZYTFJPGGDRJD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 5
+    },
+    {
+      "raw": "SUBDBMMJDZJVOS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 14
+    },
+    {
+      "raw": "TTWJBBZEZQICBI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 18
+    },
+    {
+      "raw": "TUHVEAJXIMEOSA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 7
+    },
+    {
+      "raw": "TVLSRXXIMLFWEO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 6
+    },
+    {
+      "raw": "TWDKBDSVUUKABK",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 18,
+      "n_union": 21
+    },
+    {
+      "raw": "TZBJGXHYKVUXJN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 130,
+      "n_union": 132
+    },
+    {
+      "raw": "TZFNLOMSOLWIDK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 26
+    },
+    {
+      "raw": "TZJALUIVHRYQQB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 19
+    },
+    {
+      "raw": "UCHDWCPVSPXUMX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "UCTWMZQNUQWSLP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 28
+    },
+    {
+      "raw": "UEDUENGHJMELGK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 10
+    },
+    {
+      "raw": "UELITFHSCLAHKR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 5
+    },
+    {
+      "raw": "UFNOUKDBUJZYDE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 15
+    },
+    {
+      "raw": "UFULAYFCSOUIOV",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "UGJMXCAKCUNAIE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 27
+    },
+    {
+      "raw": "UGQMRVRMYYASKQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 20,
+      "n_union": 22
+    },
+    {
+      "raw": "UHDGCWIWMRVCDJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 12
+    },
+    {
+      "raw": "UHSKFQJFRQCDBE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 15
+    },
+    {
+      "raw": "UIDGLYUNOUKLBM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 108,
+      "n_union": 108
+    },
+    {
+      "raw": "UIKROCXWUNQSPJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 38
+    },
+    {
+      "raw": "UISUNVFOGSJSKD",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "ULFRLSNUDGIQQP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 21
+    },
+    {
+      "raw": "ULGZDMOVFRHVEP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 11
+    },
+    {
+      "raw": "UMGDCJDMYOKAJW",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "UPALKCDWIDYZDP",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 4,
+      "n_union": 10
+    },
+    {
+      "raw": "URDNHJIVMYZFRT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 16,
+      "n_union": 19
+    },
+    {
+      "raw": "UREBDLICKHMUKA",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 104,
+      "n_union": 112
+    },
+    {
+      "raw": "URFCJEUYXNAHFI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 140,
+      "n_union": 149
+    },
+    {
+      "raw": "UVKZSORBKUEBAZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 20
+    },
+    {
+      "raw": "UXADOQPNKNTIHB",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "UYJUZNLFJAWNEZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 13
+    },
+    {
+      "raw": "UYPYRKYUKCHHIB",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 5,
+      "n_union": 5
+    },
+    {
+      "raw": "UYRHHBXYXSYGHA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 19
+    },
+    {
+      "raw": "UZCXPYDBYUEZCV",
+      "coconut": false,
+      "pcl": false,
+      "np": false,
+      "n_base": 22,
+      "n_union": 35
+    },
+    {
+      "raw": "UZHSEJADLWPNLE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 176,
+      "n_union": 180
+    },
+    {
+      "raw": "UZKQTCBAMSWPJD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 18,
+      "n_union": 18
+    },
+    {
+      "raw": "UZVHFVZFNXBMQJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 14,
+      "n_union": 27
+    },
+    {
+      "raw": "VAOCPAMSLUNLGC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 8
+    },
+    {
+      "raw": "VBCVPMMZEGZULK",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 0,
+      "n_union": 2
+    },
+    {
+      "raw": "VCKUSRYTPJJLNI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 26,
+      "n_union": 27
+    },
+    {
+      "raw": "VDIPNVCWMXZNFY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 22,
+      "n_union": 35
+    },
+    {
+      "raw": "VDLGAVXLJYLFDH",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 0,
+      "n_union": 6
+    },
+    {
+      "raw": "VEENJGZXVHKXNB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 9
+    },
+    {
+      "raw": "VGEREEWJJVICBM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 169,
+      "n_union": 192
+    },
+    {
+      "raw": "VGKDLMBJGBXTGI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 4
+    },
+    {
+      "raw": "VHBFFQKBGNRLFZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 30
+    },
+    {
+      "raw": "VHLKTXFWDRXILV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 43,
+      "n_union": 48
+    },
+    {
+      "raw": "VHRSUDSXCMQTMA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 244,
+      "n_union": 245
+    },
+    {
+      "raw": "VHYCDWMUTMEGQY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 17,
+      "n_union": 18
+    },
+    {
+      "raw": "VMWNQDUVQKEIOC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 42,
+      "n_union": 47
+    },
+    {
+      "raw": "VMXUWOKSQNHOCA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 9
+    },
+    {
+      "raw": "VNONINPVFQTJOC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 31,
+      "n_union": 31
+    },
+    {
+      "raw": "VOVIALXJUBGFJZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 133,
+      "n_union": 135
+    },
+    {
+      "raw": "VQAYFKKCNSOZKM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 19
+    },
+    {
+      "raw": "VRSRXLJTYQVOHC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 49,
+      "n_union": 52
+    },
+    {
+      "raw": "VTRAEEWXHOVJFV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 52,
+      "n_union": 54
+    },
+    {
+      "raw": "VVIUBCNYACGLLV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "VXPLXMJHHKHSOA",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 73,
+      "n_union": 112
+    },
+    {
+      "raw": "WCGUUGGRBIKTOS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 383,
+      "n_union": 385
+    },
+    {
+      "raw": "WCXDHFDTOYPNIE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 29
+    },
+    {
+      "raw": "WFDXOXNFNRHQEC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 24,
+      "n_union": 25
+    },
+    {
+      "raw": "WIGIZIANZCJQQY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 29,
+      "n_union": 31
+    },
+    {
+      "raw": "WIONIXOBNMDJFJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 24
+    },
+    {
+      "raw": "WJCNZQLZVWNLKY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 5
+    },
+    {
+      "raw": "WJXSWCUQABXPFS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 33,
+      "n_union": 54
+    },
+    {
+      "raw": "WKBPZYKAUNRMKP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 9
+    },
+    {
+      "raw": "WLFDQEVORAMCIM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 3
+    },
+    {
+      "raw": "WMBWREPUVVBILR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 23,
+      "n_union": 24
+    },
+    {
+      "raw": "WMWTYOKRWGGJOA",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 29,
+      "n_union": 31
+    },
+    {
+      "raw": "WNMJYKCGWZFFKR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 13
+    },
+    {
+      "raw": "WOXKDUGGOYFFRN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 44,
+      "n_union": 47
+    },
+    {
+      "raw": "WQMLFJWIKARBFW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 43,
+      "n_union": 44
+    },
+    {
+      "raw": "WRPIRSINYZBGPK",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 5
+    },
+    {
+      "raw": "WSEQXVZVJXJVFP",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 7
+    },
+    {
+      "raw": "WSQWAMGRHJQANC",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 285,
+      "n_union": 289
+    },
+    {
+      "raw": "WTDRDQBEARUVNC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 28,
+      "n_union": 37
+    },
+    {
+      "raw": "WTOYNNBCKUYIKC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 312,
+      "n_union": 326
+    },
+    {
+      "raw": "WURBVZBTWMNKQT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 17
+    },
+    {
+      "raw": "WWJZWCUNLNYYAU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 4
+    },
+    {
+      "raw": "WXUZAHCNPWONDH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 63,
+      "n_union": 69
+    },
+    {
+      "raw": "WYEMLYFITZORAB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 5
+    },
+    {
+      "raw": "WYJAPUKIYAZSEM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 55,
+      "n_union": 62
+    },
+    {
+      "raw": "WZJZMXBKUWKXTQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 45,
+      "n_union": 50
+    },
+    {
+      "raw": "WZZLDXDUQPOXNW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 9
+    },
+    {
+      "raw": "XAIPTRIXGHTTNT",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 5
+    },
+    {
+      "raw": "XEGGRYVFLWGFHI",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 47,
+      "n_union": 62
+    },
+    {
+      "raw": "XEVQXKKKAVVSMW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 86,
+      "n_union": 97
+    },
+    {
+      "raw": "XFNJVJPLKCPIBV",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 4,
+      "n_union": 4
+    },
+    {
+      "raw": "XFYDIVBRZNQMJC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 2
+    },
+    {
+      "raw": "XFZJEEAOWLFHDH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 57,
+      "n_union": 57
+    },
+    {
+      "raw": "XGWIJUOSCAQSSV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 9
+    },
+    {
+      "raw": "XGYIMTFOTBMPFP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 15
+    },
+    {
+      "raw": "XHCADAYNFIFUHF",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 26,
+      "n_union": 31
+    },
+    {
+      "raw": "XIGAUIHYSDTJHW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 9
+    },
+    {
+      "raw": "XIQVNETUBQGFHX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 46,
+      "n_union": 49
+    },
+    {
+      "raw": "XJLATMLVMSFZBN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "XJQPQKLURWNAAH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 39,
+      "n_union": 40
+    },
+    {
+      "raw": "XKJMBINCVNINCA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 8
+    },
+    {
+      "raw": "XKLMZUWKNUAPSZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 30,
+      "n_union": 30
+    },
+    {
+      "raw": "XMAYWYJOQHXEEK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 7
+    },
+    {
+      "raw": "XMGQYMWWDOXHJM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 92,
+      "n_union": 97
+    },
+    {
+      "raw": "XMTQQYYKAHVGBJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 10
+    },
+    {
+      "raw": "XNXXZRQPTAQILV",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 30,
+      "n_union": 30
+    },
+    {
+      "raw": "XOFYZVNMUHMLCC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 177,
+      "n_union": 181
+    },
+    {
+      "raw": "XOJVHLIYNSOZOO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 45,
+      "n_union": 45
+    },
+    {
+      "raw": "XPCFTKFZXHTYIP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 116,
+      "n_union": 120
+    },
+    {
+      "raw": "XQCGNURMLWFQJR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 53,
+      "n_union": 56
+    },
+    {
+      "raw": "XQSPYNMVSIKCOC",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 2,
+      "n_union": 4
+    },
+    {
+      "raw": "XQYZDYMELSJDRZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 108,
+      "n_union": 110
+    },
+    {
+      "raw": "XRWQBDJPMXRDOQ",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 63,
+      "n_union": 63
+    },
+    {
+      "raw": "XUCIJNAGGSZNQT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 45,
+      "n_union": 47
+    },
+    {
+      "raw": "XUFQPHANEAPEMJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 5,
+      "n_union": 5
+    },
+    {
+      "raw": "XUIIKFGFIJCVMT",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 15
+    },
+    {
+      "raw": "XUJNEKJLAYXESH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 3
+    },
+    {
+      "raw": "XUKUURHRXDUEBC",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 8
+    },
+    {
+      "raw": "XVPBINOPNYFXID",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 40,
+      "n_union": 44
+    },
+    {
+      "raw": "XWPZUHJBOLQNMN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 7,
+      "n_union": 8
+    },
+    {
+      "raw": "XXOYNJXVWVNOOJ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 33
+    },
+    {
+      "raw": "XXSMGPRMXLTPCZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 9
+    },
+    {
+      "raw": "XYLJNLCSTIOKRM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 8
+    },
+    {
+      "raw": "XYYAFLHHHZVPRN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 112,
+      "n_union": 115
+    },
+    {
+      "raw": "XZTUSOXSLKTKJQ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 99,
+      "n_union": 101
+    },
+    {
+      "raw": "XZWYZXLIPXDOLR",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "YASYVMFAVPKPKE",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 4
+    },
+    {
+      "raw": "YBBLVLTVTVSKRW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 33,
+      "n_union": 44
+    },
+    {
+      "raw": "YCIMNLLNPGFGHC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 12
+    },
+    {
+      "raw": "YFBPRJGDJKVWAH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 6,
+      "n_union": 7
+    },
+    {
+      "raw": "YFGYUFNIOHWBOB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 10
+    },
+    {
+      "raw": "YGCZTXZTJXYWCO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 37,
+      "n_union": 52
+    },
+    {
+      "raw": "YGPSJZOEDVAXAB",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 26,
+      "n_union": 35
+    },
+    {
+      "raw": "YHKYFYCSTJGMID",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 35
+    },
+    {
+      "raw": "YKBZOVFACRVRJN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 1
+    },
+    {
+      "raw": "YKJYKKNCCRKFSL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 55,
+      "n_union": 67
+    },
+    {
+      "raw": "YKPUWZUDDOIDPM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 39,
+      "n_union": 43
+    },
+    {
+      "raw": "YKRGDOXKVOZESV",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 49,
+      "n_union": 49
+    },
+    {
+      "raw": "YMTINGFKWWXKFG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 35
+    },
+    {
+      "raw": "YNEVBPNZHBAYOA",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 32
+    },
+    {
+      "raw": "YOSHYTLCDANDAN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 38,
+      "n_union": 41
+    },
+    {
+      "raw": "YRRAGUMVDQQZIY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 37,
+      "n_union": 38
+    },
+    {
+      "raw": "YWJXCIXBAKGUKZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 15,
+      "n_union": 17
+    },
+    {
+      "raw": "YWTYJOPNNQFBPC",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 9,
+      "n_union": 11
+    },
+    {
+      "raw": "YXKMMRDKEKCERS",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 7
+    },
+    {
+      "raw": "YYJNOYZRYGDPNH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 52,
+      "n_union": 53
+    },
+    {
+      "raw": "YZBLFMPOMVTDJY",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 4,
+      "n_union": 4
+    },
+    {
+      "raw": "YZMKFMIZNSOPSN",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 54,
+      "n_union": 54
+    },
+    {
+      "raw": "ZAYHVCMSTBRABG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 13
+    },
+    {
+      "raw": "ZBCBWPMODOFKDW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 8
+    },
+    {
+      "raw": "ZBHUUXLHDOUMKM",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 60,
+      "n_union": 67
+    },
+    {
+      "raw": "ZBMZVLHSJCTVON",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 10,
+      "n_union": 17
+    },
+    {
+      "raw": "ZDIGNSYAACHWNL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 136,
+      "n_union": 138
+    },
+    {
+      "raw": "ZDQWESQEGGJUCH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 49,
+      "n_union": 68
+    },
+    {
+      "raw": "ZDXPYRJPNDTMRX",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 12,
+      "n_union": 16
+    },
+    {
+      "raw": "ZEUITGRIYCTCEM",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 19,
+      "n_union": 22
+    },
+    {
+      "raw": "ZFXYFBGIUFBOJW",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 28
+    },
+    {
+      "raw": "ZGLXUQQMLLIKAN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 157,
+      "n_union": 160
+    },
+    {
+      "raw": "ZGNITFSDLCMLGI",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 0,
+      "n_union": 2
+    },
+    {
+      "raw": "ZHSOTLOTTDYIIK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 3,
+      "n_union": 3
+    },
+    {
+      "raw": "ZJJXGWJIGJFDTL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 25,
+      "n_union": 26
+    },
+    {
+      "raw": "ZJTJUVIJVLLGSP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 34,
+      "n_union": 44
+    },
+    {
+      "raw": "ZKLPARSLTMPFCP",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 201,
+      "n_union": 202
+    },
+    {
+      "raw": "ZLIBICFPKPWGIZ",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 15
+    },
+    {
+      "raw": "ZMYFCFLJBGAQRS",
+      "coconut": false,
+      "pcl": true,
+      "np": false,
+      "n_base": 11,
+      "n_union": 14
+    },
+    {
+      "raw": "ZNJFBWYDHIGLCU",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 114,
+      "n_union": 125
+    },
+    {
+      "raw": "ZNNLBTZKUZBEKO",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 8
+    },
+    {
+      "raw": "ZQDWXGKKHFNSQK",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 59,
+      "n_union": 61
+    },
+    {
+      "raw": "ZQEIXNIJLIKNTD",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 60,
+      "n_union": 68
+    },
+    {
+      "raw": "ZRJBHWIHUMBLCN",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 31,
+      "n_union": 33
+    },
+    {
+      "raw": "ZRVUJXDFFKFLMG",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 1,
+      "n_union": 2
+    },
+    {
+      "raw": "ZTHLHHDJRXJGRX",
+      "coconut": true,
+      "pcl": false,
+      "np": false,
+      "n_base": 207,
+      "n_union": 211
+    },
+    {
+      "raw": "ZTVIKZXZYLEVOL",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 61,
+      "n_union": 66
+    },
+    {
+      "raw": "ZZVUWRFHKOJYTH",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 13,
+      "n_union": 21
+    },
+    {
+      "raw": "ZZYSLNWGKKDOML",
+      "coconut": true,
+      "pcl": true,
+      "np": false,
+      "n_base": 8,
+      "n_union": 11
+    }
+  ],
+  "kernel": null,
+  "submission": null,
+  "kaggle_score": null,
+  "decision": "KEEP as catalogue coverage diagnostic only",
+  "conclusion": "Coverage oracle only. No ordering, MRR or leaderboard estimate."
+}

@@ -1,0 +1,78 @@
+{
+  "experiment": "MIST domain-adaptive fine-tune on competition timsTOF spectra",
+  "date": "2026-12-10",
+  "question": "The zero-shot MIST gate (mist_zeroshot_feasibility_20261209.json) was REJECTED because hit@1 among same-formula isomers was 0.1186 / MRR 0.2669 -- too weak to add to a 0.445 scorer. Does closing the domain gap by supervised fine-tuning on the competition's own timsTOF natural-product spectra lift discrimination enough to reopen the path?",
+  "mechanism": "Supervised fine-tune of the public MIST checkpoint (morgan4096, CANOPUS drug-like) on dataset/train.parquet spectra, then the identical discrimination test as the zero-shot gate. One mechanism: domain adaptation. No change to the eval cohort, decoy construction, scorer, or fingerprint definition.",
+
+  "data": {
+    "source": "dataset/train.parquet, filtered to timsTOF + [M+H]+ + num_peaks>=8",
+    "candidate_pool": 60000,
+    "dropped_by_adduct_filter": 28495,
+    "drop_reasons": {
+      "dimers_2M": 22360,
+      "negative_mode": 6135,
+      "note": "MIST ION_LST has 7 positive-mode ions and get_ion_idx is a raw dict lookup. Dimers were dropped rather than relabelled: a dimer's parentmass is 2M+adduct, so calling it [M+H]+ hands the model a precursor one whole monomer away from the formula it must explain -- a fabricated mass error, not domain adaptation."
+    },
+    "kept_spectra": 31505,
+    "kept_structures": 16249,
+    "empty_subformula_rate_after_filter": 0.010,
+    "split": "structure-grouped by smiles, 90/5/5 -> train 28345 / val 1577 / test 1583 spectra",
+    "held_out": "the 60 val structures excluded by inchikey14 before sampling"
+  },
+
+  "training": {
+    "base": "pretrained_models/mist_fp_canopus_pretrain.ckpt (epoch 233)",
+    "arch_flags_must_match_checkpoint": "--magma-modulo 512 (checkpoint top_layers=1, 256->512); defaults would build 256->2048 and load_state_dict raises a size mismatch",
+    "hyperparameters": {"batch_size": 32, "max_epochs": 10, "lr": 3e-4, "lr_decay_frac": 0.9, "loss_fn": "cosine", "iterative_preds": "growing", "iterative_loss_weight": 0.4},
+    "val_loss_curve": [0.4293, 0.4201, 0.4146, 0.4105, 0.4062, 0.4047, 0.4027, 0.4000, 0.3983],
+    "test_loss": 0.4041,
+    "wall_clock_minutes": 50.6,
+    "gpu": "RTX 3050 4.3GB, ~2.6GB peak",
+    "selected_checkpoint": "train_set/ft_run/split_pos/best.ckpt (epoch 9, val_loss 0.3983)"
+  },
+
+  "leakage_controls": {
+    "truth_in_finetune": "0 of 60 val structures present (verified by SMILES -> InChIKey14 intersection)",
+    "decoy_overlap": "some same-formula decoys were seen in fine-tuning. This can only HELP decoys and therefore DEFLATE the measured score, so the result is conservative, not inflated.",
+    "same_cohort_as_zero_shot": true,
+    "same_decoy_pool": "4523 structures, mean 81.7 candidates/query",
+    "same_scorer_code": true
+  },
+
+  "results": {
+    "n_queries": 59,
+    "mean_candidates": 81.7,
+    "random_hit1": 0.0122,
+    "zero_shot": {
+      "cosine": {"hit1": 0.1186, "hit3": 0.3220, "hit10": 0.6102, "mrr": 0.2669, "median_rank": 8.0},
+      "bernoulli": {"hit1": 0.1186, "hit3": 0.2034, "hit10": 0.4576, "mrr": 0.2242, "median_rank": 12.0}
+    },
+    "fine_tuned": {
+      "cosine": {"hit1": 0.3729, "hit3": 0.7119, "hit10": 0.8814, "mrr": 0.5689, "median_rank": 2.0},
+      "bernoulli": {"hit1": 0.3390, "hit3": 0.5932, "hit10": 0.7797, "mrr": 0.4903, "median_rank": 3.0}
+    },
+    "delta_cosine": {"hit1": "+0.2543", "hit3": "+0.3899", "hit10": "+0.2712", "mrr": "+0.3020", "median_rank": "8 -> 2"},
+    "multiple_vs_chance_hit1": "0.3729 / 0.0122 = 30.6x"
+  },
+
+  "interpretation": [
+    "Domain adaptation is the whole effect: identical architecture, identical eval, only the training data changed. hit@1 tripled and the median rank moved from 8 to 2.",
+    "This is a mechanism result, not an ordering result: the model now extracts more true structure information from the spectrum. Per the project's validation doctrine, mechanism gains are expected to transfer; reweighting gains are not.",
+    "It invalidates the zero-shot REJECT's central premise ('a weaker, correlated scorer cannot add'). On this cohort the fine-tuned scorer (MRR 0.569 among 81.7 same-formula candidates) is no longer weaker than the deployed ensemble's implied Class-2 level (~0.445).",
+    "Caveat that must not be skipped: this cohort is 59 queries with the truth guaranteed in the candidate pool. It measures discrimination, not end-to-end MRR@25. No submission is justified until the full-pool ranking is measured."
+  ],
+
+  "conclusion": "KEEP. Reopens the MIST path that was closed on 2026-12-09. Next gate: rank the truth against the FULL candidate pool (not just same-formula decoys) on the same 60 queries and measure Recall@25 / MRR@25, then test complementarity against the deployed retrieval mechanism on queries it currently fails.",
+
+  "artifacts": [
+    "scripts/mist_build_finetune_set.py",
+    "scripts/mist_materialize_ms.py",
+    "scripts/mist_filter_adducts.py",
+    "scripts/mist_finetune.sh",
+    "scripts/mist_eval_finetuned.sh",
+    "scripts/mist_eval_discrimination.py",
+    "temp_probe/mist/val/fp_discrimination_ft.csv",
+    "temp_probe/mist/val/fp_discrimination_zsdry.csv",
+    "temp_probe/mist/train_set/ft_run/split_pos/best.ckpt"
+  ]
+}

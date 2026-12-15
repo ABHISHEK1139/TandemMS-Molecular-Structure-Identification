@@ -1,0 +1,3372 @@
+{
+  "scope": "measured CANOPUS training labels only, not 2M synthetic molecule overlap",
+  "rdkit": "2026.03.3",
+  "identity": "RDKit TautomerEnumerator.Canonicalize -> InChIKey first14",
+  "checkpoint": "mist_canopus_aug.ckpt",
+  "public_compact_url": "https://zenodo.org/records/24964821/files/canopus_compact.tar.gz?download=1",
+  "public_compact_sha256": "a0f37bf096dccff22c706532c5ddbf841145f28a98173414fbf9f76b5d34dcb8",
+  "public_compact_bytes": 976436,
+  "source_labels_url": "https://zenodo.org/records/24964821/files/canopus_all.tar.gz",
+  "source_labels_sha256": "b7f3b27c01966aad5b4abc5b19a39dae218ef6e3e72f2728545aad4f5165a16b",
+  "source_labels_extraction": "first tar member fetched in bounded16MB stream; complete source archive hash not verified",
+  "truth_sha256": "8b7ca1c714ff2aa42f7a87762f3b071bd5945c996f21588e0ea28323c97e3c34",
+  "measured_training_rows": 6810,
+  "measured_training_official_structures": 6085,
+  "published_zenodo_training_rows": 9181,
+  "verified_compact_training_rows": 6810,
+  "training_membership_limitation": "verified compact archive has6810train rows with collision-specific names vs9181source rows inZenodo description; stripped final '_collision ' suffix maps to public source labels. Canonical source implementation now merges collisions. Positive overlap is evidence; absence cannot certify checkpoint disjointness without exact checkpoint training manifest",
+  "canopus_all_source_official_structures": 8540,
+  "canopus_all_source_overlap_structures": 400,
+  "canopus_all_source_no_overlap_official_keys": [
+    "ACNHBCIZLNNLRS",
+    "ADEBPBSSDYVVLD",
+    "AMRQXHFXNZFDCH",
+    "ANJTVLIZGCUXLD",
+    "APAJFZPFBHMFQR",
+    "AQCHWTWZEMGIFD",
+    "AQOKCDNYWBIDND",
+    "ASUTZQLVASHGKV",
+    "ATBZZQPALSPNMF",
+    "AUVVAXYIELKVAI",
+    "AUYYCJSJGJYCDS",
+    "AYXYPKUFHZROOJ",
+    "AZQWKYJCGOJGHM",
+    "BBMULGJBVDDDNI",
+    "BCTQJXQXJVLSIG",
+    "BEXALXUVUGWKPB",
+    "BLJRIMJGRPQVNF",
+    "BMLIIPOXVWESJG",
+    "BOVGTQGAOIONJV",
+    "BSYNRYMUTXBXSQ",
+    "CEUORZQYGODEFX",
+    "CHERCCPWQNZOOH",
+    "CHJJGSNFBQVOTG",
+    "CJDWRQLODFKPEL",
+    "CKEXCBVNKRHAMX",
+    "CKLJMWTZIZZHCS",
+    "CMWTZPSULFXXJA",
+    "CNIIGCLFLJGOGP",
+    "CQLOYHZZZCWHSG",
+    "CTRLABGOLIVAIY",
+    "CXEGAUYXQAKHKJ",
+    "DATAGRPVKZEWHA",
+    "DHHVAGZRUROJKS",
+    "DJBNUMBKLMJRSA",
+    "DKNWSYNQZKUICI",
+    "DQFBYFPFKXHELB",
+    "DQMZLTXERSFNPB",
+    "DRLXVNRHGMULCY",
+    "DSSYKIVIOFKYAU",
+    "DVSZTYJRXBBIFA",
+    "DWFZBUWUXWZWKD",
+    "DXDRHHKMWQZJHT",
+    "FASDKYOPVNHBLU",
+    "FBWWXAGANVJTLU",
+    "FBYFJOVKHROJSY",
+    "FELGMEQIXOGIFQ",
+    "FFGPTBGBLSHEPO",
+    "FJKROLUGYXJWQN",
+    "FKRCODPIKNYEAC",
+    "FNYLWPVRPXGIIP",
+    "FSNCEEGOMTYXKY",
+    "GBOGMAARMMDZGR",
+    "GGJRAQULURVTAJ",
+    "GHMLBKRAJCXXBS",
+    "GHXZTYHSJHQHIJ",
+    "GLKCOBIIZKYKFN",
+    "GMBQZIIUCVWOCD",
+    "GZYPWOGIYAIIPV",
+    "HEBKCHPVOIAQTA",
+    "HELXLJCILKEWJH",
+    "HJCMDXDYPOUFDY",
+    "HJFZAYHYIWGLNL",
+    "HOKKHZGPKSLGJE",
+    "HSRJKNPTNIJEKV",
+    "HSUGRBWQSSZJOP",
+    "IAKHMKGGTNLKSZ",
+    "IAVUPMFITXYVAF",
+    "IECPWNUMDGFDKC",
+    "IENZQIKPVFGBNW",
+    "INJOMKTZOLKMBF",
+    "IPVQLZZIHOAWMC",
+    "ISEUFVQQFVOBCY",
+    "IUBSYMUCCVWXPE",
+    "IUNBHEGRIBDSIH",
+    "IYIKLHRQXLHMJQ",
+    "IYXGSMUGOJNHAZ",
+    "IZEKFCXSFNUWAM",
+    "JBIMVDZLSHOPLA",
+    "JEDYYFXHPAIBGR",
+    "JGSARLDLIJGVTE",
+    "JSDBKAHWADVXFU",
+    "JXVIIQLNUPXOII",
+    "KBOPZPXVLCULAV",
+    "KDLRVYVGXIQJDK",
+    "KIQQMECNKUGGKA",
+    "KJPRLNWUNMBNBZ",
+    "KKRXDNYRUZGPFM",
+    "KLWSYWJRTXQLGN",
+    "KPUREKXXPHOJQT",
+    "KQNZDYYTLMIZCT",
+    "KSMRODHGGIIXDV",
+    "KTZNZCYTXQYEHT",
+    "KWBPKUMWVXUSCA",
+    "KYWSCMDFVARMPN",
+    "LEHOTFFKMJEONL",
+    "LJUQGASMPRMWIW",
+    "LMEKQMALGUDUQG",
+    "LPQZKKCYTLCDGQ",
+    "LZFZMUMEGBBDTC",
+    "MAFMQEKGGFWBAB",
+    "MALFODICFSIXPO",
+    "MBLBDJOUHNCFQT",
+    "MBNGWHIJMBWFHU",
+    "MBUVEWMHONZEQD",
+    "MFWNKCLOYSRHCJ",
+    "MKUXAQIIEYXACX",
+    "MXYUKLILVYORSK",
+    "NDDAHWYSQHTHNT",
+    "NDUAXKHGCJIYEQ",
+    "NNJVILVZKWQKPM",
+    "NODILNFGTFIURN",
+    "NOEGNKMFWQHSLB",
+    "NTBUBTCXACOEEC",
+    "ODHCTXKNWHHXJC",
+    "OFCNXPDARWKPPY",
+    "OFOBLEOULBTSOW",
+    "OGWKCGZFUXNPDA",
+    "OOGJQPCLVADCPB",
+    "OQIQSTLJSLGHID",
+    "ORJVQPIHKOARKV",
+    "PHLBKPHSAVXXEF",
+    "PHOQVHQSTUBQQK",
+    "PLIKAWJENQZMHA",
+    "PMRYVIKBURPHAH",
+    "PNMUAGGSDZXTHX",
+    "PRAUVHZJPXOEIF",
+    "PTCGDEVVHUXTMP",
+    "PYZRQGJRPPTADH",
+    "PZPPOCZWRGNKIR",
+    "QANMHLXAZMSUEX",
+    "QCDYQQDYXPDABM",
+    "QCHFTSOMWOSFHM",
+    "QJPCKAJTLHDNCS",
+    "QKXGRPHIBLICSC",
+    "QQQYTWIFVNKMRW",
+    "QQTZGKRXYRFKIF",
+    "QWCRAEMEVRGPNT",
+    "QYIYFLOTGYLRGG",
+    "QYSXJUFSXHHAJI",
+    "RDOIQAHITMMDAJ",
+    "RFHAOTPXVQNOHP",
+    "RGNPBRKPHBKNKX",
+    "RGNXWPVNPFAADO",
+    "RHMXXJGYXNZAPX",
+    "RLSSMJSEOOYNOY",
+    "RONZAEMNMFQXRA",
+    "RPTUSVTUFVMDQK",
+    "RWTNPBWLLIMQHL",
+    "RXGUTQNKCXHALN",
+    "RYWSYCQQUDFMAU",
+    "RZGFUGXQKMEMOO",
+    "SDIVYZXRQHWCKF",
+    "SLYDIPAXCVVRNY",
+    "SPJFYYJXNPEZDW",
+    "SQOJOAFXDQDRGF",
+    "TZFNLOMSOLWIDK",
+    "UCHDWCPVSPXUMX",
+    "UEDUENGHJMELGK",
+    "UFULAYFCSOUIOV",
+    "UGJMXCAKCUNAIE",
+    "UHDGCWIWMRVCDJ",
+    "UMGDCJDMYOKAJW",
+    "UOZZDEYFDFKHQS",
+    "UYPYRKYUKCHHIB",
+    "UYRHHBXYXSYGHA",
+    "UZCXPYDBYUEZCV",
+    "UZVHFVZFNXBMQJ",
+    "VAOCPAMSLUNLGC",
+    "VDIPNVCWMXZNFY",
+    "VDLGAVXLJYLFDH",
+    "VHYCDWMUTMEGQY",
+    "VLLBCTKFTIILHS",
+    "VNONINPVFQTJOC",
+    "VRSRXLJTYQVOHC",
+    "VVIUBCNYACGLLV",
+    "VXPLXMJHHKHSOA",
+    "WCGUUGGRBIKTOS",
+    "WJXSWCUQABXPFS",
+    "WMWTYOKRWGGJOA",
+    "WSEQXVZVJXJVFP",
+    "WYJAPUKIYAZSEM",
+    "XEGGRYVFLWGFHI",
+    "XFYDIVBRZNQMJC",
+    "XMGQYMWWDOXHJM",
+    "XOJVHLIYNSOZOO",
+    "XPCFTKFZXHTYIP",
+    "XRWQBDJPMXRDOQ",
+    "XUFQPHANEAPEMJ",
+    "XUKUURHRXDUEBC",
+    "XVPBINOPNYFXID",
+    "XXSMGPRMXLTPCZ",
+    "XYYAFLHHHZVPRN",
+    "XZWYZXLIPXDOLR",
+    "YBBLVLTVTVSKRW",
+    "YCIMNLLNPGFGHC",
+    "YGCZTXZTJXYWCO",
+    "YGPSJZOEDVAXAB",
+    "YKPUWZUDDOIDPM",
+    "YMTINGFKWWXKFG",
+    "YWTHVAKOGDVEOS",
+    "YZMKFMIZNSOPSN",
+    "ZBMZVLHSJCTVON",
+    "ZCIAZFSKBUFPBI",
+    "ZDQWESQEGGJUCH",
+    "ZGLXUQQMLLIKAN",
+    "ZGNITFSDLCMLGI",
+    "ZJJXGWJIGJFDTL",
+    "ZLIBICFPKPWGIZ",
+    "ZNNLBTZKUZBEKO",
+    "ZPBYVFQJHWLTFB",
+    "ZRJBHWIHUMBLCN",
+    "ZWYQUVBAZLHTHP"
+  ],
+  "pure_np_official_structures": 612,
+  "pure_np_supported_structures": 544,
+  "measured_train_overlap_structures": 331,
+  "measured_train_overlap_fraction": 0.5408496732026143,
+  "supported_measured_train_overlap_structures": 298,
+  "overlap_official_keys": [
+    "AAEVYOVXGOFMJO",
+    "AAWZDTNXLSGCEK",
+    "AGOYDEPGAOXOCK",
+    "AHOUBRCZNHFOSL",
+    "AIONOLUJZLIMTK",
+    "AMOGMTLMADGEOQ",
+    "BBXXLROWFHWFQY",
+    "BHHGXPLMPWCGHP",
+    "BHQCQFFYRZLCQQ",
+    "BLGXFZZNTVWLAY",
+    "BLUAFEHZUWYNDE",
+    "BNRNXUUZRGQAQC",
+    "BUGYDGFZZOZRHP",
+    "BXNJHAXVSOCGBA",
+    "BXPMAGSOWXBZHS",
+    "CCGPUGMWYLICGL",
+    "CGIGDMFJXJATDK",
+    "CIFWZNRJIBNXRE",
+    "CJDRUOGAGYHKKD",
+    "CLEXYFLHGFJONT",
+    "CLSVJBIHYWPGQY",
+    "CRSFLLTWRCYNNX",
+    "CZMRCDWAGMRECN",
+    "DDUIUBPJPOKOMV",
+    "DIRFUJHNVNOBMY",
+    "DMYHGDXADUDKCQ",
+    "DOFJNFPSMUCECH",
+    "DOUMFZQKYFQNTF",
+    "DQZCVNGCTZLGAQ",
+    "DSKJPMWIHSOYEA",
+    "DTDSAWVUFPGDMX",
+    "DTERQYGMUDWYAZ",
+    "DUXQKCCELUKXOE",
+    "DVGGLGXQSFURLP",
+    "DWTTZBARDOXEAM",
+    "FGXWKSZFVQUSTL",
+    "FOXFZRUHNHCZPX",
+    "FTVWIRXFELQLPI",
+    "FVYXIJYOAGAUQK",
+    "FXFYOPQLGGEACP",
+    "FXNFHKRTJBSTCS",
+    "GBBSUAFBMRNDJC",
+    "GBXSMTUPTTWBMN",
+    "GEPDYQSQVLXLEU",
+    "GFNANZIMVAIWHM",
+    "GGCLNOIGPMGLDB",
+    "GGXICVAJURFBLW",
+    "GIJXKZJWITVLHI",
+    "GJFCONYVAUNLKB",
+    "GJSURZIOUXUGAL",
+    "GKTWGGQPFAXNFI",
+    "GMAUQNJOSOMMHI",
+    "GNXFOGHNGIVQEH",
+    "GOLXNESZZPUPJE",
+    "GPXLRLUVLMHHIK",
+    "GRBXNADBNJGZRK",
+    "GSDSWSVVBLHKDQ",
+    "GYSCAQFHASJXRS",
+    "GYSSRZJIHXQEHQ",
+    "GZSOSUNBTXMUFQ",
+    "HAORKNGNJCEJBX",
+    "HAWJXYBZNNRMNO",
+    "HBPDKDSFLXWOAE",
+    "HDACQVRGBOVJII",
+    "HDOVUKNUBWVHOX",
+    "HEYZWPRKKUGDCR",
+    "HFCYZXMHUIHAQI",
+    "HHJUWIANJFBDHT",
+    "HJUFTIJOISQSKQ",
+    "HNDVDQJCIGZPNO",
+    "HPHUVLMMVZITSG",
+    "HPNSFSBZBAHARI",
+    "HSHNITRMYYLLCV",
+    "HSMPDPBYAYSOBC",
+    "HSMVPDGQOIQYSR",
+    "HTQMVQVXFRQIKW",
+    "HYFHYPWGAURHIV",
+    "HZJKXKUJVSEEFU",
+    "HZRSNVGNWUDEFX",
+    "IEDVJHCEMCRBQM",
+    "IKGXIBQEEMLURG",
+    "IKMDFBPHZNJCSN",
+    "ILEDWLMCKZNDJK",
+    "IMIDOCRTMDIQIJ",
+    "IOUVKUPGCMBWBT",
+    "IQHUITKNHOKGFC",
+    "IQVNEKKDSLOHHK",
+    "ISRUGXGCCGIOQO",
+    "IVOMOUWHDPKRLL",
+    "IVUXTESCPZUGJC",
+    "IXSZQYVWNJNRAL",
+    "IYGYMKDQCDOMRE",
+    "JCCNYMKQOSZNPW",
+    "JDUWHZOLEDOQSR",
+    "JLKIGFTWXXRPMT",
+    "JSDRRTOADPPCHY",
+    "JURKNVYFZMSNLP",
+    "JUVIOZPCNVVQFO",
+    "JWUCHKBSVLQQCO",
+    "JXCGFZXSOMJFOA",
+    "JXLYSJRDGCGARV",
+    "KBDSLGBFQAGHBE",
+    "KDXKERNSBIXSRK",
+    "KOHIRBRYDXPAMZ",
+    "KPYSYYIEGFHWSV",
+    "KQKPFRSPSRPDEB",
+    "KRTSDMXIXPKRQR",
+    "KSQNKZMAMGACTL",
+    "KTGFOCFYOZQVRJ",
+    "KVWDHTXUZHCGIO",
+    "LCQLHJZYVOQKHU",
+    "LESVOLZBIFDZGS",
+    "LESXFEZIFXFIQR",
+    "LKJPSUCKSLORMF",
+    "LKYQLAWMNBFNJT",
+    "LLQCRTZROWMVOL",
+    "LNEPOXFFQSENCJ",
+    "LNJNFVJKDJYTEU",
+    "LOIYMIARKYCTBW",
+    "LPMXVESGRSUGHW",
+    "LSQZJLSUYDQPKJ",
+    "LTXREWYXXSTFRX",
+    "LVQDKIWDGQRHTE",
+    "LVVKXRQZSRUVPY",
+    "MAEIEVLCKWDQJH",
+    "MATGKVZWFZHCLI",
+    "MBRLOUHOWLUMFF",
+    "MCWXGJITAZMZEV",
+    "MGLWZSOBALDPEK",
+    "MIFOMMKAVSCNKQ",
+    "MINDHVHHQZYEEK",
+    "MJIHNNLFOKEZEW",
+    "MLKCGVHIFJBRCD",
+    "MNRHZPCIEGLWGK",
+    "MQTOSJVFKKJCRP",
+    "MSUDDHFTWMZEIJ",
+    "MSWZFWKMSRAUBD",
+    "MYSWGUAQZAJSOK",
+    "NFACJZMKEDPNKN",
+    "NGBFQHCMQULJNZ",
+    "NGSWKAQJJWESNS",
+    "NHDHVHZZCFYRSB",
+    "NHOWDZOIZKMVAI",
+    "NJPPVKZQTLUDBO",
+    "NKANXQFJJICGDU",
+    "NNKVPIKMPCQWCG",
+    "NTYJJOPFIAHURM",
+    "NWBJYWHLCVSVIJ",
+    "NWUWYYSKZYIQAE",
+    "NYHBQMYGNKIUIF",
+    "OCJYIGYOJCODJL",
+    "ODKSFYDXXFIFQN",
+    "OGHNVEJMJSYVRP",
+    "OGYFATSSENRIKG",
+    "OIGNJSKKLXVSLS",
+    "ONCZDRURRATYFI",
+    "ONIBWKKTOPOVIA",
+    "OZWKMVRBQXNZKK",
+    "PCZOHLXUXFIOCF",
+    "PFTAWBLQPZVEMU",
+    "PGOOBECODWQEAB",
+    "PHVGLTMQBUFIQQ",
+    "PJVWKTKQMONHTI",
+    "PLAPMLGJVGLZOV",
+    "PLVPPLCLBIEYEA",
+    "PPDBOQMNKNNODG",
+    "PRLVTUNWOQKEAI",
+    "PSIFNNKUMBGKDQ",
+    "PUYXTUJWRLOUCW",
+    "PWPJGUXAGUPAHP",
+    "PWWVAXIEGOYWEE",
+    "PXMNMQRDXWABCY",
+    "PZXOQEXFMJCDPG",
+    "QAIPRVGONGVQAS",
+    "QBSJMKIUCUGGNG",
+    "QCAWEPFNJXQPAN",
+    "QEVHRUUCFGRFIF",
+    "QGXBDMJGAMFCBF",
+    "QHMTXANCGGJZRX",
+    "QHTQREMOGMZHJV",
+    "QIVBCDIJIAJPQS",
+    "QNAYBMKLOCPYGJ",
+    "QNBTYORWCCMPQP",
+    "QPCYNIYZPDJCMB",
+    "QXKHYNVANLEOEG",
+    "QZAYGJVTTNCVMB",
+    "RAPZEAPATHNIPO",
+    "RCFGIEPQSDGMJJ",
+    "RFDAIACWWDREDC",
+    "RHSUJRQZTQNSLL",
+    "RKUNBYITZUJHSG",
+    "RLQJEEJISHYWON",
+    "RMFNNCGOSPBBAD",
+    "RMOGWMIKYWRTKW",
+    "RODXRVNMMDRFIK",
+    "RQDJADAKIFFEKQ",
+    "RQVYBGPQFYCBGX",
+    "RTXOFQZKPXMALH",
+    "RUDATBOHQWOJDD",
+    "RUZYUOTYCVRMRZ",
+    "RWQKHEORZBHNRI",
+    "RWZYAGGXGHYGMB",
+    "RXPRRQLKFXBCSJ",
+    "RYAUSSKQMZRMAI",
+    "RYHLQSVMWLBCJO",
+    "RYLHNOVXKPXDIP",
+    "RYMZZMVNJRMUDD",
+    "RYYVLZVUVIJVGH",
+    "RZEKVGVHFLEQIL",
+    "RZILCCPWPBTYDO",
+    "RZJQGNCSTQAWON",
+    "SAPGTCDSBGMXCD",
+    "SGEWCQFRYRRZDC",
+    "SGTNSNPWRIOYBX",
+    "SGUAFYQXFOLMHL",
+    "SHIBSTMRCDJXLN",
+    "SNICXCGAKADSCV",
+    "SNPPWIUOZRMYNY",
+    "SOUGWDPPRBKJEX",
+    "SQFSKOYWJBQGKQ",
+    "SRJQTHAZUNRMPR",
+    "STECJAGHUSJQJN",
+    "STJLVHWMYQXCPB",
+    "STZYTFJPGGDRJD",
+    "SUBDBMMJDZJVOS",
+    "SYNOVMDJYWJCON",
+    "TTWJBBZEZQICBI",
+    "TUHVEAJXIMEOSA",
+    "TVLSRXXIMLFWEO",
+    "TWDKBDSVUUKABK",
+    "TZBJGXHYKVUXJN",
+    "TZJALUIVHRYQQB",
+    "UCTWMZQNUQWSLP",
+    "UELITFHSCLAHKR",
+    "UFNOUKDBUJZYDE",
+    "UGQMRVRMYYASKQ",
+    "UIDGLYUNOUKLBM",
+    "UIKROCXWUNQSPJ",
+    "UISUNVFOGSJSKD",
+    "ULFRLSNUDGIQQP",
+    "ULGZDMOVFRHVEP",
+    "UNISKOOZAQCSPC",
+    "UPALKCDWIDYZDP",
+    "URDNHJIVMYZFRT",
+    "URFCJEUYXNAHFI",
+    "UXADOQPNKNTIHB",
+    "UYJUZNLFJAWNEZ",
+    "UZHSEJADLWPNLE",
+    "UZKQTCBAMSWPJD",
+    "VBCVPMMZEGZULK",
+    "VCKUSRYTPJJLNI",
+    "VEENJGZXVHKXNB",
+    "VGKDLMBJGBXTGI",
+    "VGLABFRUPBCSOM",
+    "VHBFFQKBGNRLFZ",
+    "VHLKTXFWDRXILV",
+    "VMWNQDUVQKEIOC",
+    "VQAYFKKCNSOZKM",
+    "VTRAEEWXHOVJFV",
+    "VTWNBHBLWRWSOB",
+    "WCXDHFDTOYPNIE",
+    "WFDXOXNFNRHQEC",
+    "WIGIZIANZCJQQY",
+    "WIONIXOBNMDJFJ",
+    "WJCNZQLZVWNLKY",
+    "WKBPZYKAUNRMKP",
+    "WLFDQEVORAMCIM",
+    "WNMJYKCGWZFFKR",
+    "WQMLFJWIKARBFW",
+    "WRPIRSINYZBGPK",
+    "WSQWAMGRHJQANC",
+    "WTDRDQBEARUVNC",
+    "WURBVZBTWMNKQT",
+    "WWJZWCUNLNYYAU",
+    "WXUZAHCNPWONDH",
+    "WYEMLYFITZORAB",
+    "WYYCRMBIYYRAEW",
+    "WZJZMXBKUWKXTQ",
+    "WZZLDXDUQPOXNW",
+    "XAIPTRIXGHTTNT",
+    "XEVQXKKKAVVSMW",
+    "XFNJVJPLKCPIBV",
+    "XFZJEEAOWLFHDH",
+    "XGWIJUOSCAQSSV",
+    "XGYIMTFOTBMPFP",
+    "XHCADAYNFIFUHF",
+    "XIGAUIHYSDTJHW",
+    "XIQVNETUBQGFHX",
+    "XJQPQKLURWNAAH",
+    "XKJMBINCVNINCA",
+    "XKLMZUWKNUAPSZ",
+    "XMAYWYJOQHXEEK",
+    "XMTQQYYKAHVGBJ",
+    "XNMUPDICNYMLBM",
+    "XNXXZRQPTAQILV",
+    "XQSPYNMVSIKCOC",
+    "XQYZDYMELSJDRZ",
+    "XUIIKFGFIJCVMT",
+    "XWPZUHJBOLQNMN",
+    "XXOYNJXVWVNOOJ",
+    "XYLJNLCSTIOKRM",
+    "XZTUSOXSLKTKJQ",
+    "YASYVMFAVPKPKE",
+    "YFBPRJGDJKVWAH",
+    "YFGYUFNIOHWBOB",
+    "YKBZOVFACRVRJN",
+    "YKJYKKNCCRKFSL",
+    "YKRGDOXKVOZESV",
+    "YLHIVIHHVKLKEI",
+    "YMDXSGBNCBQYGC",
+    "YNEVBPNZHBAYOA",
+    "YOSHYTLCDANDAN",
+    "YRRAGUMVDQQZIY",
+    "YWJXCIXBAKGUKZ",
+    "YWTYJOPNNQFBPC",
+    "YXKMMRDKEKCERS",
+    "YYJNOYZRYGDPNH",
+    "YZBLFMPOMVTDJY",
+    "ZABDAGALHQDSEU",
+    "ZAHQBPYQBHTECE",
+    "ZAYHVCMSTBRABG",
+    "ZBCBWPMODOFKDW",
+    "ZBHUUXLHDOUMKM",
+    "ZDIGNSYAACHWNL",
+    "ZDXPYRJPNDTMRX",
+    "ZNJFBWYDHIGLCU",
+    "ZQDWXGKKHFNSQK",
+    "ZTHLHHDJRXJGRX",
+    "ZTVIKZXZYLEVOL",
+    "ZZVUWRFHKOJYTH",
+    "ZZYSLNWGKKDOML"
+  ],
+  "no_measured_train_overlap_official_keys": [
+    "ACNHBCIZLNNLRS",
+    "ACWBQPMHZXGDFX",
+    "ADEBPBSSDYVVLD",
+    "AMRQXHFXNZFDCH",
+    "ANJTVLIZGCUXLD",
+    "APAJFZPFBHMFQR",
+    "AQCHWTWZEMGIFD",
+    "AQOKCDNYWBIDND",
+    "ASUTZQLVASHGKV",
+    "ATBZZQPALSPNMF",
+    "AUVVAXYIELKVAI",
+    "AUYYCJSJGJYCDS",
+    "AYXYPKUFHZROOJ",
+    "AZQWKYJCGOJGHM",
+    "BBMULGJBVDDDNI",
+    "BCTQJXQXJVLSIG",
+    "BDCDNTVZSILEOY",
+    "BEXALXUVUGWKPB",
+    "BJRNKVDFDLYUGJ",
+    "BLJRIMJGRPQVNF",
+    "BMLIIPOXVWESJG",
+    "BOVGTQGAOIONJV",
+    "BPZSYCZIITTYBL",
+    "BSYNRYMUTXBXSQ",
+    "BZMIHNKNQJJVRO",
+    "CARRCRVKWDEWCD",
+    "CEUORZQYGODEFX",
+    "CHERCCPWQNZOOH",
+    "CHJJGSNFBQVOTG",
+    "CJDWRQLODFKPEL",
+    "CJHYKSSBQRABTM",
+    "CJPQIRJHIZUAQP",
+    "CKEXCBVNKRHAMX",
+    "CKLJMWTZIZZHCS",
+    "CMKFQVZJOWHHDV",
+    "CMWTZPSULFXXJA",
+    "CNIIGCLFLJGOGP",
+    "CQLOYHZZZCWHSG",
+    "CTRLABGOLIVAIY",
+    "CWVRJTMFETXNAD",
+    "CXEGAUYXQAKHKJ",
+    "DATAGRPVKZEWHA",
+    "DBEPLOCGEIEOCV",
+    "DFMAXQKDIGCMTL",
+    "DHHVAGZRUROJKS",
+    "DJBNUMBKLMJRSA",
+    "DKNWSYNQZKUICI",
+    "DQFBYFPFKXHELB",
+    "DQMZLTXERSFNPB",
+    "DRLXVNRHGMULCY",
+    "DSSYKIVIOFKYAU",
+    "DVSZTYJRXBBIFA",
+    "DWFZBUWUXWZWKD",
+    "DXDRHHKMWQZJHT",
+    "FASDKYOPVNHBLU",
+    "FBOUIAKEJMZPQG",
+    "FBPFZTCFMRRESA",
+    "FBWWXAGANVJTLU",
+    "FBYFJOVKHROJSY",
+    "FELGMEQIXOGIFQ",
+    "FFGPTBGBLSHEPO",
+    "FJKROLUGYXJWQN",
+    "FKRCODPIKNYEAC",
+    "FNYLWPVRPXGIIP",
+    "FQKUGOMFVDPBIZ",
+    "FSNCEEGOMTYXKY",
+    "FYZBOYWSHKHDMT",
+    "GBOGMAARMMDZGR",
+    "GGJRAQULURVTAJ",
+    "GHMLBKRAJCXXBS",
+    "GHXZTYHSJHQHIJ",
+    "GLKCOBIIZKYKFN",
+    "GMBQZIIUCVWOCD",
+    "GZYPWOGIYAIIPV",
+    "HEBKCHPVOIAQTA",
+    "HELXLJCILKEWJH",
+    "HGJXAVROWQLCTP",
+    "HJCMDXDYPOUFDY",
+    "HJFZAYHYIWGLNL",
+    "HOKKHZGPKSLGJE",
+    "HOKKPVIRMVDYPB",
+    "HSRJKNPTNIJEKV",
+    "HSUGRBWQSSZJOP",
+    "HUSISCNTLUEZCN",
+    "HYBRYAPKQCZIAE",
+    "IAKHMKGGTNLKSZ",
+    "IAVUPMFITXYVAF",
+    "IBSNKSODLGJUMQ",
+    "IECPWNUMDGFDKC",
+    "IENZQIKPVFGBNW",
+    "IFIQVSCCFRXSJV",
+    "IKIIZLYTISPENI",
+    "INJOMKTZOLKMBF",
+    "IPVQLZZIHOAWMC",
+    "IRCMYGHHKLLGHV",
+    "ISEUFVQQFVOBCY",
+    "IUBSYMUCCVWXPE",
+    "IUNBHEGRIBDSIH",
+    "IYIKLHRQXLHMJQ",
+    "IYXGSMUGOJNHAZ",
+    "IYYGBZJXHJSLEV",
+    "IZEKFCXSFNUWAM",
+    "JBIMVDZLSHOPLA",
+    "JEDYYFXHPAIBGR",
+    "JGSARLDLIJGVTE",
+    "JSDBKAHWADVXFU",
+    "JXSVIVRDWWRQRT",
+    "JXVIIQLNUPXOII",
+    "JYGXADMDTFJGBT",
+    "JYXSWDCPHRTYGU",
+    "JZUFKLXOESDKRF",
+    "KBOPZPXVLCULAV",
+    "KDLRVYVGXIQJDK",
+    "KIQQMECNKUGGKA",
+    "KJPRLNWUNMBNBZ",
+    "KKRXDNYRUZGPFM",
+    "KLLGGGQNRTVBSU",
+    "KLWSYWJRTXQLGN",
+    "KPUREKXXPHOJQT",
+    "KQNZDYYTLMIZCT",
+    "KSMRODHGGIIXDV",
+    "KTZNZCYTXQYEHT",
+    "KWBPKUMWVXUSCA",
+    "KYWSCMDFVARMPN",
+    "LEHOTFFKMJEONL",
+    "LEVWYRKDKASIDU",
+    "LJUQGASMPRMWIW",
+    "LMEKQMALGUDUQG",
+    "LMVPQMGRYSRMIW",
+    "LPQZKKCYTLCDGQ",
+    "LQDARGUHUSPFNL",
+    "LXNHXLLTXMVWPM",
+    "LZFZMUMEGBBDTC",
+    "MAFMQEKGGFWBAB",
+    "MALFODICFSIXPO",
+    "MBLBDJOUHNCFQT",
+    "MBNGWHIJMBWFHU",
+    "MBUVEWMHONZEQD",
+    "METKIMKYRPQLGS",
+    "MFWNKCLOYSRHCJ",
+    "MGJLSBDCWOSMHL",
+    "MKUXAQIIEYXACX",
+    "MXYUKLILVYORSK",
+    "NDAUXUAQIAJITI",
+    "NDDAHWYSQHTHNT",
+    "NDUAXKHGCJIYEQ",
+    "NNJVILVZKWQKPM",
+    "NODILNFGTFIURN",
+    "NOEGNKMFWQHSLB",
+    "NTBUBTCXACOEEC",
+    "NWWZPOKUUAIXIW",
+    "ODHCTXKNWHHXJC",
+    "ODQWQRRAPPTVAG",
+    "OFCNXPDARWKPPY",
+    "OFOBLEOULBTSOW",
+    "OGWKCGZFUXNPDA",
+    "OOGJQPCLVADCPB",
+    "OQIQSTLJSLGHID",
+    "ORJVQPIHKOARKV",
+    "PHLBKPHSAVXXEF",
+    "PHOQVHQSTUBQQK",
+    "PLIKAWJENQZMHA",
+    "PMRYVIKBURPHAH",
+    "PNMUAGGSDZXTHX",
+    "PNVNVHUZROJLTJ",
+    "PRAUVHZJPXOEIF",
+    "PSOVNZZNOMJUBI",
+    "PTCGDEVVHUXTMP",
+    "PUIYMUZLKQOUOZ",
+    "PYZRQGJRPPTADH",
+    "PZPPOCZWRGNKIR",
+    "QANMHLXAZMSUEX",
+    "QCDYQQDYXPDABM",
+    "QCHFTSOMWOSFHM",
+    "QJPCKAJTLHDNCS",
+    "QKXGRPHIBLICSC",
+    "QQQYTWIFVNKMRW",
+    "QQTZGKRXYRFKIF",
+    "QWCRAEMEVRGPNT",
+    "QYIYFLOTGYLRGG",
+    "QYPPJABKJHAVHS",
+    "QYSXJUFSXHHAJI",
+    "RDOIQAHITMMDAJ",
+    "RFHAOTPXVQNOHP",
+    "RGNPBRKPHBKNKX",
+    "RGNXWPVNPFAADO",
+    "RHMXXJGYXNZAPX",
+    "RHVWQVSLVMXMBR",
+    "RLSSMJSEOOYNOY",
+    "RMMXLENWKUUMAY",
+    "RNKMOGIPOMVCHO",
+    "RONZAEMNMFQXRA",
+    "RPTUSVTUFVMDQK",
+    "RRVIAQKBTUQODI",
+    "RTHCYVBBDHJXIQ",
+    "RTIXKCRFFJGDFG",
+    "RWTNPBWLLIMQHL",
+    "RXGUTQNKCXHALN",
+    "RYWSYCQQUDFMAU",
+    "RZGFUGXQKMEMOO",
+    "RZVAJINKPMORJF",
+    "SDIVYZXRQHWCKF",
+    "SEEGHKWOBVVBTQ",
+    "SLXKOJJOQWFEFD",
+    "SLYDIPAXCVVRNY",
+    "SPJFYYJXNPEZDW",
+    "SQOJOAFXDQDRGF",
+    "TZFNLOMSOLWIDK",
+    "UCHDWCPVSPXUMX",
+    "UEDUENGHJMELGK",
+    "UFULAYFCSOUIOV",
+    "UGJMXCAKCUNAIE",
+    "UHDGCWIWMRVCDJ",
+    "UMGDCJDMYOKAJW",
+    "UOZZDEYFDFKHQS",
+    "UVKZSORBKUEBAZ",
+    "UYPYRKYUKCHHIB",
+    "UYRHHBXYXSYGHA",
+    "UZCXPYDBYUEZCV",
+    "UZVHFVZFNXBMQJ",
+    "VAOCPAMSLUNLGC",
+    "VDIPNVCWMXZNFY",
+    "VDLGAVXLJYLFDH",
+    "VGEREEWJJVICBM",
+    "VHYCDWMUTMEGQY",
+    "VLLBCTKFTIILHS",
+    "VNONINPVFQTJOC",
+    "VRSRXLJTYQVOHC",
+    "VVIUBCNYACGLLV",
+    "VXPLXMJHHKHSOA",
+    "WCGUUGGRBIKTOS",
+    "WJFKNYWRSNBZNX",
+    "WJXSWCUQABXPFS",
+    "WMBWREPUVVBILR",
+    "WMWTYOKRWGGJOA",
+    "WOXKDUGGOYFFRN",
+    "WSEQXVZVJXJVFP",
+    "WYJAPUKIYAZSEM",
+    "XEGGRYVFLWGFHI",
+    "XFYDIVBRZNQMJC",
+    "XJLATMLVMSFZBN",
+    "XMGQYMWWDOXHJM",
+    "XOFYZVNMUHMLCC",
+    "XOJVHLIYNSOZOO",
+    "XPCFTKFZXHTYIP",
+    "XQCGNURMLWFQJR",
+    "XRWQBDJPMXRDOQ",
+    "XUCIJNAGGSZNQT",
+    "XUFQPHANEAPEMJ",
+    "XUJNEKJLAYXESH",
+    "XUKUURHRXDUEBC",
+    "XVPBINOPNYFXID",
+    "XXSMGPRMXLTPCZ",
+    "XYYAFLHHHZVPRN",
+    "XZWYZXLIPXDOLR",
+    "YBBLVLTVTVSKRW",
+    "YCIMNLLNPGFGHC",
+    "YGCZTXZTJXYWCO",
+    "YGPSJZOEDVAXAB",
+    "YKPUWZUDDOIDPM",
+    "YMTINGFKWWXKFG",
+    "YWTHVAKOGDVEOS",
+    "YZMKFMIZNSOPSN",
+    "ZBMZVLHSJCTVON",
+    "ZCIAZFSKBUFPBI",
+    "ZDQWESQEGGJUCH",
+    "ZEUITGRIYCTCEM",
+    "ZFXYFBGIUFBOJW",
+    "ZGLXUQQMLLIKAN",
+    "ZGNITFSDLCMLGI",
+    "ZHSOTLOTTDYIIK",
+    "ZJJXGWJIGJFDTL",
+    "ZJTJUVIJVLLGSP",
+    "ZKLPARSLTMPFCP",
+    "ZLIBICFPKPWGIZ",
+    "ZMYFCFLJBGAQRS",
+    "ZNNLBTZKUZBEKO",
+    "ZPBYVFQJHWLTFB",
+    "ZQEIXNIJLIKNTD",
+    "ZRJBHWIHUMBLCN",
+    "ZWYQUVBAZLHTHP"
+  ],
+  "overlap_evidence": {
+    "AAEVYOVXGOFMJO": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058807"
+      ],
+      "query_supported": true
+    },
+    "AAWZDTNXLSGCEK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000081718"
+      ],
+      "query_supported": true
+    },
+    "AGOYDEPGAOXOCK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000004871",
+        "eawag_0075"
+      ],
+      "query_supported": true
+    },
+    "AHOUBRCZNHFOSL": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085582",
+        "CCMSLIB00000579650"
+      ],
+      "query_supported": true
+    },
+    "AIONOLUJZLIMTK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000079951",
+        "washington_0187"
+      ],
+      "query_supported": true
+    },
+    "AMOGMTLMADGEOQ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_1020"
+      ],
+      "query_supported": false
+    },
+    "BBXXLROWFHWFQY": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058825",
+        "CCMSLIB00001059026"
+      ],
+      "query_supported": true
+    },
+    "BHHGXPLMPWCGHP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "ufz_0090"
+      ],
+      "query_supported": true
+    },
+    "BHQCQFFYRZLCQQ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000076749"
+      ],
+      "query_supported": false
+    },
+    "BLGXFZZNTVWLAY": {
+      "measured_training_rows": 4,
+      "training_specs": [
+        "CCMSLIB00000084808",
+        "CCMSLIB00004679943",
+        "CCMSLIB00004679968",
+        "CCMSLIB00004680087"
+      ],
+      "query_supported": false
+    },
+    "BLUAFEHZUWYNDE": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078082"
+      ],
+      "query_supported": true
+    },
+    "BNRNXUUZRGQAQC": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000004805",
+        "CCMSLIB00000078143"
+      ],
+      "query_supported": true
+    },
+    "BUGYDGFZZOZRHP": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000579584",
+        "eawag_0636"
+      ],
+      "query_supported": true
+    },
+    "BXNJHAXVSOCGBA": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078721"
+      ],
+      "query_supported": true
+    },
+    "BXPMAGSOWXBZHS": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058378"
+      ],
+      "query_supported": true
+    },
+    "CCGPUGMWYLICGL": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058279",
+        "CCMSLIB00001058486",
+        "CCMSLIB00001058976"
+      ],
+      "query_supported": true
+    },
+    "CGIGDMFJXJATDK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000004235",
+        "CCMSLIB00000084962"
+      ],
+      "query_supported": true
+    },
+    "CIFWZNRJIBNXRE": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058535",
+        "CCMSLIB00001058960"
+      ],
+      "query_supported": true
+    },
+    "CJDRUOGAGYHKKD": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00004679936"
+      ],
+      "query_supported": true
+    },
+    "CLEXYFLHGFJONT": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000850657"
+      ],
+      "query_supported": true
+    },
+    "CLSVJBIHYWPGQY": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058644",
+        "CCMSLIB00001059013"
+      ],
+      "query_supported": true
+    },
+    "CRSFLLTWRCYNNX": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000848367"
+      ],
+      "query_supported": false
+    },
+    "CZMRCDWAGMRECN": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000479739"
+      ],
+      "query_supported": true
+    },
+    "DDUIUBPJPOKOMV": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058485",
+        "CCMSLIB00001058795"
+      ],
+      "query_supported": true
+    },
+    "DIRFUJHNVNOBMY": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058239",
+        "CCMSLIB00001058424",
+        "CCMSLIB00001058949"
+      ],
+      "query_supported": true
+    },
+    "DMYHGDXADUDKCQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058651",
+        "CCMSLIB00001059018"
+      ],
+      "query_supported": true
+    },
+    "DOFJNFPSMUCECH": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_698"
+      ],
+      "query_supported": true
+    },
+    "DOUMFZQKYFQNTF": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003135339"
+      ],
+      "query_supported": false
+    },
+    "DQZCVNGCTZLGAQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058252",
+        "CCMSLIB00001058447"
+      ],
+      "query_supported": true
+    },
+    "DSKJPMWIHSOYEA": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058510",
+        "CCMSLIB00001058823"
+      ],
+      "query_supported": true
+    },
+    "DTDSAWVUFPGDMX": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058664",
+        "CCMSLIB00001059031"
+      ],
+      "query_supported": true
+    },
+    "DTERQYGMUDWYAZ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003137609",
+        "CCMSLIB00003137929"
+      ],
+      "query_supported": true
+    },
+    "DUXQKCCELUKXOE": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "washington_0957"
+      ],
+      "query_supported": false
+    },
+    "DVGGLGXQSFURLP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "riken_1217"
+      ],
+      "query_supported": false
+    },
+    "DWTTZBARDOXEAM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078917"
+      ],
+      "query_supported": true
+    },
+    "FGXWKSZFVQUSTL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000579627"
+      ],
+      "query_supported": true
+    },
+    "FOXFZRUHNHCZPX": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058467",
+        "CCMSLIB00001058747",
+        "CCMSLIB00001058771"
+      ],
+      "query_supported": true
+    },
+    "FTVWIRXFELQLPI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003135897",
+        "CCMSLIB00003136767"
+      ],
+      "query_supported": true
+    },
+    "FVYXIJYOAGAUQK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078980"
+      ],
+      "query_supported": false
+    },
+    "FXFYOPQLGGEACP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "fiocruz_0029"
+      ],
+      "query_supported": true
+    },
+    "FXNFHKRTJBSTCS": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000080559",
+        "CCMSLIB00000847788"
+      ],
+      "query_supported": true
+    },
+    "GBBSUAFBMRNDJC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0739"
+      ],
+      "query_supported": true
+    },
+    "GBXSMTUPTTWBMN": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078354"
+      ],
+      "query_supported": true
+    },
+    "GEPDYQSQVLXLEU": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058704"
+      ],
+      "query_supported": true
+    },
+    "GFNANZIMVAIWHM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000086163"
+      ],
+      "query_supported": true
+    },
+    "GGCLNOIGPMGLDB": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003137024"
+      ],
+      "query_supported": true
+    },
+    "GGXICVAJURFBLW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078929"
+      ],
+      "query_supported": true
+    },
+    "GIJXKZJWITVLHI": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078594"
+      ],
+      "query_supported": true
+    },
+    "GJFCONYVAUNLKB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000004678",
+        "eawag_0561"
+      ],
+      "query_supported": true
+    },
+    "GJSURZIOUXUGAL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079123"
+      ],
+      "query_supported": true
+    },
+    "GKTWGGQPFAXNFI": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077124"
+      ],
+      "query_supported": true
+    },
+    "GMAUQNJOSOMMHI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058356",
+        "CCMSLIB00001058580"
+      ],
+      "query_supported": true
+    },
+    "GNXFOGHNGIVQEH": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077009"
+      ],
+      "query_supported": true
+    },
+    "GOLXNESZZPUPJE": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058660"
+      ],
+      "query_supported": true
+    },
+    "GPXLRLUVLMHHIK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058229",
+        "CCMSLIB00001058400"
+      ],
+      "query_supported": true
+    },
+    "GRBXNADBNJGZRK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000853328"
+      ],
+      "query_supported": false
+    },
+    "GSDSWSVVBLHKDQ": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000005825",
+        "CCMSLIB00000079014",
+        "CCMSLIB00004722092"
+      ],
+      "query_supported": true
+    },
+    "GYSCAQFHASJXRS": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000850806"
+      ],
+      "query_supported": false
+    },
+    "GYSSRZJIHXQEHQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058751",
+        "CCMSLIB00001058774"
+      ],
+      "query_supported": true
+    },
+    "GZSOSUNBTXMUFQ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000086049"
+      ],
+      "query_supported": true
+    },
+    "HAORKNGNJCEJBX": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058568",
+        "CCMSLIB00001058808",
+        "CCMSLIB00001058978"
+      ],
+      "query_supported": true
+    },
+    "HAWJXYBZNNRMNO": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058592"
+      ],
+      "query_supported": true
+    },
+    "HBPDKDSFLXWOAE": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058342",
+        "CCMSLIB00001058565"
+      ],
+      "query_supported": true
+    },
+    "HDACQVRGBOVJII": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085686"
+      ],
+      "query_supported": true
+    },
+    "HDOVUKNUBWVHOX": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085746"
+      ],
+      "query_supported": true
+    },
+    "HEYZWPRKKUGDCR": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000855837"
+      ],
+      "query_supported": false
+    },
+    "HFCYZXMHUIHAQI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058384",
+        "CCMSLIB00001058549"
+      ],
+      "query_supported": true
+    },
+    "HHJUWIANJFBDHT": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_1887"
+      ],
+      "query_supported": true
+    },
+    "HJUFTIJOISQSKQ": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058275",
+        "CCMSLIB00001058483",
+        "CCMSLIB00001058974"
+      ],
+      "query_supported": true
+    },
+    "HNDVDQJCIGZPNO": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000577965",
+        "CCMSLIB00003136042"
+      ],
+      "query_supported": true
+    },
+    "HPHUVLMMVZITSG": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0224"
+      ],
+      "query_supported": true
+    },
+    "HPNSFSBZBAHARI": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000579712",
+        "eawag_0304",
+        "washington_0164"
+      ],
+      "query_supported": false
+    },
+    "HSHNITRMYYLLCV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "ufz_0294"
+      ],
+      "query_supported": true
+    },
+    "HSMPDPBYAYSOBC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003138609"
+      ],
+      "query_supported": true
+    },
+    "HSMVPDGQOIQYSR": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058902",
+        "CCMSLIB00001059052"
+      ],
+      "query_supported": true
+    },
+    "HTQMVQVXFRQIKW": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000078190",
+        "CCMSLIB00000579736"
+      ],
+      "query_supported": true
+    },
+    "HYFHYPWGAURHIV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079065"
+      ],
+      "query_supported": true
+    },
+    "HZJKXKUJVSEEFU": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058526",
+        "CCMSLIB00001058956"
+      ],
+      "query_supported": true
+    },
+    "HZRSNVGNWUDEFX": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058281",
+        "CCMSLIB00001058489",
+        "CCMSLIB00001058977"
+      ],
+      "query_supported": true
+    },
+    "IEDVJHCEMCRBQM": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085074",
+        "CCMSLIB00003134950"
+      ],
+      "query_supported": true
+    },
+    "IKGXIBQEEMLURG": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000079258",
+        "mpi_0029"
+      ],
+      "query_supported": true
+    },
+    "IKMDFBPHZNJCSN": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085726",
+        "CCMSLIB00003138230"
+      ],
+      "query_supported": true
+    },
+    "ILEDWLMCKZNDJK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000845335",
+        "fiocruz_0017"
+      ],
+      "query_supported": true
+    },
+    "IMIDOCRTMDIQIJ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058602",
+        "CCMSLIB00001058992"
+      ],
+      "query_supported": true
+    },
+    "IOUVKUPGCMBWBT": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "ipb_0141"
+      ],
+      "query_supported": false
+    },
+    "IQHUITKNHOKGFC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003139262"
+      ],
+      "query_supported": true
+    },
+    "IQVNEKKDSLOHHK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058536",
+        "CCMSLIB00001058744"
+      ],
+      "query_supported": true
+    },
+    "ISRUGXGCCGIOQO": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058217"
+      ],
+      "query_supported": true
+    },
+    "IVOMOUWHDPKRLL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003138759"
+      ],
+      "query_supported": true
+    },
+    "IVUXTESCPZUGJC": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058273",
+        "CCMSLIB00001058480"
+      ],
+      "query_supported": true
+    },
+    "IXSZQYVWNJNRAL": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058621",
+        "CCMSLIB00001058906",
+        "CCMSLIB00001059054"
+      ],
+      "query_supported": true
+    },
+    "IYGYMKDQCDOMRE": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000855349",
+        "washington_0473"
+      ],
+      "query_supported": false
+    },
+    "JCCNYMKQOSZNPW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000006521"
+      ],
+      "query_supported": true
+    },
+    "JDUWHZOLEDOQSR": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000855920"
+      ],
+      "query_supported": false
+    },
+    "JLKIGFTWXXRPMT": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000579546",
+        "CCMSLIB00003137795"
+      ],
+      "query_supported": true
+    },
+    "JSDRRTOADPPCHY": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003135264"
+      ],
+      "query_supported": true
+    },
+    "JURKNVYFZMSNLP": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085940",
+        "CCMSLIB00003136482"
+      ],
+      "query_supported": true
+    },
+    "JUVIOZPCNVVQFO": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058805",
+        "CCMSLIB00001058975",
+        "mpi_0025"
+      ],
+      "query_supported": false
+    },
+    "JWUCHKBSVLQQCO": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003140117"
+      ],
+      "query_supported": true
+    },
+    "JXCGFZXSOMJFOA": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058234",
+        "CCMSLIB00001058408"
+      ],
+      "query_supported": true
+    },
+    "JXLYSJRDGCGARV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00004680074"
+      ],
+      "query_supported": true
+    },
+    "KBDSLGBFQAGHBE": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000853687"
+      ],
+      "query_supported": true
+    },
+    "KDXKERNSBIXSRK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000577950",
+        "CCMSLIB00003137552"
+      ],
+      "query_supported": true
+    },
+    "KOHIRBRYDXPAMZ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078185"
+      ],
+      "query_supported": true
+    },
+    "KPYSYYIEGFHWSV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078569"
+      ],
+      "query_supported": true
+    },
+    "KQKPFRSPSRPDEB": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079111"
+      ],
+      "query_supported": true
+    },
+    "KRTSDMXIXPKRQR": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058634",
+        "CCMSLIB00001058677",
+        "CCMSLIB00001058683"
+      ],
+      "query_supported": true
+    },
+    "KSQNKZMAMGACTL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000854845"
+      ],
+      "query_supported": true
+    },
+    "KTGFOCFYOZQVRJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003138273"
+      ],
+      "query_supported": true
+    },
+    "KVWDHTXUZHCGIO": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000004375",
+        "eawag_0787"
+      ],
+      "query_supported": true
+    },
+    "LCQLHJZYVOQKHU": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_1886"
+      ],
+      "query_supported": true
+    },
+    "LESVOLZBIFDZGS": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058691",
+        "CCMSLIB00001058713"
+      ],
+      "query_supported": true
+    },
+    "LESXFEZIFXFIQR": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003137719"
+      ],
+      "query_supported": true
+    },
+    "LKJPSUCKSLORMF": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058227",
+        "CCMSLIB00001058396",
+        "CCMSLIB00001058938"
+      ],
+      "query_supported": true
+    },
+    "LKYQLAWMNBFNJT": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_476"
+      ],
+      "query_supported": true
+    },
+    "LLQCRTZROWMVOL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000080527"
+      ],
+      "query_supported": true
+    },
+    "LNEPOXFFQSENCJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079074"
+      ],
+      "query_supported": true
+    },
+    "LNJNFVJKDJYTEU": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058440",
+        "CCMSLIB00001058955"
+      ],
+      "query_supported": true
+    },
+    "LOIYMIARKYCTBW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "riken_0576"
+      ],
+      "query_supported": true
+    },
+    "LPMXVESGRSUGHW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000853206"
+      ],
+      "query_supported": false
+    },
+    "LSQZJLSUYDQPKJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0454"
+      ],
+      "query_supported": true
+    },
+    "LTXREWYXXSTFRX": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078546"
+      ],
+      "query_supported": true
+    },
+    "LVQDKIWDGQRHTE": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058395"
+      ],
+      "query_supported": true
+    },
+    "LVVKXRQZSRUVPY": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_1617"
+      ],
+      "query_supported": true
+    },
+    "MAEIEVLCKWDQJH": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077072"
+      ],
+      "query_supported": true
+    },
+    "MATGKVZWFZHCLI": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003137866"
+      ],
+      "query_supported": true
+    },
+    "MBRLOUHOWLUMFF": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079868"
+      ],
+      "query_supported": true
+    },
+    "MCWXGJITAZMZEV": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058645",
+        "CCMSLIB00001058695"
+      ],
+      "query_supported": true
+    },
+    "MGLWZSOBALDPEK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058783"
+      ],
+      "query_supported": true
+    },
+    "MIFOMMKAVSCNKQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058599",
+        "CCMSLIB00001058995"
+      ],
+      "query_supported": true
+    },
+    "MINDHVHHQZYEEK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077108"
+      ],
+      "query_supported": true
+    },
+    "MJIHNNLFOKEZEW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0500"
+      ],
+      "query_supported": true
+    },
+    "MLKCGVHIFJBRCD": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058552"
+      ],
+      "query_supported": true
+    },
+    "MNRHZPCIEGLWGK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000079191",
+        "CCMSLIB00000085881"
+      ],
+      "query_supported": true
+    },
+    "MQTOSJVFKKJCRP": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000077129",
+        "CCMSLIB00003139807"
+      ],
+      "query_supported": true
+    },
+    "MSUDDHFTWMZEIJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000853468"
+      ],
+      "query_supported": false
+    },
+    "MSWZFWKMSRAUBD": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000577935"
+      ],
+      "query_supported": true
+    },
+    "MYSWGUAQZAJSOK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078397"
+      ],
+      "query_supported": true
+    },
+    "NFACJZMKEDPNKN": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058679"
+      ],
+      "query_supported": true
+    },
+    "NGBFQHCMQULJNZ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000005204"
+      ],
+      "query_supported": true
+    },
+    "NGSWKAQJJWESNS": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003138651",
+        "riken_0569"
+      ],
+      "query_supported": true
+    },
+    "NHDHVHZZCFYRSB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058612",
+        "CCMSLIB00001059004"
+      ],
+      "query_supported": true
+    },
+    "NHOWDZOIZKMVAI": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058561",
+        "CCMSLIB00001058841",
+        "CCMSLIB00001059034"
+      ],
+      "query_supported": true
+    },
+    "NJPPVKZQTLUDBO": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058506"
+      ],
+      "query_supported": true
+    },
+    "NKANXQFJJICGDU": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078365"
+      ],
+      "query_supported": true
+    },
+    "NNKVPIKMPCQWCG": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058623"
+      ],
+      "query_supported": true
+    },
+    "NTYJJOPFIAHURM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000578003"
+      ],
+      "query_supported": true
+    },
+    "NWBJYWHLCVSVIJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085523"
+      ],
+      "query_supported": false
+    },
+    "NWUWYYSKZYIQAE": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058261",
+        "CCMSLIB00001058464"
+      ],
+      "query_supported": true
+    },
+    "NYHBQMYGNKIUIF": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003137247"
+      ],
+      "query_supported": false
+    },
+    "OCJYIGYOJCODJL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000084907"
+      ],
+      "query_supported": true
+    },
+    "ODKSFYDXXFIFQN": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003136581"
+      ],
+      "query_supported": true
+    },
+    "OGHNVEJMJSYVRP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078306"
+      ],
+      "query_supported": true
+    },
+    "OGYFATSSENRIKG": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058628",
+        "CCMSLIB00001059010",
+        "eawag_0439"
+      ],
+      "query_supported": true
+    },
+    "OIGNJSKKLXVSLS": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000004492"
+      ],
+      "query_supported": true
+    },
+    "ONCZDRURRATYFI": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00004722098"
+      ],
+      "query_supported": true
+    },
+    "ONIBWKKTOPOVIA": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "ipb_0029"
+      ],
+      "query_supported": true
+    },
+    "OZWKMVRBQXNZKK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079181"
+      ],
+      "query_supported": true
+    },
+    "PCZOHLXUXFIOCF": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0502"
+      ],
+      "query_supported": true
+    },
+    "PFTAWBLQPZVEMU": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085750",
+        "CCMSLIB00003139250"
+      ],
+      "query_supported": true
+    },
+    "PGOOBECODWQEAB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058441",
+        "CCMSLIB00001058752"
+      ],
+      "query_supported": true
+    },
+    "PHVGLTMQBUFIQQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003136095",
+        "eawag_0782"
+      ],
+      "query_supported": true
+    },
+    "PJVWKTKQMONHTI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "eawag_0470",
+        "ufz_0157"
+      ],
+      "query_supported": true
+    },
+    "PLAPMLGJVGLZOV": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000081770",
+        "CCMSLIB00000848950"
+      ],
+      "query_supported": true
+    },
+    "PLVPPLCLBIEYEA": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003135663",
+        "CCMSLIB00003139208"
+      ],
+      "query_supported": true
+    },
+    "PPDBOQMNKNNODG": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058570",
+        "CCMSLIB00001059036"
+      ],
+      "query_supported": true
+    },
+    "PRLVTUNWOQKEAI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058810",
+        "CCMSLIB00001058846"
+      ],
+      "query_supported": true
+    },
+    "PSIFNNKUMBGKDQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000579704",
+        "eawag_0296"
+      ],
+      "query_supported": true
+    },
+    "PUYXTUJWRLOUCW": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058487",
+        "CCMSLIB00001058730",
+        "CCMSLIB00001058934"
+      ],
+      "query_supported": true
+    },
+    "PWPJGUXAGUPAHP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058509"
+      ],
+      "query_supported": true
+    },
+    "PWWVAXIEGOYWEE": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000076959",
+        "CCMSLIB00000579635"
+      ],
+      "query_supported": true
+    },
+    "PXMNMQRDXWABCY": {
+      "measured_training_rows": 4,
+      "training_specs": [
+        "CCMSLIB00001058868",
+        "CCMSLIB00001059042",
+        "CCMSLIB00003140122",
+        "eawag_0158"
+      ],
+      "query_supported": true
+    },
+    "PZXOQEXFMJCDPG": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058673",
+        "CCMSLIB00001058676"
+      ],
+      "query_supported": true
+    },
+    "QAIPRVGONGVQAS": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003135081",
+        "CCMSLIB00003138357"
+      ],
+      "query_supported": true
+    },
+    "QBSJMKIUCUGGNG": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058225",
+        "CCMSLIB00001058391"
+      ],
+      "query_supported": true
+    },
+    "QCAWEPFNJXQPAN": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058513",
+        "CCMSLIB00001058756",
+        "CCMSLIB00001058950"
+      ],
+      "query_supported": true
+    },
+    "QEVHRUUCFGRFIF": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00004680049",
+        "washington_0130"
+      ],
+      "query_supported": true
+    },
+    "QGXBDMJGAMFCBF": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000084793",
+        "CCMSLIB00003137876"
+      ],
+      "query_supported": true
+    },
+    "QHMTXANCGGJZRX": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058672",
+        "CCMSLIB00001058883"
+      ],
+      "query_supported": true
+    },
+    "QHTQREMOGMZHJV": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058290",
+        "CCMSLIB00001058498"
+      ],
+      "query_supported": true
+    },
+    "QIVBCDIJIAJPQS": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00003134676",
+        "CCMSLIB00003135901",
+        "CCMSLIB00003139632"
+      ],
+      "query_supported": false
+    },
+    "QNAYBMKLOCPYGJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_148"
+      ],
+      "query_supported": true
+    },
+    "QNBTYORWCCMPQP": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058705",
+        "CCMSLIB00001058729"
+      ],
+      "query_supported": true
+    },
+    "QPCYNIYZPDJCMB": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000853452"
+      ],
+      "query_supported": true
+    },
+    "QXKHYNVANLEOEG": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003137787",
+        "ipb_0137"
+      ],
+      "query_supported": true
+    },
+    "QZAYGJVTTNCVMB": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003134728"
+      ],
+      "query_supported": true
+    },
+    "RAPZEAPATHNIPO": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0638"
+      ],
+      "query_supported": true
+    },
+    "RCFGIEPQSDGMJJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000848624"
+      ],
+      "query_supported": true
+    },
+    "RFDAIACWWDREDC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003135270"
+      ],
+      "query_supported": true
+    },
+    "RHSUJRQZTQNSLL": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058320",
+        "CCMSLIB00001058909"
+      ],
+      "query_supported": true
+    },
+    "RKUNBYITZUJHSG": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "washington_0379"
+      ],
+      "query_supported": true
+    },
+    "RLQJEEJISHYWON": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058879"
+      ],
+      "query_supported": true
+    },
+    "RMFNNCGOSPBBAD": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058311",
+        "CCMSLIB00001058604"
+      ],
+      "query_supported": true
+    },
+    "RMOGWMIKYWRTKW": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058829",
+        "CCMSLIB00001059030",
+        "CCMSLIB00003137407"
+      ],
+      "query_supported": true
+    },
+    "RODXRVNMMDRFIK": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000080100",
+        "washington_0237"
+      ],
+      "query_supported": true
+    },
+    "RQDJADAKIFFEKQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058856",
+        "CCMSLIB00001059038"
+      ],
+      "query_supported": true
+    },
+    "RQVYBGPQFYCBGX": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058479",
+        "CCMSLIB00001058928"
+      ],
+      "query_supported": true
+    },
+    "RTXOFQZKPXMALH": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000004544",
+        "CCMSLIB00000004549",
+        "CCMSLIB00000078196"
+      ],
+      "query_supported": true
+    },
+    "RUDATBOHQWOJDD": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000005526"
+      ],
+      "query_supported": false
+    },
+    "RUZYUOTYCVRMRZ": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000078096",
+        "CCMSLIB00000085267",
+        "eawag_0602"
+      ],
+      "query_supported": true
+    },
+    "RWQKHEORZBHNRI": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003138899"
+      ],
+      "query_supported": false
+    },
+    "RWZYAGGXGHYGMB": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00005463959"
+      ],
+      "query_supported": true
+    },
+    "RXPRRQLKFXBCSJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00004680076"
+      ],
+      "query_supported": true
+    },
+    "RYAUSSKQMZRMAI": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058641",
+        "CCMSLIB00001058899",
+        "CCMSLIB00001059012"
+      ],
+      "query_supported": true
+    },
+    "RYHLQSVMWLBCJO": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000851566"
+      ],
+      "query_supported": true
+    },
+    "RYLHNOVXKPXDIP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058512"
+      ],
+      "query_supported": true
+    },
+    "RYMZZMVNJRMUDD": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000005802",
+        "CCMSLIB00000005803",
+        "CCMSLIB00000077126"
+      ],
+      "query_supported": true
+    },
+    "RYYVLZVUVIJVGH": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000085276",
+        "CCMSLIB00000579536",
+        "washington_0435"
+      ],
+      "query_supported": true
+    },
+    "RZEKVGVHFLEQIL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000084890"
+      ],
+      "query_supported": true
+    },
+    "RZILCCPWPBTYDO": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058223",
+        "CCMSLIB00001058389"
+      ],
+      "query_supported": true
+    },
+    "RZJQGNCSTQAWON": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085763"
+      ],
+      "query_supported": true
+    },
+    "SAPGTCDSBGMXCD": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058546",
+        "CCMSLIB00001058828"
+      ],
+      "query_supported": true
+    },
+    "SGEWCQFRYRRZDC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000084922"
+      ],
+      "query_supported": false
+    },
+    "SGTNSNPWRIOYBX": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "eawag_0198",
+        "washington_0530"
+      ],
+      "query_supported": true
+    },
+    "SGUAFYQXFOLMHL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000086107"
+      ],
+      "query_supported": true
+    },
+    "SHIBSTMRCDJXLN": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085497"
+      ],
+      "query_supported": true
+    },
+    "SNICXCGAKADSCV": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003139080",
+        "eawag_0389"
+      ],
+      "query_supported": true
+    },
+    "SNPPWIUOZRMYNY": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078995"
+      ],
+      "query_supported": true
+    },
+    "SOUGWDPPRBKJEX": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058980"
+      ],
+      "query_supported": true
+    },
+    "SQFSKOYWJBQGKQ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "riken_0341",
+        "riken_0538"
+      ],
+      "query_supported": true
+    },
+    "SRJQTHAZUNRMPR": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058649",
+        "CCMSLIB00001059017"
+      ],
+      "query_supported": true
+    },
+    "STECJAGHUSJQJN": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085224",
+        "CCMSLIB00003138807"
+      ],
+      "query_supported": true
+    },
+    "STJLVHWMYQXCPB": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058605",
+        "CCMSLIB00001059048",
+        "ufz_0150"
+      ],
+      "query_supported": true
+    },
+    "STZYTFJPGGDRJD": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078643"
+      ],
+      "query_supported": true
+    },
+    "SUBDBMMJDZJVOS": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000079070",
+        "CCMSLIB00000086070"
+      ],
+      "query_supported": true
+    },
+    "SYNOVMDJYWJCON": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000078298",
+        "eawag_0079"
+      ],
+      "query_supported": true
+    },
+    "TTWJBBZEZQICBI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000084825",
+        "CCMSLIB00003135317"
+      ],
+      "query_supported": true
+    },
+    "TUHVEAJXIMEOSA": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000578008"
+      ],
+      "query_supported": true
+    },
+    "TVLSRXXIMLFWEO": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058591",
+        "CCMSLIB00001058991"
+      ],
+      "query_supported": true
+    },
+    "TWDKBDSVUUKABK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000478450"
+      ],
+      "query_supported": true
+    },
+    "TZBJGXHYKVUXJN": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000081284",
+        "CCMSLIB00003139566",
+        "ipb_0102"
+      ],
+      "query_supported": true
+    },
+    "TZJALUIVHRYQQB": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078936"
+      ],
+      "query_supported": true
+    },
+    "UCTWMZQNUQWSLP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003137969"
+      ],
+      "query_supported": true
+    },
+    "UELITFHSCLAHKR": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058494",
+        "CCMSLIB00001058776",
+        "CCMSLIB00001058802"
+      ],
+      "query_supported": true
+    },
+    "UFNOUKDBUJZYDE": {
+      "measured_training_rows": 4,
+      "training_specs": [
+        "CCMSLIB00001058555",
+        "CCMSLIB00001058837",
+        "CCMSLIB00001059032",
+        "eawag_0009"
+      ],
+      "query_supported": true
+    },
+    "UGQMRVRMYYASKQ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "riken_0476"
+      ],
+      "query_supported": true
+    },
+    "UIDGLYUNOUKLBM": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000847164",
+        "CCMSLIB00003137154",
+        "CCMSLIB00003139508"
+      ],
+      "query_supported": true
+    },
+    "UIKROCXWUNQSPJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0592"
+      ],
+      "query_supported": true
+    },
+    "UISUNVFOGSJSKD": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058518"
+      ],
+      "query_supported": true
+    },
+    "ULFRLSNUDGIQQP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078198"
+      ],
+      "query_supported": true
+    },
+    "ULGZDMOVFRHVEP": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000006290",
+        "eawag_0073"
+      ],
+      "query_supported": true
+    },
+    "UNISKOOZAQCSPC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077100"
+      ],
+      "query_supported": true
+    },
+    "UPALKCDWIDYZDP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000845044"
+      ],
+      "query_supported": true
+    },
+    "URDNHJIVMYZFRT": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058579",
+        "CCMSLIB00001059039"
+      ],
+      "query_supported": true
+    },
+    "URFCJEUYXNAHFI": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000080587"
+      ],
+      "query_supported": true
+    },
+    "UXADOQPNKNTIHB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058593",
+        "CCMSLIB00001058833"
+      ],
+      "query_supported": true
+    },
+    "UYJUZNLFJAWNEZ": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058540",
+        "CCMSLIB00001058821",
+        "CCMSLIB00001059024"
+      ],
+      "query_supported": true
+    },
+    "UZHSEJADLWPNLE": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000084852"
+      ],
+      "query_supported": true
+    },
+    "UZKQTCBAMSWPJD": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mpi_0089"
+      ],
+      "query_supported": false
+    },
+    "VBCVPMMZEGZULK": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058294",
+        "CCMSLIB00001058501",
+        "CCMSLIB00001058986"
+      ],
+      "query_supported": true
+    },
+    "VCKUSRYTPJJLNI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000078411",
+        "CCMSLIB00000079158"
+      ],
+      "query_supported": true
+    },
+    "VEENJGZXVHKXNB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058684",
+        "CCMSLIB00001058689"
+      ],
+      "query_supported": true
+    },
+    "VGKDLMBJGBXTGI": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077152"
+      ],
+      "query_supported": true
+    },
+    "VGLABFRUPBCSOM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003136169"
+      ],
+      "query_supported": true
+    },
+    "VHBFFQKBGNRLFZ": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000080397",
+        "CCMSLIB00000579766"
+      ],
+      "query_supported": true
+    },
+    "VHLKTXFWDRXILV": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058266",
+        "CCMSLIB00001058474",
+        "CCMSLIB00001058968"
+      ],
+      "query_supported": true
+    },
+    "VMWNQDUVQKEIOC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000086099"
+      ],
+      "query_supported": true
+    },
+    "VQAYFKKCNSOZKM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_1809"
+      ],
+      "query_supported": true
+    },
+    "VTRAEEWXHOVJFV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079017"
+      ],
+      "query_supported": true
+    },
+    "VTWNBHBLWRWSOB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000077025",
+        "CCMSLIB00000078521"
+      ],
+      "query_supported": true
+    },
+    "WCXDHFDTOYPNIE": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058688",
+        "CCMSLIB00001058898"
+      ],
+      "query_supported": true
+    },
+    "WFDXOXNFNRHQEC": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058490",
+        "CCMSLIB00001058936"
+      ],
+      "query_supported": true
+    },
+    "WIGIZIANZCJQQY": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000579842"
+      ],
+      "query_supported": true
+    },
+    "WIONIXOBNMDJFJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_598"
+      ],
+      "query_supported": true
+    },
+    "WJCNZQLZVWNLKY": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000085978",
+        "CCMSLIB00001058445",
+        "CCMSLIB00001058758"
+      ],
+      "query_supported": true
+    },
+    "WKBPZYKAUNRMKP": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058594",
+        "CCMSLIB00001059044"
+      ],
+      "query_supported": true
+    },
+    "WLFDQEVORAMCIM": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058404",
+        "CCMSLIB00001058942"
+      ],
+      "query_supported": true
+    },
+    "WNMJYKCGWZFFKR": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0635"
+      ],
+      "query_supported": true
+    },
+    "WQMLFJWIKARBFW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000853643"
+      ],
+      "query_supported": true
+    },
+    "WRPIRSINYZBGPK": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058614",
+        "CCMSLIB00001058848",
+        "CCMSLIB00001059006"
+      ],
+      "query_supported": true
+    },
+    "WSQWAMGRHJQANC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000424753"
+      ],
+      "query_supported": true
+    },
+    "WTDRDQBEARUVNC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003138386"
+      ],
+      "query_supported": true
+    },
+    "WURBVZBTWMNKQT": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058516",
+        "CCMSLIB00001058951"
+      ],
+      "query_supported": true
+    },
+    "WWJZWCUNLNYYAU": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058711",
+        "CCMSLIB00001058735"
+      ],
+      "query_supported": true
+    },
+    "WXUZAHCNPWONDH": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058557",
+        "CCMSLIB00001058972"
+      ],
+      "query_supported": true
+    },
+    "WYEMLYFITZORAB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058945",
+        "eawag_0362"
+      ],
+      "query_supported": true
+    },
+    "WYYCRMBIYYRAEW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003138401"
+      ],
+      "query_supported": true
+    },
+    "WZJZMXBKUWKXTQ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058610"
+      ],
+      "query_supported": true
+    },
+    "WZZLDXDUQPOXNW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058301"
+      ],
+      "query_supported": true
+    },
+    "XAIPTRIXGHTTNT": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058495",
+        "CCMSLIB00001058981",
+        "eawag_0484"
+      ],
+      "query_supported": true
+    },
+    "XEVQXKKKAVVSMW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_1740"
+      ],
+      "query_supported": true
+    },
+    "XFNJVJPLKCPIBV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000577952"
+      ],
+      "query_supported": true
+    },
+    "XFZJEEAOWLFHDH": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "riken_0573"
+      ],
+      "query_supported": false
+    },
+    "XGWIJUOSCAQSSV": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058812",
+        "CCMSLIB00001058847"
+      ],
+      "query_supported": true
+    },
+    "XGYIMTFOTBMPFP": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_209"
+      ],
+      "query_supported": true
+    },
+    "XHCADAYNFIFUHF": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000847487",
+        "CCMSLIB00003139747"
+      ],
+      "query_supported": false
+    },
+    "XIGAUIHYSDTJHW": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058787",
+        "CCMSLIB00001058818"
+      ],
+      "query_supported": true
+    },
+    "XIQVNETUBQGFHX": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "eawag_0406"
+      ],
+      "query_supported": true
+    },
+    "XJQPQKLURWNAAH": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085327",
+        "CCMSLIB00003135752"
+      ],
+      "query_supported": true
+    },
+    "XKJMBINCVNINCA": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058462",
+        "CCMSLIB00001058962",
+        "eawag_0057"
+      ],
+      "query_supported": true
+    },
+    "XKLMZUWKNUAPSZ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085217"
+      ],
+      "query_supported": true
+    },
+    "XMAYWYJOQHXEEK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085416"
+      ],
+      "query_supported": true
+    },
+    "XMTQQYYKAHVGBJ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058243"
+      ],
+      "query_supported": true
+    },
+    "XNMUPDICNYMLBM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000579698"
+      ],
+      "query_supported": false
+    },
+    "XNXXZRQPTAQILV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000850827"
+      ],
+      "query_supported": true
+    },
+    "XQSPYNMVSIKCOC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000004480"
+      ],
+      "query_supported": true
+    },
+    "XQYZDYMELSJDRZ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003136938"
+      ],
+      "query_supported": true
+    },
+    "XUIIKFGFIJCVMT": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077006"
+      ],
+      "query_supported": true
+    },
+    "XWPZUHJBOLQNMN": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058884",
+        "CCMSLIB00001059046"
+      ],
+      "query_supported": true
+    },
+    "XXOYNJXVWVNOOJ": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058211",
+        "CCMSLIB00001058343",
+        "CCMSLIB00001058920"
+      ],
+      "query_supported": true
+    },
+    "XYLJNLCSTIOKRM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000077120"
+      ],
+      "query_supported": true
+    },
+    "XZTUSOXSLKTKJQ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000849358"
+      ],
+      "query_supported": true
+    },
+    "YASYVMFAVPKPKE": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058627",
+        "CCMSLIB00001058674"
+      ],
+      "query_supported": true
+    },
+    "YFBPRJGDJKVWAH": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000579836"
+      ],
+      "query_supported": true
+    },
+    "YFGYUFNIOHWBOB": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058376",
+        "CCMSLIB00001058932"
+      ],
+      "query_supported": true
+    },
+    "YKBZOVFACRVRJN": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058399",
+        "CCMSLIB00001058871"
+      ],
+      "query_supported": true
+    },
+    "YKJYKKNCCRKFSL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085827"
+      ],
+      "query_supported": true
+    },
+    "YKRGDOXKVOZESV": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000856117"
+      ],
+      "query_supported": false
+    },
+    "YLHIVIHHVKLKEI": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000856088",
+        "CCMSLIB00003136866"
+      ],
+      "query_supported": false
+    },
+    "YMDXSGBNCBQYGC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000079248"
+      ],
+      "query_supported": true
+    },
+    "YNEVBPNZHBAYOA": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058607",
+        "CCMSLIB00001058996"
+      ],
+      "query_supported": true
+    },
+    "YOSHYTLCDANDAN": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000579827"
+      ],
+      "query_supported": true
+    },
+    "YRRAGUMVDQQZIY": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "mona_1538"
+      ],
+      "query_supported": false
+    },
+    "YWJXCIXBAKGUKZ": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000850707"
+      ],
+      "query_supported": true
+    },
+    "YWTYJOPNNQFBPC": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000579564"
+      ],
+      "query_supported": true
+    },
+    "YXKMMRDKEKCERS": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00001058827"
+      ],
+      "query_supported": true
+    },
+    "YYJNOYZRYGDPNH": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058629",
+        "CCMSLIB00001059011"
+      ],
+      "query_supported": true
+    },
+    "YZBLFMPOMVTDJY": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00001058653",
+        "CCMSLIB00001059019"
+      ],
+      "query_supported": true
+    },
+    "ZABDAGALHQDSEU": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003134513"
+      ],
+      "query_supported": false
+    },
+    "ZAHQBPYQBHTECE": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00000077137",
+        "CCMSLIB00000085169",
+        "CCMSLIB00000085616"
+      ],
+      "query_supported": true
+    },
+    "ZAYHVCMSTBRABG": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "washington_1085"
+      ],
+      "query_supported": true
+    },
+    "ZBCBWPMODOFKDW": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000577916"
+      ],
+      "query_supported": true
+    },
+    "ZBHUUXLHDOUMKM": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000846120"
+      ],
+      "query_supported": true
+    },
+    "ZDIGNSYAACHWNL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000078522"
+      ],
+      "query_supported": true
+    },
+    "ZDXPYRJPNDTMRX": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00003135809",
+        "ipb_0033"
+      ],
+      "query_supported": true
+    },
+    "ZNJFBWYDHIGLCU": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003135655"
+      ],
+      "query_supported": false
+    },
+    "ZQDWXGKKHFNSQK": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000086047"
+      ],
+      "query_supported": true
+    },
+    "ZTHLHHDJRXJGRX": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00003134617"
+      ],
+      "query_supported": true
+    },
+    "ZTVIKZXZYLEVOL": {
+      "measured_training_rows": 1,
+      "training_specs": [
+        "CCMSLIB00000085346"
+      ],
+      "query_supported": true
+    },
+    "ZZVUWRFHKOJYTH": {
+      "measured_training_rows": 2,
+      "training_specs": [
+        "CCMSLIB00000085822",
+        "CCMSLIB00000579603"
+      ],
+      "query_supported": true
+    },
+    "ZZYSLNWGKKDOML": {
+      "measured_training_rows": 3,
+      "training_specs": [
+        "CCMSLIB00001058608",
+        "CCMSLIB00001058843",
+        "CCMSLIB00001059001"
+      ],
+      "query_supported": true
+    }
+  },
+  "synthetic_overlap": "not measured; encoder cannot yet be certified independent of NP truth identities",
+  "promotion_interpretation": "report results stratified by measured overlap; full augmented-model overlap still unknown"
+}

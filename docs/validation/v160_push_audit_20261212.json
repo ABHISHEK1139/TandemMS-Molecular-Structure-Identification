@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-12-12T10:56:38.420360+00:00",
+  "kernel": "abhishek6545/casmi26-v160-mist-frontier",
+  "mode": "audit",
+  "response": "{\"ref\": \"/code/abhishek6545/casmi26-v160-mist-frontier\", \"url\": \"https://www.kaggle.com/code/abhishek6545/casmi26-v160-mist-frontier\", \"versionNumber\": 1, \"error\": null, \"invalidTags\": [], \"invalidDatasetSources\": [], \"invalidCompetitionSources\": [], \"invalidKernelSources\": [], \"invalidModelSources\": [], \"kernelId\": 151545169}",
+  "build_manifest": {
+    "mode": "audit",
+    "assets": {
+      "mist_ft_best.ckpt": "fec13abeae46d2807bf59a00d144220f2c4da74b78de815ad8fe327df9696fd2",
+      "mist_src.zip": "13a9bf56f9dbda9e908ba4f644cf52913651cd734ef17aa4920a27e6382e430e",
+      "mist_min_infer.py": "fb7b2d2a6ec8dfe77118cf66698c62fb50d8c9fe6e1b0aa7710d46d024f74af4"
+    },
+    "baseline_notebook_sha256": "63f8d0b41a11d6f7534314fce8cebfacbc2cccf7b7b06ce6da0f8eaff2559e73",
+    "local_gate_required": false,
+    "one_mechanism": "same-formula rank fusion",
+    "notebook": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\kaggle_v160_kernel\\casmi26-v160-mist-frontier.ipynb",
+    "notebook_sha256": "0b265e208cf17baabc584c5b86ff4e9a92d2b41ee6a0e6668b502557a9d57441",
+    "baseline_cells_preserved": 45,
+    "embedded_modules_sha256": {
+      "mist_channel.py": "49859afc6acc791bd2a6aceade5792e5d382836abffc10fd5d008485f4e1c9d5",
+      "mist_frontier_overlay.py": "3487f6b9c1fe49f71e764aa5ae05246d3b32584d981bd6327f57b3770f9cd5d6",
+      "mist_min_infer.py": "fb7b2d2a6ec8dfe77118cf66698c62fb50d8c9fe6e1b0aa7710d46d024f74af4"
+    },
+    "dataset_sources": [
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "sanpier/casmi-spectrum-model-v1",
+      "taeyangg4/casmi26-extlib-gnps-full",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "taeyangg4/casmi26-fr3to25-clean",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "bgunshui/casmi26-scorer-v2-model",
+      "ishankarnick/casmi-scorer-x1full",
+      "ishankarnick/casmi26-vt0",
+      "ishankarnick/casmi26-vtlp",
+      "ishankarnick/casmi26-vtpid",
+      "ahmedberatozer/casmi26-glacier",
+      "ahmedberatozer/casmi26-iceberg",
+      "sanpier/catalogue-experiment-saner",
+      "metric/rdkit-2026-3-3-wheel",
+      "abhishek6545/casmi26-mist-ft"
+    ],
+    "kernel": "abhishek6545/casmi26-v160-mist-frontier",
+    "kaggle_version": null,
+    "submission_ref": null,
+    "kaggle_score": null
+  },
+  "kaggle_version": 1,
+  "kernel_url": "https://www.kaggle.com/code/abhishek6545/casmi26-v160-mist-frontier",
+  "kernel_id": 151545169,
+  "push_accepted": true,
+  "invalid_sources": {
+    "invalidTags": [],
+    "invalidDatasetSources": [],
+    "invalidCompetitionSources": [],
+    "invalidKernelSources": [],
+    "invalidModelSources": []
+  }
+}

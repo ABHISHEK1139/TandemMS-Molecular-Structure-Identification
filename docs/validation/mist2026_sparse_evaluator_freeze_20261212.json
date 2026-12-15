@@ -1,0 +1,199 @@
+{
+  "created_utc": "2026-12-12T14:36:14.698976+00:00",
+  "all_checks_passed": true,
+  "scope": "Evaluator source freeze, source syntax, fixed-input/ranking AST equivalence, actual completed recovery lineage and independent frozen NP feature hash verification only",
+  "evaluator_source": {
+    "path": "scripts\\evaluate_mist2026_sparse_np.py",
+    "sha256": "e666290ec14b5121d298e99180477b44a8cfd4792c98d8739f2d2897f61fcb81",
+    "lines": 472
+  },
+  "syntax": "PASS",
+  "normal_git_diff_check": {
+    "command": "git diff --check",
+    "exit_code": 0,
+    "whitespace_errors": false,
+    "notes": "Git emitted existing LF-to-CRLF checkout warnings only; evaluator source also independently checked for trailing whitespace."
+  },
+  "phase1_replay": {
+    "path": "artifacts\\validation\\mist2026_sparse_evaluator_replay_20261212.json",
+    "sha256": "719ff51c7e85f70b1767961d27e8b8b7d21ed56ed4cc7e5617461d148ee00a41",
+    "rows": 1836,
+    "row_field_checks": 22032,
+    "original_populations": 5,
+    "tier_metric_groups": 15,
+    "max_metric_error": 0.0,
+    "closed_decision_preserved": "REJECT"
+  },
+  "replayed_function_AST_sha256": {
+    "frozen_inputs": "1d06d2494271c6461fc5c578b1c73596aaa18e613068bf12c094c9848776fe6c",
+    "rank_rows": "bec6665cdc390eb929f0a88bada191f70e4f93ee38680640a98acc8ba8df2fa3",
+    "population": "80df7f7d7c0dcd75014ce80df5320df5eea39cd8aa57f8535860160dd5fc36d1",
+    "promotion_checks": "19b1a6cfcf9b3d1755d878d642845cee64ad94d371fa135fd31a2140f1dc8137"
+  },
+  "replayed_functions_unchanged": true,
+  "training_contract_matches_executed_source": true,
+  "actual_recovery_block_executed_read_only": true,
+  "actual_recovery_chain": "PASS",
+  "recovery_null_metadata_corrections": 32,
+  "preserved_partial_bytes": 35412,
+  "historical_char_offset_must_not_be_used_as_bytes": 34556,
+  "NP_feature_review_sha256": "2de19d0b0ccff336becaf2c0db6b8f01e41dd4cbd4e1e5ca62f9259ad63d0884",
+  "NP_formula_pair_hashes_verified": 6282,
+  "frozen_inputs": {
+    "baseline": {
+      "path": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\artifacts\\mist_np_gate_20261212\\baseline_rows.json",
+      "sha256": "876324448d9fef21cc07f4dd7c4273408cd20b1e50ce303b775b9990c73c7052"
+    },
+    "inputs": {
+      "path": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\artifacts\\mist_np_gate_20261212\\mist_inputs_unordered.json",
+      "sha256": "65de4d9cbe6eeb3a95fe50676dce1b3f3db81e4b510297e3a1133c8a68f96387"
+    },
+    "candidate_plan": {
+      "path": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\artifacts\\mist_np_gate_20261212\\inference\\candidate_plan.json",
+      "sha256": "1de5d8ede7118483926dbaadd231383ec0c25e9148dcbfece56cbd727e027c08"
+    },
+    "runtime": {
+      "path": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\src\\inference\\mist_channel.py",
+      "sha256": "d604a7090a70cda4f4d29fc188166525b3557164e8705ca1a383e1453cca50d2"
+    },
+    "canopus_overlap": {
+      "path": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\artifacts\\validation\\mist2026_20261212_canopus_np_training_overlap.json",
+      "sha256": "47f4aff2d488bb0fcec778695cdc2738cc138b653499ccf91aaf46a554842577"
+    },
+    "metrics": {
+      "path": "C:\\Users\\ak612\\OneDrive\\Desktop\\kaggle\\kaggle chemistry\\scripts\\evaluate_mist_np_pair.py",
+      "sha256": "628b45effcf58a0c59019d3fb9dcd09ae27b7cfb922d2ee653f60b1765d8e26e"
+    }
+  },
+  "actual_artifact_bindings": {
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\contract.json": {
+      "sha256": "1219cc296bdebaa90ee7af56b8e3c1eb4c6e7599d57c578457b2ce051d79135a",
+      "bytes": 11326
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\prepared.json": {
+      "sha256": "bcd137ecd75b59b556ea8bd0ba98eedb530b3268f9bbd36d01bacdf9c334eb47",
+      "bytes": 16892614
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\preparation_recovery.json": {
+      "sha256": "4c97e916bc98840bfba9175bb767225cb6aaff6e14a7ab348141cbc48fb0cb35",
+      "bytes": 11599
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\preparation_serialization_failure.json": {
+      "sha256": "159806affe1eb37362cedc24ff47bb3711e5b0a8fcaece0485414bffec9be8d4",
+      "bytes": 959
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\prepared_failed_serialization.json": {
+      "sha256": "6da16ec43a3b1b77bd875bf0c8fd7ddfcbfe8142c2900696a4d991dbe640694e",
+      "bytes": 35412
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\executed_recovery.py": {
+      "sha256": "ba8095464501e17af45961cd94c6672c98b8c51bacb17a82de346d75a01001b7",
+      "bytes": 11699
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\peer_review_recovery_code.json": {
+      "sha256": "e0feec439ff311011db55f92eedd3653df33075b8a082d6e3e31e84e3d5c257e",
+      "bytes": 2886
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\executed_train.py": {
+      "sha256": "5415c9dc935bc01112c53f1afa834d93908c1a1ed3dc1ee30c2c58f2e8bd20de",
+      "bytes": 11277
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\executed_export.py": {
+      "sha256": "9a1e3375eaa8cc4a32bc8035446769651e3309ca2be71a4eb498b079fa9a09e7",
+      "bytes": 10545
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\executed_smoke.py": {
+      "sha256": "f807b88017eed87ba2b673135a1c4846e60671078d43d701987f0eda8d7151ef",
+      "bytes": 6063
+    },
+    "artifacts\\mist2026_sparse_finetune_20261212\\corrected_preparation\\peer_review_np_features.json": {
+      "sha256": "2de19d0b0ccff336becaf2c0db6b8f01e41dd4cbd4e1e5ca62f9259ad63d0884",
+      "bytes": 562514
+    }
+  },
+  "prepared_summary": {
+    "train": {
+      "all_structures": 3687,
+      "eligible_structures": 3368,
+      "zero_decoy_structures": 319,
+      "decoy_histogram": {
+        "2": 195,
+        "1": 209,
+        "16": 1982,
+        "5": 89,
+        "12": 53,
+        "0": 319,
+        "7": 94,
+        "8": 76,
+        "3": 132,
+        "6": 77,
+        "9": 83,
+        "14": 52,
+        "13": 57,
+        "15": 49,
+        "11": 51,
+        "4": 115,
+        "10": 54
+      },
+      "sources": {
+        "gnps": 1069,
+        "pluskal_ms2": 2399,
+        "spectraverse": 121,
+        "msdial": 26,
+        "massbank": 55,
+        "riken": 9,
+        "drug_plus": 4,
+        "mona": 4
+      }
+    },
+    "val": {
+      "all_structures": 409,
+      "eligible_structures": 285,
+      "zero_decoy_structures": 124,
+      "decoy_histogram": {
+        "0": 124,
+        "1": 52,
+        "2": 42,
+        "16": 47,
+        "11": 10,
+        "3": 29,
+        "7": 13,
+        "6": 20,
+        "4": 19,
+        "5": 10,
+        "13": 5,
+        "15": 3,
+        "8": 12,
+        "9": 5,
+        "10": 7,
+        "12": 5,
+        "14": 6
+      },
+      "sources": {
+        "pluskal_ms2": 280,
+        "msdial": 5,
+        "gnps": 105,
+        "riken": 2,
+        "spectraverse": 12,
+        "massbank": 3,
+        "mona": 1,
+        "drug_plus": 1
+      }
+    }
+  },
+  "full_provenance_execution": "PENDING_ACTUAL_TRAINING_AND_INFERENCE",
+  "pending_receipts_at_freeze": [
+    "peer_review_data.json",
+    "memory_smoke_addendum.json",
+    "smoke.json",
+    "peer_review_smoke.json",
+    "train_export_contract.json",
+    "training.json",
+    "np_export/inference.json"
+  ],
+  "model_or_checkpoint_loaded": false,
+  "model_inference_executed": false,
+  "training_executed_by_verifier": false,
+  "NP_outcome_parameter_selection": false,
+  "immutable_closed_receipt_modified": false
+}

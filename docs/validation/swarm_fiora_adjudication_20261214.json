@@ -1,0 +1,5333 @@
+{
+  "experiment_id": "swarm_fiora_adjudication_20261214",
+  "date": "2026-12-14",
+  "author": "upstream-unlock",
+  "task": "Assignment #21: FIORA OS v1 runtime/NP-gate eval, multi-spectrum (polarity, adduct, CE-bin) adjudication backtest, and strictly blinded nakhun/casmi26-extlib2 check.",
+  "per_spectrum_sidecar_recovery": {
+    "file": "artifacts/scratch/np_gate_per_spec_meta.json",
+    "stats": {
+      "matched_1to1": 1414,
+      "matched_tie": 0,
+      "unmatched": 0,
+      "total_specs": 1414
+    },
+    "multi_group_mols_strict_ce": 220,
+    "multi_group_mols_na_safe": 230,
+    "fiora_covered_mols": 219,
+    "fiora_covered_specs": 556,
+    "neg_mode_fiora_mols": 111
+  },
+  "fiora_os_v1": {
+    "dataset": "ahmedberatozer/casmi26-fiora-os-v1",
+    "local_path": "artifacts/ref_datasets/fiora_os_v1",
+    "dependencies": {
+      "python_env": "venv_gpu (torch 2.14.1+cu130, rdkit 2026.03.3, torch_geometric)",
+      "pure_py_wheels_extracted_to": "artifacts/scratch/fiora_pydeps (appdirs, lark, pyteomics, spectrum_utils, treelib)",
+      "torch_scatter": "pure-PyTorch shim from artifacts/ref_datasets/iceberg/shim",
+      "stubbed_plotting_only": [
+        "IPython",
+        "dill",
+        "fastobo",
+        "matplotlib",
+        "pylab",
+        "seaborn",
+        "fiora.visualization"
+      ],
+      "rdkit_conflict": "None (uses RDKit 2026.03.3 natively, unlike ICEBERG/GLACIER 2025.03.6)"
+    },
+    "runtime_and_vram_benchmark": {
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU (4 GiB)",
+      "model_load_s": 0.59,
+      "bs1_bench_5mols_x25cands": {
+        "preds": 240,
+        "elapsed_s": 24.48,
+        "s_per_mol": 4.9,
+        "pred_per_s": 9.8,
+        "peak_vram_mb": 77.3
+      },
+      "oom_hazard_finding": "EdgePropertyPredictor.concat_node_pairs allocates subgraph_idx_left/right across batch edges, scaling O(B^2). bs=64 OOMed trying to allocate 6.82 GiB; bs=8 triggered Windows WDDM PCIe paging. Fixed cleanly with torch.cuda.set_per_process_memory_fraction(0.60) + adaptive bs=4/2/1 by edge count.",
+      "full_np_gate_run": {
+        "mol_frag_s": 242.02,
+        "gpu_inf_s": 356.24,
+        "total_s": 614.41,
+        "peak_vram_mb": 277.5,
+        "n_unique_smiles": 5221,
+        "n_preds": 12754,
+        "oom_fallbacks": 0,
+        "peak_vram_mb_adaptive": 277.5
+      }
+    },
+    "unshielded_highlights_warning": "Without d_max < 0.80 shield, w=0.5 k1=0 regressed D1 by -0.00581 (top10) / -0.01049 (top25).",
+    "shielded_dmax80_vs_baseline": {
+      "base_dmax80_negonly0_k1_1_w0.3_top10": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.372394,
+              "variant_MRR@25": 0.37285,
+              "delta_MRR@25": 0.000456,
+              "ci_95": [
+                -0.000794,
+                0.001845
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 176,
+              "eligible": 196
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.347271,
+              "variant_MRR@25": 0.347752,
+              "delta_MRR@25": 0.000481,
+              "ci_95": [
+                -0.000841,
+                0.00207
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 166,
+              "eligible": 186
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.294202,
+              "variant_MRR@25": 0.29481,
+              "delta_MRR@25": 0.000608,
+              "ci_95": [
+                -0.002143,
+                0.003931
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 62,
+              "eligible": 68
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.85877,
+              "variant_MRR@25": 0.859353,
+              "delta_MRR@25": 0.000583,
+              "ci_95": [
+                -0.000107,
+                0.001418
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 46,
+              "eligible": 52
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.856007,
+              "variant_MRR@25": 0.856622,
+              "delta_MRR@25": 0.000615,
+              "ci_95": [
+                -0.000144,
+                0.001523
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 43,
+              "eligible": 49
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.813512,
+              "variant_MRR@25": 0.814875,
+              "delta_MRR@25": 0.001363,
+              "ci_95": [
+                -0.000786,
+                0.003957
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 15,
+              "eligible": 17
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.773712,
+              "variant_MRR@25": 0.776062,
+              "delta_MRR@25": 0.00235,
+              "ci_95": [
+                0.000482,
+                0.004409
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 172,
+              "eligible": 197
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.769581,
+              "variant_MRR@25": 0.772061,
+              "delta_MRR@25": 0.00248,
+              "ci_95": [
+                0.000526,
+                0.004607
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 162,
+              "eligible": 187
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.727974,
+              "variant_MRR@25": 0.732513,
+              "delta_MRR@25": 0.004539,
+              "ci_95": [
+                0.000346,
+                0.009425
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 59,
+              "eligible": 69
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.283505,
+              "variant_MRR@25": 0.283805,
+              "delta_MRR@25": 0.0003,
+              "ci_95": [
+                -0.002231,
+                0.002875
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.27683,
+              "variant_MRR@25": 0.277138,
+              "delta_MRR@25": 0.000309,
+              "ci_95": [
+                -0.002315,
+                0.002888
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 85,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.198179,
+              "variant_MRR@25": 0.20063,
+              "delta_MRR@25": 0.002451,
+              "ci_95": [
+                0.0,
+                0.007353
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 27
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.958037,
+              "variant_MRR@25": 0.959989,
+              "delta_MRR@25": 0.001952,
+              "ci_95": [
+                0.0,
+                0.005105
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.956872,
+              "variant_MRR@25": 0.958878,
+              "delta_MRR@25": 0.002006,
+              "ci_95": [
+                0.0,
+                0.004938
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.92673,
+              "variant_MRR@25": 0.933103,
+              "delta_MRR@25": 0.006373,
+              "ci_95": [
+                0.0,
+                0.016667
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.631194,
+              "variant_MRR@25": 0.637887,
+              "delta_MRR@25": 0.006692,
+              "ci_95": [
+                0.000707,
+                0.014351
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 95
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.634177,
+              "variant_MRR@25": 0.641055,
+              "delta_MRR@25": 0.006878,
+              "ci_95": [
+                0.000815,
+                0.014
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 84,
+              "eligible": 92
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.522416,
+              "variant_MRR@25": 0.534671,
+              "delta_MRR@25": 0.012255,
+              "ci_95": [
+                0.0,
+                0.029412
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 28
+            }
+          }
+        }
+      },
+      "base_dmax80_negonly0_k1_0_w0.3_top10": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.372394,
+              "variant_MRR@25": 0.374484,
+              "delta_MRR@25": 0.00209,
+              "ci_95": [
+                -0.000171,
+                0.004988
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 176,
+              "eligible": 196
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.347271,
+              "variant_MRR@25": 0.349476,
+              "delta_MRR@25": 0.002205,
+              "ci_95": [
+                -0.000158,
+                0.005128
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 166,
+              "eligible": 186
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.294202,
+              "variant_MRR@25": 0.29481,
+              "delta_MRR@25": 0.000608,
+              "ci_95": [
+                -0.002143,
+                0.003931
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 62,
+              "eligible": 68
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.85877,
+              "variant_MRR@25": 0.859353,
+              "delta_MRR@25": 0.000583,
+              "ci_95": [
+                -0.000107,
+                0.001418
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 46,
+              "eligible": 52
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.856007,
+              "variant_MRR@25": 0.856622,
+              "delta_MRR@25": 0.000615,
+              "ci_95": [
+                -0.000144,
+                0.001523
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 43,
+              "eligible": 49
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.813512,
+              "variant_MRR@25": 0.814875,
+              "delta_MRR@25": 0.001363,
+              "ci_95": [
+                -0.000786,
+                0.003957
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 15,
+              "eligible": 17
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.773712,
+              "variant_MRR@25": 0.780964,
+              "delta_MRR@25": 0.007252,
+              "ci_95": [
+                0.003188,
+                0.011746
+              ],
+              "rescues": {
+                "2->1": 6,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 172,
+              "eligible": 197
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.769581,
+              "variant_MRR@25": 0.777233,
+              "delta_MRR@25": 0.007653,
+              "ci_95": [
+                0.003334,
+                0.012247
+              ],
+              "rescues": {
+                "2->1": 6,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 162,
+              "eligible": 187
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.727974,
+              "variant_MRR@25": 0.734871,
+              "delta_MRR@25": 0.006898,
+              "ci_95": [
+                0.001346,
+                0.013403
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 59,
+              "eligible": 69
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.283505,
+              "variant_MRR@25": 0.28831,
+              "delta_MRR@25": 0.004805,
+              "ci_95": [
+                -0.001716,
+                0.016002
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.27683,
+              "variant_MRR@25": 0.281768,
+              "delta_MRR@25": 0.004938,
+              "ci_95": [
+                -0.001787,
+                0.015262
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 85,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.198179,
+              "variant_MRR@25": 0.20063,
+              "delta_MRR@25": 0.002451,
+              "ci_95": [
+                0.0,
+                0.007353
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 27
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.958037,
+              "variant_MRR@25": 0.959989,
+              "delta_MRR@25": 0.001952,
+              "ci_95": [
+                0.0,
+                0.005105
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.956872,
+              "variant_MRR@25": 0.958878,
+              "delta_MRR@25": 0.002006,
+              "ci_95": [
+                0.0,
+                0.004938
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.92673,
+              "variant_MRR@25": 0.933103,
+              "delta_MRR@25": 0.006373,
+              "ci_95": [
+                0.0,
+                0.016667
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.631194,
+              "variant_MRR@25": 0.646896,
+              "delta_MRR@25": 0.015701,
+              "ci_95": [
+                0.003539,
+                0.031792
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 95
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.634177,
+              "variant_MRR@25": 0.650315,
+              "delta_MRR@25": 0.016138,
+              "ci_95": [
+                0.003638,
+                0.031796
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 84,
+              "eligible": 92
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.522416,
+              "variant_MRR@25": 0.534671,
+              "delta_MRR@25": 0.012255,
+              "ci_95": [
+                0.0,
+                0.029412
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 28
+            }
+          }
+        }
+      },
+      "base_dmax80_negonly0_k1_0_w0.5_top10": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.372394,
+              "variant_MRR@25": 0.375953,
+              "delta_MRR@25": 0.003558,
+              "ci_95": [
+                -0.00052,
+                0.008058
+              ],
+              "rescues": {
+                "2->1": 4,
+                "3->1": 1,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 186,
+              "eligible": 196
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.347271,
+              "variant_MRR@25": 0.351112,
+              "delta_MRR@25": 0.003841,
+              "ci_95": [
+                -0.000259,
+                0.008701
+              ],
+              "rescues": {
+                "2->1": 4,
+                "3->1": 1,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 176,
+              "eligible": 186
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.294202,
+              "variant_MRR@25": 0.296691,
+              "delta_MRR@25": 0.00249,
+              "ci_95": [
+                -0.00295,
+                0.00878
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 65,
+              "eligible": 68
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.85877,
+              "variant_MRR@25": 0.859991,
+              "delta_MRR@25": 0.001221,
+              "ci_95": [
+                -0.001566,
+                0.004294
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 48,
+              "eligible": 52
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.856007,
+              "variant_MRR@25": 0.857295,
+              "delta_MRR@25": 0.001288,
+              "ci_95": [
+                -0.001667,
+                0.004483
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 45,
+              "eligible": 49
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.813512,
+              "variant_MRR@25": 0.816212,
+              "delta_MRR@25": 0.002699,
+              "ci_95": [
+                -0.001966,
+                0.008988
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 16,
+              "eligible": 17
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.773712,
+              "variant_MRR@25": 0.784012,
+              "delta_MRR@25": 0.010301,
+              "ci_95": [
+                0.002915,
+                0.017796
+              ],
+              "rescues": {
+                "2->1": 11,
+                "3->1": 3,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 4,
+              "changed": 185,
+              "eligible": 197
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.769581,
+              "variant_MRR@25": 0.780823,
+              "delta_MRR@25": 0.011242,
+              "ci_95": [
+                0.00349,
+                0.019362
+              ],
+              "rescues": {
+                "2->1": 11,
+                "3->1": 3,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 4,
+              "changed": 175,
+              "eligible": 187
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.727974,
+              "variant_MRR@25": 0.73974,
+              "delta_MRR@25": 0.011766,
+              "ci_95": [
+                0.001412,
+                0.02431
+              ],
+              "rescues": {
+                "2->1": 4,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 64,
+              "eligible": 69
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.283505,
+              "variant_MRR@25": 0.291012,
+              "delta_MRR@25": 0.007508,
+              "ci_95": [
+                -0.003046,
+                0.023038
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 91,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.27683,
+              "variant_MRR@25": 0.284546,
+              "delta_MRR@25": 0.007716,
+              "ci_95": [
+                -0.003221,
+                0.022841
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.198179,
+              "variant_MRR@25": 0.198179,
+              "delta_MRR@25": -0.0,
+              "ci_95": [
+                -0.007353,
+                0.007353
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 26,
+              "eligible": 27
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.958037,
+              "variant_MRR@25": 0.964494,
+              "delta_MRR@25": 0.006456,
+              "ci_95": [
+                0.0,
+                0.016967
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.956872,
+              "variant_MRR@25": 0.963508,
+              "delta_MRR@25": 0.006636,
+              "ci_95": [
+                0.0,
+                0.017901
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.92673,
+              "variant_MRR@25": 0.933103,
+              "delta_MRR@25": 0.006373,
+              "ci_95": [
+                0.0,
+                0.016667
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.631194,
+              "variant_MRR@25": 0.660109,
+              "delta_MRR@25": 0.028915,
+              "ci_95": [
+                0.001787,
+                0.059998
+              ],
+              "rescues": {
+                "2->1": 5,
+                "3->1": 2,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 2,
+              "changed": 92,
+              "eligible": 95
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.634177,
+              "variant_MRR@25": 0.663895,
+              "delta_MRR@25": 0.029718,
+              "ci_95": [
+                0.000701,
+                0.060526
+              ],
+              "rescues": {
+                "2->1": 5,
+                "3->1": 2,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 2,
+              "changed": 89,
+              "eligible": 92
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.522416,
+              "variant_MRR@25": 0.550848,
+              "delta_MRR@25": 0.028431,
+              "ci_95": [
+                -0.020588,
+                0.078922
+              ],
+              "rescues": {
+                "2->1": 2,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 26,
+              "eligible": 28
+            }
+          }
+        }
+      },
+      "base_dmax80_negonly1_k1_1_w0.5_top25": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.372394,
+              "variant_MRR@25": 0.373093,
+              "delta_MRR@25": 0.000698,
+              "ci_95": [
+                0.000154,
+                0.001503
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 92,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.347271,
+              "variant_MRR@25": 0.348016,
+              "delta_MRR@25": 0.000745,
+              "ci_95": [
+                0.000163,
+                0.001557
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 89,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.294202,
+              "variant_MRR@25": 0.295437,
+              "delta_MRR@25": 0.001235,
+              "ci_95": [
+                0.0,
+                0.003313
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.85877,
+              "variant_MRR@25": 0.859124,
+              "delta_MRR@25": 0.000354,
+              "ci_95": [
+                0.0,
+                0.000926
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.856007,
+              "variant_MRR@25": 0.856381,
+              "delta_MRR@25": 0.000374,
+              "ci_95": [
+                0.0,
+                0.000977
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.813512,
+              "variant_MRR@25": 0.814534,
+              "delta_MRR@25": 0.001022,
+              "ci_95": [
+                0.0,
+                0.002673
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.773712,
+              "variant_MRR@25": 0.775403,
+              "delta_MRR@25": 0.001691,
+              "ci_95": [
+                0.000574,
+                0.003013
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 91,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.769581,
+              "variant_MRR@25": 0.771373,
+              "delta_MRR@25": 0.001793,
+              "ci_95": [
+                0.000604,
+                0.00321
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.727974,
+              "variant_MRR@25": 0.730975,
+              "delta_MRR@25": 0.003001,
+              "ci_95": [
+                0.000393,
+                0.006346
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.283505,
+              "variant_MRR@25": 0.287355,
+              "delta_MRR@25": 0.00385,
+              "ci_95": [
+                0.000867,
+                0.007772
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 92,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.27683,
+              "variant_MRR@25": 0.280831,
+              "delta_MRR@25": 0.004001,
+              "ci_95": [
+                0.000884,
+                0.008212
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 89,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.198179,
+              "variant_MRR@25": 0.205882,
+              "delta_MRR@25": 0.007703,
+              "ci_95": [
+                0.0,
+                0.020658
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.958037,
+              "variant_MRR@25": 0.959989,
+              "delta_MRR@25": 0.001952,
+              "ci_95": [
+                0.0,
+                0.005105
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.956872,
+              "variant_MRR@25": 0.958878,
+              "delta_MRR@25": 0.002006,
+              "ci_95": [
+                0.0,
+                0.004938
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.92673,
+              "variant_MRR@25": 0.933103,
+              "delta_MRR@25": 0.006373,
+              "ci_95": [
+                0.0,
+                0.016667
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.631194,
+              "variant_MRR@25": 0.640519,
+              "delta_MRR@25": 0.009325,
+              "ci_95": [
+                0.003621,
+                0.016386
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 91,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.634177,
+              "variant_MRR@25": 0.643805,
+              "delta_MRR@25": 0.009628,
+              "ci_95": [
+                0.003724,
+                0.0166
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.522416,
+              "variant_MRR@25": 0.541131,
+              "delta_MRR@25": 0.018715,
+              "ci_95": [
+                0.003134,
+                0.039088
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        }
+      },
+      "base_dmax80_negonly1_k1_0_w0.5_top10": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.372394,
+              "variant_MRR@25": 0.375254,
+              "delta_MRR@25": 0.002859,
+              "ci_95": [
+                0.000396,
+                0.005937
+              ],
+              "rescues": {
+                "2->1": 3,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 89,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.347271,
+              "variant_MRR@25": 0.350288,
+              "delta_MRR@25": 0.003017,
+              "ci_95": [
+                0.000431,
+                0.006257
+              ],
+              "rescues": {
+                "2->1": 3,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 86,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.294202,
+              "variant_MRR@25": 0.294595,
+              "delta_MRR@25": 0.000393,
+              "ci_95": [
+                0.0,
+                0.001179
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.85877,
+              "variant_MRR@25": 0.859941,
+              "delta_MRR@25": 0.001171,
+              "ci_95": [
+                0.0,
+                0.003159
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.856007,
+              "variant_MRR@25": 0.857243,
+              "delta_MRR@25": 0.001236,
+              "ci_95": [
+                0.0,
+                0.003277
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.813512,
+              "variant_MRR@25": 0.814534,
+              "delta_MRR@25": 0.001022,
+              "ci_95": [
+                0.0,
+                0.002673
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.773712,
+              "variant_MRR@25": 0.778629,
+              "delta_MRR@25": 0.004918,
+              "ci_95": [
+                -0.000667,
+                0.010734
+              ],
+              "rescues": {
+                "2->1": 5,
+                "3->1": 2,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 3,
+              "changed": 90,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.769581,
+              "variant_MRR@25": 0.77477,
+              "delta_MRR@25": 0.005189,
+              "ci_95": [
+                -0.000904,
+                0.011314
+              ],
+              "rescues": {
+                "2->1": 5,
+                "3->1": 2,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 3,
+              "changed": 87,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.727974,
+              "variant_MRR@25": 0.730568,
+              "delta_MRR@25": 0.002594,
+              "ci_95": [
+                -0.004481,
+                0.010142
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.283505,
+              "variant_MRR@25": 0.299271,
+              "delta_MRR@25": 0.015766,
+              "ci_95": [
+                0.002058,
+                0.033097
+              ],
+              "rescues": {
+                "2->1": 3,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 89,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.27683,
+              "variant_MRR@25": 0.293034,
+              "delta_MRR@25": 0.016204,
+              "ci_95": [
+                0.002,
+                0.033995
+              ],
+              "rescues": {
+                "2->1": 3,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 86,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.198179,
+              "variant_MRR@25": 0.20063,
+              "delta_MRR@25": 0.002451,
+              "ci_95": [
+                0.0,
+                0.007353
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.958037,
+              "variant_MRR@25": 0.964494,
+              "delta_MRR@25": 0.006456,
+              "ci_95": [
+                0.0,
+                0.016967
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.956872,
+              "variant_MRR@25": 0.963508,
+              "delta_MRR@25": 0.006636,
+              "ci_95": [
+                0.0,
+                0.017901
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.92673,
+              "variant_MRR@25": 0.933103,
+              "delta_MRR@25": 0.006373,
+              "ci_95": [
+                0.0,
+                0.016667
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.631194,
+              "variant_MRR@25": 0.658307,
+              "delta_MRR@25": 0.027113,
+              "ci_95": [
+                -0.002319,
+                0.058859
+              ],
+              "rescues": {
+                "2->1": 5,
+                "3->1": 2,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 3,
+              "changed": 90,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.634177,
+              "variant_MRR@25": 0.662043,
+              "delta_MRR@25": 0.027866,
+              "ci_95": [
+                -0.004321,
+                0.060831
+              ],
+              "rescues": {
+                "2->1": 5,
+                "3->1": 2,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 3,
+              "changed": 87,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.522416,
+              "variant_MRR@25": 0.538593,
+              "delta_MRR@25": 0.016176,
+              "ci_95": [
+                -0.026985,
+                0.058824
+              ],
+              "rescues": {
+                "2->1": 1,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 1,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        }
+      }
+    },
+    "stacked_on_v164_fix1_ens52_m035": {
+      "v164_dmax80_negonly0_k1_1_w0.15_top10": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.412914,
+              "variant_MRR@25": 0.412982,
+              "delta_MRR@25": 6.8e-05,
+              "ci_95": [
+                -0.001089,
+                0.001089
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 182,
+              "eligible": 196
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.388733,
+              "variant_MRR@25": 0.389236,
+              "delta_MRR@25": 0.000503,
+              "ci_95": [
+                0.0,
+                0.001437
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 172,
+              "eligible": 186
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.322831,
+              "variant_MRR@25": 0.322831,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 63,
+              "eligible": 68
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.902601,
+              "variant_MRR@25": 0.902601,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 49,
+              "eligible": 52
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.90058,
+              "variant_MRR@25": 0.90058,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 46,
+              "eligible": 49
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.865591,
+              "variant_MRR@25": 0.865591,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 17,
+              "eligible": 17
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.84026,
+              "variant_MRR@25": 0.840337,
+              "delta_MRR@25": 7.7e-05,
+              "ci_95": [
+                -0.000222,
+                0.000431
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 185,
+              "eligible": 197
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.835624,
+              "variant_MRR@25": 0.835706,
+              "delta_MRR@25": 8.1e-05,
+              "ci_95": [
+                -0.000235,
+                0.000455
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 175,
+              "eligible": 187
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.793068,
+              "variant_MRR@25": 0.793133,
+              "delta_MRR@25": 6.6e-05,
+              "ci_95": [
+                0.0,
+                0.000197
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 63,
+              "eligible": 69
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.358551,
+              "variant_MRR@25": 0.359302,
+              "delta_MRR@25": 0.000751,
+              "ci_95": [
+                0.0,
+                0.002252
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.355504,
+              "variant_MRR@25": 0.356276,
+              "delta_MRR@25": 0.000772,
+              "ci_95": [
+                0.0,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 84,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.269608,
+              "variant_MRR@25": 0.269608,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.962992,
+              "variant_MRR@25": 0.962992,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 15,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.961964,
+              "variant_MRR@25": 0.961964,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 15,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.928201,
+              "variant_MRR@25": 0.928201,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.744536,
+              "variant_MRR@25": 0.745286,
+              "delta_MRR@25": 0.000751,
+              "ci_95": [
+                0.0,
+                0.002252
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 95
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.745986,
+              "variant_MRR@25": 0.746758,
+              "delta_MRR@25": 0.000772,
+              "ci_95": [
+                0.0,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 85,
+              "eligible": 92
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.699587,
+              "variant_MRR@25": 0.699587,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 28
+            }
+          }
+        }
+      },
+      "v164_dmax80_negonly0_k1_1_w0.3_top25": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.412914,
+              "variant_MRR@25": 0.412647,
+              "delta_MRR@25": -0.000266,
+              "ci_95": [
+                -0.001323,
+                0.000467
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 191,
+              "eligible": 197
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.388733,
+              "variant_MRR@25": 0.388862,
+              "delta_MRR@25": 0.000129,
+              "ci_95": [
+                -0.000302,
+                0.000661
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 181,
+              "eligible": 187
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.322831,
+              "variant_MRR@25": 0.322437,
+              "delta_MRR@25": -0.000393,
+              "ci_95": [
+                -0.001179,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 66,
+              "eligible": 69
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.902601,
+              "variant_MRR@25": 0.902345,
+              "delta_MRR@25": -0.000257,
+              "ci_95": [
+                -0.000731,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 51,
+              "eligible": 53
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.90058,
+              "variant_MRR@25": 0.900309,
+              "delta_MRR@25": -0.000271,
+              "ci_95": [
+                -0.000772,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 48,
+              "eligible": 50
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.865591,
+              "variant_MRR@25": 0.864962,
+              "delta_MRR@25": -0.000629,
+              "ci_95": [
+                -0.001887,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 18,
+              "eligible": 18
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.84026,
+              "variant_MRR@25": 0.839965,
+              "delta_MRR@25": -0.000295,
+              "ci_95": [
+                -0.000848,
+                0.000182
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 191,
+              "eligible": 198
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.835624,
+              "variant_MRR@25": 0.835289,
+              "delta_MRR@25": -0.000335,
+              "ci_95": [
+                -0.000881,
+                0.000153
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 181,
+              "eligible": 188
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.793068,
+              "variant_MRR@25": 0.792386,
+              "delta_MRR@25": -0.000681,
+              "ci_95": [
+                -0.001703,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 66,
+              "eligible": 70
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.358551,
+              "variant_MRR@25": 0.358659,
+              "delta_MRR@25": 0.000107,
+              "ci_95": [
+                -0.002145,
+                0.00236
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 91,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.355504,
+              "variant_MRR@25": 0.355504,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                -0.002315,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.269608,
+              "variant_MRR@25": 0.267157,
+              "delta_MRR@25": -0.002451,
+              "ci_95": [
+                -0.007353,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 27
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.962992,
+              "variant_MRR@25": 0.962992,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 15,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.961964,
+              "variant_MRR@25": 0.961964,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 15,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.928201,
+              "variant_MRR@25": 0.928201,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.744536,
+              "variant_MRR@25": 0.745112,
+              "delta_MRR@25": 0.000576,
+              "ci_95": [
+                -0.000651,
+                0.002504
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 91,
+              "eligible": 95
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.745986,
+              "variant_MRR@25": 0.746449,
+              "delta_MRR@25": 0.000463,
+              "ci_95": [
+                -0.000926,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 92
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.699587,
+              "variant_MRR@25": 0.698607,
+              "delta_MRR@25": -0.00098,
+              "ci_95": [
+                -0.002941,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 25,
+              "eligible": 28
+            }
+          }
+        }
+      },
+      "v164_dmax80_negonly1_k1_1_w0.15_top10": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.412914,
+              "variant_MRR@25": 0.41305,
+              "delta_MRR@25": 0.000136,
+              "ci_95": [
+                0.0,
+                0.000408
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.388733,
+              "variant_MRR@25": 0.388877,
+              "delta_MRR@25": 0.000144,
+              "ci_95": [
+                0.0,
+                0.000431
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 84,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.322831,
+              "variant_MRR@25": 0.322831,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.902601,
+              "variant_MRR@25": 0.902601,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.90058,
+              "variant_MRR@25": 0.90058,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.865591,
+              "variant_MRR@25": 0.865591,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.84026,
+              "variant_MRR@25": 0.840396,
+              "delta_MRR@25": 0.000136,
+              "ci_95": [
+                0.0,
+                0.000408
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.835624,
+              "variant_MRR@25": 0.835768,
+              "delta_MRR@25": 0.000144,
+              "ci_95": [
+                0.0,
+                0.000431
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 85,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.793068,
+              "variant_MRR@25": 0.793068,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.358551,
+              "variant_MRR@25": 0.359302,
+              "delta_MRR@25": 0.000751,
+              "ci_95": [
+                0.0,
+                0.002252
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.355504,
+              "variant_MRR@25": 0.356276,
+              "delta_MRR@25": 0.000772,
+              "ci_95": [
+                0.0,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 84,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.269608,
+              "variant_MRR@25": 0.269608,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.962992,
+              "variant_MRR@25": 0.962992,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.961964,
+              "variant_MRR@25": 0.961964,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.928201,
+              "variant_MRR@25": 0.928201,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.744536,
+              "variant_MRR@25": 0.745286,
+              "delta_MRR@25": 0.000751,
+              "ci_95": [
+                0.0,
+                0.002252
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 88,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.745986,
+              "variant_MRR@25": 0.746758,
+              "delta_MRR@25": 0.000772,
+              "ci_95": [
+                0.0,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 85,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.699587,
+              "variant_MRR@25": 0.699587,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        }
+      },
+      "v164_dmax80_negonly1_k1_1_w0.3_top25": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.412914,
+              "variant_MRR@25": 0.413069,
+              "delta_MRR@25": 0.000156,
+              "ci_95": [
+                0.0,
+                0.000447
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.388733,
+              "variant_MRR@25": 0.388877,
+              "delta_MRR@25": 0.000144,
+              "ci_95": [
+                0.0,
+                0.000431
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.322831,
+              "variant_MRR@25": 0.322831,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.902601,
+              "variant_MRR@25": 0.902601,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.90058,
+              "variant_MRR@25": 0.90058,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.865591,
+              "variant_MRR@25": 0.865591,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.84026,
+              "variant_MRR@25": 0.840419,
+              "delta_MRR@25": 0.000159,
+              "ci_95": [
+                0.0,
+                0.000477
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.835624,
+              "variant_MRR@25": 0.835768,
+              "delta_MRR@25": 0.000144,
+              "ci_95": [
+                0.0,
+                0.000431
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.793068,
+              "variant_MRR@25": 0.793068,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.358551,
+              "variant_MRR@25": 0.359409,
+              "delta_MRR@25": 0.000858,
+              "ci_95": [
+                0.0,
+                0.002574
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.355504,
+              "variant_MRR@25": 0.356276,
+              "delta_MRR@25": 0.000772,
+              "ci_95": [
+                0.0,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.269608,
+              "variant_MRR@25": 0.269608,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.962992,
+              "variant_MRR@25": 0.962992,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.961964,
+              "variant_MRR@25": 0.961964,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.928201,
+              "variant_MRR@25": 0.928201,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.744536,
+              "variant_MRR@25": 0.745412,
+              "delta_MRR@25": 0.000877,
+              "ci_95": [
+                0.0,
+                0.00263
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.745986,
+              "variant_MRR@25": 0.746758,
+              "delta_MRR@25": 0.000772,
+              "ci_95": [
+                0.0,
+                0.002315
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.699587,
+              "variant_MRR@25": 0.699587,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        }
+      },
+      "v164_dmax80_negonly1_k1_1_w0.5_top25": {
+        "all": {
+          "DC": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.412914,
+              "variant_MRR@25": 0.413069,
+              "delta_MRR@25": 0.000156,
+              "ci_95": [
+                -0.000272,
+                0.000624
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.388733,
+              "variant_MRR@25": 0.388877,
+              "delta_MRR@25": 0.000144,
+              "ci_95": [
+                -0.000287,
+                0.000575
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.322831,
+              "variant_MRR@25": 0.322831,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.902601,
+              "variant_MRR@25": 0.902601,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.90058,
+              "variant_MRR@25": 0.90058,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.865591,
+              "variant_MRR@25": 0.865591,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 612,
+              "baseline_MRR@25": 0.84026,
+              "variant_MRR@25": 0.840379,
+              "delta_MRR@25": 0.000119,
+              "ci_95": [
+                -0.000398,
+                0.00061
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 580,
+              "baseline_MRR@25": 0.835624,
+              "variant_MRR@25": 0.835711,
+              "delta_MRR@25": 8.6e-05,
+              "ci_95": [
+                -0.000402,
+                0.000575
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 212,
+              "baseline_MRR@25": 0.793068,
+              "variant_MRR@25": 0.79291,
+              "delta_MRR@25": -0.000157,
+              "ci_95": [
+                -0.000472,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        },
+        "neg_subset": {
+          "DC": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.358551,
+              "variant_MRR@25": 0.359409,
+              "delta_MRR@25": 0.000858,
+              "ci_95": [
+                -0.001502,
+                0.003754
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 93
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.355504,
+              "variant_MRR@25": 0.356276,
+              "delta_MRR@25": 0.000772,
+              "ci_95": [
+                -0.001543,
+                0.003858
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 90
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.269608,
+              "variant_MRR@25": 0.269608,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 26
+            }
+          },
+          "D1": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.962992,
+              "variant_MRR@25": 0.962992,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.961964,
+              "variant_MRR@25": 0.961964,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 14,
+              "eligible": 15
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.928201,
+              "variant_MRR@25": 0.928201,
+              "delta_MRR@25": 0.0,
+              "ci_95": [
+                0.0,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 5,
+              "eligible": 5
+            }
+          },
+          "D2": {
+            "all": {
+              "n": 111,
+              "baseline_MRR@25": 0.744536,
+              "variant_MRR@25": 0.745194,
+              "delta_MRR@25": 0.000658,
+              "ci_95": [
+                -0.001929,
+                0.003627
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 90,
+              "eligible": 94
+            },
+            "identity_stable": {
+              "n": 108,
+              "baseline_MRR@25": 0.745986,
+              "variant_MRR@25": 0.746449,
+              "delta_MRR@25": 0.000463,
+              "ci_95": [
+                -0.00216,
+                0.003241
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 87,
+              "eligible": 91
+            },
+            "canopus_absent_212": {
+              "n": 34,
+              "baseline_MRR@25": 0.699587,
+              "variant_MRR@25": 0.698607,
+              "delta_MRR@25": -0.00098,
+              "ci_95": [
+                -0.002941,
+                0.0
+              ],
+              "rescues": {
+                "2->1": 0,
+                "3->1": 0,
+                "4->1": 0,
+                "5->1": 0
+              },
+              "rank1_damage": 0,
+              "changed": 24,
+              "eligible": 27
+            }
+          }
+        }
+      }
+    },
+    "verdict": "Standalone shielded FIORA helps negative-mode/Rank-1-unlocked slates (+0.02891 negD2 / +0.00356 DC / +0.00122 D1 at w=0.5 top10), but once stacked on v164 (fix1_ens52_m0.35), neg-only Rank 2-25 adds at most +0.00016 DC / +0.00000 D1 / +0.00016 D2 (noise, and ~5s/mol GPU cost). Do NOT add standalone FIORA to v164/v165 for Kaggle unless paired inside E1 or restricted to negative-only low-runtime slice."
+  },
+  "e1_multispectrum_adjudication": {
+    "cohort": {
+      "unique_slates": 563,
+      "per_spec_jobs_v10_v9_cp_v11": 2014,
+      "strict_ce_mols": 220,
+      "na_safe_mols": 230
+    },
+    "over_post_iter17_keep1": {
+      "post_iter17_adjudicate_top2_noshield_nasafe0_fiora0": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.381433,
+            "variant_MRR@25": 0.395322,
+            "delta_MRR@25": 0.013889,
+            "ci_95": [
+              0.007353,
+              0.022059
+            ],
+            "rescues": {
+              "2->1": 19,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 66,
+            "eligible": 229
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.355466,
+            "variant_MRR@25": 0.370983,
+            "delta_MRR@25": 0.015517,
+            "ci_95": [
+              0.008621,
+              0.023276
+            ],
+            "rescues": {
+              "2->1": 19,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 65,
+            "eligible": 216
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.30133,
+            "variant_MRR@25": 0.306047,
+            "delta_MRR@25": 0.004717,
+            "ci_95": [
+              -0.004717,
+              0.014151
+            ],
+            "rescues": {
+              "2->1": 3,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 19,
+            "eligible": 78
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.86219,
+            "variant_MRR@25": 0.854837,
+            "delta_MRR@25": -0.007353,
+            "ci_95": [
+              -0.013889,
+              -0.000817
+            ],
+            "rescues": {
+              "2->1": 4,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 13,
+            "changed": 26,
+            "eligible": 230
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.859759,
+            "variant_MRR@25": 0.853725,
+            "delta_MRR@25": -0.006034,
+            "ci_95": [
+              -0.012931,
+              0.0
+            ],
+            "rescues": {
+              "2->1": 4,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 11,
+            "changed": 24,
+            "eligible": 217
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.820018,
+            "variant_MRR@25": 0.815301,
+            "delta_MRR@25": -0.004717,
+            "ci_95": [
+              -0.016509,
+              0.007075
+            ],
+            "rescues": {
+              "2->1": 2,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 4,
+            "changed": 8,
+            "eligible": 79
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.785914,
+            "variant_MRR@25": 0.815325,
+            "delta_MRR@25": 0.029412,
+            "ci_95": [
+              0.018791,
+              0.040033
+            ],
+            "rescues": {
+              "2->1": 41,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 5,
+            "changed": 68,
+            "eligible": 230
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.781129,
+            "variant_MRR@25": 0.811301,
+            "delta_MRR@25": 0.030172,
+            "ci_95": [
+              0.018966,
+              0.041379
+            ],
+            "rescues": {
+              "2->1": 39,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 4,
+            "changed": 65,
+            "eligible": 217
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.740353,
+            "variant_MRR@25": 0.768655,
+            "delta_MRR@25": 0.028302,
+            "ci_95": [
+              0.011792,
+              0.04717
+            ],
+            "rescues": {
+              "2->1": 14,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 21,
+            "eligible": 79
+          }
+        }
+      },
+      "post_iter17_adjudicate_top2_dmax0.825_nasafe0_fiora0": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.381433,
+            "variant_MRR@25": 0.394505,
+            "delta_MRR@25": 0.013072,
+            "ci_95": [
+              0.006536,
+              0.020425
+            ],
+            "rescues": {
+              "2->1": 18,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 59,
+            "eligible": 217
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.355466,
+            "variant_MRR@25": 0.370121,
+            "delta_MRR@25": 0.014655,
+            "ci_95": [
+              0.007759,
+              0.021573
+            ],
+            "rescues": {
+              "2->1": 18,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 58,
+            "eligible": 204
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.30133,
+            "variant_MRR@25": 0.306047,
+            "delta_MRR@25": 0.004717,
+            "ci_95": [
+              -0.004717,
+              0.014151
+            ],
+            "rescues": {
+              "2->1": 3,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 16,
+            "eligible": 74
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.86219,
+            "variant_MRR@25": 0.863007,
+            "delta_MRR@25": 0.000817,
+            "ci_95": [
+              -0.003268,
+              0.004902
+            ],
+            "rescues": {
+              "2->1": 4,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 13,
+            "eligible": 68
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.859759,
+            "variant_MRR@25": 0.860621,
+            "delta_MRR@25": 0.000862,
+            "ci_95": [
+              -0.003448,
+              0.005172
+            ],
+            "rescues": {
+              "2->1": 4,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 13,
+            "eligible": 63
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.820018,
+            "variant_MRR@25": 0.822377,
+            "delta_MRR@25": 0.002358,
+            "ci_95": [
+              -0.004717,
+              0.011792
+            ],
+            "rescues": {
+              "2->1": 2,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 4,
+            "eligible": 22
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.785914,
+            "variant_MRR@25": 0.812874,
+            "delta_MRR@25": 0.026961,
+            "ci_95": [
+              0.017157,
+              0.037582
+            ],
+            "rescues": {
+              "2->1": 38,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 5,
+            "changed": 61,
+            "eligible": 218
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.781129,
+            "variant_MRR@25": 0.808715,
+            "delta_MRR@25": 0.027586,
+            "ci_95": [
+              0.017241,
+              0.037931
+            ],
+            "rescues": {
+              "2->1": 36,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 4,
+            "changed": 58,
+            "eligible": 205
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.740353,
+            "variant_MRR@25": 0.763938,
+            "delta_MRR@25": 0.023585,
+            "ci_95": [
+              0.007075,
+              0.040094
+            ],
+            "rescues": {
+              "2->1": 12,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 18,
+            "eligible": 75
+          }
+        }
+      },
+      "post_iter17_adjudicate_top2_dmax0.8_nasafe0_fiora0": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.381433,
+            "variant_MRR@25": 0.393688,
+            "delta_MRR@25": 0.012255,
+            "ci_95": [
+              0.005719,
+              0.019608
+            ],
+            "rescues": {
+              "2->1": 17,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 58,
+            "eligible": 209
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.355466,
+            "variant_MRR@25": 0.369259,
+            "delta_MRR@25": 0.013793,
+            "ci_95": [
+              0.006897,
+              0.02069
+            ],
+            "rescues": {
+              "2->1": 17,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 57,
+            "eligible": 196
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.30133,
+            "variant_MRR@25": 0.306047,
+            "delta_MRR@25": 0.004717,
+            "ci_95": [
+              -0.004717,
+              0.014151
+            ],
+            "rescues": {
+              "2->1": 3,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 16,
+            "eligible": 72
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.86219,
+            "variant_MRR@25": 0.863007,
+            "delta_MRR@25": 0.000817,
+            "ci_95": [
+              -0.003268,
+              0.004902
+            ],
+            "rescues": {
+              "2->1": 4,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 13,
+            "eligible": 54
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.859759,
+            "variant_MRR@25": 0.860621,
+            "delta_MRR@25": 0.000862,
+            "ci_95": [
+              -0.003448,
+              0.005172
+            ],
+            "rescues": {
+              "2->1": 4,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 13,
+            "eligible": 52
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.820018,
+            "variant_MRR@25": 0.822377,
+            "delta_MRR@25": 0.002358,
+            "ci_95": [
+              -0.004717,
+              0.011792
+            ],
+            "rescues": {
+              "2->1": 2,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 4,
+            "eligible": 17
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.785914,
+            "variant_MRR@25": 0.808789,
+            "delta_MRR@25": 0.022876,
+            "ci_95": [
+              0.013889,
+              0.03268
+            ],
+            "rescues": {
+              "2->1": 33,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 5,
+            "changed": 56,
+            "eligible": 210
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.781129,
+            "variant_MRR@25": 0.804405,
+            "delta_MRR@25": 0.023276,
+            "ci_95": [
+              0.013793,
+              0.033621
+            ],
+            "rescues": {
+              "2->1": 31,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 4,
+            "changed": 53,
+            "eligible": 197
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.740353,
+            "variant_MRR@25": 0.761579,
+            "delta_MRR@25": 0.021226,
+            "ci_95": [
+              0.004717,
+              0.037736
+            ],
+            "rescues": {
+              "2->1": 11,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 17,
+            "eligible": 73
+          }
+        }
+      },
+      "post_iter17_adjudicate_top2_dmax0.8_nasafe0_fiora1": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.381433,
+            "variant_MRR@25": 0.394505,
+            "delta_MRR@25": 0.013072,
+            "ci_95": [
+              0.006536,
+              0.020425
+            ],
+            "rescues": {
+              "2->1": 18,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 56,
+            "eligible": 209
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.355466,
+            "variant_MRR@25": 0.370121,
+            "delta_MRR@25": 0.014655,
+            "ci_95": [
+              0.007759,
+              0.022414
+            ],
+            "rescues": {
+              "2->1": 18,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 55,
+            "eligible": 196
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.30133,
+            "variant_MRR@25": 0.306047,
+            "delta_MRR@25": 0.004717,
+            "ci_95": [
+              -0.004717,
+              0.014151
+            ],
+            "rescues": {
+              "2->1": 3,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 14,
+            "eligible": 72
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.86219,
+            "variant_MRR@25": 0.863824,
+            "delta_MRR@25": 0.001634,
+            "ci_95": [
+              -0.003268,
+              0.006536
+            ],
+            "rescues": {
+              "2->1": 5,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 14,
+            "eligible": 54
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.859759,
+            "variant_MRR@25": 0.861484,
+            "delta_MRR@25": 0.001724,
+            "ci_95": [
+              -0.002586,
+              0.006034
+            ],
+            "rescues": {
+              "2->1": 5,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 14,
+            "eligible": 52
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.820018,
+            "variant_MRR@25": 0.824735,
+            "delta_MRR@25": 0.004717,
+            "ci_95": [
+              0.0,
+              0.011792
+            ],
+            "rescues": {
+              "2->1": 2,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 2,
+            "eligible": 17
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.785914,
+            "variant_MRR@25": 0.808789,
+            "delta_MRR@25": 0.022876,
+            "ci_95": [
+              0.013072,
+              0.03268
+            ],
+            "rescues": {
+              "2->1": 34,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 6,
+            "changed": 57,
+            "eligible": 210
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.781129,
+            "variant_MRR@25": 0.805267,
+            "delta_MRR@25": 0.024138,
+            "ci_95": [
+              0.013793,
+              0.034483
+            ],
+            "rescues": {
+              "2->1": 33,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 5,
+            "changed": 55,
+            "eligible": 197
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.740353,
+            "variant_MRR@25": 0.759221,
+            "delta_MRR@25": 0.018868,
+            "ci_95": [
+              0.002358,
+              0.037736
+            ],
+            "rescues": {
+              "2->1": 11,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 17,
+            "eligible": 73
+          }
+        }
+      },
+      "post_iter17_adjudicate_top2_dmax0.8_nasafe1_fiora1": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.381433,
+            "variant_MRR@25": 0.394505,
+            "delta_MRR@25": 0.013072,
+            "ci_95": [
+              0.006536,
+              0.020425
+            ],
+            "rescues": {
+              "2->1": 18,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 2,
+            "changed": 62,
+            "eligible": 209
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.355466,
+            "variant_MRR@25": 0.370121,
+            "delta_MRR@25": 0.014655,
+            "ci_95": [
+              0.007759,
+              0.022414
+            ],
+            "rescues": {
+              "2->1": 18,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 61,
+            "eligible": 196
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.30133,
+            "variant_MRR@25": 0.306047,
+            "delta_MRR@25": 0.004717,
+            "ci_95": [
+              -0.004717,
+              0.014151
+            ],
+            "rescues": {
+              "2->1": 3,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 1,
+            "changed": 19,
+            "eligible": 72
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.86219,
+            "variant_MRR@25": 0.863007,
+            "delta_MRR@25": 0.000817,
+            "ci_95": [
+              -0.004085,
+              0.005719
+            ],
+            "rescues": {
+              "2->1": 5,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 4,
+            "changed": 15,
+            "eligible": 54
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.859759,
+            "variant_MRR@25": 0.860621,
+            "delta_MRR@25": 0.000862,
+            "ci_95": [
+              -0.00431,
+              0.006034
+            ],
+            "rescues": {
+              "2->1": 5,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 4,
+            "changed": 15,
+            "eligible": 52
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.820018,
+            "variant_MRR@25": 0.824735,
+            "delta_MRR@25": 0.004717,
+            "ci_95": [
+              0.0,
+              0.011792
+            ],
+            "rescues": {
+              "2->1": 2,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 2,
+            "eligible": 17
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.785914,
+            "variant_MRR@25": 0.808789,
+            "delta_MRR@25": 0.022876,
+            "ci_95": [
+              0.013072,
+              0.033497
+            ],
+            "rescues": {
+              "2->1": 36,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 8,
+            "changed": 61,
+            "eligible": 210
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.781129,
+            "variant_MRR@25": 0.805267,
+            "delta_MRR@25": 0.024138,
+            "ci_95": [
+              0.013793,
+              0.034483
+            ],
+            "rescues": {
+              "2->1": 35,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 7,
+            "changed": 59,
+            "eligible": 197
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.740353,
+            "variant_MRR@25": 0.763938,
+            "delta_MRR@25": 0.023585,
+            "ci_95": [
+              0.007075,
+              0.042453
+            ],
+            "rescues": {
+              "2->1": 13,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 3,
+            "changed": 19,
+            "eligible": 73
+          }
+        }
+      }
+    },
+    "stacked_on_v164_fix1_ens52_m035_summary": {
+      "note": "Tested raw 4-neural E1 adjudicating v164 Rank-1 vs Rank-2 (artifacts/scratch/eval_e1_on_v164.py, task-544)",
+      "nasafe0_sh0.80_skipC2_1": {
+        "DC_delta": -0.00245,
+        "DC_dmg": 10,
+        "DC_2to1": 7,
+        "D1_delta": 0.00082,
+        "D2_delta": -0.00082
+      },
+      "nasafe0_sh0.825_skipC2_0": {
+        "DC_delta": -0.00163,
+        "DC_dmg": 10,
+        "DC_2to1": 8,
+        "D1_delta": 0.00163,
+        "D2_delta": 0.00408
+      },
+      "nasafe1_sh0.825_skipC2_0": {
+        "DC_delta": -0.00082,
+        "DC_dmg": 10,
+        "DC_2to1": 9,
+        "D1_delta": 0.00082,
+        "D2_delta": 0.0049
+      }
+    },
+    "verdict": "Huge win over KEEP1=True post_iter17 ONLY when shielded by d_max < 0.80/0.825 (up to +0.01307 DC / +0.00163 D1 / +0.02288 D2 with 4-neural + FIORA, vs D1 -0.00735 unshielded). However, v164 (fix1_ens52_m0.35) already captures those Rank-2 rescues, so letting weaker 4-neural E1 override v164 Rank-1 causes 10 damages vs 7-9 rescues on DC (-0.00163..-0.00245). REJECT overriding v164 with 4-neural E1; future multi-spectrum E1 features would need to feed inside ens52 directly."
+  },
+  "extlib2_blinded_audit": {
+    "dataset": "nakhun/casmi26-extlib2",
+    "local_path": "artifacts/ref_datasets/extlib2/extlib2",
+    "compliance_bug_found": {
+      "severity": "HIGH (Host Rule 750330)",
+      "nist_rows_in_ext2_meta": 3359,
+      "exact_source_label": "GNPS2:GNPS-NIST14-MATCHES",
+      "bug": "nb_0532_cells/cell_18.py filters source_library containing 'NIST' on Source A only, leaving Source C (ext2_meta.parquet column 'source') unfiltered if ENABLE_EXTLIB2=True."
+    },
+    "leakage_and_overlap": {
+      "raw_key14": 591,
+      "official_key14": 567,
+      "top1_truth_hits_tau80": 267,
+      "top1_decoy_hits_tau80": 20,
+      "top1_decoy_hits_72_80": 4
+    },
+    "arms": {
+      "blinded_tier1_and_tier2_tau80_72": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.372394,
+            "variant_MRR@25": 0.370918,
+            "delta_MRR@25": -0.001477,
+            "ci_95": [
+              -0.002713,
+              -0.000431
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 41,
+            "eligible": 80
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.347271,
+            "variant_MRR@25": 0.345943,
+            "delta_MRR@25": -0.001328,
+            "ci_95": [
+              -0.002632,
+              -0.000322
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 38,
+            "eligible": 77
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.294202,
+            "variant_MRR@25": 0.29335,
+            "delta_MRR@25": -0.000852,
+            "ci_95": [
+              -0.00249,
+              0.0
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 12,
+            "eligible": 28
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.85877,
+            "variant_MRR@25": 0.831123,
+            "delta_MRR@25": -0.027647,
+            "ci_95": [
+              -0.037037,
+              -0.018801
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 33,
+            "changed": 50,
+            "eligible": 60
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.856007,
+            "variant_MRR@25": 0.826978,
+            "delta_MRR@25": -0.029029,
+            "ci_95": [
+              -0.039081,
+              -0.019546
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 33,
+            "changed": 47,
+            "eligible": 57
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.813512,
+            "variant_MRR@25": 0.791484,
+            "delta_MRR@25": -0.022028,
+            "ci_95": [
+              -0.036164,
+              -0.009449
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 9,
+            "changed": 17,
+            "eligible": 22
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.773712,
+            "variant_MRR@25": 0.766368,
+            "delta_MRR@25": -0.007344,
+            "ci_95": [
+              -0.011325,
+              -0.00354
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 6,
+            "changed": 43,
+            "eligible": 80
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.769581,
+            "variant_MRR@25": 0.762205,
+            "delta_MRR@25": -0.007375,
+            "ci_95": [
+              -0.012113,
+              -0.003217
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 6,
+            "changed": 40,
+            "eligible": 77
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.727974,
+            "variant_MRR@25": 0.727087,
+            "delta_MRR@25": -0.000887,
+            "ci_95": [
+              -0.002578,
+              -1.2e-05
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 12,
+            "eligible": 28
+          }
+        }
+      },
+      "blinded_tier2_keep1_tau72": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.372394,
+            "variant_MRR@25": 0.370918,
+            "delta_MRR@25": -0.001477,
+            "ci_95": [
+              -0.002713,
+              -0.000431
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 35,
+            "eligible": 80
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.347271,
+            "variant_MRR@25": 0.345943,
+            "delta_MRR@25": -0.001328,
+            "ci_95": [
+              -0.002632,
+              -0.000322
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 32,
+            "eligible": 77
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.294202,
+            "variant_MRR@25": 0.29335,
+            "delta_MRR@25": -0.000852,
+            "ci_95": [
+              -0.00249,
+              0.0
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 12,
+            "eligible": 28
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.85877,
+            "variant_MRR@25": 0.858084,
+            "delta_MRR@25": -0.000686,
+            "ci_95": [
+              -0.001634,
+              -5e-06
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 43,
+            "eligible": 60
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.856007,
+            "variant_MRR@25": 0.855427,
+            "delta_MRR@25": -0.00058,
+            "ci_95": [
+              -0.001448,
+              0.0
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 40,
+            "eligible": 57
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.813512,
+            "variant_MRR@25": 0.812711,
+            "delta_MRR@25": -0.000802,
+            "ci_95": [
+              -0.002389,
+              0.0
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 15,
+            "eligible": 22
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.773712,
+            "variant_MRR@25": 0.77127,
+            "delta_MRR@25": -0.002442,
+            "ci_95": [
+              -0.004097,
+              -0.00104
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 36,
+            "eligible": 80
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.769581,
+            "variant_MRR@25": 0.767378,
+            "delta_MRR@25": -0.002203,
+            "ci_95": [
+              -0.003788,
+              -0.000798
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 33,
+            "eligible": 77
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.727974,
+            "variant_MRR@25": 0.727087,
+            "delta_MRR@25": -0.000887,
+            "ci_95": [
+              -0.002578,
+              -1.2e-05
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 12,
+            "eligible": 28
+          }
+        }
+      },
+      "unblinded_tier1_and_tier2_tau80_72": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.372394,
+            "variant_MRR@25": 0.644063,
+            "delta_MRR@25": 0.271668,
+            "ci_95": [
+              0.238799,
+              0.30516
+            ],
+            "rescues": {
+              "2->1": 19,
+              "3->1": 8,
+              "4->1": 5,
+              "5->1": 4
+            },
+            "rank1_damage": 0,
+            "changed": 207,
+            "eligible": 324
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.347271,
+            "variant_MRR@25": 0.632779,
+            "delta_MRR@25": 0.285507,
+            "ci_95": [
+              0.251984,
+              0.321157
+            ],
+            "rescues": {
+              "2->1": 19,
+              "3->1": 8,
+              "4->1": 4,
+              "5->1": 4
+            },
+            "rank1_damage": 0,
+            "changed": 205,
+            "eligible": 313
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.294202,
+            "variant_MRR@25": 0.574529,
+            "delta_MRR@25": 0.280327,
+            "ci_95": [
+              0.225606,
+              0.335467
+            ],
+            "rescues": {
+              "2->1": 3,
+              "3->1": 0,
+              "4->1": 3,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 72,
+            "eligible": 103
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.85877,
+            "variant_MRR@25": 0.878215,
+            "delta_MRR@25": 0.019444,
+            "ci_95": [
+              0.008486,
+              0.031985
+            ],
+            "rescues": {
+              "2->1": 5,
+              "3->1": 3,
+              "4->1": 0,
+              "5->1": 3
+            },
+            "rank1_damage": 7,
+            "changed": 35,
+            "eligible": 260
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.856007,
+            "variant_MRR@25": 0.876668,
+            "delta_MRR@25": 0.020661,
+            "ci_95": [
+              0.008703,
+              0.033983
+            ],
+            "rescues": {
+              "2->1": 5,
+              "3->1": 3,
+              "4->1": 0,
+              "5->1": 3
+            },
+            "rank1_damage": 7,
+            "changed": 34,
+            "eligible": 251
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.813512,
+            "variant_MRR@25": 0.836153,
+            "delta_MRR@25": 0.022641,
+            "ci_95": [
+              0.001235,
+              0.045382
+            ],
+            "rescues": {
+              "2->1": 1,
+              "3->1": 1,
+              "4->1": 0,
+              "5->1": 1
+            },
+            "rank1_damage": 3,
+            "changed": 15,
+            "eligible": 81
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.773712,
+            "variant_MRR@25": 0.868322,
+            "delta_MRR@25": 0.094611,
+            "ci_95": [
+              0.075416,
+              0.114577
+            ],
+            "rescues": {
+              "2->1": 34,
+              "3->1": 15,
+              "4->1": 7,
+              "5->1": 6
+            },
+            "rank1_damage": 1,
+            "changed": 102,
+            "eligible": 326
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.769581,
+            "variant_MRR@25": 0.868406,
+            "delta_MRR@25": 0.098825,
+            "ci_95": [
+              0.078553,
+              0.120063
+            ],
+            "rescues": {
+              "2->1": 34,
+              "3->1": 15,
+              "4->1": 6,
+              "5->1": 6
+            },
+            "rank1_damage": 1,
+            "changed": 100,
+            "eligible": 315
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.727974,
+            "variant_MRR@25": 0.828186,
+            "delta_MRR@25": 0.100212,
+            "ci_95": [
+              0.069019,
+              0.13397
+            ],
+            "rescues": {
+              "2->1": 9,
+              "3->1": 3,
+              "4->1": 4,
+              "5->1": 2
+            },
+            "rank1_damage": 0,
+            "changed": 36,
+            "eligible": 103
+          }
+        }
+      },
+      "unblinded_tier2_keep1_tau72": {
+        "DC": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.372394,
+            "variant_MRR@25": 0.502723,
+            "delta_MRR@25": 0.130328,
+            "ci_95": [
+              0.113313,
+              0.147442
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 186,
+            "eligible": 324
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.347271,
+            "variant_MRR@25": 0.484503,
+            "delta_MRR@25": 0.137232,
+            "ci_95": [
+              0.119803,
+              0.155262
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 184,
+            "eligible": 313
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.294202,
+            "variant_MRR@25": 0.435378,
+            "delta_MRR@25": 0.141176,
+            "ci_95": [
+              0.112924,
+              0.170246
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 69,
+            "eligible": 103
+          }
+        },
+        "D1": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.85877,
+            "variant_MRR@25": 0.868411,
+            "delta_MRR@25": 0.00964,
+            "ci_95": [
+              0.004972,
+              0.014873
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 30,
+            "eligible": 260
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.856007,
+            "variant_MRR@25": 0.866323,
+            "delta_MRR@25": 0.010316,
+            "ci_95": [
+              0.005365,
+              0.016069
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 29,
+            "eligible": 251
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.813512,
+            "variant_MRR@25": 0.82672,
+            "delta_MRR@25": 0.013207,
+            "ci_95": [
+              0.004162,
+              0.023061
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 14,
+            "eligible": 81
+          }
+        },
+        "D2": {
+          "all": {
+            "n": 612,
+            "baseline_MRR@25": 0.773712,
+            "variant_MRR@25": 0.800512,
+            "delta_MRR@25": 0.0268,
+            "ci_95": [
+              0.019641,
+              0.03447
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 67,
+            "eligible": 326
+          },
+          "identity_stable": {
+            "n": 580,
+            "baseline_MRR@25": 0.769581,
+            "variant_MRR@25": 0.797716,
+            "delta_MRR@25": 0.028135,
+            "ci_95": [
+              0.020446,
+              0.036628
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 65,
+            "eligible": 315
+          },
+          "canopus_absent_212": {
+            "n": 212,
+            "baseline_MRR@25": 0.727974,
+            "variant_MRR@25": 0.762148,
+            "delta_MRR@25": 0.034175,
+            "ci_95": [
+              0.021091,
+              0.048213
+            ],
+            "rescues": {
+              "2->1": 0,
+              "3->1": 0,
+              "4->1": 0,
+              "5->1": 0
+            },
+            "rank1_damage": 0,
+            "changed": 27,
+            "eligible": 103
+          }
+        }
+      }
+    },
+    "verdict": "REJECT ENABLE_EXTLIB2. 591/613 (96.4%) NP-gate raw_key14s overlap extlib2 (explaining fake +0.27167 DC unblinded jump); strictly key14-blinded and NIST-clean, it causes 20 false-positive decoy Rank-1 promotions (cos>=0.80) and loses -0.00148 DC / -0.00734 D2 (or -0.00148 DC / -0.00244 D2 even with KEEP1=True)."
+  }
+}

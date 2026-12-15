@@ -1,0 +1,132 @@
+{
+  "checked_utc": "2026-12-12T16:04:39.785958+00:00",
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "leaderboard": [
+    {
+      "team": "Aneesh & Yash & Vamshi",
+      "score": "0.591"
+    },
+    {
+      "team": "Terry and democat",
+      "score": "0.580"
+    },
+    {
+      "team": "Shehab Alshehabi",
+      "score": "0.578"
+    },
+    {
+      "team": "pjmathematician",
+      "score": "0.575"
+    },
+    {
+      "team": "tu tu tu du",
+      "score": "0.569"
+    },
+    {
+      "team": "Ignis in Specu",
+      "score": "0.569"
+    },
+    {
+      "team": "Need luck.",
+      "score": "0.569"
+    },
+    {
+      "team": "SpectraAI",
+      "score": "0.566"
+    },
+    {
+      "team": "trust CV !!",
+      "score": "0.562"
+    },
+    {
+      "team": "Oikantik Basu",
+      "score": "0.561"
+    }
+  ],
+  "submissions": [
+    {
+      "ref": "59604348",
+      "date": "2026-12-09 13:43:41.083000",
+      "score": "0.523",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "v159: STRAT weak revert to pre-ICE/GL (keep overlay+AN2, drop ICE/GL)"
+    },
+    {
+      "ref": "59604345",
+      "date": "2026-12-09 13:43:35.247000",
+      "score": "0.524",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "v158: STRAT weak revert to pre-AN2 (keep formula-consensus overlay, drop AN2+ICE/GL)"
+    },
+    {
+      "ref": "59421304",
+      "date": "2026-12-06 03:55:40.167000",
+      "score": "0.508",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "v157: frontier 0.530 superset (+ NLC + C1 + FCLC + SDR) on the 0.524 lineage"
+    },
+    {
+      "ref": "59421303",
+      "date": "2026-12-06 03:55:36.557000",
+      "score": "0.524",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "v156: frontier 0.524 replay (V66AG base + formula-consensus overlay + AN2 + guarded ICE+GL + STRAT weak revert)"
+    },
+    {
+      "ref": "59421300",
+      "date": "2026-12-06 03:55:35.113000",
+      "score": "0.508",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "v157: frontier 0.530 superset (+ NLC + C1 + FCLC + SDR) on the 0.524 lineage"
+    },
+    {
+      "ref": "59421298",
+      "date": "2026-12-06 03:55:30.217000",
+      "score": "0.524",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "v156: public-frontier 0.524 replay (V66AG base + formula-consensus overlay + AN2 + guarded ICE+GL + STRAT)"
+    },
+    {
+      "ref": "59316750",
+      "date": "2026-12-03 20:07:11.533000",
+      "score": "0.497",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "CASMI26 SOTA v155 (v2): Clean Synergy V2 (VT Stage-2 D2 + Clean Main 3way+D2 + RR8 lock1 a0.50 + TrainRet mp>=4)"
+    },
+    {
+      "ref": "59316475",
+      "date": "2026-12-03 19:55:53.810000",
+      "score": "0.508",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "CASMI26 SOTA v154 (v2): Isolated Calibrated RR8 Isomer Reranker (V8=BOTH, lock1=True, alpha=0.50)"
+    },
+    {
+      "ref": "59316032",
+      "date": "2026-12-03 19:39:44.587000",
+      "score": "0.509",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "CASMI26 SOTA v153: Isolated Post-VT Monotonic TrainRet (mp>=4, 0.97->1, 0.90->2, 0.85->4, excl_e180)"
+    },
+    {
+      "ref": "59315931",
+      "date": "2026-12-03 19:35:07.293000",
+      "score": "0.502",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "CASMI26 SOTA v152: Isolated Clean Scale-Locked Main 3way(v1+v80+x1)+D2(tan+cos), per-row neural_ok, no s2m_ct"
+    },
+    {
+      "ref": "59315930",
+      "date": "2026-12-03 19:35:04.233000",
+      "score": "0.503",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "CASMI26 SOTA v151: Isolated Clean VT Stage-2 D2(tan+cos)+x1full (Stage-1 fpnet untouched, no s2m_ct)"
+    },
+    {
+      "ref": "59239537",
+      "date": "2026-12-02 06:02:26.747000",
+      "score": "0.468",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "CASMI26 SOTA v150: Clean synergy (v146 VT + v148 Main contrastive/D2Cal + v149 scale-locked PC on 0.509 base)"
+    }
+  ]
+}

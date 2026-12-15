@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-12-12T12:06:03.692889+00:00",
+  "dataset": "abhishek6545/casmi26-mist2026-canopus-runtime",
+  "response": "{\"ref\": \"/datasets/abhishek6545/casmi26-mist2026-canopus-runtime\", \"url\": \"https://www.kaggle.com/datasets/abhishek6545/casmi26-mist2026-canopus-runtime\", \"status\": \"Ok\", \"error\": null, \"invalidTags\": []}",
+  "manifest": {
+    "schema_version": 1,
+    "model_id": "modern_canopus_aug",
+    "repository": "https://github.com/coleygroup/MIST",
+    "source_commit": "16611b064d6879e1ee6e50a4f97413940835f3e4",
+    "checkpoint_url": "https://zenodo.org/records/24964821/files/mist_canopus_aug.ckpt",
+    "checkpoint_license_notice": "Official NOTICE.md declares separate Zenodo models and data MIT",
+    "legacy_source_commit": "126649324655f00f8a8707f75a0c0492b11cbb4f",
+    "legacy_source_use": "Candidate-formula subformula assignment only; no legacy model weights included",
+    "legacy_source_license": "MIT, copyright 2022 Samuel Goldman; full notice in LICENSE.md",
+    "training_overlap": "Measured CANOPUS train overlaps 331/612 NP queries; synthetic overlap unmeasured",
+    "files_sha256": {
+      "mist_canopus_aug.ckpt": "9fc6e6764938caff0033996ebc87b76b4e8e31d5a0368df42fa732c9f91f3195",
+      "MIST-main.zip.blob": "5fd7548531c4338758216f7deeddb1f599fcd5a766245b7d57140de0d5b92d08",
+      "mist_src.zip.blob": "13a9bf56f9dbda9e908ba4f644cf52913651cd734ef17aa4920a27e6382e430e",
+      "mist_min_infer.py": "fb7b2d2a6ec8dfe77118cf66698c62fb50d8c9fe6e1b0aa7710d46d024f74af4",
+      "LICENSE.md": "b0b902c0847833aee26472ee9c7fe61b97a9e15532c434c87f27d592beaba54b",
+      "NOTICE.md": "ef1b926c442ea35c1fb7ba5025c3c0aa02156dc603cc20321277489d013d7be4"
+    }
+  }
+}

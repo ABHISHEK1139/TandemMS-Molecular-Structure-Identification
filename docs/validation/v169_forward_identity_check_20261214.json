@@ -1,0 +1,281 @@
+{
+  "utc": "2026-12-14T18:56:44.095067+00:00",
+  "rdkit": "2026.03.3",
+  "scope": "Recompute final ranks from canonical structures and recheck the identity-stable subset. No fitting.",
+  "n_structures": 2871,
+  "csv_sha256": [
+    "af3de1f6a493fe8c9d9a991164bfde76ef4bfa92ec964208bef488a476adb60c",
+    "4840f1c3b9fbc0320c7c9c347e4d6a8a2539a7251bf60d0cd75aa72c6ab6765a"
+  ],
+  "summary_sha256": "fb4be21a0ea80fa601ecbfcb6ecab243e0d89df37b0bdb872a492e10030706a7",
+  "identity_sha256": "dcf71bcbe26b5faed1f93de7474ac5227feb67f4b18e52bee404b03e15380f56",
+  "script_sha256": "7214e0dde235dd3404f8b0ab6916f68f83e6760accf1db64181a23f4208718dc",
+  "mismatches": 0,
+  "tiers": {
+    "DC": {
+      "n": 125,
+      "stable_n": 115,
+      "stable_final": {
+        "baseline": {
+          "n": 115,
+          "MRR@25": 0.44521739130434784,
+          "candidate_coverage": 0.5652173913043478,
+          "Recall@1": 0.3826086956521739,
+          "Recall@5": 0.5217391304347826,
+          "Recall@10": 0.5391304347826087,
+          "Recall@25": 0.5391304347826087,
+          "Recall@100": 0.5652173913043478,
+          "Recall@500": 0.5652173913043478,
+          "rank_distribution": {
+            "2-5": 16,
+            "1": 44,
+            "absent": 50,
+            "26-100": 3,
+            "6-25": 2
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 77,
+        "eligible": 83,
+        "delta_MRR@25": 0.0012422360248446895,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          -0.0006211180124223602,
+          0.004347826086956522
+        ],
+        "variant": {
+          "n": 115,
+          "MRR@25": 0.44645962732919253,
+          "candidate_coverage": 0.5652173913043478,
+          "Recall@1": 0.3826086956521739,
+          "Recall@5": 0.5217391304347826,
+          "Recall@10": 0.5391304347826087,
+          "Recall@25": 0.5391304347826087,
+          "Recall@100": 0.5652173913043478,
+          "Recall@500": 0.5652173913043478,
+          "rank_distribution": {
+            "2-5": 16,
+            "1": 44,
+            "absent": 50,
+            "26-100": 3,
+            "6-25": 2
+          }
+        },
+        "rescues_6_25_to_1": 0,
+        "rescues_total": 0,
+        "first_changes": 1,
+        "generic_scaffolds": 84,
+        "cluster_bootstrap_95pct_delta": [
+          -0.0005856010606383184,
+          0.004545454545454545
+        ]
+      },
+      "stable_first_rescues_and_damage": {
+        "full": {
+          "rescues": {
+            "3": 5,
+            "2": 7,
+            "7": 1
+          },
+          "damage": {
+            "3": 2,
+            "2": 1
+          }
+        },
+        "bounded": {
+          "rescues": {
+            "3": 4,
+            "2": 7,
+            "7": 2
+          },
+          "damage": {
+            "2": 2,
+            "3": 1
+          }
+        }
+      }
+    },
+    "D1": {
+      "n": 125,
+      "stable_n": 115,
+      "stable_final": {
+        "baseline": {
+          "n": 115,
+          "MRR@25": 0.9326021080368907,
+          "candidate_coverage": 1.0,
+          "Recall@1": 0.9043478260869565,
+          "Recall@5": 0.9652173913043478,
+          "Recall@10": 0.9826086956521739,
+          "Recall@25": 0.991304347826087,
+          "Recall@100": 1.0,
+          "Recall@500": 1.0,
+          "rank_distribution": {
+            "1": 104,
+            "2-5": 7,
+            "6-25": 3,
+            "26-100": 1
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 83,
+        "eligible": 86,
+        "delta_MRR@25": 0.0003830227743272241,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          -0.0004153726708074533,
+          0.0014596273291925463
+        ],
+        "variant": {
+          "n": 115,
+          "MRR@25": 0.9329851308112179,
+          "candidate_coverage": 1.0,
+          "Recall@1": 0.9043478260869565,
+          "Recall@5": 0.9652173913043478,
+          "Recall@10": 0.9826086956521739,
+          "Recall@25": 0.991304347826087,
+          "Recall@100": 1.0,
+          "Recall@500": 1.0,
+          "rank_distribution": {
+            "1": 104,
+            "2-5": 7,
+            "6-25": 3,
+            "26-100": 1
+          }
+        },
+        "rescues_6_25_to_1": 0,
+        "rescues_total": 0,
+        "first_changes": 0,
+        "generic_scaffolds": 84,
+        "cluster_bootstrap_95pct_delta": [
+          -0.0004285821535821536,
+          0.0016010139956723905
+        ]
+      },
+      "stable_first_rescues_and_damage": {
+        "full": {
+          "rescues": {
+            "4": 1,
+            "7": 1,
+            "3": 1,
+            "2": 1
+          },
+          "damage": {
+            "2": 1
+          }
+        },
+        "bounded": {
+          "rescues": {
+            "4": 1,
+            "7": 1,
+            "3": 1,
+            "2": 1
+          },
+          "damage": {
+            "2": 1
+          }
+        }
+      }
+    },
+    "D2": {
+      "n": 125,
+      "stable_n": 115,
+      "stable_final": {
+        "baseline": {
+          "n": 115,
+          "MRR@25": 0.7777777777777778,
+          "candidate_coverage": 1.0,
+          "Recall@1": 0.6521739130434783,
+          "Recall@5": 0.9304347826086956,
+          "Recall@10": 0.9652173913043478,
+          "Recall@25": 0.9652173913043478,
+          "Recall@100": 0.991304347826087,
+          "Recall@500": 1.0,
+          "rank_distribution": {
+            "2-5": 32,
+            "1": 75,
+            "6-25": 4,
+            "101-500": 1,
+            "26-100": 3
+          }
+        },
+        "rescues": {
+          "2->1": 0,
+          "3->1": 0,
+          "4->1": 0,
+          "5->1": 0
+        },
+        "rank1_damage": 0,
+        "changed": 71,
+        "eligible": 83,
+        "delta_MRR@25": 0.001242236024844634,
+        "paired_bootstrap_95pct_delta_MRR@25": [
+          -0.0033126293995859217,
+          0.006630434782608668
+        ],
+        "variant": {
+          "n": 115,
+          "MRR@25": 0.7790200138026224,
+          "candidate_coverage": 1.0,
+          "Recall@1": 0.6521739130434783,
+          "Recall@5": 0.9304347826086956,
+          "Recall@10": 0.9652173913043478,
+          "Recall@25": 0.9652173913043478,
+          "Recall@100": 0.991304347826087,
+          "Recall@500": 1.0,
+          "rank_distribution": {
+            "2-5": 32,
+            "1": 75,
+            "6-25": 4,
+            "101-500": 1,
+            "26-100": 3
+          }
+        },
+        "rescues_6_25_to_1": 0,
+        "rescues_total": 0,
+        "first_changes": 1,
+        "generic_scaffolds": 84,
+        "cluster_bootstrap_95pct_delta": [
+          -0.0005670068027210884,
+          0.004545454545454545
+        ]
+      },
+      "stable_first_rescues_and_damage": {
+        "full": {
+          "rescues": {
+            "3": 7,
+            "2": 12,
+            "5": 1,
+            "7": 1
+          },
+          "damage": {
+            "2": 2,
+            "3": 2
+          }
+        },
+        "bounded": {
+          "rescues": {
+            "3": 6,
+            "2": 12,
+            "7": 2,
+            "6": 1
+          },
+          "damage": {
+            "2": 3,
+            "3": 1
+          }
+        }
+      }
+    }
+  },
+  "limits": "Same cached membership and measured spectra. Control preserves rank one. No new independent holdout."
+}

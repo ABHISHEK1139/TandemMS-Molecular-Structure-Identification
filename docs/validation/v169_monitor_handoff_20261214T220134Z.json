@@ -1,0 +1,68 @@
+{
+  "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+  "observed_utc": "2026-12-14T22:01:34.800539+00:00",
+  "entries": [
+    {
+      "ref": 59887635,
+      "date": "2026-12-14T21:13:37.017000+00:00",
+      "description": "v164 Iter17 Swap D2 Ens52 | 5-fold GBDT meta-ranker (DC +0.0405, D1 +0.0438, D2 +0.0666), C2a swap, DreamsFP D2",
+      "url": "/code/abhishek6545/casmi26-v164-iter17-swap-d2-ens52?scriptVersionId=382771623",
+      "status": "PENDING",
+      "public_score": null,
+      "error": null
+    },
+    {
+      "ref": 59886566,
+      "date": "2026-12-14T20:34:25.523000+00:00",
+      "description": "v163 Iter17 Swap D2 Cal | direct in-place C2a swap, DreamsFP D2 w=0.15, alpha_jn=0.65 w_log=0.45",
+      "url": "/code/abhishek6545/casmi26-v163-iter17-swap-d2-cal?scriptVersionId=382634583",
+      "status": "PENDING",
+      "public_score": null,
+      "error": null
+    },
+    {
+      "ref": 59885817,
+      "date": "2026-12-14T20:07:49.057000+00:00",
+      "description": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
+      "url": "/code/abhishek6545/casmi26-v169-choice79-cpu?scriptVersionId=382875597",
+      "status": "PENDING",
+      "public_score": null,
+      "error": null
+    },
+    {
+      "ref": 59848555,
+      "date": "2026-12-14T05:47:59.143000+00:00",
+      "description": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+      "url": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+      "status": "COMPLETE",
+      "public_score": "0.532",
+      "error": null
+    }
+  ],
+  "previous_history": "v169_scoring_59885817_20261214T201004Z.jsonl",
+  "previous_sha256": "f9bd97f0ac2a8714a8c7b554467f2dd83a136d35fa6006fc2697eebd0553953d",
+  "previous_events": 25,
+  "last_previous": {
+    "utc": "2026-12-14T21:46:31.426274+00:00",
+    "ref": 59885817,
+    "date": "2026-12-14T20:07:49.057000+00:00",
+    "description": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
+    "url": "/code/abhishek6545/casmi26-v169-choice79-cpu?scriptVersionId=382875597",
+    "status": "PENDING",
+    "public_score": null,
+    "error": null
+  },
+  "new_history": "v169_scoring_59885817_20261214T220120Z.jsonl",
+  "first_new": {
+    "utc": "2026-12-14T22:01:22.507629+00:00",
+    "ref": 59885817,
+    "date": "2026-12-14T20:07:49.057000+00:00",
+    "description": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
+    "url": "/code/abhishek6545/casmi26-v169-choice79-cpu?scriptVersionId=382875597",
+    "status": "PENDING",
+    "public_score": null,
+    "error": null
+  },
+  "reason": "The first scoring log stopped updating. A fresh read-only monitor followed the same reference after a direct Kaggle check.",
+  "submission_requested": false
+}

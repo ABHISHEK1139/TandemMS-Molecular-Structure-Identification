@@ -1,0 +1,118 @@
+{
+  "scope": "read-only provenance audit; no external dataset changed",
+  "legacy_source_remote": "https://github.com/samgoldman97/mist.git",
+  "legacy_source_commit": "126649324655f00f8a8707f75a0c0492b11cbb4f",
+  "source_license_url": "https://raw.githubusercontent.com/samgoldman97/mist/126649324655f00f8a8707f75a0c0492b11cbb4f/LICENSE.md",
+  "source_license": "MIT",
+  "source_copyright": "Copyright (c) 2022 Samuel Goldman",
+  "source_license_sha256": "0c264429c92bc49ecfdb357cc00a65711421688ba90b89d2a93e6d85cf9e357d",
+  "zip_total_file_members": 45,
+  "zip_python_members_compared": 45,
+  "zip_python_members_identical_to_local_source": 45,
+  "zip_changed_python_members": [],
+  "zip_unmatched_python_members": [],
+  "zip_license_notice_members": [],
+  "packaged_shim_matches_ours": true,
+  "assets": {
+    "mist_src.zip": {
+      "bytes": 110514,
+      "sha256": "13a9bf56f9dbda9e908ba4f644cf52913651cd734ef17aa4920a27e6382e430e"
+    },
+    "mist_min_infer.py": {
+      "bytes": 6362,
+      "sha256": "fb7b2d2a6ec8dfe77118cf66698c62fb50d8c9fe6e1b0aa7710d46d024f74af4"
+    },
+    "mist_ft_best.ckpt": {
+      "bytes": 60750303,
+      "sha256": "fec13abeae46d2807bf59a00d144220f2c4da74b78de815ad8fe327df9696fd2"
+    },
+    "dataset-metadata.json": {
+      "bytes": 146,
+      "sha256": "57629d132dcd2cd27a2e8241c05dd8b162286f14870c0b0827e139e3264fbc92"
+    }
+  },
+  "checkpoints": {
+    "public_base": {
+      "path": "temp_probe\\mist\\pretrained_models\\mist_fp_canopus_pretrain.ckpt",
+      "bytes": 60750958,
+      "sha256": "a5a37e2b269f9a5ec483bd7fd2d3402257ce5f223270d534610fe41c7c4c5dea",
+      "md5": "949947d5af162d6aeefbf698262167e7",
+      "epoch": 233,
+      "global_step": 20826,
+      "state_keys": 61,
+      "selected_hyper_parameters": {
+        "fp_names": "['morgan4096']",
+        "save_dir": "results/canopus_fp_mist/split_0",
+        "labels_file": "data/paired_spectra/canopus_train/labels.tsv",
+        "split_file": "data/paired_spectra/canopus_train/splits/canopus_hplus_100_0.tsv",
+        "learning_rate": "0.00077",
+        "ckpt_file": "None",
+        "max_epochs": "600",
+        "refine_layers": "4",
+        "hidden_size": "256",
+        "peak_attn_layers": "2",
+        "num_heads": "8"
+      }
+    },
+    "packaged_finetuned": {
+      "path": "artifacts\\kaggle_dataset_mist\\mist_ft_best.ckpt",
+      "bytes": 60750303,
+      "sha256": "fec13abeae46d2807bf59a00d144220f2c4da74b78de815ad8fe327df9696fd2",
+      "md5": "512800d306192c7212d6d1c970400f12",
+      "epoch": 9,
+      "global_step": 8860,
+      "state_keys": 61,
+      "selected_hyper_parameters": {
+        "fp_names": "['morgan4096']",
+        "save_dir": "train_set/ft_run",
+        "labels_file": "train_set/train_labels_pos.tsv",
+        "split_file": "train_set/split_pos.tsv",
+        "learning_rate": "0.0003",
+        "ckpt_file": "pretrained_models/mist_fp_canopus_pretrain.ckpt",
+        "max_epochs": "10",
+        "refine_layers": "4",
+        "hidden_size": "256",
+        "peak_attn_layers": "2",
+        "num_heads": "8"
+      }
+    }
+  },
+  "base_release": {
+    "url": "https://zenodo.org/records/8316682",
+    "model_filename": "mist_fp_canopus_pretrain.ckpt",
+    "published_md5": "949947d5af162d6aeefbf698262167e7",
+    "zenodo_license_id": "other-open",
+    "license_uncertainty": "MIT explicitly covers code; Zenodo record does not name a standard license for weights, so no blanketCC0orMITweightclaim"
+  },
+  "fine_tuning": {
+    "labels_sha256": "33393037092d79c5b61cc3ed8fd335878dbeb42018cec0f6f298aeac20771bbc",
+    "split_sha256": "101cc1ccee87e902f4c559c827e173aefbd674cbcf384908f892db923a268e5c",
+    "filtered_rows": 31505,
+    "filtered_unique_smiles": 16249,
+    "training_rows": 28345,
+    "training_unique_smiles": 14624,
+    "split_row_counts": {
+      "train": 28345,
+      "test": 1583,
+      "val": 1577
+    },
+    "matched_source_rows": 73337,
+    "matched_sources": {
+      "enveda-180": 71256,
+      "pluskal_ms2": 1992,
+      "gnps": 88,
+      "drug_plus": 1
+    },
+    "matched_source_smiles": {
+      "drug_plus": 1,
+      "enveda-180": 16249,
+      "gnps": 62,
+      "pluskal_ms2": 196
+    },
+    "labeled_smiles_absent_from_competition_train": 0,
+    "source_ambiguous_smiles": 197,
+    "hidden_test_overlap": "not inferable from train parquet metadata; only official train labels are read by build script",
+    "data_license": "official competition train provenance; no blanketCC0assumption"
+  },
+  "recommended_packaging": "preserve MIT copyright+permission notice with legacy source; replace blanketCC0datasetlabel with accurate composite provenance and separately verified model/data terms before publishing any corrected dataset"
+}

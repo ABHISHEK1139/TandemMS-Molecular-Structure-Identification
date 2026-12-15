@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-14T19:29:58.854151+00:00",
+  "deadline": "2026-12-14T23:59:00+00:00",
+  "disabled": false,
+  "limit": 5,
+  "user_rank": 1875,
+  "teams": 7407,
+  "leader": 0.595,
+  "best_recent_complete": 0.532,
+  "gap": 0.063,
+  "control": {
+    "ref": 59848555,
+    "date": "2026-12-14T05:47:59.143000+00:00",
+    "description": "v162 Iter17 control | cosmorin reproduction, jnliang e160, NB12, guarded C2a, ranks 2-25 ensemble",
+    "url": "/code/abhishek6545/casmi26-v162-iter17-control?scriptVersionId=382566714",
+    "status": "COMPLETE",
+    "public_score": "0.532",
+    "error": null
+  },
+  "recent_checked": 100,
+  "today": [
+    59848555
+  ],
+  "matches": [],
+  "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+  "version": 2,
+  "kernel_status": "RUNNING"
+}

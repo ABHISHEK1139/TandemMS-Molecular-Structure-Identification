@@ -1,0 +1,2097 @@
+{
+  "utc": "2026-12-14T20:35:13.571796+00:00",
+  "rdkit": "2026.03.3",
+  "unique_smiles": 1356,
+  "runs": {
+    "v162": {
+      "kernel": "abhishek6545/casmi26-v162-iter17-control",
+      "version": 1,
+      "ref": 59848555
+    },
+    "v169": {
+      "kernel": "abhishek6545/casmi26-v169-choice79-cpu",
+      "version": 2,
+      "ref": 59885817
+    }
+  },
+  "cohort": "12 processed molecules and 388 checked placeholders excluded from each comparison.",
+  "matching_inputs": {
+    "mounted_input_inventory": {
+      "path": "v43_mounted_input_hashes.json",
+      "bytes": 152037,
+      "sha256": "b07ab9e3b6ee3fc4deba37ce94c974450d38ee16ad332aafc7d02669af093347"
+    },
+    "mounted_datasets": [
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet"
+    ],
+    "mounted_files": 593,
+    "processed_ids": [
+      "m_005e53",
+      "m_006153",
+      "m_00b5aa",
+      "m_01e922",
+      "m_0259d4",
+      "m_02d188",
+      "m_0318b5",
+      "m_043e86",
+      "m_050bf1",
+      "m_05b52e",
+      "m_068354",
+      "m_06e13d"
+    ],
+    "train": {
+      "path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+      "bytes": 3033286496,
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+    },
+    "test": {
+      "path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+      "bytes": 4848729,
+      "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0"
+    },
+    "processed_test": {
+      "path": "/kaggle/working/smoke_comp/test.parquet",
+      "bytes": 138800,
+      "sha256": "89ffb972477f4b5f5d2bb203f85a911d9ed3b5f0ef4c94ab8577a409b8d66f2c"
+    },
+    "source_manifest": {
+      "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/MANIFEST.json",
+      "bytes": 9209,
+      "sha256": "e64b960037769971e146a35932e29ed3f042de1716e4dbe281ebd84a7cfc3b6a"
+    },
+    "determinism": {
+      "applied": true,
+      "original_source_root": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/code",
+      "work_source_root": "/kaggle/working/v43_v4code",
+      "original_sha256": "d914bf9d5eb56cfff434b5d53a4d55881b97697aa834a627d9932a4f8c650d27",
+      "patched_sha256": "e4943fb26a8141f47ea95e744910c2d0f4746e36e72ef43e3263e7f327cfc0b5",
+      "original_line": "ad = max(set(adducts), key=adducts.count)",
+      "patched_line": "ad = max(adducts, key=adducts.count)",
+      "subprocess_pythonhashseed": "0",
+      "torch_seed": 0,
+      "cuda_seed": 0,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false
+    }
+  },
+  "inventory_full": 512,
+  "inventory_partial": 81,
+  "stages": {
+    "engine2": {
+      "lists": 12,
+      "candidates": 471,
+      "changed_lists": 8,
+      "first_changes": 0,
+      "membership_changes": 7,
+      "replacements": 11,
+      "changed_slots": 148,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            24,
+            25,
+            26,
+            27,
+            31,
+            32,
+            34,
+            35,
+            36,
+            38,
+            39
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            7,
+            8,
+            12,
+            13,
+            14,
+            15,
+            16,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "removed": [
+            "AVSVINLMJUOQFO",
+            "XAJRGZXNMJKQJV"
+          ],
+          "added": [
+            "CPELPAHMJOBIPC",
+            "HRGWEXZEBQQHMZ"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            3,
+            4,
+            8,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            36,
+            38,
+            39,
+            40
+          ],
+          "removed": [
+            "GYKLPQXHZZJVCP",
+            "UHHUBVRPFYUQLM",
+            "ZHODSZSSMJZHFR"
+          ],
+          "added": [
+            "CYBRHBHRFBZUBX",
+            "GCUXEWBGXHXHAL",
+            "ZOVWALWQHKSRES"
+          ],
+          "top5_replacements": 0
+        },
+        "m_02d188": {
+          "positions": [
+            18,
+            19,
+            23,
+            24,
+            25,
+            33,
+            34,
+            39,
+            40
+          ],
+          "removed": [
+            "IQRFZFGTHZJRFV"
+          ],
+          "added": [
+            "HECSETRTNNLKLU"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0318b5": {
+          "positions": [
+            9,
+            10,
+            14,
+            15,
+            18,
+            19,
+            20,
+            21,
+            23,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "removed": [
+            "WWSJZUZKQALFSA"
+          ],
+          "added": [
+            "FRHWTFAYHKXVPQ"
+          ],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            10,
+            11,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "removed": [
+            "YPRXETPVLQQXLU"
+          ],
+          "added": [
+            "YZRBYHIHCIRVPD"
+          ],
+          "top5_replacements": 0
+        },
+        "m_050bf1": {
+          "positions": [
+            4,
+            5,
+            6,
+            40
+          ],
+          "removed": [
+            "FOVCKLGESRARFT"
+          ],
+          "added": [
+            "RBJPSQKOKOVTKU"
+          ],
+          "top5_replacements": 1
+        },
+        "m_068354": {
+          "positions": [
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            27,
+            28,
+            29,
+            31,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39
+          ],
+          "removed": [
+            "GSHSLUPEOFKTFD",
+            "KLIPTRXNXPMMNO"
+          ],
+          "added": [
+            "BHEUWUFBLADENF",
+            "DZZDRCVWMBBRBR"
+          ],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "base_tail": {
+      "lists": 12,
+      "candidates": 672,
+      "changed_lists": 3,
+      "first_changes": 0,
+      "membership_changes": 1,
+      "replacements": 1,
+      "changed_slots": 27,
+      "changes": {
+        "m_006153": {
+          "positions": [
+            22,
+            23,
+            24,
+            29,
+            30,
+            33,
+            34,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            47,
+            51,
+            52,
+            54,
+            55,
+            58,
+            59,
+            60
+          ],
+          "removed": [
+            "MCCDONDJMCBPNA"
+          ],
+          "added": [
+            "NSXFKEGOYSKWJL"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            47,
+            48
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_050bf1": {
+          "positions": [
+            54,
+            55,
+            56
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "pubchem": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 0,
+      "first_changes": 0,
+      "membership_changes": 0,
+      "replacements": 0,
+      "changed_slots": 0,
+      "changes": {}
+    },
+    "prefusion": {
+      "lists": 12,
+      "candidates": 295,
+      "changed_lists": 1,
+      "first_changes": 0,
+      "membership_changes": 0,
+      "replacements": 0,
+      "changed_slots": 3,
+      "changes": {
+        "m_006153": {
+          "positions": [
+            22,
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "fusion_overflow": {
+      "lists": 12,
+      "candidates": 171,
+      "changed_lists": 9,
+      "first_changes": 3,
+      "membership_changes": 5,
+      "replacements": 7,
+      "changed_slots": 46,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            14,
+            15
+          ],
+          "removed": [
+            "NRMNNOQYXSDYMN"
+          ],
+          "added": [
+            "NNTFXJAPBNIARY"
+          ],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 1
+        },
+        "m_00b5aa": {
+          "positions": [
+            8,
+            9,
+            10
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            3,
+            4
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12
+          ],
+          "removed": [
+            "MFKSCOLOARIZOK",
+            "XSRFWHXKXCYQHE"
+          ],
+          "added": [
+            "NFZNPTBYIKXXAF",
+            "ZHODSZSSMJZHFR"
+          ],
+          "top5_replacements": 2
+        },
+        "m_02d188": {
+          "positions": [
+            2,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13
+          ],
+          "removed": [
+            "GMTPVIQCBZBALQ",
+            "SVZHCHXKVDXTIC"
+          ],
+          "added": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY"
+          ],
+          "top5_replacements": 1
+        },
+        "m_0318b5": {
+          "positions": [
+            1,
+            4,
+            10,
+            13,
+            14,
+            15
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 1
+        },
+        "m_043e86": {
+          "positions": [
+            1,
+            4,
+            6
+          ],
+          "removed": [
+            "ATGNRAALLJCDOP"
+          ],
+          "added": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "top5_replacements": 2
+        },
+        "m_068354": {
+          "positions": [
+            8,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "removed": [
+            "UOQYAOZXUSEPHY"
+          ],
+          "added": [
+            "KLCFOJUITOYTBR"
+          ],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "baseline_submission": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 11,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 52,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            17,
+            18
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_00b5aa": {
+          "positions": [
+            13,
+            14,
+            24,
+            25
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            10,
+            11,
+            20,
+            21
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "NFZNPTBYIKXXAF",
+            "ZHODSZSSMJZHFR"
+          ],
+          "added": [
+            "HFFVUMBRQYSRQK",
+            "MFKSCOLOARIZOK"
+          ],
+          "top5_replacements": 0
+        },
+        "m_02d188": {
+          "positions": [
+            18,
+            21,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0318b5": {
+          "positions": [
+            18,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            24
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "ATGNRAALLJCDOP"
+          ],
+          "top5_replacements": 0
+        },
+        "m_050bf1": {
+          "positions": [
+            17,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            12,
+            13,
+            17,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            15,
+            16,
+            18,
+            19,
+            22,
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_reference": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 11,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 52,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            17,
+            18
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_00b5aa": {
+          "positions": [
+            13,
+            14,
+            24,
+            25
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            10,
+            11,
+            20,
+            21
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "NFZNPTBYIKXXAF",
+            "ZHODSZSSMJZHFR"
+          ],
+          "added": [
+            "HFFVUMBRQYSRQK",
+            "MFKSCOLOARIZOK"
+          ],
+          "top5_replacements": 0
+        },
+        "m_02d188": {
+          "positions": [
+            18,
+            21,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0318b5": {
+          "positions": [
+            18,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            24
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "ATGNRAALLJCDOP"
+          ],
+          "top5_replacements": 0
+        },
+        "m_050bf1": {
+          "positions": [
+            17,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            12,
+            13,
+            17,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            15,
+            16,
+            18,
+            19,
+            22,
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_e004_control": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 11,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 52,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            17,
+            18
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_00b5aa": {
+          "positions": [
+            13,
+            14,
+            24,
+            25
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            10,
+            11,
+            20,
+            21
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "NFZNPTBYIKXXAF",
+            "ZHODSZSSMJZHFR"
+          ],
+          "added": [
+            "HFFVUMBRQYSRQK",
+            "MFKSCOLOARIZOK"
+          ],
+          "top5_replacements": 0
+        },
+        "m_02d188": {
+          "positions": [
+            18,
+            21,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0318b5": {
+          "positions": [
+            18,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            24
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "ATGNRAALLJCDOP"
+          ],
+          "top5_replacements": 0
+        },
+        "m_050bf1": {
+          "positions": [
+            17,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            12,
+            13,
+            17,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            15,
+            16,
+            18,
+            19,
+            22,
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_e006_control": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 11,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 52,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            10,
+            11,
+            12,
+            14,
+            15
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            17,
+            18
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_00b5aa": {
+          "positions": [
+            13,
+            14,
+            24,
+            25
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            10,
+            11,
+            20,
+            21
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            10,
+            11,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "NFZNPTBYIKXXAF",
+            "ZHODSZSSMJZHFR"
+          ],
+          "added": [
+            "HFFVUMBRQYSRQK",
+            "MFKSCOLOARIZOK"
+          ],
+          "top5_replacements": 0
+        },
+        "m_02d188": {
+          "positions": [
+            18,
+            21,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0318b5": {
+          "positions": [
+            18,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            12,
+            13,
+            14,
+            15,
+            18,
+            19,
+            24
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "ATGNRAALLJCDOP"
+          ],
+          "top5_replacements": 0
+        },
+        "m_050bf1": {
+          "positions": [
+            17,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            12,
+            13,
+            17,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            15,
+            16,
+            18,
+            19,
+            22,
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_control_V2": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 8,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 59,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            7,
+            8
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            14,
+            15,
+            16,
+            18,
+            19,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            7,
+            8,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            20,
+            21,
+            22,
+            24,
+            25
+          ],
+          "removed": [
+            "NFZNPTBYIKXXAF",
+            "ZHODSZSSMJZHFR"
+          ],
+          "added": [
+            "HFFVUMBRQYSRQK",
+            "MFKSCOLOARIZOK"
+          ],
+          "top5_replacements": 0
+        },
+        "m_02d188": {
+          "positions": [
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "ATGNRAALLJCDOP"
+          ],
+          "top5_replacements": 0
+        },
+        "m_050bf1": {
+          "positions": [
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            14,
+            15,
+            16,
+            18
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            14,
+            15,
+            24,
+            25
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_before_vt": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 7,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 68,
+      "changes": {
+        "m_006153": {
+          "positions": [
+            12,
+            13,
+            17,
+            18
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_00b5aa": {
+          "positions": [
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "removed": [
+            "ZHODSZSSMJZHFR"
+          ],
+          "added": [
+            "FGZZLVSLLFHAPY"
+          ],
+          "top5_replacements": 0
+        },
+        "m_02d188": {
+          "positions": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 2
+        },
+        "m_043e86": {
+          "positions": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            22,
+            24,
+            25
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX",
+            "MSNDFORUVXWBAE"
+          ],
+          "added": [
+            "ATGNRAALLJCDOP",
+            "KQZRTOGFDRQBSR"
+          ],
+          "top5_replacements": 1
+        },
+        "m_05b52e": {
+          "positions": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            10,
+            12,
+            13,
+            15
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_pre_overlay": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 6,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 51,
+      "changes": {
+        "m_006153": {
+          "positions": [
+            20,
+            21,
+            25
+          ],
+          "removed": [
+            "ZRJBDMOLPHFJMF"
+          ],
+          "added": [
+            "FPNDXAIBKASLCJ"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            2,
+            3,
+            11,
+            12,
+            13,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 1
+        },
+        "m_02d188": {
+          "positions": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY",
+            "UYWQRPZTFMWBIH"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "LDSPYBFJAYVHEX",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "KQZRTOGFDRQBSR"
+          ],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            18,
+            20,
+            21,
+            23
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_pre_e160": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 6,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 51,
+      "changes": {
+        "m_006153": {
+          "positions": [
+            20,
+            21,
+            25
+          ],
+          "removed": [
+            "ZRJBDMOLPHFJMF"
+          ],
+          "added": [
+            "FPNDXAIBKASLCJ"
+          ],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            2,
+            3,
+            11,
+            12,
+            13,
+            15,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 1
+        },
+        "m_02d188": {
+          "positions": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY",
+            "UYWQRPZTFMWBIH"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "LDSPYBFJAYVHEX",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "KQZRTOGFDRQBSR"
+          ],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            18,
+            20,
+            21,
+            23
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission_pre_strat": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 8,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 49,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            17,
+            18,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "ZRJBDMOLPHFJMF"
+          ],
+          "added": [
+            "FPNDXAIBKASLCJ"
+          ],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            12,
+            14
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            2,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 2
+        },
+        "m_02d188": {
+          "positions": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY",
+            "UYWQRPZTFMWBIH"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "LDSPYBFJAYVHEX",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "KQZRTOGFDRQBSR"
+          ],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            12,
+            13,
+            14,
+            19,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            11,
+            12
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    },
+    "submission": {
+      "lists": 12,
+      "candidates": 300,
+      "changed_lists": 8,
+      "first_changes": 0,
+      "membership_changes": 3,
+      "replacements": 5,
+      "changed_slots": 49,
+      "changes": {
+        "m_005e53": {
+          "positions": [
+            17,
+            18,
+            19
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_006153": {
+          "positions": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "ZRJBDMOLPHFJMF"
+          ],
+          "added": [
+            "FPNDXAIBKASLCJ"
+          ],
+          "top5_replacements": 0
+        },
+        "m_01e922": {
+          "positions": [
+            12,
+            14
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_0259d4": {
+          "positions": [
+            2,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            24
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 2
+        },
+        "m_02d188": {
+          "positions": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "OWBZZYXFZFZKCF",
+            "SSLMIWNSVLNZNY",
+            "UYWQRPZTFMWBIH"
+          ],
+          "added": [
+            "GMTPVIQCBZBALQ",
+            "LDSPYBFJAYVHEX",
+            "SVZHCHXKVDXTIC"
+          ],
+          "top5_replacements": 0
+        },
+        "m_043e86": {
+          "positions": [
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "removed": [
+            "KIGJDDNBLKWVRX"
+          ],
+          "added": [
+            "KQZRTOGFDRQBSR"
+          ],
+          "top5_replacements": 0
+        },
+        "m_05b52e": {
+          "positions": [
+            12,
+            13,
+            14,
+            19,
+            20
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        },
+        "m_068354": {
+          "positions": [
+            11,
+            12
+          ],
+          "removed": [],
+          "added": [],
+          "top5_replacements": 0
+        }
+      }
+    }
+  },
+  "same_direction_as_final_by_molecule_and_key": {
+    "engine2": {
+      "removed": 0,
+      "added": 0
+    },
+    "base_tail": {
+      "removed": 0,
+      "added": 0
+    },
+    "pubchem": {
+      "removed": 0,
+      "added": 0
+    },
+    "prefusion": {
+      "removed": 0,
+      "added": 0
+    },
+    "fusion_overflow": {
+      "removed": 0,
+      "added": 0
+    },
+    "baseline_submission": {
+      "removed": 3,
+      "added": 2
+    },
+    "submission_reference": {
+      "removed": 3,
+      "added": 2
+    },
+    "submission_e004_control": {
+      "removed": 3,
+      "added": 2
+    },
+    "submission_e006_control": {
+      "removed": 3,
+      "added": 2
+    },
+    "submission_control_V2": {
+      "removed": 3,
+      "added": 2
+    },
+    "submission_before_vt": {
+      "removed": 3,
+      "added": 3
+    },
+    "submission_pre_overlay": {
+      "removed": 5,
+      "added": 5
+    },
+    "submission_pre_e160": {
+      "removed": 5,
+      "added": 5
+    },
+    "submission_pre_strat": {
+      "removed": 5,
+      "added": 5
+    },
+    "submission": {
+      "removed": 5,
+      "added": 5
+    }
+  },
+  "limits": [
+    "Inventory covers five mounts and three competition files. Large files have edge hashes only in this inventory. Separate complete train and test hashes agree.",
+    "Current-output downloads matched the archived logs and final predictions. The API does not bind these downloads to a version.",
+    "Source lists have different depths and can overlap. Matching changes do not establish causation.",
+    "No fitting, labels, validation metrics or inference about the hidden rerun."
+  ],
+  "evidence_sha256": {
+    "scripts/audit_choice79_visible.py": "cdb2c4ff289715976e915799b54c408a75e784fe6e9a7fe665d66ffee7e8e90e",
+    "src/inference/mist_channel.py": "d604a7090a70cda4f4d29fc188166525b3557164e8705ca1a383e1453cca50d2",
+    "scripts/verify_choice79_commit.py": "21fb621d84986a18f2db115adb32df8287aec52f344d2fbb841722b630199071",
+    "artifacts/choice79_visible_stages_20261214/v162/download-receipt.json": "163322cdcae51e57d1812b6102ff42312f5a09378cd3f4bb5cd6bfed671daad6",
+    "artifacts/choice79_visible_stages_20261214/v162/casmi26-v162-iter17-control.log": "3853ecce7f84a6e9f73844a793ffb5457290b6afe5fbb68770ba1f00cebab637",
+    "artifacts/choice79_visible_stages_20261214/v162/baseline_submission.csv": "af9aec508539438eabd1922e05290a670e7dfa38dcfe09c27b732bbf290a037c",
+    "artifacts/choice79_visible_stages_20261214/v162/e004_candidate_inputs.json": "442baab50c3021b8141214cd33604ae2fc4092025b7fa249a8f6eaa4c15dc406",
+    "artifacts/choice79_visible_stages_20261214/v162/e004_verification.json": "3ec21a97db2b6e0b03e7776da7348e48baffe8c303456813503217be2901ede4",
+    "artifacts/choice79_visible_stages_20261214/v162/rank2_overlay.json": "b2cb9cefbbc190919a704208d247438959a09340ff299870389daa881a0161b5",
+    "artifacts/choice79_visible_stages_20261214/v162/submission.csv": "02d821754b4abfb69f2820c898d1e36b9f87fea8c13a4c6310beb74295ad050e",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_before_vt.csv": "522206f48dbdc3e6e26762f1f505757edfeb591cafadd5f6107c2a7df8a521e4",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_control_V2.csv": "d5754cb0630276418814d834a02a39d1c47009c0248b0a9182fdb4134661b7ab",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_e004_control.csv": "af9aec508539438eabd1922e05290a670e7dfa38dcfe09c27b732bbf290a037c",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_e006_control.csv": "1a329efa23e758afcdd33be4a2801c70de0e9aedf450f01897dd465d75dcea3b",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_pre_e160.csv": "8633ff164662ef5583bd113f5c880256b4af47ac8d967a354783a583feba52c2",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_pre_overlay.csv": "8633ff164662ef5583bd113f5c880256b4af47ac8d967a354783a583feba52c2",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_pre_strat.csv": "02d821754b4abfb69f2820c898d1e36b9f87fea8c13a4c6310beb74295ad050e",
+    "artifacts/choice79_visible_stages_20261214/v162/submission_reference.csv": "af9aec508539438eabd1922e05290a670e7dfa38dcfe09c27b732bbf290a037c",
+    "artifacts/choice79_visible_stages_20261214/v162/v162_integrity.json": "4fcb890855d7a00101fc47e88e44358d630ecb90677b02e8ae0491f802debe02",
+    "artifacts/choice79_visible_stages_20261214/v162/v43_execution_receipt.json": "2fc31a9cf29f5366e3c3ff7345928e5f336edb925087012d1c8b9448167aded1",
+    "artifacts/choice79_visible_stages_20261214/v162/v43_mounted_input_hashes.json": "b07ab9e3b6ee3fc4deba37ce94c974450d38ee16ad332aafc7d02669af093347",
+    "artifacts/choice79_visible_stages_20261214/v169/download-receipt.json": "20cbe0ea65e137a1bd43d163910ce996161c0c50eaf689509915105d898f94f8",
+    "artifacts/choice79_visible_stages_20261214/v169/casmi26-v169-choice79-cpu.log": "9d4f16382e8ecc1386c473334c7ee0f8fbff6002795180bf9e108481bd258f0b",
+    "artifacts/choice79_visible_stages_20261214/v169/baseline_submission.csv": "f78fef71b0806029f6ea6643afab1b6d5719ecd1fdb7684a5b3e08d3d5a7410d",
+    "artifacts/choice79_visible_stages_20261214/v169/e004_candidate_inputs.json": "941e5a18ee9302dcbfee326383f4bd935490bc4db11e0151e1eb7f7f700650b0",
+    "artifacts/choice79_visible_stages_20261214/v169/e004_verification.json": "b052e60b7a219bdb25be54fed2efb3df698d49d41e1df947eccb62871f769eb4",
+    "artifacts/choice79_visible_stages_20261214/v169/rank2_overlay.json": "c7b75d71953934c7de0d5a8e3c7e0a52a0769250028c9bd34258223fe68509a1",
+    "artifacts/choice79_visible_stages_20261214/v169/submission.csv": "ba1e192c16abc1e121bec08d45a3c7774dba426498e1c568008eac7d1c12fe7f",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_before_vt.csv": "39f4921843110faa8cc9487c21d69afd5b6855c6e22a1310bd499c051cd6efb0",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_control_V2.csv": "f89eb831c415fa33d06757fd38cef04ab75a82d4ef49cd5a26392ea963986cc0",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_e004_control.csv": "f78fef71b0806029f6ea6643afab1b6d5719ecd1fdb7684a5b3e08d3d5a7410d",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_e006_control.csv": "7e5f67b548d36b39d028dd01f12a9a474ecee01f2f9ff3f5e7d90a26617b85af",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_pre_e160.csv": "26917e7312e0f9783cbba3a2b49a1359213dfacb1ed3481301e9eaef1dd9906b",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_pre_overlay.csv": "26917e7312e0f9783cbba3a2b49a1359213dfacb1ed3481301e9eaef1dd9906b",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_pre_strat.csv": "ba1e192c16abc1e121bec08d45a3c7774dba426498e1c568008eac7d1c12fe7f",
+    "artifacts/choice79_visible_stages_20261214/v169/submission_reference.csv": "f78fef71b0806029f6ea6643afab1b6d5719ecd1fdb7684a5b3e08d3d5a7410d",
+    "artifacts/choice79_visible_stages_20261214/v169/v169_integrity.json": "f4fe6791ac101e70a88de40732f416597afc3a73381bd64b958de8f9841293b3",
+    "artifacts/choice79_visible_stages_20261214/v169/v43_execution_receipt.json": "102fd55b8832a7731decf26c6cd60b94adfbf4930a01079b5bdd548ce9cb07ac",
+    "artifacts/choice79_visible_stages_20261214/v169/v43_mounted_input_hashes.json": "b07ab9e3b6ee3fc4deba37ce94c974450d38ee16ad332aafc7d02669af093347"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "utc": "2026-12-14T16:52:51.257525+00:00",
+  "baseline": "Iter17 local control",
+  "change": "Frozen D2-only set ranker",
+  "dataset": "abhishek6545/casmi26-choice79-v169",
+  "n_train": 285,
+  "n_reserved": 125,
+  "n_orders": 375,
+  "n_evaluated": 244,
+  "max_score_difference": 4.17755315840207e-07,
+  "ranking_mismatches": 0,
+  "metrics": {
+    "DC": {
+      "baseline": {
+        "n": 125,
+        "MRR@25": 0.4150539682539683,
+        "candidate_coverage": 0.592,
+        "Recall@1": 0.328,
+        "Recall@5": 0.512,
+        "Recall@10": 0.56,
+        "Recall@25": 0.568,
+        "Recall@100": 0.592,
+        "Recall@500": 0.592,
+        "rank_distribution": {
+          "6-25": 7,
+          "1": 41,
+          "absent": 51,
+          "2-5": 23,
+          "26-100": 3
+        }
+      },
+      "rescues": {
+        "2->1": 7,
+        "3->1": 4,
+        "4->1": 0,
+        "5->1": 0
+      },
+      "rank1_damage": 3,
+      "changed": 104,
+      "eligible": 108,
+      "delta_MRR@25": 0.049003174603174604,
+      "paired_bootstrap_95pct_delta_MRR@25": [
+        0.009000317460317462,
+        0.09064857142857138
+      ],
+      "variant": {
+        "n": 125,
+        "MRR@25": 0.4640571428571429,
+        "candidate_coverage": 0.592,
+        "Recall@1": 0.408,
+        "Recall@5": 0.536,
+        "Recall@10": 0.56,
+        "Recall@25": 0.568,
+        "Recall@100": 0.592,
+        "Recall@500": 0.592,
+        "rank_distribution": {
+          "2-5": 16,
+          "1": 51,
+          "absent": 51,
+          "26-100": 3,
+          "6-25": 4
+        }
+      },
+      "rescues_6_25_to_1": 2,
+      "rescues_total": 13,
+      "first_changes": 39,
+      "generic_scaffolds": 87,
+      "cluster_bootstrap_95pct_delta": [
+        0.009683372583805486,
+        0.08719896954631148
+      ]
+    },
+    "D1": {
+      "baseline": {
+        "n": 125,
+        "MRR@25": 0.9121335918982977,
+        "candidate_coverage": 1.0,
+        "Recall@1": 0.88,
+        "Recall@5": 0.944,
+        "Recall@10": 0.968,
+        "Recall@25": 0.992,
+        "Recall@100": 1.0,
+        "Recall@500": 1.0,
+        "rank_distribution": {
+          "1": 110,
+          "6-25": 6,
+          "26-100": 1,
+          "2-5": 8
+        }
+      },
+      "rescues": {
+        "2->1": 2,
+        "3->1": 0,
+        "4->1": 1,
+        "5->1": 0
+      },
+      "rank1_damage": 1,
+      "changed": 28,
+      "eligible": 28,
+      "delta_MRR@25": 0.02107985347985364,
+      "paired_bootstrap_95pct_delta_MRR@25": [
+        -0.00011838827838827777,
+        0.047271190476190474
+      ],
+      "variant": {
+        "n": 125,
+        "MRR@25": 0.9332134453781513,
+        "candidate_coverage": 1.0,
+        "Recall@1": 0.904,
+        "Recall@5": 0.968,
+        "Recall@10": 0.976,
+        "Recall@25": 0.992,
+        "Recall@100": 1.0,
+        "Recall@500": 1.0,
+        "rank_distribution": {
+          "1": 113,
+          "2-5": 8,
+          "6-25": 3,
+          "26-100": 1
+        }
+      },
+      "rescues_6_25_to_1": 1,
+      "rescues_total": 4,
+      "first_changes": 9,
+      "generic_scaffolds": 87,
+      "cluster_bootstrap_95pct_delta": [
+        -0.0014435936752573615,
+        0.04682205455757113
+      ]
+    },
+    "D2": {
+      "baseline": {
+        "n": 125,
+        "MRR@25": 0.6846301659692963,
+        "candidate_coverage": 1.0,
+        "Recall@1": 0.52,
+        "Recall@5": 0.872,
+        "Recall@10": 0.928,
+        "Recall@25": 0.968,
+        "Recall@100": 0.992,
+        "Recall@500": 1.0,
+        "rank_distribution": {
+          "6-25": 12,
+          "1": 65,
+          "2-5": 44,
+          "101-500": 1,
+          "26-100": 3
+        }
+      },
+      "rescues": {
+        "2->1": 15,
+        "3->1": 5,
+        "4->1": 0,
+        "5->1": 0
+      },
+      "rank1_damage": 4,
+      "changed": 106,
+      "eligible": 108,
+      "delta_MRR@25": 0.09822697688784665,
+      "paired_bootstrap_95pct_delta_MRR@25": [
+        0.05112729092163875,
+        0.14592405637840414
+      ],
+      "variant": {
+        "n": 125,
+        "MRR@25": 0.7828571428571429,
+        "candidate_coverage": 1.0,
+        "Recall@1": 0.672,
+        "Recall@5": 0.92,
+        "Recall@10": 0.944,
+        "Recall@25": 0.968,
+        "Recall@100": 0.992,
+        "Recall@500": 1.0,
+        "rank_distribution": {
+          "2-5": 31,
+          "1": 84,
+          "6-25": 6,
+          "101-500": 1,
+          "26-100": 3
+        }
+      },
+      "rescues_6_25_to_1": 3,
+      "rescues_total": 23,
+      "first_changes": 39,
+      "generic_scaffolds": 87,
+      "cluster_bootstrap_95pct_delta": [
+        0.048931607657845114,
+        0.14335750411751086
+      ]
+    }
+  },
+  "decision": "KEEP for offline verification",
+  "constraints": "Disjoint official query, generic Murcko scaffold, truth formula, top-25 candidate unions across DC/D1/D2.",
+  "evaluation": "4ac949fc7578c2cdb4dfc3b95c869f8624276bb69f29714c0b75cf0d6b6b7146",
+  "comparison": "fdf94686842c560068aed030634dd1cb7067d61c46e32eaa13f09776dd248456",
+  "script": "5125e6f2acaedb80b50c60e24490f4a799ef957eeec9e2fb74b43da683ab7f80",
+  "trainer": "cc2988e75c7f9708c753a4194cb270723146c831ff42454b437ef3fe3d532755",
+  "files": {
+    "choice79.npz": "d1002aed772161c13ecf3ebc554debd652c49758be8b1f7902380736b8759920",
+    "choice79.py": "7edb38cfee15b45d54bb7d873d7f52e9d30de3808e1317163520dcfcb7cc8d5b",
+    "dataset-metadata.json": "d2161c2d133cb87fe67b710a95a0aa82085a56a62ea8fe564194e878bcb39ce4"
+  },
+  "kernel_version": null,
+  "submission_ref": null,
+  "kaggle_score": null
+}

@@ -40,6 +40,7 @@ Each of our Top 5 Private Leaderboard models (and the two pre-deadline CPU front
 - [**02 — Neural Consensus Channels & Forward MS/MS Physics**](docs/techniques/02_neural_consensus_and_forward_physics.md) (`8` PyTorch encoders, `4 e160` channels, `DreamsFP D2` SSL, `FPNet` 6-model bank, guarded `ICEBERG 2.1 + GLACIER` in `RDKit 2025.03.6`)
 - [**03 — Meta-Ranking (`Ens52`), Decision Guards & External Rescue**](docs/techniques/03_meta_ranking_guards_and_external_rescue.md) (Zero-`d_max` `Ens52MetaRanker`, `Choice79` SetTransformers, `Sovereign Shield`, `K>=10` ExtLib, in-place `C2a` swap, `STRAT` weak revert, unanimous `Spec2Mol + Class3` rescue)
 - [**04 — Validation Doctrine & Rejected Ablations Ledger**](docs/techniques/04_validation_doctrine_and_rejected_ablations.md) (`612`-NP `DC/D1/D2` gate, why `v4`/`Enveda-180`/`NP250` lied, and exact negative postmortems for `v31`, `v33`, `v151–v157`, `MIST` ×6, `extlib2`, `A3`, `E1`)
+- [**Fresh-PC Disaster Recovery & Resume Guide**](docs/RESUME_AND_RECOVERY_GUIDE.md) (exact instructions for cloning cleanly onto a new machine, restoring `bundles/` & Kaggle Private Datasets, and rebuilding virtual environments)
 
 ---
 
@@ -89,13 +90,15 @@ MoleculeID-MS/
 ├── requirements.txt                                 # Pinned dependencies (rdkit==2026.3.3, torch, lgbm)
 ├── src/                                             # Reusable library code (core, data, models, search, inference)
 ├── scripts/                                         # Versioned kernel builders (build_v163/v164/v165/v168/v169), swarm & audits
-├── kaggle_v5_kernel/ .. kaggle_v159_kernel/         # Versioned Kaggle submission packages referenced by test suites
+├── bundles/                                         # Compact saved model weights & standalone inference scripts (v164_ens52, choice79_v169, v25_gbdt36)
+├── kaggle_v5_kernel/ .. kaggle_v169_cpu_bounded_kernel/  # Complete versioned Kaggle submission notebooks & metadata
 ├── docs/
 │   ├── TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md      # Master index linking Top 5 models & technique guides
-│   ├── models/                                      # Separate 120-160 line deep-dives (`01_v164` .. `06_v168_v169`)
-│   ├── techniques/                                  # Separate 130-150 line technical chapters (`01` .. `04`)
+│   ├── RESUME_AND_RECOVERY_GUIDE.md                 # Fresh-PC clone, dataset restore & setup instructions
+│   ├── models/                                      # Separate full-length deep-dives (`01_v164` .. `06_v168_v169`)
+│   ├── techniques/                                  # Separate full-length technical chapters (`01` .. `04`)
 │   ├── reports/                                     # Chronological campaign & diagnostic reports (`CASMI_20261214`, `0.70 Roadmap`, etc.)
-│   ├── validation/                                  # 150+ immutable JSON experiment & Kaggle receipts
+│   ├── validation/                                  # 240+ immutable JSON experiment & Kaggle receipts
 │   └── archive/                                     # Historical ledgers, E2E test infrastructure specs & early guides
 └── tests/                                           # 80+ unit, kernel parity, residual guard & E2E suites
 ```
