@@ -32,16 +32,19 @@ This guide lists **every Kaggle dataset, spectral library, neural checkpoint, an
 | `ahmedberatozer/casmi26-iceberg`, `ahmedberatozer/casmi26-glacier` | **Forward MS/MS Physics** (`coleygroup/ms-pred`) | `gen.pt`, `inten.pt`, `glacier.pt`, `*.whl.ice` (`RDKit 2025.03.6`) |
 | `metric/rdkit-2026-3-3-wheel` | Exact grader chemistry engine | Offline `rdkit-2026.3.3` wheel (`InChIKey-14` parity) |
 
-### C. Custom Trained Private Datasets (`abhishek6545/*` & Saved Git `bundles/`)
+### C. Custom Trained Private Datasets (All `10` Backed Up Directly in Git `bundles/` — Zero Kaggle Dependency)
 | Kaggle Dataset Slug | Git Backup (`bundles/`) | Contents & Role |
 |---|---|---|
-| `abhishek6545/casmi26-meta-ranker-v164` | **`bundles/v164_ens52/`** (`1.93 MB`) | **`#1` Private (`0.391`) model:** `ens52_models.json.zlib`, `ens52_linear_mlp.npz`, `meta_ranker_infer.py` |
-| `abhishek6545/casmi26-choice79-v169` | **`bundles/choice79_v169/`** (`3.27 MB`) | `Choice79` model: `choice79.npz`, `choice79.py` |
-| `abhishek6545/casmi26-v25-phase3-gbdt` | **`bundles/v25_gbdt36/`** (`384 KB`) | Historical 36-feature monotonic GBDT (`phase3_monotonic_gbdt36.npz`) |
-| `abhishek6545/casmi26-meta-ranker-v165` / `v167` | **`bundles/v165_v167_infer/`** (code + FP bits) | `SetT79` + `Class3DualContrastNet` (`class3_dual_contrast_net.pt`, `meta_arrays.npz`, `meta_models.json.zlib`) |
-| `abhishek6545/casmi26-spec2mol-np` | *(on Kaggle)* | `Spec2Mol-NP` checkpoint (`spec2mol_np_best.pt`) & runtime (`v168`) |
-| `abhishek6545/casmi26-ms2deepscore` | *(on Kaggle)* | `ms2deepscore_clean_library.pt` (conditional shield `min_direct=0.50`) |
-| `abhishek6545/casmi26-coverage-pubchemlite` | *(re-curatable from Zenodo)* | `pubchemlite_curated.parquet` (`113,323` structures) |
+| `abhishek6545/casmi26-meta-ranker-v164` | [**`bundles/v164_ens52/`**](../bundles/v164_ens52/) (`1.93 MB`) | **`#1` Private (`0.391`) model:** `ens52_models.json.zlib`, `ens52_linear_mlp.npz`, `meta_ranker_infer.py` |
+| `abhishek6545/casmi26-choice79-v169` | [**`bundles/choice79_v169/`**](../bundles/choice79_v169/) (`3.27 MB`) | `Choice79` model: `choice79.npz`, `choice79.py` |
+| `abhishek6545/casmi26-v25-phase3-gbdt` | [**`bundles/v25_gbdt36/`**](../bundles/v25_gbdt36/) (`384 KB`) | Historical 36-feature monotonic GBDT (`phase3_monotonic_gbdt36.npz`) |
+| `abhishek6545/casmi26-meta-ranker-v165`–`v167` | [**`bundles/v165_v167_infer/`**](../bundles/v165_v167_infer/) (`~80 MB`) | Full `SetT79` + `Class3DualContrastNet` (`class3_dual_contrast_net.pt`, `meta_arrays.npz`, `meta_models.json.zlib`) |
+| `abhishek6545/casmi26-spec2mol-np` | [**`bundles/spec2mol_np/`**](../bundles/spec2mol_np/) (`127.3 MB` split) | Lossless 2-part `spec2mol_np_best.pt.part0/1` (`python bundles/spec2mol_np/restore_spec2mol_ckpt.py` restores `.pt` with SHA256 verification) + `dreams_model.py`, `spec2mol_runtime.py` |
+| `abhishek6545/casmi26-ms2deepscore` | [**`bundles/ms2deepscore/`**](../bundles/ms2deepscore/) (`4.41 MB`) | `ms2deepscore_clean_library.pt` (conditional shield `min_direct=0.50`) |
+| `abhishek6545/casmi26-reranker-v21` / `v22` | [**`bundles/reranker_v21_v22/`**](../bundles/reranker_v21_v22/) (`13.9 MB`) | `reranker_v21_bundle.pt` + `reranker_v22_bundle.pt` listwise timsTOF isomer rerankers |
+| `abhishek6545/casmi26-coverage-pubchemlite` | [**`bundles/coverage_pubchemlite/`**](../bundles/coverage_pubchemlite/) (`4.81 MB`) | `pubchemlite_curated.parquet` (`113,323` structures) + audit & key lists |
+| `abhishek6545/casmi26-theobroma-np-library` | [**`bundles/theobroma_np_library/`**](../bundles/theobroma_np_library/) (`21.25 MB`) | `theobroma_np_candidates_indexed.parquet` |
+| `abhishek6545/casmi26-mist-ft` | [**`bundles/mist_ft/`**](../bundles/mist_ft/) (`58.05 MB`) | `mist_ft_best.ckpt`, `mist_min_infer.py`, `mist_src.zip` |
 
 ---
 

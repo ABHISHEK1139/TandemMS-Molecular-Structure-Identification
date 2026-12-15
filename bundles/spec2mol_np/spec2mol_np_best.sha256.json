@@ -1,0 +1,9 @@
+{
+  "filename": "spec2mol_np_best.pt",
+  "total_bytes": 133493701,
+  "sha256": "ca025a64b6c9f0b4539b43bd4020154f532cbc34cfaa5dc24522c5da41dbdfc7",
+  "parts": [
+    "spec2mol_np_best.pt.part0",
+    "spec2mol_np_best.pt.part1"
+  ]
+}

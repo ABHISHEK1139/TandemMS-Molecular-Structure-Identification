@@ -1,0 +1,44 @@
+[
+  {
+    "mrr_fp": 0.3812,
+    "mrr_contrast": 0.3589,
+    "mrr_comb": 0.3757,
+    "top1_comb": 0.244,
+    "step": 2000,
+    "secs": 568.7
+  },
+  {
+    "mrr_fp": 0.406,
+    "mrr_contrast": 0.4092,
+    "mrr_comb": 0.4268,
+    "top1_comb": 0.292,
+    "step": 3647,
+    "final": true,
+    "secs": 1510.2
+  },
+  {
+    "mrr_fp": 0.4173,
+    "mrr_contrast": 0.4138,
+    "mrr_comb": 0.4247,
+    "top1_comb": 0.288,
+    "step": 4000,
+    "secs": 296.5
+  },
+  {
+    "mrr_fp": 0.4312,
+    "mrr_contrast": 0.408,
+    "mrr_comb": 0.4346,
+    "top1_comb": 0.304,
+    "step": 5000,
+    "secs": 944.9
+  },
+  {
+    "mrr_fp": 0.4205,
+    "mrr_contrast": 0.4061,
+    "mrr_comb": 0.4382,
+    "top1_comb": 0.304,
+    "step": 5298,
+    "final": true,
+    "secs": 1082.2
+  }
+]

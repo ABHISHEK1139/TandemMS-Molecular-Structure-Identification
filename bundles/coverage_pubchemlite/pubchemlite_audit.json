@@ -1,0 +1,88 @@
+{
+  "source": {
+    "file": "PubChemLite_CCSbase_20260828.csv",
+    "doi": "https://doi.org/10.5281/zenodo.22143470",
+    "md5": "1dff8bab775b29b4fb5a51239c72a80c",
+    "rows": 468694
+  },
+  "curation": {
+    "min_annotype_count": 2,
+    "mass_range": [
+      100.0,
+      1300.0
+    ],
+    "stages": {
+      "dropped_non_numeric": {
+        "in": 468694,
+        "kept": 468694,
+        "dropped": 0
+      },
+      "dropped_multicomponent": {
+        "in": 468694,
+        "kept": 468694,
+        "dropped": 0
+      },
+      "dropped_missing_firstblock": {
+        "in": 468694,
+        "kept": 468694,
+        "dropped": 0
+      },
+      "dropped_below_annotype_min": {
+        "in": 468694,
+        "kept": 133785,
+        "dropped": 334909
+      },
+      "dropped_mass_out_of_range": {
+        "in": 133785,
+        "kept": 113323,
+        "dropped": 20462
+      },
+      "dropped_duplicate_firstblock": {
+        "in": 113323,
+        "kept": 113323,
+        "dropped": 0
+      }
+    },
+    "final_rows": 113323,
+    "survived_pct": 24.18
+  },
+  "overlap_with_current_pool": {
+    "current_pool_structures": 774943,
+    "curated_new_unique_keys": 113323,
+    "already_present": 59537,
+    "genuinely_new": 53786,
+    "note": "The curated set was deduplicated against nothing; this quantifies how much of it is actually new to the candidate universe."
+  },
+  "coverage_gain": {
+    "masaryk": {
+      "structures": 416,
+      "in_current_pool_any_source": 416,
+      "in_non_train_pool_sources": 0,
+      "recovered_by_pubchemlite": 405,
+      "recovered_and_absent_from_non_train_pool": 405
+    },
+    "enveda-np-examples": {
+      "structures": 250,
+      "in_current_pool_any_source": 250,
+      "in_non_train_pool_sources": 0,
+      "recovered_by_pubchemlite": 228,
+      "recovered_and_absent_from_non_train_pool": 228
+    }
+  },
+  "decoy_cost": {
+    "window_ppm": 8.5,
+    "probe_molecules": 450,
+    "current_pool_median_candidates": 60.0,
+    "pubchemlite_curated_median_candidates": 2.0,
+    "combined_median_candidates": 63.5,
+    "combined_mean_candidates": 96.36222222222223,
+    "current_pool_mean_candidates": 91.97777777777777,
+    "median_multiplier": 1.0583333333333333,
+    "extra_candidates_per_query_median": 2.0
+  },
+  "output": {
+    "parquet": "artifacts\\coverage\\pubchemlite_curated.parquet",
+    "structures": 113323,
+    "bytes": 5042642
+  }
+}

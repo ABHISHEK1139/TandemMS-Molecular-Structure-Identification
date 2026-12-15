@@ -1,0 +1,24 @@
+{
+  "title": "CASMI26 Theobroma Natural Products Library",
+  "id": "abhishek6545/casmi26-theobroma-np-library",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "chemistry",
+    "natural-products",
+    "ms-ms",
+    "casmi26",
+    "theobroma"
+  ],
+  "subtitle": "Curated 475,021 natural product candidate skeletons (ThorKl/theobroma)",
+  "description": "Curated natural product candidate universe extracted from the Theobroma database (ThorKl/theobroma, 1.13M compounds). Filtered to single-component neutral structures (100-1300 Da) and deduplicated using RDKit RemoveStereochemistry -> InChIKey14 to match the official CASMI 2026 2D metric. Contains 475,021 unique natural product 2D skeletons indexed by monoisotopic neutral mass. Audited against the 400-molecule CASMI 2026 test set: achieves 97.0% truth coverage (388/400) within 5 ppm, with a median of only 14 natural product candidates per mass window, providing an ultra-high signal-to-noise candidate universe for natural product identification without massive synthetic catalog distraction.",
+  "resources": [
+    {
+      "path": "theobroma_np_candidates_indexed.parquet",
+      "description": "inchikey14, smiles, mass, formula"
+    }
+  ]
+}

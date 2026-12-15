@@ -12,29 +12,29 @@ You can immediately inspect, explain, test, and rebuild the entire codebase afte
 |---|---|
 | **`src/`** | Complete Python library (`core/`, `data/`, `models/`, `search/`, `inference/` including `choice79.py`, `isomer_choice.py`, `kaggle_mm_helpers.py`, `mist_channel.py`) |
 | **`scripts/`** | All `700+` versioned kernel builders (`build_v164_kernel.py`, `build_v163_kernel.py`, `build_iter17_kernel.py`, `build_v165_strict_rescue_kernel.py`, `build_choice79_cpu.py`, `build_cpu_ports_v164_v165_v168.py`, `build_sota_submission_kernel.py`), Swarm meta-ranker/Class-3 trainers, and NP holdout evaluators |
-| **`bundles/`** | Compact trained weights & standalone inference runtimes (`v164_ens52/` = `1.93 MB` #1 Private `0.391` weights + `meta_ranker_infer.py`; `choice79_v169/` = `3.27 MB`; `v165_v167_infer/` = `~20 MB` `SetT79` weights + `fp_bits_6930.npy` + `meta_ranker_infer_v2.py`; `v25_gbdt36/` = `384 KB`) |
-| **`kernels/`** | Score-sorted Kaggle packages across 7 tiers: [`01_rank1_to_3_private_0.370_to_0.391/`](../kernels/01_rank1_to_3_private_0.370_to_0.391/), [`02_zenith_private_0.367_to_0.368/`](../kernels/02_zenith_private_0.367_to_0.368/), [`03_frontier_private_0.360_to_0.364/`](../kernels/03_frontier_private_0.360_to_0.364/), [`04_strong_private_0.355_to_0.359/`](../kernels/04_strong_private_0.355_to_0.359/), [`05_baseline_private_0.290_to_0.354/`](../kernels/05_baseline_private_0.290_to_0.354/), `06_...`, and [`07_pending_and_unsubmitted/`](../kernels/07_pending_and_unsubmitted/) |
+| **`bundles/`** | **100% of your custom trained models, weights & curated NP pools (`~315 MB`, zero Kaggle dependency):** [`v164_ens52/`](../bundles/v164_ens52/), [`choice79_v169/`](../bundles/choice79_v169/), [`v165_v167_infer/`](../bundles/v165_v167_infer/) (`SetT79` + `Class3DualContrastNet` `60.2 MB`), [`spec2mol_np/`](../bundles/spec2mol_np/) (`127.3 MB` split `.part0/.part1` + `restore_spec2mol_ckpt.py`), `ms2deepscore/`, `reranker_v21_v22/`, `coverage_pubchemlite/`, `theobroma_np_library/`, `mist_ft/`, `v25_gbdt36/` |
+| **`kernels/`** | **All `165` Kaggle kernels/notebooks** across `7` Private/Public score tiers: [`01_rank1_to_3_private_0.370_to_0.391/`](../kernels/01_rank1_to_3_private_0.370_to_0.391/) through [`07_pending_and_unsubmitted/`](../kernels/07_pending_and_unsubmitted/) *(see [`kernels/README.md`](../kernels/README.md) & `185`-row history in [`docs/validation/all_kaggle_submissions_scored_20261215.json`](validation/all_kaggle_submissions_scored_20261215.json))* |
 | **`docs/`** | Full documentation hub: [Top-5 Playbook](TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md), standalone model guides ([`docs/models/`](models/README.md)), deep technical chapters ([`docs/techniques/`](techniques/README.md)), campaign & wave reports ([`docs/reports/`](reports/README.md) + `20` wave reports in [`campaign_log/`](reports/campaign_log/)), `265+` JSON receipts & audits ([`docs/validation/`](validation/)), and historical ledgers ([`docs/archive/`](archive/TEST_INFRA.md)) |
 | **`tests/`** | Complete `80+` unit, kernel integrity, residual invariant, and 4-tier E2E test suites |
 
 ---
 
-## 2. Large Binaries Intentionally Excluded From Git (Stored on Kaggle)
+## 2. Zero-Kaggle-Dependency Custom Assets vs. Open-Source External Data
 
-GitHub rejects files `> 100 MB` (and `artifacts/`, `*.parquet`, `*.pt`, `*.pkl`, `kaggle.json` stay gitignored). Those heavy datasets and model checkpoints live on **Kaggle** under your private account (`abhishek6545`) and the public competition/author datasets:
+- **100% of YOUR custom trained weights, scripts, research & curated NP libraries live directly inside GitHub (`bundles/`, `src/`, `scripts/`, `kernels/`, `docs/`):** you do **not** depend on Kaggle keeping your private datasets (`v164`, `v165–v167`, `v169`, `Spec2Mol-NP`, `MS2DeepScore`, `Reranker v21/v22`, `MIST-FT`, `Theobroma`, `PubChemLite curated`, `v25`) online. After cloning, run `python bundles/spec2mol_np/restore_spec2mol_ckpt.py` to reassemble `spec2mol_np_best.pt` (`127.3 MB`) with SHA256 verification.
+- **Only upstream open-source / raw competition corpora stay external** (`enveda-CASMI26` raw parquets, `stage6-candidates`, and public author checkpoints like `dreamsfp-d2`, `iceberg`, `glacier`, `fp-models-v6`, `neon-3neural-scorers`).
 
-### A. Your Private Uploaded Datasets (`abhishek6545/*` on Kaggle)
-- **`abhishek6545/casmi26-meta-ranker-v164`** — `#1` Private `0.391` bundle *(also backed up directly inside Git at `bundles/v164_ens52/`!)*
-- **`abhishek6545/casmi26-choice79-v169`** — `Choice79` model bundle *(also backed up inside Git at `bundles/choice79_v169/`!)*
-- **`abhishek6545/casmi26-meta-ranker-v165`**, **`casmi26-meta-ranker-v166`**, **`casmi26-meta-ranker-v167`** — `SetT79` (`meta_arrays.npz`, `meta_models.json.zlib` *(backed up directly in Git at `bundles/v165_v167_infer/`)*) + heavy `80 MB` `class3_dual_contrast_net.pt` on Kaggle
-- **`abhishek6545/casmi26-spec2mol-np`**, **`casmi26-ms2deepscore`**, **`casmi26-coverage-pubchemlite`**, **`casmi26-mm-helpers`**, **`casmi26-theobroma-np-library`**, **`casmi26-v25-phase3-gbdt`**, **`casmi26-stage6-candidates`**
+### A. Your Custom Datasets (All Mirrored Inside Git `bundles/`)
+- **`abhishek6545/casmi26-meta-ranker-v164`** $\rightarrow$ [`bundles/v164_ens52/`](../bundles/v164_ens52/)
+- **`abhishek6545/casmi26-choice79-v169`** $\rightarrow$ [`bundles/choice79_v169/`](../bundles/choice79_v169/)
+- **`abhishek6545/casmi26-meta-ranker-v165`–`v167`** $\rightarrow$ [`bundles/v165_v167_infer/`](../bundles/v165_v167_infer/) (`class3_dual_contrast_net.pt`, `meta_arrays.npz`, `meta_models.json.zlib`, `fp_bits_6930.npy`)
+- **`abhishek6545/casmi26-spec2mol-np`** $\rightarrow$ [`bundles/spec2mol_np/`](../bundles/spec2mol_np/) (`spec2mol_np_best.pt.part0/1` + `restore_spec2mol_ckpt.py`)
+- **`abhishek6545/casmi26-ms2deepscore`**, **`reranker-v21/v22`**, **`coverage-pubchemlite`**, **`theobroma-np-library`**, **`mist-ft`**, **`v25-phase3-gbdt`**, **`mm-helpers`** $\rightarrow$ `bundles/` & [`src/inference/kaggle_mm_helpers.py`](../src/inference/kaggle_mm_helpers.py)
 
-### B. External / Upstream Public Kaggle & Zenodo Dependencies
+### B. External / Upstream Open-Source & Competition Corpora
 - **Competition Data:** `enveda-CASMI26-molecule-id-mass-spectra` (`train.parquet`, `test.parquet`, `sample_submission.csv`)
 - **Upstream Reproduction & Neural Checkpoints:** `cosmorin/how-to-reach-silver-casmi26-0-532-reproduction`, `ahmedberatozer/casmi26-dreamsfp-d2`, `ahmedberatozer/casmi26-iceberg`, `ahmedberatozer/casmi26-glacier`, `cosmorin/casmi26-neon-3neural-scorers`, `jnliang/casmi26-scorer-v7..v11`, `prvsiyan/casmi26-fp-models-v6`, `metric/rdkit-2026-3-3-wheel`
-- **PubChemLite Curated Source (re-curatable via `scripts/curate_pubchemlite_coverage.py`):** Zenodo DOI `10.5281/zenodo.22143470` (`PubChemLite_CCSbase_20260828.csv`, md5 `1dff8bab775b29b4fb5a51239c72a80c`)
-
-*(Important: Never delete or switch your `abhishek6545` private Kaggle datasets/kernels if you want to restore those checkpoints or re-run competition submissions later!)*
+- **PubChemLite Curated Source (also mirrored directly in [`bundles/coverage_pubchemlite/`](../bundles/coverage_pubchemlite/)):** Zenodo DOI `10.5281/zenodo.22143470` (`PubChemLite_CCSbase_20260828.csv`, md5 `1dff8bab775b29b4fb5a51239c72a80c`)
 
 ---
 

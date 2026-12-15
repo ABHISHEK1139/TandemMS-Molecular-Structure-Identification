@@ -75,7 +75,7 @@ kaggle_output/
 CID-SMILES*
 candidate_library.parquet
 
-# Pretrained Heavy Checkpoints & Local Model Caches
+# Pretrained Heavy Checkpoints & Local Model Caches (except curated custom bundles/)
 artifacts/
 *.pt
 *.pth
@@ -83,6 +83,10 @@ artifacts/
 *.npy
 *.pkl
 *.bin
+!bundles/
+!bundles/**
+!bundles/**/*
+bundles/spec2mol_np/spec2mol_np_best.pt
 
 # Competition Submission Artifacts & Private Kernels
 submission.csv
