@@ -61,3 +61,39 @@ Every experiment, push audit, parity verification, and leaderboard snapshot acro
 
 - All `158` `kernels/history/` notebooks and all `5` `kernels/final_submissions/` packages are AST-parsed and covered by the versioned test suites in `tests/` (`44` kernel-path & core suites verified `0` failures in commit `af850d4`).
 - For complete instructions on restoring heavy multi-GB Kaggle weights (`fp_models/`, `class3_dual_contrast_net.pt`, `spec2mol_np_best.pt`, `parquets`) on a blank PC, see [`docs/RESUME_AND_RECOVERY_GUIDE.md`](../RESUME_AND_RECOVERY_GUIDE.md).
+
+---
+
+## 5. Detailed Lineage Breakdown: Why Each Early Wave Existed
+
+If explaining the full evolution from baseline `0.119` to final `0.391` Private / `0.532` Public:
+1. **Waves 1–2 (`v1–v40`, `0.119 -> 0.451` Public):**
+   - `v1–v29`: Established clean adduct parsing (`NH4`, `NEG` in `v25–v26`) and the first `36`-feature monotonic GBDT (`bundles/v25_gbdt36/`).
+   - `v30` (`0.314`): Introduced the `31`-feature bagged GBDT + conditional `MS2DeepScore` shield (`min_direct=0.50`) and uncovered the `AnalogIndex` silent-zero trap.
+   - `v32` (`0.451`): Expanded the pool with `ChEBI/LMSD` additions, `E2R2` runner-up hedging, and high-margin PubChem consensus — jumping `+0.137` Public.
+   - Negative ablations preserved in `v31` (unscaled residual `-0.052`), `v33` (uncurated PubChem `-0.057`), `v35` (slot injection `-0.061`), and `v36–v41` (pool-refresh shift decomposition `774,943 -> 788,589`).
+2. **Waves 3–5 (`v41–v89`, `0.451 -> 0.482` Public):**
+   - Introduced **Sovereign Match Shield (`LIB_TAU = 0.825`)** (`v44 = 0.477`), **Depth-3 cleavage physics**, **orthogonal RRF (`v55 = 0.478`)**, **DocPrior & NP vendor suppression**, **RDKit `2026.03.3` canonical tautomer dedup (`v66`)**, **5-Gate leader promotion (`v67`)**, **Reranker v2.1 (`v78–v80`)**, and **deep external library consensus (`v85 = 0.482`)**.
+3. **Wave 6 (`v90–v115`, `0.482 -> 0.492` range):**
+   - **`v93` (`0.483` Public):** Solved low-cosine decoy admission by enforcing **`K >= 10` matched fragment peaks** down to `TAU_GOLD = 0.78`.
+   - Explored `Reranker v2.2` (`v95/v103`), `Frag25` fragment re-scoring (`v97–v99`), bipartite/dual-spectrum/hub-damped architectures (`v105–v115`).
+4. **Waves 7–8 (`v116–v150`, `0.492 -> 0.509` Public / `0.358` Private):**
+   - **`v116–v135`:** Added non-e180 `train.parquet` retrieval (`v116`), `MEGx` NP priors, `RR3` isomer transformer (`v118`), `UNIQ` dispute resolution, `APRIOR` label-rate prior, and `LOTUS` natural product taxonomy (`0.498–0.500` Zenith bridge).
+   - **`v136–v140` (`0.509`):** Integrated the **47.7M 1-step Virtual Natural Product tier (`casmi26-vt0`)** + **`E180X 1.1`** synthetic classifier (`AUC = 0.9999`) + Dual-Neural `v1+v80`.
+   - **`v141–v150` (`0.462–0.502`):** Isolated `s2m_ct`, `pc_runner` dilution, and `neural_ok.all()` dropout regressions cleanly.
+5. **Waves 9–12 (`v151–v169`, `0.509 -> 0.532` Public · `0.358 -> 0.391` Private):**
+   - **`v151–v155`:** Confirmed stack saturation at `0.509` (`#5` `v153`/`v154` `0.358` Private).
+   - **`v156–v159`:** Forked `V66AG` + overlay + `AN2` + guarded `ICEBERG/GLACIER` + `STRAT` -> **`v156 = 0.524` Public / `0.364` Private (`#4`)**.
+   - **`v160–v161`:** Audited & rejected 6 MIST integrations (`Dec 12` gate).
+   - **`v162–v164`:** Pinned `Iter17` 12-arch (`v162 = 0.532/0.370`, `#3`) -> fixed `C2a` swap + `DreamsFP D2` (`v163 = 0.532/0.371`, `#2`) -> replaced manual weights with **zero-`d_max` 5-fold `Ens52MetaRanker` (`v164 = 0.391` Private / `0.521` Public, `#1`)**.
+   - **`v165–v169`:** Built `SetT79`, `FIORA OS`, `Class3` rescue, `v168` strict unanimous rescue (`PENDING`), and `v169` `Choice79` CPU (`0.346` Private / `0.466` Public).
+
+---
+
+## 6. How to Trace Any Single Historical Model in 10 Seconds
+
+To inspect exact source code, cell hyperparams, and evaluation provenance for any version `vN`:
+1. **Notebook & Metadata:** Open `kernels/history/kaggle_v<N>_kernel/` (or `kernels/final_submissions/kaggle_v<N>_kernel/`).
+2. **Builder Script:** Search `scripts/build_*v<N>*` or inspect [`docs/reports/FINAL_CAMPAIGN_WRAPUP_20261209.md`](../reports/FINAL_CAMPAIGN_WRAPUP_20261209.md) and [`docs/reports/CASMI_20261214.md`](../reports/CASMI_20261214.md).
+3. **Validation JSON Receipt:** Look up `docs/validation/*v<N>*` (or [`docs/validation/final_kaggle_submissions_20261215.json`](../validation/final_kaggle_submissions_20261215.json) for scored Public & Private results).
+
