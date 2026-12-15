@@ -69,7 +69,7 @@ from scripts.benchmark_gbdt_meta_ranker import (  # noqa: E402
     _clean_numba, entropy_sim_numba, search_shift_numba,
     explain_score_adduct, get_candidate_6930_fp, fragment_masses_single,
 )
-from submission_script import assemble_features  # noqa: E402
+from src.legacy.submission_v31 import assemble_features  # noqa: E402
 
 RDLogger.DisableLog("rdApp.*")
 

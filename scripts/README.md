@@ -1,5 +1,7 @@
 # Script index
 
+[Experimental scripts](experiments/) cover v165–v167 tuning, multi-spectrum adjudication, FIORA and ranking audits.
+
 Start with [archive verification](verify_archive.py) and [offline preparation](prepare_offline.py). For the best private run, inspect [the v164 builder](build_v164_kernel.py) and [training notes](../docs/models/01_v164_iter17_swap_d2_ens52.md).
 
 Historical entry points retain their paths for imports and notebook rebuilds. Sections group filenames by prefix. Review input requirements and any upload steps before running a historical script.

@@ -10,3 +10,4 @@ docs/validation/*.json text eol=lf
 *.npy binary
 *.part[01] binary
 scripts/templates/*.txt text eol=lf
+*.pkl binary

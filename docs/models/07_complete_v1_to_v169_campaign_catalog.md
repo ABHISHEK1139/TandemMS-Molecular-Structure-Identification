@@ -53,7 +53,7 @@ Every experiment, push audit, parity verification, and leaderboard snapshot acro
 | **`v160–v169` & Swarm Campaign** | `62` | `v162..v169` push receipts, commit verifications, `v163_d2_swap_gate_20261214.json`, `v165_v167_campaign_20261214.json`, `v168_strict_rescue_20261214T192734Z.json`, `v169_offline_lock_20261214.json`, `v169_forward_sensitivity_20261214.json`. |
 | **`Dec 12–15` Diagnostics & CPU** | `29` | `final_kaggle_submissions_20261215.json`, `swarm_meta_ranker_bundle_20261214.json`, `swarm_frontier_audit_20261214.json`, `swarm_class3_contrastive_20261214.json`, `swarm_fiora_adjudication_20261214.json`, `timstof_training_feasibility_20261212.json`. |
 | **`MIST` Audits & Runtime Probes** | `23` | `casmi_campaign_20261212_final_result.json`, `mist2026_20261212_*`, `mist_finetune_*`, `mist_zeroshot_feasibility_20261209.json`. |
-| **Compact Saved `bundles/`** | `4` dirs | `v164_ens52/` (`1.93 MB` #1 weights + `meta_ranker_infer.py`), `choice79_v169/` (`3.27 MB`), `v25_gbdt36/` (`384 KB`), `v165_v167_infer/` (`75 KB`). |
+| **Compact Saved `bundles/`** | `4` dirs | `v164_ens52/` (`1.93 MB` #1 weights + `meta_ranker_infer.py`), `choice79_v169/` (`3.27 MB`), `v25_gbdt36/` (`384 KB`), `v165_v167_infer/` (119.6 MiB). |
 
 ---
 

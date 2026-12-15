@@ -131,7 +131,7 @@ Every custom trained model and curated NP library built for this project lives d
 |---|---|---|
 | [`bundles/v164_ens52/`](bundles/v164_ens52/) | **`1.93 MB`** — `ens52_models.json.zlib`, `ens52_linear_mlp.npz`, `meta_ranker_infer.py` | **#1 Private (`0.391`, `v164`)** |
 | [`bundles/choice79_v169/`](bundles/choice79_v169/) | **`3.27 MB`** — `choice79.npz`, `choice79.py` (SetTransformer first-choice weights) | `v169 Choice79` (`0.346 / 0.466`) |
-| [`bundles/v165_v167_infer/`](bundles/v165_v167_infer/) | **`~80 MB`** — `class3_dual_contrast_net.pt`, `meta_arrays.npz`, `meta_models.json.zlib`, `fp_bits_6930.npy` | `v165–v168` (`SetT79 + Class3`) |
+| [`bundles/v165_v167_infer/`](bundles/v165_v167_infer/) | **119.6 MiB** — `class3_dual_contrast_net.pt`, `meta_arrays.npz`, `meta_models.json.zlib`, `fp_bits_6930.npy` | `v165–v168` (`SetT79 + Class3`) |
 | [`bundles/spec2mol_np/`](bundles/spec2mol_np/) | **`127.3 MB`** lossless 2-part checkpoint + `restore_spec2mol_ckpt.py` (SHA256-verified) + runtime | `v142–v168` (`Spec2Mol-NP`) |
 | [`bundles/reranker_v21_v22/`](bundles/reranker_v21_v22/) | **`13.9 MB`** — `reranker_v21_bundle.pt`, `reranker_v22_bundle.pt`, training logs | `v78–v103` isomer reranking |
 | [`bundles/ms2deepscore/`](bundles/ms2deepscore/) | **`4.41 MB`** — `ms2deepscore_clean_library.pt` | `v30+` conditional direct shield |

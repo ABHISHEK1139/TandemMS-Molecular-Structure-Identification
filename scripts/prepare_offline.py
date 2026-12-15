@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts import build_iter17_kernel as control
+from scripts.verify_archive import checksum
 
 
 def restore_source():
@@ -35,7 +36,38 @@ def restore_source():
             shutil.copyfile(work / file, source / file)
 
 
+def restore_rankers(destination):
+    """Stage the three rankers without overwriting existing experiments."""
+    archive = ROOT / "bundles/v165_v167_infer"
+    expected = json.loads((ROOT / "docs/archive_checksums.json").read_bytes())
+    pending = []
+    for version in (165, 166, 167):
+        target = destination / f"swarm_v{version}_bundle"
+        files = [archive / "meta_ranker_infer_v2.py"]
+        if version != 165:
+            files.extend([archive / "class3_dual_contrast_net.pt", archive / "fp_bits_6930.npy"])
+        files.extend(archive / f"v{version}" / name for name in
+                     ("meta_arrays.npz", "meta_models.json.zlib", "dataset-metadata.json"))
+        for src in files:
+            dst = target / src.name
+            digest = expected[src.relative_to(ROOT).as_posix()]
+            if checksum(src) != digest:
+                raise ValueError(f"Archive checksum mismatch for {src}")
+            if dst.exists():
+                if checksum(dst) != digest:
+                    raise FileExistsError(
+                        f"Different file at {dst}. Back up {target} and move it aside before retrying."
+                    )
+            else:
+                pending.append((src, dst))
+    for src, dst in pending:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with src.open("rb") as original, dst.open("xb") as restored:
+            shutil.copyfileobj(original, restored)
+
+
 def main():
+    restore_rankers(ROOT / "artifacts")
     restore_source()
     receipts = ROOT / "artifacts/validation"
     receipts.mkdir(parents=True, exist_ok=True)
@@ -45,7 +77,6 @@ def main():
     for src, dest in [
         (ROOT / "bundles/choice79_v169", "choice79_v169"),
         (ROOT / "bundles/v164_ens52", "swarm_v164_bundle"),
-        (ROOT / "bundles/v165_v167_infer", "swarm_v167_bundle"),
         (next((ROOT / "kernels").glob("*/kaggle_v169_cpu_bounded_kernel")), "kaggle_v169_cpu_bounded_kernel"),
     ]:
         target = ROOT / "artifacts" / dest

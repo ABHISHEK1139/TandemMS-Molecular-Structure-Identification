@@ -183,7 +183,11 @@ def search_shift_numba(qm, qp, cand_indices, ref_off, ref_allmz, ref_allin, shif
 # -----------------------------------------------------------------------------
 # Fingerprint Cache
 # -----------------------------------------------------------------------------
-BITS = np.load(ROOT / "external_candidates/fp_bits.npy")
+# The archived selection is byte-identical to the original 6,930-bit index.
+_BITS_PATH = ROOT / "external_candidates/fp_bits.npy"
+if not _BITS_PATH.exists():
+    _BITS_PATH = ROOT / "bundles/v165_v167_infer/fp_bits_6930.npy"
+BITS = np.load(_BITS_PATH, allow_pickle=False)
 fp_gen_m2 = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096)
 fp_gen_m3 = rdFingerprintGenerator.GetMorganGenerator(radius=3, fpSize=4096)
 fp_gen_rk = rdFingerprintGenerator.GetRDKitFPGenerator(fpSize=2048, maxPath=6)
