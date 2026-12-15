@@ -1,6 +1,6 @@
-# Frontier Candidates (`PENDING` at Close) — `v168` SetT79 Strict Rescue & `v169` Choice79 CPU
+# Late CPU Frontier Candidates — `v168` SetT79 Strict Rescue (`TIMEOUT`) & `v169` Choice79 CPU (`0.346` / `0.466`)
 
-- **`v168` SetT79 Strict Rescue CPU:** `abhishek6545/casmi26-v168-sett79-strict-cpu` (`version 4`, CPU, `ref 59890162`, submitted `2026-12-14 22:48:06 UTC`)
+- **`v168` SetT79 Strict Rescue CPU:** `abhishek6545/casmi26-v168-sett79-strict-cpu` (`version 4`, CPU, `ref 59890162`, submitted `2026-12-14 22:48:06 UTC` — **`COMPLETE / TIMEOUT`**: exceeded Kaggle hidden-dataset CPU runtime limit; kept in [`07_pending_and_unsubmitted/`](../../kernels/07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/))
 - **`v169` Choice79 CPU:** `abhishek6545/casmi26-v169-choice79-cpu` (`version 2`, CPU, `ref 59885817`, submitted `2026-12-14 20:07:49 UTC` — **`COMPLETE`: `0.346` Private / `0.466` Public**, validating documented CPU-budget / source-transfer risks relative to **`v164`'s `0.391` Private**)
 - **Builder & Port Scripts:** [`scripts/build_v165_strict_rescue_kernel.py`](../../scripts/build_v165_strict_rescue_kernel.py), [`scripts/build_choice79_cpu.py`](../../scripts/build_choice79_cpu.py), [`scripts/build_cpu_ports_v164_v165_v168.py`](../../scripts/build_cpu_ports_v164_v165_v168.py)
 - **Verification & Offline Receipts:** [`docs/validation/v168_strict_rescue_20261214T192734Z.json`](../validation/v168_strict_rescue_20261214T192734Z.json), [`docs/validation/v168_submission_20261214.json`](../validation/v168_submission_20261214.json), [`docs/validation/v169_offline_lock_20261214.json`](../validation/v169_offline_lock_20261214.json), [`docs/validation/v169_cpu_verified_20261214T201102Z.json`](../validation/v169_cpu_verified_20261214T201102Z.json)
@@ -13,7 +13,7 @@ Both `v168` and `v169` target the deepest unsolved bottleneck after `v164` (`0.3
 
 When Kaggle weekly GPU quota reached `19,269 / 21,600s` (`~38.8 min` left vs `~47.6 min` per full GPU commit), both notebooks were cleanly ported to **verified CPU-bounded kernels**:
 - Patched exact CPU Cells `[0, 5, 6, 8, 35]` (thread pools, PyTorch device fallback `map_location='cpu'`, nested preflight checks, and bounded `ICEBERG/GLACIER` schedules) while locking every learned checkpoint weight and scoring equation identically to GPU.
-- Both commits completed cleanly on visible smoke well before `23:59:00 UTC` (`v169` at `20:07:49 UTC`; `v168` at `22:48:06 UTC`) and entered Kaggle evaluation (`SubmissionStatus.PENDING` at archive snapshot `2026-12-15 05:10 UTC`, with CPU rerun runtime risk noted transparently).
+- Both commits completed cleanly on visible smoke well before `23:59:00 UTC` (`v169` at `20:07:49 UTC`; `v168` at `22:48:06 UTC`) and entered Kaggle evaluation (`v169` finished at `0.346` Private / `0.466` Public, while `v168` finished in Kaggle's Dec 15 sweep as **`SubmissionStatus.COMPLETE` with runtime timeout**: `"Your submission notebook exceeded the allowed runtime"` on the larger hidden CPU test set).
 
 ---
 
@@ -73,7 +73,7 @@ python scripts/build_choice79_cpu.py
 python -m pytest -q -p no:cacheprovider tests/test_v168_strict_rescue.py tests/test_cpu_ports_v164_v165_v168.py tests/test_choice79.py
 ```
 
-- **Queue/CPU Runtime Risk:** Because full hidden-test evaluation runs far more non-placeholder molecules than the `12` visible smoke rows, CPU evaluation exceeded `6–9 hours` and remained `PENDING` at archive snapshot (`2026-12-15 05:10 UTC`).
+- **Queue/CPU Runtime Risk:** Confirmed by Dec 15 final evaluation: because full hidden-test evaluation runs far more non-placeholder molecules than the `12` visible smoke rows, **`v168` CPU rerun timed out (`ref 59890162`)** whereas GPU-hosted **`v164` (`0.391` Private)** and CPU-bounded `v169` (`0.346` Private / `0.466` Public) completed cleanly.
 - **Synthetic DC Deletion Caveat:** `v168`'s `+0.067` `DC` jump measures truth recovery on synthetically deleted pool rows (`312 -> 271` absent) rather than guaranteed unseen hidden pool missingness.
 
 ---
@@ -89,5 +89,5 @@ Deploying GPU-designed multi-model notebooks onto Kaggle CPU sessions without si
      - Verified `submission.csv` (`400` rows: `388` singleton + `12` × 25, zero nulls)
      - Verified `casmi26-v168-sett79-strict-cpu.log` (`6,949.28s`, `device='cpu'`, `all_eight_self_ok=True`, `d2_ok=True`, `meta_ranker_ok=True`, `s2m_ok=True`, `c3_ok=True`, `ext_rescue_ok=True`, zero tracebacks)
      - Verified `v169` CPU commit log (`6,876.94s`, `dream_spectra=15`, `merged=6`, `all_eight_self_ok=True`).
-3. **Why Both Remain Valuable Future Assets:** Even with `v168` and `v169` `PENDING` in Kaggle's CPU evaluation queue at close, their builder scripts, SetTransformer/strict-rescue weights, unanimous `margin >= 0.30` gate, and CPU-bounded forward planners represent our strongest ready blueprints for **Class-3 de-novo rescue** (`v168`) and **differential first-choice isomer stacking** (`v169`).
+3. **Why Both Remain Valuable Future Assets:** Even with **`v168` hitting Kaggle's hidden-test CPU timeout** and `v169` scoring `0.346` Private / `0.466` Public under tight CPU budgets, their builder scripts, SetTransformer/strict-rescue weights, unanimous `margin >= 0.30` gate, and CPU-bounded forward planners represent our strongest ready blueprints (when run on GPU) for **Class-3 de-novo rescue** (`v168`) and **differential first-choice isomer stacking** (`v169`).
 

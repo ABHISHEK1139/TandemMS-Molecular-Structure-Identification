@@ -1,6 +1,6 @@
 # Kaggle Kernels & Submissions — Organized by Private & Public Leaderboard Score
 
-All **`165` kernel folders/notebooks** under `kernels/` are organized into **`7` directories strictly by verified Kaggle Private LB score (primary) and Public LB score (secondary)** from the complete `189`-submission Kaggle ledger ([`docs/validation/all_kaggle_submissions_scored_20261215.json`](../docs/validation/all_kaggle_submissions_scored_20261215.json)).
+All **`165` kernel folders/notebooks** under `kernels/` are organized into **`7` directories strictly by verified Kaggle Private LB score (primary) and Public LB score (secondary)** from the synced Kaggle ledger (`185` retained submissions in [`docs/validation/all_kaggle_submissions_scored_20261215.json`](../docs/validation/all_kaggle_submissions_scored_20261215.json); `4` non-timeout `0.000` baseline drafts removed, while **`v168` CPU timeout is retained**).
 
 ---
 
@@ -14,7 +14,7 @@ All **`165` kernel folders/notebooks** under `kernels/` are organized into **`7`
 | [`04_strong_private_0.355_to_0.359/`](04_strong_private_0.355_to_0.359/) | `45` | `0.355–0.359` | `0.419–0.509` | `v138` (`0.359/0.509`), `v153` (`0.358/0.509`), `v154` (`0.358/0.508`), `v105–v121`, `v85–v100`, `v68–v75` |
 | [`05_baseline_private_0.290_to_0.354/`](05_baseline_private_0.290_to_0.354/) | `76` | `0.290–0.354` | `0.407–0.509` | `v169 Choice79 CPU` (`0.346/0.466`), `v140` (`0.353/0.509`), `v44–v67`, `v93` (`0.354/0.483`) |
 | [`06_low_and_experimental_below_0.290/`](06_low_and_experimental_below_0.290/) | `1` | `0.083–0.083` | `0.099–0.099` | `v107` Rehearsal Logistic Reranker (`0.083/0.099`) |
-| [`07_pending_and_unsubmitted/`](07_pending_and_unsubmitted/) | `17` | `PENDING / N/A` | `PENDING / N/A` | `v168 SetT79 Strict CPU` (`PENDING`), `v118` unscored, `v23_train`, `v25_NH4_only`, `v26_NEG_only`, unsubmitted drafts |
+| [`07_pending_and_unsubmitted/`](07_pending_and_unsubmitted/) | `17` | `TIMEOUT / N/A` | `TIMEOUT / N/A` | `v168 SetT79 Strict CPU` (`TIMEOUT`), `v118` (`ERROR`), `v23_train`, `v25_NH4_only`, `v26_NEG_only`, unsubmitted drafts |
 
 ---
 
@@ -190,17 +190,17 @@ All **`165` kernel folders/notebooks** under `kernels/` are organized into **`7`
 | **#146** | [`kaggle_v84_kernel`](05_baseline_private_0.290_to_0.354/kaggle_v84_kernel/) | [`casmi26-v84.ipynb`](05_baseline_private_0.290_to_0.354/kaggle_v84_kernel/casmi26-v84.ipynb) | **`0.317`** | `0.455` | `58115248` | 2026-11-08 | Apex SOTA v84: Grand Sovereign Consensus (Gated Promotion + Quad Synergy + Tautomer Deduplic... |
 | **#147** | [`kaggle_v118_kernel`](05_baseline_private_0.290_to_0.354/kaggle_v118_kernel/) | [`casmi26-apex-sota-v118-rr3-isomer-transformer.ipynb`](05_baseline_private_0.290_to_0.354/kaggle_v118_kernel/casmi26-apex-sota-v118-rr3-isomer-transformer.ipynb) | **`0.290`** | `0.407` | `58590016` | 2026-11-20 | Apex SOTA v118b: RR3 Graph-Transformer Isomer Reranker (fixed bundle fallback) |
 
-## Tier 6 — Experimental / Regressed Runs (`< 0.290` Private) (`1` items)
+## Tier 6 — Experimental / Regressed Runs (`0.083` Private · `0.099` Public) (`1` items)
 
 | Overall Rank | Kernel Folder | Notebook | Private LB | Public LB | Kaggle Ref | Date | Description / Notes |
 |---:|---|---|---:|---:|---|---|---|
 | **#148** | [`kaggle_v107_kernel`](06_low_and_experimental_below_0.290/kaggle_v107_kernel/) | [`casmi26-apex-sota-v107-network-learned-reranker.ipynb`](06_low_and_experimental_below_0.290/kaggle_v107_kernel/casmi26-apex-sota-v107-network-learned-reranker.ipynb) | **`0.083`** | `0.099` | `58394806` | 2026-11-15 | Apex SOTA v107: Network + Rehearsal Logistic Reranker (24 cross-engine features for lib_max<... |
 
-## Tier 7 — Pending Evaluation, Training & Unsubmitted Kernels (`17` items)
+## Tier 7 — Timeout (`v168`), Runtime Error (`v118`), Training & Unsubmitted Kernels (`17` items)
 
 | Overall Rank | Kernel Folder | Notebook | Private LB | Public LB | Kaggle Ref | Date | Description / Notes |
 |---:|---|---|---:|---:|---|---|---|
-| — | [`kaggle_v168_strict_cpu_kernel`](07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/) | [`casmi26-v168-sett79-strict-cpu.ipynb`](07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/casmi26-v168-sett79-strict-cpu.ipynb) | `PENDING` | `PENDING` | `59890162` | 2026-12-14 | v168 SetT79 Strict CPU / SetT79 + Spec2Mol + Class3 + unanimous strict rescue + Ens52 (DC 0.... |
+| — | [`kaggle_v168_strict_cpu_kernel`](07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/) | [`casmi26-v168-sett79-strict-cpu.ipynb`](07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/casmi26-v168-sett79-strict-cpu.ipynb) | `TIMEOUT` | `TIMEOUT` | `59890162` | 2026-12-14 | v168 SetT79 Strict CPU / SetT79 + Spec2Mol + Class3 + unanimous strict rescue + Ens52 (DC 0.... |
 | — | [`kaggle_v109_kernel`](07_pending_and_unsubmitted/kaggle_v109_kernel/) | [`casmi26-apex-sota-v109-network-reranker-v22.ipynb`](07_pending_and_unsubmitted/kaggle_v109_kernel/casmi26-apex-sota-v109-network-reranker-v22.ipynb) | `UNSUBMITTED` | `UNSUBMITTED` | — | — | CASMI26 Apex SOTA v109 Network Reranker v22 |
 | — | [`kaggle_v135_kernel`](07_pending_and_unsubmitted/kaggle_v135_kernel/) | [`casmi26-apex-sota-v135-zenith-500-apex.ipynb`](07_pending_and_unsubmitted/kaggle_v135_kernel/casmi26-apex-sota-v135-zenith-500-apex.ipynb) | `UNSUBMITTED` | `UNSUBMITTED` | — | — | CASMI26 Apex SOTA v135 Zenith 500 Apex |
 | — | [`kaggle_v143_kernel`](07_pending_and_unsubmitted/kaggle_v143_kernel/) | [`casmi26-sota-v143-spec2mol-tail-rescue.ipynb`](07_pending_and_unsubmitted/kaggle_v143_kernel/casmi26-sota-v143-spec2mol-tail-rescue.ipynb) | `UNSUBMITTED` | `UNSUBMITTED` | — | — | CASMI26 SOTA v143 Spec2Mol Tail Rescue |
@@ -220,9 +220,9 @@ All **`165` kernel folders/notebooks** under `kernels/` are organized into **`7`
 
 ---
 
-## Additional Shared-Slug & Early Submissions (`40` of `189` Total Kaggle Submissions)
+## Additional Shared-Slug & Early Submissions (`36` Retained · `4` Clean `0.000` Removed)
 
-Submissions pushed under evolving single kernel slugs (such as `casmi26-sota-meta-ranker` `V20–V35`, early `Stage 1–6` baselines, and alternate duplicate pushes) rather than standalone versioned folders:
+Submissions pushed under evolving single kernel slugs (such as `casmi26-sota-meta-ranker` `V20–V35`, early `Stage 1–6` baselines, and alternate pushes; clean `0.000` drafts excluded while timed-out runs are preserved):
 
 | Private LB | Public LB | Kaggle Ref | Status | Date | Kaggle Slug | Description |
 |---:|---:|---|---|---|---|---|
@@ -261,8 +261,4 @@ Submissions pushed under evolving single kernel slugs (such as `casmi26-sota-met
 | `0.151` | `0.118` | `56472547` | `COMPLETE` | 2026-09-22 | `abhishek6545/casmi26-sota-meta-ranker` | Submission 3: Multi-Spectrum Consensus + Peak Count Bonus + Calibrated Fusion |
 | `0.149` | `0.118` | `56472309` | `COMPLETE` | 2026-09-22 | `abhishek6545/casmi26-sota-meta-ranker` | Stage 1 MS/MS Peak Modified Cosine + Stage 4 Physics Candidate Engine |
 | `0.099` | `0.072` | `56471837` | `COMPLETE` | 2026-09-22 | `abhishek6545/casmi26-sota-meta-ranker` | Stage 6 Dynamic Physics Inference + 277k Natural Products Candidate Engine |
-| `0.000` | `0.000` | `56538797` | `COMPLETE` | 2026-09-25 | `abhishek6545/casmi26-sota-meta-ranker` | CASMI 2026 SOTA v7: Quad-Channel + 1.38M Unified Lib + Neural FPNet Ensemble |
-| `0.000` | `0.000` | `56538775` | `COMPLETE` | 2026-09-25 | `abhishek6545/casmi26-clean-baseline-submission-12` | test |
-| `0.000` | `0.000` | `56523907` | `COMPLETE` | 2026-09-24 | `abhishek6545/casmi26-clean-baseline-submission-12` | Submission 12: Clean Baseline (Fixed Binning, True Parity, Gated Library Bonus, Unique Top-25) |
-| `0.000` | `0.000` | `56468496` | `COMPLETE` | 2026-09-22 | `abhishek6545/casmi26-sota-meta-ranker` | Stage 6 Calibrated Physics + Neural Reranker Fusion |
 | — | — | `58537524` | `COMPLETE` | 2026-11-19 | `abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer` | Apex SOTA v118: RR3 Graph-Transformer Isomer Reranker (casmi26-rr-v3 + training-structure co... |

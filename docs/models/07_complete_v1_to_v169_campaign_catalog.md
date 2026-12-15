@@ -19,7 +19,7 @@ While [`01`–`09`](README.md) examine our Top 5 Private Leaderboard models (`v1
 | **Wave 9 (`v151–v159`, `9` dirs)** | `kaggle_v151..v159` across [`03_frontier`..`04_strong`](../../kernels/README.md) | Isolated `VT`/`Main`/`TrainRet`/`RR8` suite (`v151–v155`), **#6 `v156` Frontier Replay (`V66AG+AN2+ICE/GL+STRAT`)**, `v157` superset, `v158–v159` STRAT | **`v153`: `0.358`/`0.509`** · **`v156`/`v158`: `0.364`/`0.524`** |
 | **Wave 10 (`v160–v161`, audited)** | Builders in `scripts/build_mist_frontier_kernel.py` + `audit_*` | Strict-EMA MIST CANOPUS-aug (`v161`) & legacy MIST (`v160`) offline NP gate + runtime parity probe | **All 6 MIST variants REJECTED** (`515/612` overlap; `DC -.009 to -.025`) |
 | **Wave 11 (`v162–v164`, Top 3)** | [`kernels/01_rank1_to_3_private_0.370_to_0.391/`](../../kernels/01_rank1_to_3_private_0.370_to_0.391/) | **#3 `v162` Control**, **#2 `v163` Swap+D2**, **#1 `v164` `Ens52MetaRanker` (zero `d_max`)** | **`v162`: `0.370`/`0.532` · `v163`: `0.371`/`0.532` · `v164`: `0.391`/`0.521` (`#1`)** |
-| **Wave 12 (`v165–v169`, Swarm/CPU)** | [`05_.../v169`](../../kernels/05_baseline_private_0.290_to_0.354/kaggle_v169_cpu_bounded_kernel/) & [`07_.../v168`](../../kernels/07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/) | `SetT79 D2E1` (`v165`), `FIORA OS` (`v166`), `Class3` pool rescue (`v167`), unanimous **`v168` Strict Rescue CPU**, **`v169` Choice79 CPU** | `v169`: `0.346`/`0.466` · `v168`: `PENDING` (`+0.067` local DC) |
+| **Wave 12 (`v165–v169`, Swarm/CPU)** | [`05_.../v169`](../../kernels/05_baseline_private_0.290_to_0.354/kaggle_v169_cpu_bounded_kernel/) & [`07_.../v168`](../../kernels/07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/) | `SetT79 D2E1` (`v165`), `FIORA OS` (`v166`), `Class3` pool rescue (`v167`), unanimous **`v168` Strict Rescue CPU**, **`v169` Choice79 CPU** | `v169`: `0.346`/`0.466` · `v168`: `TIMEOUT` (`+0.067` local DC) |
 
 ---
 
@@ -86,7 +86,7 @@ If explaining the full evolution from baseline `0.119` to final `0.391` Private 
    - **`v156–v159`:** Forked `V66AG` + overlay + `AN2` + guarded `ICEBERG/GLACIER` + `STRAT` -> **`v156 = 0.524` Public / `0.364` Private (`#4`)**.
    - **`v160–v161`:** Audited & rejected 6 MIST integrations (`Dec 12` gate).
    - **`v162–v164`:** Pinned `Iter17` 12-arch (`v162 = 0.532/0.370`, `#3`) -> fixed `C2a` swap + `DreamsFP D2` (`v163 = 0.532/0.371`, `#2`) -> replaced manual weights with **zero-`d_max` 5-fold `Ens52MetaRanker` (`v164 = 0.391` Private / `0.521` Public, `#1`)**.
-   - **`v165–v169`:** Built `SetT79`, `FIORA OS`, `Class3` rescue, `v168` strict unanimous rescue (`PENDING`), and `v169` `Choice79` CPU (`0.346` Private / `0.466` Public).
+   - **`v165–v169`:** Built `SetT79`, `FIORA OS`, `Class3` rescue, `v168` strict unanimous rescue (`TIMEOUT` on hidden CPU rerun, retained), and `v169` `Choice79` CPU (`0.346` Private / `0.466` Public).
 
 ---
 

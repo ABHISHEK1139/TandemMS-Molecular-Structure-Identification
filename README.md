@@ -34,8 +34,8 @@ Every model and kernel folder in [`kernels/`](kernels/README.md) is **organized 
 | **#5** | [**`v123–v125` `FR 3–25` + `20 Anchors` + `UNIQ`**](docs/models/09_v123_to_v125_fr325_anchors.md) | [`02_.../kaggle_v125_kernel` (`3` kernels)](kernels/02_zenith_private_0.367_to_0.368/kaggle_v125_kernel/casmi26-apex-sota-v125-grand-sota-zenith.ipynb) | **`0.367`** | `0.492` | `58591145` | [`build_v122_to_v125_suite.py`](scripts/build_v122_to_v125_suite.py) |
 | **#6 (Pub #2)** | [**`v156` / `v158` Frontier Replay**](docs/models/04_v156_frontier_replay.md) | [`03_.../kaggle_v156_kernel`](kernels/03_frontier_private_0.360_to_0.364/kaggle_v156_kernel/casmi26-v156-frontier-524-replay.ipynb) | **`0.364`** | `0.524` | `59421298` / `59604345` | [`build_sota_submission_kernel.py`](scripts/build_sota_submission_kernel.py) |
 | **Pub Anchor** | [**`v153` / `v154` Virtual NP Anchor**](docs/models/05_v153_v154_virtual_np_anchor.md) | [`04_.../kaggle_v153`](kernels/04_strong_private_0.355_to_0.359/kaggle_v153_kernel/casmi26-sota-v153-trainret-mp4-monotonic.ipynb) / [`v154`](kernels/04_strong_private_0.355_to_0.359/kaggle_v154_kernel/casmi26-sota-v154-rr8-lock1-alpha050.ipynb) | **`0.358`** | `0.509` / `0.508` | `59316032` / `59316475` | [`build_v151_to_v155_suite.py`](scripts/build_v151_to_v155_suite.py) |
-| **CPU Frontier** | [**`v169` (`0.346`/`0.466`) & `v168` (`PENDING`)**](docs/models/06_v168_v169_pending_cpu_frontier.md) | [`05_.../v169`](kernels/05_baseline_private_0.290_to_0.354/kaggle_v169_cpu_bounded_kernel/casmi26-v169-choice79-cpu.ipynb) / [`07_.../v168`](kernels/07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/casmi26-v168-sett79-strict-cpu.ipynb) | `0.346` / `PENDING` | `0.466` / `PENDING` | `59885817` / `59890162` | [`build_choice79_cpu.py`](scripts/build_choice79_cpu.py), [`build_v165_strict_rescue_kernel.py`](scripts/build_v165_strict_rescue_kernel.py) |
-| **All `165` Kernels** | [**Complete `v1–v169` Catalog & Score Tiers**](docs/models/07_complete_v1_to_v169_campaign_catalog.md) | [**`kernels/README.md` (`7` Score Tiers)**](kernels/README.md) | `0.083 -> 0.391` | `0.099 -> 0.532` | `189` submissions | [`docs/validation/`](docs/validation/) |
+| **CPU Frontier** | [**`v169` (`0.346`/`0.466`) & `v168` (`TIMEOUT`)**](docs/models/06_v168_v169_pending_cpu_frontier.md) | [`05_.../v169`](kernels/05_baseline_private_0.290_to_0.354/kaggle_v169_cpu_bounded_kernel/casmi26-v169-choice79-cpu.ipynb) / [`07_.../v168`](kernels/07_pending_and_unsubmitted/kaggle_v168_strict_cpu_kernel/casmi26-v168-sett79-strict-cpu.ipynb) | `0.346` / `TIMEOUT` | `0.466` / `TIMEOUT` | `59885817` / `59890162` | [`build_choice79_cpu.py`](scripts/build_choice79_cpu.py), [`build_v165_strict_rescue_kernel.py`](scripts/build_v165_strict_rescue_kernel.py) |
+| **All `165` Kernels** | [**Complete `v1–v169` Catalog & Score Tiers**](docs/models/07_complete_v1_to_v169_campaign_catalog.md) | [**`kernels/README.md` (`7` Score Tiers)**](kernels/README.md) | `0.083 -> 0.391` | `0.099 -> 0.532` | `185` retained (`4` × `0.000` removed) | [`docs/validation/`](docs/validation/) |
 
 ---
 
@@ -114,7 +114,7 @@ MoleculeID-MS/
 │   ├── 04_strong_private_0.355_to_0.359/            # v138 (0.359/0.509), v153/v154 (0.358/0.509), v105–v121, v85–v100
 │   ├── 05_baseline_private_0.290_to_0.354/          # v169 Choice79 CPU (0.346/0.466), v140, v93 (0.354/0.483), v10–v84
 │   ├── 06_low_and_experimental_below_0.290/         # v107 Rehearsal Logistic Reranker (0.083/0.099)
-│   └── 07_pending_and_unsubmitted/                  # v168 Strict CPU (PENDING), v23_train, notebooks & unsubmitted drafts
+│   └── 07_pending_and_unsubmitted/                  # v168 Strict CPU (TIMEOUT), v23_train, notebooks & unsubmitted drafts
 ├── docs/
 │   ├── TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md      # Master index linking Top 5 models & technique guides
 │   ├── DATASETS_AND_REPRODUCTION_GUIDE.md           # Full 29-dataset inventory & 5 reproduction/training routes

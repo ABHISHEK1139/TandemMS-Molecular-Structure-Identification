@@ -2013,59 +2013,15 @@
     "error": ""
   },
   {
-    "ref": 56538797,
-    "date": "2026-09-25 03:28:45.513000",
-    "status": "SubmissionStatus.COMPLETE",
-    "public_score": "0.000",
-    "private_score": "0.000",
-    "description": "CASMI 2026 SOTA v7: Quad-Channel + 1.38M Unified Lib + Neural FPNet Ensemble",
-    "url": "/code/abhishek6545/casmi26-sota-meta-ranker?scriptVersionId=351899963",
-    "file_name": "submission.csv",
-    "error": ""
-  },
-  {
-    "ref": 56538775,
-    "date": "2026-09-25 03:27:52.130000",
-    "status": "SubmissionStatus.COMPLETE",
-    "public_score": "0.000",
-    "private_score": "0.000",
-    "description": "test",
-    "url": "/code/abhishek6545/casmi26-clean-baseline-submission-12?scriptVersionId=352433625",
-    "file_name": "submission.csv",
-    "error": ""
-  },
-  {
-    "ref": 56523907,
-    "date": "2026-09-24 14:33:45.590000",
-    "status": "SubmissionStatus.COMPLETE",
-    "public_score": "0.000",
-    "private_score": "0.000",
-    "description": "Submission 12: Clean Baseline (Fixed Binning, True Parity, Gated Library Bonus, Unique Top-25)",
-    "url": "/code/abhishek6545/casmi26-clean-baseline-submission-12?scriptVersionId=352433868",
-    "file_name": "submission.csv",
-    "error": ""
-  },
-  {
-    "ref": 56468496,
-    "date": "2026-09-22 15:37:00.810000",
-    "status": "SubmissionStatus.COMPLETE",
-    "public_score": "0.000",
-    "private_score": "0.000",
-    "description": "Stage 6 Calibrated Physics + Neural Reranker Fusion",
-    "url": "/code/abhishek6545/casmi26-sota-meta-ranker?scriptVersionId=351899963",
-    "file_name": "submission.csv",
-    "error": ""
-  },
-  {
     "ref": 59890162,
     "date": "2026-12-14 22:48:06.737000",
-    "status": "SubmissionStatus.PENDING",
+    "status": "SubmissionStatus.COMPLETE",
     "public_score": "",
     "private_score": "",
     "description": "v168 SetT79 Strict CPU | SetT79 + Spec2Mol + Class3 + unanimous strict rescue + Ens52 (DC 0.4158->0.4828, 41/0)",
     "url": "/code/abhishek6545/casmi26-v168-sett79-strict-cpu?scriptVersionId=382928458",
     "file_name": "submission.csv",
-    "error": ""
+    "error": "Your submission notebook exceeded the allowed runtime. Review the competition's Code Requirements page for the time limits. Note that the hidden dataset can be larger/smaller/different than the public dataset."
   },
   {
     "ref": 58537524,
