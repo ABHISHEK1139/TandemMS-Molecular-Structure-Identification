@@ -33,6 +33,7 @@ Each of our Top 5 Private Leaderboard models (and the two pre-deadline CPU front
 | **#4** | [`docs/models/04_v156_frontier_replay.md`](docs/models/04_v156_frontier_replay.md) | **`v156` Frontier Replay** | **`0.364`** | `0.524` | `59421298` / `59421303` | [`build_sota_submission_kernel.py`](scripts/build_sota_submission_kernel.py) |
 | **#5** | [`docs/models/05_v153_v154_virtual_np_anchor.md`](docs/models/05_v153_v154_virtual_np_anchor.md) | **`v153` / `v154` Virtual NP Anchor** | **`0.358`** | `0.509` / `0.508` | `59316032` / `59316475` | [`build_v151_to_v155_suite.py`](scripts/build_v151_to_v155_suite.py) |
 | **Frontier** | [`docs/models/06_v168_v169_pending_cpu_frontier.md`](docs/models/06_v168_v169_pending_cpu_frontier.md) | **`v168` (`PENDING`) & `v169` (`0.346`/`0.466`)** | `PENDING` / `0.346` | `PENDING` / `0.466` | `59890162` / `59885817` | [`build_v165_strict_rescue_kernel.py`](scripts/build_v165_strict_rescue_kernel.py), [`build_choice79_cpu.py`](scripts/build_choice79_cpu.py) |
+| **All `169` Models** | [`docs/models/07_complete_v1_to_v169_campaign_catalog.md`](docs/models/07_complete_v1_to_v169_campaign_catalog.md) | **Complete `v1–v169` Wave Catalog & `245` Receipts** | `0.119 -> 0.391` | `0.119 -> 0.532` | `158` history + `5` final | [`kernels/README.md`](kernels/README.md) & [`docs/validation/`](docs/validation/) |
 
 ---
 
