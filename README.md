@@ -173,7 +173,7 @@ The setup reconstructs notebook sources locally. Full inference requires [extern
   author = {Abhishek Kumar},
   title  = {MoleculeID-MS: Multi-Channel MS/MS Molecular Structure Identification (CASMI 2026)},
   year   = {2026},
-  url    = {https://github.com/ABHISHEK1139/MoleculeID-MS-Intelligent-Molecular-Identification-from-MS-MS-Spectra},
+  url    = {https://github.com/ABHISHEK1139/TandemMS-Molecular-Structure-Identification},
   note   = {Kaggle CASMI 2026: 0.391 Private LB MRR@25 (v164) | 0.532 Public LB MRR@25 (v162/v163)}
 }
 ```

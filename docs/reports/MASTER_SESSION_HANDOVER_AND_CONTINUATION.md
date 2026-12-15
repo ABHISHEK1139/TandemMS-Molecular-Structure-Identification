@@ -4,7 +4,7 @@
 **Primary Goal:** Reach Kaggle Leaderboard Top 10 (< Rank 10, **$\ge 0.490$ MRR@25**)  
 **Long-term Research Target:** **0.700 MRR@25** (North Star for true natural product identification)  
 **Team Identity:** `ABHISHEK KUMAR`, Account: `abhishek6545`  
-**GitHub Repository:** [`MoleculeID-MS-Intelligent-Molecular-Identification-from-MS-MS-Spectra`](https://github.com/ABHISHEK1139/MoleculeID-MS-Intelligent-Molecular-Identification-from-MS-MS-Spectra.git) (Branch: `main`)  
+**GitHub Repository:** [`TandemMS-Molecular-Structure-Identification`](https://github.com/ABHISHEK1139/TandemMS-Molecular-Structure-Identification.git) (Branch: `main`)  
 **Working Directory:** `C:\Users\ak612\OneDrive\Desktop\kaggle chemistry`  
 **Canonical Python Interpreter:** `C:\Users\ak612\AppData\Local\Microsoft\WindowsApps\python.exe` ($PY) — Python 3.12, NumPy 2.1.3, RDKit 2026.03.3, PyTorch.
 
@@ -95,7 +95,7 @@ The core breakthrough mechanism in development is **CrossModalRerankerV2.1** tra
 
 ## 6. GitHub Repository & Offline Lineage
 
-- Remote: `https://github.com/ABHISHEK1139/MoleculeID-MS-Intelligent-Molecular-Identification-from-MS-MS-Spectra.git`
+- Remote: `https://github.com/ABHISHEK1139/TandemMS-Molecular-Structure-Identification.git`
 - Branch: `main` (fully in sync).
 - All 71 experiment notebooks (`kaggle_v5_kernel/` through `kaggle_v75_kernel/`) are tracked on GitHub to ensure 100% offline reproducibility across any machine or environment.
 - Builders: `scripts/build_sota_submission_kernel.py` and `scripts/build_v72_v75_frontier_arms.py`.

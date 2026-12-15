@@ -37,8 +37,8 @@ Use this guide to rebuild notebooks and resume development. Full scoring require
 
 ```powershell
 # 1. Clone the repository cleanly
-git clone https://github.com/ABHISHEK1139/MoleculeID-MS-Intelligent-Molecular-Identification-from-MS-MS-Spectra.git
-cd MoleculeID-MS-Intelligent-Molecular-Identification-from-MS-MS-Spectra
+git clone https://github.com/ABHISHEK1139/TandemMS-Molecular-Structure-Identification.git
+cd TandemMS-Molecular-Structure-Identification
 
 # 2. Create Python 3.12 virtual environment and install pinned grader-exact packages (rdkit==2026.3.3)
 python -m venv venv
