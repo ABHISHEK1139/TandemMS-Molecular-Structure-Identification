@@ -12,9 +12,9 @@ You can immediately inspect, explain, test, and rebuild the entire codebase afte
 |---|---|
 | **`src/`** | Complete Python library (`core/`, `data/`, `models/`, `search/`, `inference/` including `choice79.py`, `isomer_choice.py`, `kaggle_mm_helpers.py`, `mist_channel.py`) |
 | **`scripts/`** | All `700+` versioned kernel builders (`build_v164_kernel.py`, `build_v163_kernel.py`, `build_iter17_kernel.py`, `build_v165_strict_rescue_kernel.py`, `build_choice79_cpu.py`, `build_cpu_ports_v164_v165_v168.py`, `build_sota_submission_kernel.py`), Swarm meta-ranker/Class-3 trainers, and NP holdout evaluators |
-| **`bundles/`** | Compact trained weights & standalone inference runtimes (`v164_ens52/` = `1.93 MB` #1 Private `0.391` weights + `meta_ranker_infer.py`; `choice79_v169/` = `3.27 MB`; `v25_gbdt36/` = `384 KB`; `v165_v167_infer/` = `75 KB`) |
+| **`bundles/`** | Compact trained weights & standalone inference runtimes (`v164_ens52/` = `1.93 MB` #1 Private `0.391` weights + `meta_ranker_infer.py`; `choice79_v169/` = `3.27 MB`; `v165_v167_infer/` = `~20 MB` `SetT79` weights + `fp_bits_6930.npy` + `meta_ranker_infer_v2.py`; `v25_gbdt36/` = `384 KB`) |
 | **`kernels/`** | Score-sorted Kaggle packages across 7 tiers: [`01_rank1_to_3_private_0.370_to_0.391/`](../kernels/01_rank1_to_3_private_0.370_to_0.391/), [`02_zenith_private_0.367_to_0.368/`](../kernels/02_zenith_private_0.367_to_0.368/), [`03_frontier_private_0.360_to_0.364/`](../kernels/03_frontier_private_0.360_to_0.364/), [`04_strong_private_0.355_to_0.359/`](../kernels/04_strong_private_0.355_to_0.359/), [`05_baseline_private_0.290_to_0.354/`](../kernels/05_baseline_private_0.290_to_0.354/), `06_...`, and [`07_pending_and_unsubmitted/`](../kernels/07_pending_and_unsubmitted/) |
-| **`docs/`** | Full documentation hub: [Top-5 Playbook](TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md), standalone model guides ([`docs/models/`](models/README.md)), deep technical chapters ([`docs/techniques/`](techniques/README.md)), campaign reports ([`docs/reports/`](reports/README.md)), `240+` JSON receipts ([`docs/validation/`](validation/)), and historical ledgers ([`docs/archive/`](archive/TEST_INFRA.md)) |
+| **`docs/`** | Full documentation hub: [Top-5 Playbook](TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md), standalone model guides ([`docs/models/`](models/README.md)), deep technical chapters ([`docs/techniques/`](techniques/README.md)), campaign & wave reports ([`docs/reports/`](reports/README.md) + `20` wave reports in [`campaign_log/`](reports/campaign_log/)), `265+` JSON receipts & audits ([`docs/validation/`](validation/)), and historical ledgers ([`docs/archive/`](archive/TEST_INFRA.md)) |
 | **`tests/`** | Complete `80+` unit, kernel integrity, residual invariant, and 4-tier E2E test suites |
 
 ---
@@ -26,7 +26,7 @@ GitHub rejects files `> 100 MB` (and `artifacts/`, `*.parquet`, `*.pt`, `*.pkl`,
 ### A. Your Private Uploaded Datasets (`abhishek6545/*` on Kaggle)
 - **`abhishek6545/casmi26-meta-ranker-v164`** — `#1` Private `0.391` bundle *(also backed up directly inside Git at `bundles/v164_ens52/`!)*
 - **`abhishek6545/casmi26-choice79-v169`** — `Choice79` model bundle *(also backed up inside Git at `bundles/choice79_v169/`!)*
-- **`abhishek6545/casmi26-meta-ranker-v165`**, **`casmi26-meta-ranker-v166`**, **`casmi26-meta-ranker-v167`** — `SetT79` + `Class3DualContrastNet` checkpoints (`class3_dual_contrast_net.pt`, `meta_arrays.npz`, `meta_models.json.zlib`)
+- **`abhishek6545/casmi26-meta-ranker-v165`**, **`casmi26-meta-ranker-v166`**, **`casmi26-meta-ranker-v167`** — `SetT79` (`meta_arrays.npz`, `meta_models.json.zlib` *(backed up directly in Git at `bundles/v165_v167_infer/`)*) + heavy `80 MB` `class3_dual_contrast_net.pt` on Kaggle
 - **`abhishek6545/casmi26-spec2mol-np`**, **`casmi26-ms2deepscore`**, **`casmi26-coverage-pubchemlite`**, **`casmi26-mm-helpers`**, **`casmi26-theobroma-np-library`**, **`casmi26-v25-phase3-gbdt`**, **`casmi26-stage6-candidates`**
 
 ### B. External / Upstream Public Kaggle & Zenodo Dependencies

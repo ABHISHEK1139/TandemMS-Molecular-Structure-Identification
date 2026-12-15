@@ -1,0 +1,11 @@
+{
+  "timestamp": 1790764924.3979251,
+  "clean_overall_mrr": 0.018069583386020657,
+  "clean_hit1": 0.0,
+  "clean_hit5": 0.5,
+  "clean_hit25": 23.5,
+  "clean_novel_mrr": 0.01605022678373062,
+  "clean_isomer_mrr": 0.012444692832946075,
+  "leaked_overall_mrr": 0.9688,
+  "gamma": 0.15
+}
