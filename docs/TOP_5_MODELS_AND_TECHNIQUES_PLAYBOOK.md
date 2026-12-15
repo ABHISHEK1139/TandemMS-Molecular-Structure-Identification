@@ -4,7 +4,7 @@
 **Scorer Identity:** **MRR@25** over up to 25 `;`-joined SMILES per `molecule_id`, canonicalized under **RDKit `2026.03.3` `TautomerEnumerator().Canonicalize()` → first 14 InChIKey characters**.  
 **Final Snapshot:** [`docs/validation/final_kaggle_submissions_20261215.json`](validation/final_kaggle_submissions_20261215.json) (`2026-12-15`)
 
-This hub links to **standalone, full-length technical guides (`~110–160` lines each)** for every Top 5 model, every pending CPU frontier build, and every core engineering technique — structured so any reviewer or interviewer can trace exact design steps, hyperparameters, validation gates, and negative-result lessons.
+This hub links to **standalone, full-length technical guides (`~90–160` lines each)** for every Top 5 model, every pending CPU frontier build, all `169` iterations, every core engineering technique, and [**complete dataset & multi-route reproduction instructions**](DATASETS_AND_REPRODUCTION_GUIDE.md) — structured so any reviewer or interviewer can trace exact design steps, hyperparameters, validation gates, and negative-result lessons.
 
 ---
 

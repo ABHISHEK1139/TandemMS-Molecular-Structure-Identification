@@ -43,6 +43,7 @@ Each of our Top 5 Private Leaderboard models (and the two pre-deadline CPU front
 - [**02 — Neural Consensus Channels & Forward MS/MS Physics**](docs/techniques/02_neural_consensus_and_forward_physics.md) (`8` PyTorch encoders, `4 e160` channels, `DreamsFP D2` SSL, `FPNet` 6-model bank, guarded `ICEBERG 2.1 + GLACIER` in `RDKit 2025.03.6`)
 - [**03 — Meta-Ranking (`Ens52`), Decision Guards & External Rescue**](docs/techniques/03_meta_ranking_guards_and_external_rescue.md) (Zero-`d_max` `Ens52MetaRanker`, `Choice79` SetTransformers, `Sovereign Shield`, `K>=10` ExtLib, in-place `C2a` swap, `STRAT` weak revert, unanimous `Spec2Mol + Class3` rescue)
 - [**04 — Validation Doctrine & Rejected Ablations Ledger**](docs/techniques/04_validation_doctrine_and_rejected_ablations.md) (`612`-NP `DC/D1/D2` gate, why `v4`/`Enveda-180`/`NP250` lied, and exact negative postmortems for `v31`, `v33`, `v151–v157`, `MIST` ×6, `extlib2`, `A3`, `E1`)
+- [**Datasets & Multi-Route Reproduction Guide**](docs/DATASETS_AND_REPRODUCTION_GUIDE.md) (all `29` Kaggle datasets + Zenodo sources, 5 ways to reproduce exact scores or train a similar model from scratch)
 - [**Fresh-PC Disaster Recovery & Resume Guide**](docs/RESUME_AND_RECOVERY_GUIDE.md) (exact instructions for cloning cleanly onto a new machine, restoring `bundles/` & Kaggle Private Datasets, and rebuilding virtual environments)
 
 ---
@@ -109,6 +110,7 @@ MoleculeID-MS/
 │   └── notebooks/                                   # Adduct research notebooks (v25_NH4_only, v26_NEG_only)
 ├── docs/
 │   ├── TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md      # Master index linking Top 5 models & technique guides
+│   ├── DATASETS_AND_REPRODUCTION_GUIDE.md           # Full 29-dataset inventory & 5 reproduction/training routes
 │   ├── RESUME_AND_RECOVERY_GUIDE.md                 # Fresh-PC clone, dataset restore & setup instructions
 │   ├── models/                                      # Separate full-length deep-dives (`01_v164` .. `06_v168_v169`)
 │   ├── techniques/                                  # Separate full-length technical chapters (`01` .. `04`)
