@@ -22,8 +22,8 @@ import json
 import os
 import shutil
 
-BASE_V14_PATH = "kaggle_v14_kernel/casmi26-v14.ipynb"
-V15_DIR = "kaggle_v15_kernel"
+BASE_V14_PATH = "kernels/history/kaggle_v14_kernel/casmi26-v14.ipynb"
+V15_DIR = "kernels/history/kaggle_v15_kernel"
 V15_NB_PATH = os.path.join(V15_DIR, "casmi26-v15.ipynb")
 V15_META_PATH = os.path.join(V15_DIR, "kernel-metadata.json")
 
@@ -213,7 +213,7 @@ with open(V15_NB_PATH, "w", encoding="utf-8") as f:
 print(f"Successfully generated {V15_NB_PATH} ({len(nb['cells'])} cells)")
 
 # Copy and update kernel-metadata.json
-with open("kaggle_v14_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v14_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     meta = json.load(f)
 
 meta["id"] = "abhishek6545/casmi26-apex-sovereign-titan-v15"

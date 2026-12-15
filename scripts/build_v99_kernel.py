@@ -24,7 +24,7 @@ def build_v99() -> tuple[Path, Path]:
         version_tag="v99",
         kernel_slug="casmi26-apex-sota-v99-frag25-apex",
         kernel_title="CASMI26 Apex SOTA v99 Frag25 Apex",
-        target_dir=ROOT / "kaggle_v99_kernel",
+        target_dir=ROOT / "kernels/history/kaggle_v99_kernel",
         prior_mode="rrf3",
         lambda_rerank=0.75,
         margin_gate=1.0,

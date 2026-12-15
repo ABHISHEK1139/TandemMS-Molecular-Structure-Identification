@@ -4,8 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HELIOSLI_NB_PATH = ROOT / "artifacts" / "ref_kernels" / "heliosli_0495" / "casmi26-0-495-public-demo.ipynb"
-TARGET_NB_PATH = ROOT / "kaggle_v118_kernel" / "casmi26-apex-sota-v118-rr3-isomer-transformer.ipynb"
-TARGET_META_PATH = ROOT / "kaggle_v118_kernel" / "kernel-metadata.json"
+TARGET_NB_PATH = ROOT / "kernels/history/kaggle_v118_kernel" / "casmi26-apex-sota-v118-rr3-isomer-transformer.ipynb"
+TARGET_META_PATH = ROOT / "kernels/history/kaggle_v118_kernel" / "kernel-metadata.json"
 
 with open(HELIOSLI_NB_PATH, "r", encoding="utf-8") as f:
     nb = json.load(f)

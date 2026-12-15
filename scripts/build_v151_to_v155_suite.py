@@ -850,7 +850,7 @@ def build_all(commit_mode: str = "fast"):
     patch_vt_v151(nb, d2_w_tan=0.15, d2_w_cos=0.15)
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v151_kernel",
+        ROOT / "kernels/history/kaggle_v151_kernel",
         "casmi26-sota-v151-vt-d2tancos-clean.ipynb",
         "abhishek6545/casmi26-sota-v151-vt-d2tancos-clean",
         "CASMI26 SOTA v151 VT D2TanCos Clean",
@@ -864,7 +864,7 @@ def build_all(commit_mode: str = "fast"):
     patch_main_v152(nb, {"w_kit": 0.70, "w_x1": 0.15, "w_d2_tan": 0.075, "w_d2_cos": 0.075})
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v152_kernel",
+        ROOT / "kernels/history/kaggle_v152_kernel",
         "casmi26-sota-v152-main-3way-d2-clean.ipynb",
         "abhishek6545/casmi26-sota-v152-main-3way-d2-clean",
         "CASMI26 SOTA v152 Main 3way D2 Clean",
@@ -878,7 +878,7 @@ def build_all(commit_mode: str = "fast"):
     nb["cells"].append(_b141._to_code_cell(make_trainret_v153_cell(t1=0.97, t2=0.90, t4=0.85, min_mp=4, ppm_lim=12.0, excl_e180=True)))
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v153_kernel",
+        ROOT / "kernels/history/kaggle_v153_kernel",
         "casmi26-sota-v153-trainret-mp4-monotonic.ipynb",
         "abhishek6545/casmi26-sota-v153-trainret-mp4-monotonic",
         "CASMI26 SOTA v153 TrainRet mp4 Monotonic",
@@ -892,7 +892,7 @@ def build_all(commit_mode: str = "fast"):
     patch_rr8_v154(nb, alpha=0.50)
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v154_kernel",
+        ROOT / "kernels/history/kaggle_v154_kernel",
         "casmi26-sota-v154-rr8-lock1-alpha050.ipynb",
         "abhishek6545/casmi26-sota-v154-rr8-lock1-alpha050",
         "CASMI26 SOTA v154 RR8 Lock1 Alpha050",
@@ -909,7 +909,7 @@ def build_all(commit_mode: str = "fast"):
     nb["cells"].append(_b141._to_code_cell(make_trainret_v153_cell(t1=0.97, t2=0.90, t4=0.85, min_mp=4, ppm_lim=12.0, excl_e180=True)))
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v155_kernel",
+        ROOT / "kernels/history/kaggle_v155_kernel",
         "casmi26-sota-v155-clean-synergy-v2.ipynb",
         "abhishek6545/casmi26-sota-v155-clean-synergy-v2",
         "CASMI26 SOTA v155 Clean Synergy V2",

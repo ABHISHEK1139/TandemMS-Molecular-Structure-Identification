@@ -16,9 +16,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-v72_dir = ROOT / "kaggle_v72_kernel"
-v78_dir = ROOT / "kaggle_v78_kernel"
-v79_dir = ROOT / "kaggle_v79_kernel"
+v72_dir = ROOT / "kernels/history/kaggle_v72_kernel"
+v78_dir = ROOT / "kernels/history/kaggle_v78_kernel"
+v79_dir = ROOT / "kernels/history/kaggle_v79_kernel"
 v78_dir.mkdir(parents=True, exist_ok=True)
 v79_dir.mkdir(parents=True, exist_ok=True)
 

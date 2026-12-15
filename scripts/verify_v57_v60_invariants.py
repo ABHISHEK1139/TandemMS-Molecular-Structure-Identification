@@ -4,10 +4,10 @@ import hashlib
 import sys
 
 kernels = [
-    ('v57', 'kaggle_v57_kernel/casmi26-v57-np-vendor-suppression.ipynb'),
-    ('v58', 'kaggle_v58_kernel/casmi26-v58-formula-pregating.ipynb'),
-    ('v59', 'kaggle_v59_kernel/casmi26-v59-gated-analog.ipynb'),
-    ('v60', 'kaggle_v60_kernel/casmi26-v60-neutral-loss-alignment.ipynb')
+    ('v57', 'kernels/history/kaggle_v57_kernel/casmi26-v57-np-vendor-suppression.ipynb'),
+    ('v58', 'kernels/history/kaggle_v58_kernel/casmi26-v58-formula-pregating.ipynb'),
+    ('v59', 'kernels/history/kaggle_v59_kernel/casmi26-v59-gated-analog.ipynb'),
+    ('v60', 'kernels/history/kaggle_v60_kernel/casmi26-v60-neutral-loss-alignment.ipynb')
 ]
 
 all_passed = True

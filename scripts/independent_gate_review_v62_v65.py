@@ -12,28 +12,28 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 kernels = {
     'v62': {
-        'dir': 'kaggle_v62_kernel',
+        'dir': 'kernels/history/kaggle_v62_kernel',
         'notebooks': ['casmi26-v62-neutral-loss.ipynb', 'casmi26-v62-continuous-neutral-loss.ipynb'],
         'meta': 'kernel-metadata.json',
         'expected_meta_id': 'abhishek6545/casmi26-apex-sota-v62-continuous-neutral-loss',
         'expected_meta_code': 'casmi26-v62-neutral-loss.ipynb',
     },
     'v63': {
-        'dir': 'kaggle_v63_kernel',
+        'dir': 'kernels/history/kaggle_v63_kernel',
         'notebooks': ['casmi26-v63-vendor-suppression.ipynb'],
         'meta': 'kernel-metadata.json',
         'expected_meta_id': 'abhishek6545/casmi26-apex-sota-v63-vendor-suppression',
         'expected_meta_code': 'casmi26-v63-vendor-suppression.ipynb',
     },
     'v64': {
-        'dir': 'kaggle_v64_kernel',
+        'dir': 'kernels/history/kaggle_v64_kernel',
         'notebooks': ['casmi26-v64-donor-analog-fix.ipynb'],
         'meta': 'kernel-metadata.json',
         'expected_meta_id': 'abhishek6545/casmi26-apex-sota-v64-donor-analog-fix',
         'expected_meta_code': 'casmi26-v64-donor-analog-fix.ipynb',
     },
     'v65': {
-        'dir': 'kaggle_v65_kernel',
+        'dir': 'kernels/history/kaggle_v65_kernel',
         'notebooks': ['casmi26-v65-depth3-continuous-fusion.ipynb'],
         'meta': 'kernel-metadata.json',
         'expected_meta_id': 'abhishek6545/casmi26-apex-sota-v65-depth3-continuous-fusion',
@@ -163,7 +163,7 @@ print("=== SECTION 3: ZERO-DISCONTINUITY RULE VERIFICATION ===")
 print("======================================================================")
 
 # v62 check
-with open('kaggle_v62_kernel/casmi26-v62-neutral-loss.ipynb', 'r', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v62_kernel/casmi26-v62-neutral-loss.ipynb', 'r', encoding='utf-8') as f:
     v62_c15 = ''.join(json.load(f)['cells'][15]['source'])
 check('k_weights = np.exp(-0.5 * (diffs / sigma) ** 2)' in v62_c15, "v62: Smooth Gaussian error kernel K(delta) = exp(-0.5*(delta/sigma)^2)", "v62 Zero-Discontinuity")
 check('it_weights = its / (0.04 + its)' in v62_c15, "v62: Continuous intensity weighting its/(0.04+its)", "v62 Zero-Discontinuity")
@@ -173,7 +173,7 @@ check('min(0.035, raw_nl)' in v62_c15, "v62: Bounded scale-invariant modulation 
 check('nl_score -= 0.20' not in v62_c15 and 'nl_score -= 0.05' not in v62_c15, "v62: Zero negative step-function penalties", "v62 Zero-Discontinuity")
 
 # v63 check
-with open('kaggle_v63_kernel/casmi26-v63-vendor-suppression.ipynb', 'r', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v63_kernel/casmi26-v63-vendor-suppression.ipynb', 'r', encoding='utf-8') as f:
     v63_c15 = ''.join(json.load(f)['cells'][15]['source'])
 check('z = max(0.0, sub_val - 2.0)' in v63_c15 and '(z * z) / (z * z + 16.0)' in v63_c15, "v63: Continuous algebraic sigmoid vendor density psi = z^2/(z^2+16) with soft knee at 2.0", "v63 Zero-Discontinuity")
 check('w_vendor = 0.04' in v63_c15, "v63: Bounded vendor attenuation weight w_vendor = 0.04 (<= 0.05)", "v63 Zero-Discontinuity")
@@ -182,7 +182,7 @@ check('attenuation = 1.0 - (w_vendor * psi_vendor * (1.0 - np_shield))' in v63_c
 check('if np_val == 0 else 0.0' not in v63_c15, "v63: Zero boolean step-function cliffs", "v63 Zero-Discontinuity")
 
 # v64 check
-with open('kaggle_v64_kernel/casmi26-v64-donor-analog-fix.ipynb', 'r', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v64_kernel/casmi26-v64-donor-analog-fix.ipynb', 'r', encoding='utf-8') as f:
     v64_c15 = ''.join(json.load(f)['cells'][15]['source'])
 check('def _retrieve_authentic_donors' in v64_c15, "v64: Dedicated authentic donor retrieval function", "v64 Logic")
 check('in_spec_lib = float(spec_map.get(k14, 0.0)) > 0' in v64_c15, "v64: Authentic library membership requirement (spec_map[k14] > 0)", "v64 Logic")
@@ -192,7 +192,7 @@ check('if sim >= 0.70:' not in v64_c15, "v64: Zero hard cutoff cliffs (sim >= 0.
 check('eng_lists.json' not in v64_c15 and "item['smiles'][0]" not in v64_c15, "v64: Echo-chamber fallback completely eliminated", "v64 Logic")
 
 # v65 check
-with open('kaggle_v65_kernel/casmi26-v65-depth3-continuous-fusion.ipynb', 'r', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v65_kernel/casmi26-v65-depth3-continuous-fusion.ipynb', 'r', encoding='utf-8') as f:
     v65_c15 = ''.join(json.load(f)['cells'][15]['source'])
 check('w_phys = 0.20' in v65_c15, "v65: w_phys = 0.20 depth-3 physical cleavage weight", "v65 Invariant")
 check('w_pop = 0.14' in v65_c15, "v65: w_pop = 0.14 documentation prior weight", "v65 Invariant")

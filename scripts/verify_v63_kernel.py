@@ -7,7 +7,7 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 kernel_name = 'v63'
-kernel_dir = 'kaggle_v63_kernel'
+kernel_dir = 'kernels/history/kaggle_v63_kernel'
 kernel_path = os.path.join(kernel_dir, 'casmi26-v63-vendor-suppression.ipynb')
 meta_path = os.path.join(kernel_dir, 'kernel-metadata.json')
 

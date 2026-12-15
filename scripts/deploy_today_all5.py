@@ -35,7 +35,7 @@ VARIATIONS = [
         "id": "v100",
         "name": "Apex SOTA v100 Grand ExtLib Conservative",
         "slug": "abhishek6545/casmi26-apex-sota-v100-grand-extlib-conservative",
-        "dir": str(ROOT / "kaggle_v100_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v100_kernel"),
         "message": (
             "Apex SOTA v100: Grand ExtLib Conservative (863k spectra, TAU=0.85, K=4, LIB_TAU=0.90, "
             "RDKit 2026.03.3 Tautomer Dedup)"
@@ -46,7 +46,7 @@ VARIATIONS = [
         "id": "v101",
         "name": "Apex SOTA v101 Frontier ExtLib SOTA",
         "slug": "abhishek6545/casmi26-apex-sota-v101-frontier-extlib-sota",
-        "dir": str(ROOT / "kaggle_v101_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v101_kernel"),
         "message": (
             "Apex SOTA v101: Frontier ExtLib SOTA (863k spectra, TAU=0.80, K=4, LIB_TAU=0.90, "
             "Reproduction of 0.487 Breakthrough)"
@@ -57,7 +57,7 @@ VARIATIONS = [
         "id": "v102",
         "name": "Apex SOTA v102 Deep Peak ExtLib",
         "slug": "abhishek6545/casmi26-apex-sota-v102-deep-peak-extlib",
-        "dir": str(ROOT / "kaggle_v102_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v102_kernel"),
         "message": (
             "Apex SOTA v102: Deep Peak ExtLib (863k spectra, TAU=0.78, K=6, LIB_TAU=0.85, "
             "High-Information Noise Shield)"
@@ -68,7 +68,7 @@ VARIATIONS = [
         "id": "v103",
         "name": "Apex SOTA v103 ExtLib Reranker v22",
         "slug": "abhishek6545/casmi26-apex-sota-v103-extlib-reranker-v22",
-        "dir": str(ROOT / "kaggle_v103_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v103_kernel"),
         "message": (
             "Apex SOTA v103: Grand ExtLib + Pure-PyTorch Reranker v2.2 (Ranks 2-25 lam=0.25, "
             "Rank 1 100% Frozen Immutable)"
@@ -79,7 +79,7 @@ VARIATIONS = [
         "id": "v104",
         "name": "Apex SOTA v104 ExtLib timsTOF Centered",
         "slug": "abhishek6545/casmi26-apex-sota-v104-extlib-timstof-centered",
-        "dir": str(ROOT / "kaggle_v104_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v104_kernel"),
         "message": (
             "Apex SOTA v104: Grand ExtLib Balanced (TAU=0.825, K=4, -1.4 ppm timsTOF Precursor Centering, "
             "Tautomer Dedup)"

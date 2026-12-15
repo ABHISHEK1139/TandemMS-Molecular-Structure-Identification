@@ -7,7 +7,7 @@ import numpy as np
 sys.stdout.reconfigure(encoding='utf-8')
 
 # 1. Load Cell 10 and Cell 15 from v67
-with open('kaggle_v67_kernel/casmi26-v67-5gate-leader-promotion.ipynb', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v67_kernel/casmi26-v67-5gate-leader-promotion.ipynb', encoding='utf-8') as f:
     nb = json.load(f)
 
 # Cell 10 execution

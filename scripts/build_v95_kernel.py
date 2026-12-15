@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_sota_submission_kernel import validate_notebook_ast
 
-out_dir = ROOT / "kaggle_v95_kernel"
+out_dir = ROOT / "kernels/history/kaggle_v95_kernel"
 out_dir.mkdir(parents=True, exist_ok=True)
 
 
@@ -611,11 +611,11 @@ def build_overlay_kernel(
     frag25_dual_gate: bool = False,
     frag25_budget_s: float = 1200.0,
 ) -> tuple[Path, Path]:
-    src_nb_path = ROOT / "kaggle_v93_kernel" / "casmi26-apex-sota-v93-extlib-rescue.ipynb"
+    src_nb_path = ROOT / "kernels/history/kaggle_v93_kernel" / "casmi26-apex-sota-v93-extlib-rescue.ipynb"
     if not src_nb_path.is_file():
         raise FileNotFoundError(f"Missing base v93 notebook: {src_nb_path}")
 
-    dst_dir = target_dir or (ROOT / f"kaggle_{version_tag}_kernel")
+    dst_dir = target_dir or (ROOT / f"kernels/history/kaggle_{version_tag}_kernel")
     dst_dir.mkdir(parents=True, exist_ok=True)
     nb = json.loads(src_nb_path.read_text(encoding="utf-8"))
 
@@ -666,7 +666,7 @@ def build_overlay_kernel(
     dst_nb = dst_dir / f"{kernel_slug}.ipynb"
     dst_nb.write_text(json.dumps(nb, indent=1), encoding="utf-8")
 
-    v93_meta = json.loads((ROOT / "kaggle_v93_kernel" / "kernel-metadata.json").read_text(encoding="utf-8"))
+    v93_meta = json.loads((ROOT / "kernels/history/kaggle_v93_kernel" / "kernel-metadata.json").read_text(encoding="utf-8"))
     k_meta = {
         "id": f"abhishek6545/{kernel_slug}",
         "title": kernel_title,

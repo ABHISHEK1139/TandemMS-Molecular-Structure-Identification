@@ -6,11 +6,11 @@ import ast
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kaggle_v46_kernel'
+out_dir = 'kernels/history/kaggle_v46_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # Load v45 notebook
-src_nb_path = 'kaggle_v45_kernel/casmi26-v45-grand-sovereign.ipynb'
+src_nb_path = 'kernels/history/kaggle_v45_kernel/casmi26-v45-grand-sovereign.ipynb'
 with open(src_nb_path, encoding='utf-8') as f:
     nb = json.load(f)
 

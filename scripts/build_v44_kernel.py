@@ -4,7 +4,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kaggle_v44_kernel'
+out_dir = 'kernels/history/kaggle_v44_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # Load verified 0.477 base notebook

@@ -21,7 +21,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kaggle_v85_kernel'
+out_dir = 'kernels/history/kaggle_v85_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # 1. Load canonical 0.486+ baseline notebook

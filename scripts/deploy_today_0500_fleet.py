@@ -26,7 +26,7 @@ FLEET = [
     {
         "id": "v131",
         "slug": "abhishek6545/casmi26-apex-sota-v131-aprior-uniq-smax045",
-        "dir": "kaggle_v131_kernel",
+        "dir": "kernels/history/kaggle_v131_kernel",
         "message": "Apex SOTA v131: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 s_max (tau=0.45)",
         "pushed": False,
         "kernel_version": 1,
@@ -38,7 +38,7 @@ FLEET = [
     {
         "id": "v132",
         "slug": "abhishek6545/casmi26-apex-sota-v132-aprior-smax045-uniq",
-        "dir": "kaggle_v132_kernel",
+        "dir": "kernels/history/kaggle_v132_kernel",
         "message": "Apex SOTA v132: APRIOR (lam=0.70) + E270 s_max (tau=0.45) before UNIQ 1.1",
         "pushed": False,
         "kernel_version": 1,
@@ -50,7 +50,7 @@ FLEET = [
     {
         "id": "v133",
         "slug": "abhishek6545/casmi26-apex-sota-v133-aprior-uniq-smax050",
-        "dir": "kaggle_v133_kernel",
+        "dir": "kernels/history/kaggle_v133_kernel",
         "message": "Apex SOTA v133: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 s_max (tau=0.50 high-precision)",
         "pushed": False,
         "kernel_version": 1,
@@ -62,7 +62,7 @@ FLEET = [
     {
         "id": "v134",
         "slug": "abhishek6545/casmi26-apex-sota-v134-aprior-uniq-smax040",
-        "dir": "kaggle_v134_kernel",
+        "dir": "kernels/history/kaggle_v134_kernel",
         "message": "Apex SOTA v134: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 s_max (tau=0.40 relaxed)",
         "pushed": False,
         "kernel_version": 1,
@@ -74,7 +74,7 @@ FLEET = [
     {
         "id": "v135",
         "slug": "abhishek6545/casmi26-apex-sota-v135-zenith-500-apex",
-        "dir": "kaggle_v135_kernel",
+        "dir": "kernels/history/kaggle_v135_kernel",
         "message": "Apex SOTA v135: Grand Zenith 0.500+ (APRIOR lam=0.70 + MEGx/LOTUS + E270 s_max + UNIQ 1.1)",
         "pushed": False,
         "kernel_version": 1,

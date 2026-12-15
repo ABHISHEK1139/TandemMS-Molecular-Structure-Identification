@@ -2,7 +2,7 @@ import sys, json, difflib
 sys.stdout.reconfigure(encoding='utf-8')
 
 nb_b = json.load(open('artifacts/ref_kernels/bgunshui_0480/casmi26-480-neural-ensemble.ipynb', encoding='utf-8'))
-nb_68 = json.load(open('kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb', encoding='utf-8'))
+nb_68 = json.load(open('kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb', encoding='utf-8'))
 
 print("=== Comparing bgunshui vs v68 ===")
 # Look at Cell 10 of bgunshui vs Cell 10 of v68

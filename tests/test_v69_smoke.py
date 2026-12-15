@@ -8,8 +8,8 @@ import numpy as np
 
 
 def test_v69_files_and_metadata():
-    nb_path = 'kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
-    meta_path = 'kaggle_v69_kernel/kernel-metadata.json'
+    nb_path = 'kernels/history/kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
+    meta_path = 'kernels/history/kaggle_v69_kernel/kernel-metadata.json'
 
     assert os.path.isfile(nb_path), f"Notebook missing: {nb_path}"
     assert os.path.isfile(meta_path), f"Metadata missing: {meta_path}"
@@ -27,7 +27,7 @@ def test_v69_files_and_metadata():
 
 
 def test_v69_ast_validation():
-    nb_path = 'kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
+    nb_path = 'kernels/history/kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -43,7 +43,7 @@ def test_v69_ast_validation():
 
 
 def test_v69_cell1_invariants():
-    nb_path = 'kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
+    nb_path = 'kernels/history/kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -55,7 +55,7 @@ def test_v69_cell1_invariants():
 
 
 def test_v69_cell15_hedged_pinning():
-    nb_path = 'kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
+    nb_path = 'kernels/history/kaggle_v69_kernel/casmi26-v69-neural-ensemble-hedged.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 

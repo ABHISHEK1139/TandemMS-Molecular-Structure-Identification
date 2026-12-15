@@ -1,7 +1,7 @@
 import json, base64, sys
 
 sys.stdout.reconfigure(encoding='utf-8')
-with open('kaggle_v44_kernel/casmi26-v44-pub477-shield.ipynb', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v44_kernel/casmi26-v44-pub477-shield.ipynb', encoding='utf-8') as f:
     nb = json.load(f)
 
 src = ''.join(nb['cells'][9]['source'])

@@ -8,8 +8,8 @@ import numpy as np
 
 
 def test_v66_files_and_metadata():
-    nb_path = 'kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
-    meta_path = 'kaggle_v66_kernel/kernel-metadata.json'
+    nb_path = 'kernels/history/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
+    meta_path = 'kernels/history/kaggle_v66_kernel/kernel-metadata.json'
 
     assert os.path.isfile(nb_path), f"Notebook missing: {nb_path}"
     assert os.path.isfile(meta_path), f"Metadata missing: {meta_path}"
@@ -26,7 +26,7 @@ def test_v66_files_and_metadata():
 
 
 def test_v66_ast_validation():
-    nb_path = 'kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
+    nb_path = 'kernels/history/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -40,7 +40,7 @@ def test_v66_ast_validation():
 
 
 def test_v66_cell1_invariants():
-    nb_path = 'kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
+    nb_path = 'kernels/history/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -49,7 +49,7 @@ def test_v66_cell1_invariants():
 
 
 def test_v66_cell8_invariants():
-    nb_path = 'kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
+    nb_path = 'kernels/history/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -58,7 +58,7 @@ def test_v66_cell8_invariants():
 
 
 def test_v66_cell10_depth3_and_conservative_clamp():
-    nb_path = 'kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
+    nb_path = 'kernels/history/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -87,7 +87,7 @@ def test_v66_cell10_depth3_and_conservative_clamp():
 
 
 def test_v66_cell15_canonical_tautomer_dedup_and_reclaim():
-    nb_path = 'kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
+    nb_path = 'kernels/history/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 

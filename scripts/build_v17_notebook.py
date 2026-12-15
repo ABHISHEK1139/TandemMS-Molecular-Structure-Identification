@@ -20,8 +20,8 @@ import ast
 import json
 import os
 
-BASE_V13_PATH = "kaggle_v13_kernel/casmi26-v13.ipynb"
-V17_DIR = "kaggle_v17_kernel"
+BASE_V13_PATH = "kernels/history/kaggle_v13_kernel/casmi26-v13.ipynb"
+V17_DIR = "kernels/history/kaggle_v17_kernel"
 V17_NB_PATH = os.path.join(V17_DIR, "casmi26-v17.ipynb")
 V17_META_PATH = os.path.join(V17_DIR, "kernel-metadata.json")
 
@@ -52,7 +52,7 @@ for i, cell in enumerate(nb["cells"]):
 with open(V17_NB_PATH, "w", encoding="utf-8") as f:
     json.dump(nb, f, indent=1)
 
-with open("kaggle_v13_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v13_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     meta = json.load(f)
 
 meta["id"] = "abhishek6545/casmi26-apex-sovereign-titan-v17"

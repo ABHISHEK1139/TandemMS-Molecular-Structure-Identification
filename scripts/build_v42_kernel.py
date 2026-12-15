@@ -5,7 +5,7 @@ import shutil
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kaggle_v42_kernel'
+out_dir = 'kernels/history/kaggle_v42_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # Copy the exact 0.468 notebook from romanrozen

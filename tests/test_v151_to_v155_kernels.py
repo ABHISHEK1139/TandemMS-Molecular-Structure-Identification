@@ -15,11 +15,11 @@ import build_v151_to_v155_suite as b151  # noqa: E402
 
 
 KERNEL_SPECS = [
-    ("kaggle_v151_kernel", "casmi26-sota-v151-vt-d2tancos-clean.ipynb", "abhishek6545/casmi26-sota-v151-vt-d2tancos-clean"),
-    ("kaggle_v152_kernel", "casmi26-sota-v152-main-3way-d2-clean.ipynb", "abhishek6545/casmi26-sota-v152-main-3way-d2-clean"),
-    ("kaggle_v153_kernel", "casmi26-sota-v153-trainret-mp4-monotonic.ipynb", "abhishek6545/casmi26-sota-v153-trainret-mp4-monotonic"),
-    ("kaggle_v154_kernel", "casmi26-sota-v154-rr8-lock1-alpha050.ipynb", "abhishek6545/casmi26-sota-v154-rr8-lock1-alpha050"),
-    ("kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb", "abhishek6545/casmi26-sota-v155-clean-synergy-v2"),
+    ("kernels/history/kaggle_v151_kernel", "casmi26-sota-v151-vt-d2tancos-clean.ipynb", "abhishek6545/casmi26-sota-v151-vt-d2tancos-clean"),
+    ("kernels/history/kaggle_v152_kernel", "casmi26-sota-v152-main-3way-d2-clean.ipynb", "abhishek6545/casmi26-sota-v152-main-3way-d2-clean"),
+    ("kernels/history/kaggle_v153_kernel", "casmi26-sota-v153-trainret-mp4-monotonic.ipynb", "abhishek6545/casmi26-sota-v153-trainret-mp4-monotonic"),
+    ("kernels/history/kaggle_v154_kernel", "casmi26-sota-v154-rr8-lock1-alpha050.ipynb", "abhishek6545/casmi26-sota-v154-rr8-lock1-alpha050"),
+    ("kernels/history/kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb", "abhishek6545/casmi26-sota-v155-clean-synergy-v2"),
 ]
 
 
@@ -49,8 +49,8 @@ def test_all_v151_to_v155_kernels_parse_and_have_valid_metadata():
 
 def test_v151_and_v155_vt_keep_stage1_untouched_and_drop_v2_and_s2m_ct():
     for kdir, fname in [
-        ("kaggle_v151_kernel", "casmi26-sota-v151-vt-d2tancos-clean.ipynb"),
-        ("kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
+        ("kernels/history/kaggle_v151_kernel", "casmi26-sota-v151-vt-d2tancos-clean.ipynb"),
+        ("kernels/history/kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
     ]:
         nb = _load_nb(kdir, fname)
         vt_cell = next("".join(c.get("source", [])) for c in nb["cells"] if "VT_RULE =" in "".join(c.get("source", [])))
@@ -69,8 +69,8 @@ def test_v151_and_v155_vt_keep_stage1_untouched_and_drop_v2_and_s2m_ct():
 
 def test_v152_and_v155_main_scale_locked_and_no_s2m_ct():
     for kdir, fname in [
-        ("kaggle_v152_kernel", "casmi26-sota-v152-main-3way-d2-clean.ipynb"),
-        ("kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
+        ("kernels/history/kaggle_v152_kernel", "casmi26-sota-v152-main-3way-d2-clean.ipynb"),
+        ("kernels/history/kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
     ]:
         nb = _load_nb(kdir, fname)
         c9 = next("".join(c.get("source", [])) for c in nb["cells"] if "def _swap_to_ours" in "".join(c.get("source", [])))
@@ -83,7 +83,7 @@ def test_v152_and_v155_main_scale_locked_and_no_s2m_ct():
         assert "spec2mol_np_best" not in c9
         assert "encode_molecules" not in c9
         # v152 strictly leaves VT and RR8 untouched
-        if kdir == "kaggle_v152_kernel":
+        if kdir == "kernels/history/kaggle_v152_kernel":
             c2 = next("".join(c.get("source", [])) for c in nb["cells"] if "V8 = " in "".join(c.get("source", [])))
             assert "V8 = 'MASS'" in c2
             vt_cell = next("".join(c.get("source", [])) for c in nb["cells"] if "VT_RULE =" in "".join(c.get("source", [])))
@@ -92,8 +92,8 @@ def test_v152_and_v155_main_scale_locked_and_no_s2m_ct():
 
 def test_v153_and_v155_trainret_monotonic_rule_and_isolation():
     for kdir, fname in [
-        ("kaggle_v153_kernel", "casmi26-sota-v153-trainret-mp4-monotonic.ipynb"),
-        ("kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
+        ("kernels/history/kaggle_v153_kernel", "casmi26-sota-v153-trainret-mp4-monotonic.ipynb"),
+        ("kernels/history/kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
     ]:
         nb = _load_nb(kdir, fname)
         tr_cell = next("".join(c.get("source", [])) for c in nb["cells"] if "def _run_trainret_v153" in "".join(c.get("source", [])))
@@ -106,8 +106,8 @@ def test_v153_and_v155_trainret_monotonic_rule_and_isolation():
 
 def test_v154_and_v155_rr8_lock1_and_alpha050():
     for kdir, fname in [
-        ("kaggle_v154_kernel", "casmi26-sota-v154-rr8-lock1-alpha050.ipynb"),
-        ("kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
+        ("kernels/history/kaggle_v154_kernel", "casmi26-sota-v154-rr8-lock1-alpha050.ipynb"),
+        ("kernels/history/kaggle_v155_kernel", "casmi26-sota-v155-clean-synergy-v2.ipynb"),
     ]:
         nb = _load_nb(kdir, fname)
         c2 = next("".join(c.get("source", [])) for c in nb["cells"] if "V8 = " in "".join(c.get("source", [])))

@@ -17,17 +17,17 @@ ROOT = Path(__file__).resolve().parent.parent
 
 KERNELS = {
     'v90': {
-        'dir': ROOT / 'kaggle_v90_kernel',
+        'dir': ROOT / 'kernels/history/kaggle_v90_kernel',
         'nb_name': 'casmi26-apex-sota-v90-sovereign-shield.ipynb',
         'kernel_id': 'abhishek6545/casmi26-apex-sota-v90-sovereign-shield',
     },
     'v91': {
-        'dir': ROOT / 'kaggle_v91_kernel',
+        'dir': ROOT / 'kernels/history/kaggle_v91_kernel',
         'nb_name': 'casmi26-apex-sota-v91-spectral-coherence.ipynb',
         'kernel_id': 'abhishek6545/casmi26-apex-sota-v91-spectral-coherence',
     },
     'v92': {
-        'dir': ROOT / 'kaggle_v92_kernel',
+        'dir': ROOT / 'kernels/history/kaggle_v92_kernel',
         'nb_name': 'casmi26-apex-sota-v92-frontier-consensus.ipynb',
         'kernel_id': 'abhishek6545/casmi26-apex-sota-v92-frontier-consensus',
     },

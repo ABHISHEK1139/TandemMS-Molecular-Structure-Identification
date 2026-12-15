@@ -29,7 +29,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_NB_PATH = ROOT / "kaggle_v68_kernel" / "casmi26-v68-neural-ensemble-sovereign.ipynb"
+BASE_NB_PATH = ROOT / "kernels/history/kaggle_v68_kernel" / "casmi26-v68-neural-ensemble-sovereign.ipynb"
 
 ARMS = (
     {
@@ -336,7 +336,7 @@ def main() -> None:
                     sys.exit(1)
         print(f"AST parsed cleanly across all {len(nb['cells'])} cells ({code_count} code cells).")
 
-        out_dir = ROOT / f"kaggle_{tag}_kernel"
+        out_dir = ROOT / f"kernels/history/kaggle_{tag}_kernel"
         out_dir.mkdir(exist_ok=True)
         code_file = f"casmi26-{tag}.ipynb"
 

@@ -11,7 +11,7 @@ from rdkit.Chem import rdMolDescriptors
 
 @pytest.fixture(scope="module")
 def v51_notebook():
-    nb_path = 'kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
+    nb_path = 'kernels/history/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
     assert os.path.isfile(nb_path), f"v51 Notebook not found at {nb_path}"
     with open(nb_path, encoding='utf-8') as f:
         return json.load(f)

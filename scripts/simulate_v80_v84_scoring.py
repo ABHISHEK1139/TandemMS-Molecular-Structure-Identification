@@ -20,7 +20,7 @@ def run_simulation():
     candidates_by_mid = {str(mid): [s.strip() for s in cs.split(";") if s.strip()] for mid, cs in zip(sub_df.molecule_id, sub_df.smiles)}
 
     # 2. Extract model classes and compute reranker scores with bug fix
-    nb_path = ROOT / "kaggle_v78_kernel/casmi26-v78.ipynb"
+    nb_path = ROOT / "kernels/history/kaggle_v78_kernel/casmi26-v78.ipynb"
     with open(nb_path, "r", encoding="utf-8") as f:
         nb = json.load(f)
     c15 = "".join(nb["cells"][15]["source"])

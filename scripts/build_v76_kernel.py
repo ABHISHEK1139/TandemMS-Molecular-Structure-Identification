@@ -16,8 +16,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-v72_dir = ROOT / "kaggle_v72_kernel"
-v76_dir = ROOT / "kaggle_v76_kernel"
+v72_dir = ROOT / "kernels/history/kaggle_v72_kernel"
+v76_dir = ROOT / "kernels/history/kaggle_v76_kernel"
 v76_dir.mkdir(parents=True, exist_ok=True)
 
 # 1. Update kernel-metadata.json

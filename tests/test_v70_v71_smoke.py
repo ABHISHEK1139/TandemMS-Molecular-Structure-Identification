@@ -5,8 +5,8 @@ import pytest
 
 
 def test_v70_metadata_and_ast():
-    nb_path = 'kaggle_v70_kernel/casmi26-v70-480-neural-ensemble.ipynb'
-    meta_path = 'kaggle_v70_kernel/kernel-metadata.json'
+    nb_path = 'kernels/history/kaggle_v70_kernel/casmi26-v70-480-neural-ensemble.ipynb'
+    meta_path = 'kernels/history/kaggle_v70_kernel/kernel-metadata.json'
 
     assert os.path.isfile(nb_path), f"Notebook missing: {nb_path}"
     assert os.path.isfile(meta_path), f"Metadata missing: {meta_path}"
@@ -30,8 +30,8 @@ def test_v70_metadata_and_ast():
 
 
 def test_v71_metadata_and_ast():
-    nb_path = 'kaggle_v71_kernel/casmi26-v71-ensemble-tautomer-sota.ipynb'
-    meta_path = 'kaggle_v71_kernel/kernel-metadata.json'
+    nb_path = 'kernels/history/kaggle_v71_kernel/casmi26-v71-ensemble-tautomer-sota.ipynb'
+    meta_path = 'kernels/history/kaggle_v71_kernel/kernel-metadata.json'
 
     assert os.path.isfile(nb_path), f"Notebook missing: {nb_path}"
     assert os.path.isfile(meta_path), f"Metadata missing: {meta_path}"

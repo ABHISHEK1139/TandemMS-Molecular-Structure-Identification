@@ -31,13 +31,13 @@ from build_sota_submission_kernel import (
     validate_notebook_ast,
 )
 
-out_dir = ROOT / 'kaggle_v93_kernel'
+out_dir = ROOT / 'kernels/history/kaggle_v93_kernel'
 out_dir.mkdir(parents=True, exist_ok=True)
 
 # 1. Load canonical baseline notebook
 src_nb_candidates = [
-    ROOT / 'kaggle_v90_kernel' / 'casmi26-apex-sota-v90-sovereign-shield.ipynb',
-    ROOT / 'kaggle_v85_kernel' / 'casmi26-apex-sota-v85-frontier-sota.ipynb',
+    ROOT / 'kernels/history/kaggle_v90_kernel' / 'casmi26-apex-sota-v90-sovereign-shield.ipynb',
+    ROOT / 'kernels/history/kaggle_v85_kernel' / 'casmi26-apex-sota-v85-frontier-sota.ipynb',
 ]
 src_nb_path = next(p for p in src_nb_candidates if p.is_file())
 print(f"[v93-builder] Loading base notebook from: {src_nb_path}")

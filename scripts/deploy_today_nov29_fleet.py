@@ -21,7 +21,7 @@ FLEET = [
     {
         "id": "v141",
         "slug": "abhishek6545/casmi26-sota-v141-dreams-d2-x1full-vt",
-        "dir": "kaggle_v141_kernel",
+        "dir": "kernels/history/kaggle_v141_kernel",
         "message": "Research SOTA v141: DreamsFP D2 + x1full + FPNet A/B Core (Main, PubChem, 47.7M VT)",
         "pushed": False,
         "kernel_version": 1,
@@ -33,7 +33,7 @@ FLEET = [
     {
         "id": "v142",
         "slug": "abhishek6545/casmi26-sota-v142-spec2mol-np-full",
-        "dir": "kaggle_v142_kernel",
+        "dir": "kernels/history/kaggle_v142_kernel",
         "message": "Research SOTA v142: Scaffold-Disjoint Spec2Mol-NP (FP+Contrastive) + DreamsFP D2 + x1full",
         "pushed": False,
         "kernel_version": 1,
@@ -45,7 +45,7 @@ FLEET = [
     {
         "id": "v143",
         "slug": "abhishek6545/casmi26-sota-v143-spec2mol-tail-rescue",
-        "dir": "kaggle_v143_kernel",
+        "dir": "kernels/history/kaggle_v143_kernel",
         "message": "Research SOTA v143: Spec2Mol-NP + Scale-Matched Tail Rescue (w_top=0.35, rescue=3)",
         "pushed": False,
         "kernel_version": 1,
@@ -57,7 +57,7 @@ FLEET = [
     {
         "id": "v144",
         "slug": "abhishek6545/casmi26-sota-v144-polarity-vt-aprior",
-        "dir": "kaggle_v144_kernel",
+        "dir": "kernels/history/kaggle_v144_kernel",
         "message": "Research SOTA v144: Polarity-Conditioned Spec2Mol-NP + Tuned VT + APRIOR(0.70) + E270",
         "pushed": False,
         "kernel_version": 1,
@@ -69,7 +69,7 @@ FLEET = [
     {
         "id": "v145",
         "slug": "abhishek6545/casmi26-sota-v145-gold-spec2mol-apex",
-        "dir": "kaggle_v145_kernel",
+        "dir": "kernels/history/kaggle_v145_kernel",
         "message": "Research SOTA v145: Ozertuu Gold + Spec2Mol-NP + DreamsFP D2 + x1full + E180X 1.1.0",
         "pushed": False,
         "kernel_version": 1,

@@ -16,8 +16,8 @@ import ast
 import json
 import os
 
-BASE_NB_PATH = "kaggle_v22_kernel/casmi26-v22.ipynb"
-OUT_DIR = "kaggle_v26_neg_kernel"
+BASE_NB_PATH = "kernels/history/kaggle_v22_kernel/casmi26-v22.ipynb"
+OUT_DIR = "kernels/history/kaggle_v26_neg_kernel"
 OUT_NB_PATH = os.path.join(OUT_DIR, "casmi26-v26-neg.ipynb")
 OUT_META_PATH = os.path.join(OUT_DIR, "kernel-metadata.json")
 
@@ -261,12 +261,12 @@ with open(OUT_NB_PATH, "w", encoding="utf-8") as f:
 print(f"Saved v26_neg notebook: {OUT_NB_PATH}")
 
 # Also save directly in root/working as v26_NEG_only.ipynb per user request
-with open("v26_NEG_only.ipynb", "w", encoding="utf-8") as f:
+with open("kernels/notebooks/v26_NEG_only.ipynb", "w", encoding="utf-8") as f:
     json.dump(nb, f, indent=1)
 print("Saved root notebook: v26_NEG_only.ipynb")
 
 # ── 7. Write kernel metadata ──────────────────────────────────────────────────
-with open("kaggle_v22_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v22_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     meta = json.load(f)
 
 meta["id"] = "abhishek6545/casmi26-apex-sovereign-titan-v26"

@@ -22,8 +22,8 @@ import ast
 import json
 import os
 
-BASE_V28_PATH = "kaggle_v28_kernel/casmi26-v28.ipynb"
-V29_DIR = "kaggle_v29_kernel"
+BASE_V28_PATH = "kernels/history/kaggle_v28_kernel/casmi26-v28.ipynb"
+V29_DIR = "kernels/history/kaggle_v29_kernel"
 V29_NB_PATH = os.path.join(V29_DIR, "casmi26-v29.ipynb")
 V29_META_PATH = os.path.join(V29_DIR, "kernel-metadata.json")
 
@@ -127,7 +127,7 @@ with open(V29_NB_PATH, "w", encoding="utf-8") as f:
 print(f"Saved v29 notebook: {V29_NB_PATH}")
 
 # ── 6. Write v29 kernel metadata with THEOBROMA dataset attached ───────────────
-with open("kaggle_v28_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v28_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     meta = json.load(f)
 
 meta["id"] = "abhishek6545/casmi26-apex-sovereign-titan-v29"

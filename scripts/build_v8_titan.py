@@ -3,7 +3,7 @@ import os
 import copy
 import re
 
-os.makedirs('kaggle_v8_kernel', exist_ok=True)
+os.makedirs('kernels/history/kaggle_v8_kernel', exist_ok=True)
 
 # 1. Write kernel-metadata.json
 metadata = {
@@ -40,12 +40,12 @@ metadata = {
     ]
 }
 
-with open('kaggle_v8_kernel/kernel-metadata.json', 'w') as f:
+with open('kernels/history/kaggle_v8_kernel/kernel-metadata.json', 'w') as f:
     json.dump(metadata, f, indent=2)
 print("Wrote kaggle_v8_kernel/kernel-metadata.json")
 
 # 2. Load v6 notebook as base (verified 0.438)
-with open('kaggle_v6_kernel/casmi26-v6.ipynb', 'r', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v6_kernel/casmi26-v6.ipynb', 'r', encoding='utf-8') as f:
     nb = json.load(f)
 
 print(f"Loaded v6 notebook with {len(nb['cells'])} cells.")
@@ -280,7 +280,7 @@ nb['cells'].append(cell25)
 print(f"Appended Cell 25. Total cells in v8: {len(nb['cells'])}")
 
 # Save v8 notebook
-with open('kaggle_v8_kernel/casmi26-v8.ipynb', 'w', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v8_kernel/casmi26-v8.ipynb', 'w', encoding='utf-8') as f:
     json.dump(nb, f, indent=1)
 
 print("Generated kaggle_v8_kernel/casmi26-v8.ipynb successfully!")

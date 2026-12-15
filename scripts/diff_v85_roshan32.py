@@ -1,7 +1,7 @@
 import json
 import difflib
 
-nb1_path = 'kaggle_v85_kernel/casmi26-apex-sota-v85-frontier-sota.ipynb'
+nb1_path = 'kernels/history/kaggle_v85_kernel/casmi26-apex-sota-v85-frontier-sota.ipynb'
 nb2_path = 'artifacts/ref_kernels/roshanrobinc_casmi26-sovereignzenith-v32-apex-0-486-sota/casmi26-sovereignzenith-v32-apex-0-486-sota.ipynb'
 
 with open(nb1_path, encoding='utf-8') as f:

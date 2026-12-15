@@ -75,10 +75,10 @@ def write_status(poll):
 def push_v38():
     log('pushing v38 (GPU slot freed)')
     try:
-        r = subprocess.run(['kaggle', 'kernels', 'push', '-p', 'kaggle_v38_kernel'],
+        r = subprocess.run(['kaggle', 'kernels', 'push', '-p', 'kernels/history/kaggle_v38_kernel'],
                            capture_output=True, text=True, cwd=ROOT)
     except FileNotFoundError:
-        r = subprocess.run([sys.executable, '-m', 'kaggle', 'kernels', 'push', '-p', 'kaggle_v38_kernel'],
+        r = subprocess.run([sys.executable, '-m', 'kaggle', 'kernels', 'push', '-p', 'kernels/history/kaggle_v38_kernel'],
                            capture_output=True, text=True, cwd=ROOT)
     out = (r.stdout or '') + (r.stderr or '')
     log('push v38 rc=%d | %s' % (r.returncode, out.strip().replace('\n', ' | ')[:400]))

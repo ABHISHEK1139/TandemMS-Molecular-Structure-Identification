@@ -29,7 +29,7 @@ TARGETS = [
     {
         'version': 'v62',
         'slug': 'abhishek6545/casmi26-apex-sota-v62-continuous-neutral-loss',
-        'dir': 'kaggle_v62_kernel',
+        'dir': 'kernels/history/kaggle_v62_kernel',
         'message': 'Apex SOTA v62: Restored 0.478 v55 Base + Continuous Gaussian Neutral Loss Matching (Bounded Scale <= 0.035, Soft Hinge 0.15, Stoichiometric Feasibility) + In-Pool Dedup on (CUSTOM, V2)',
         'json_path': 'artifacts/validation/v62_submission.json',
         'out_dir': 'artifacts/kernel_out_v62',
@@ -40,7 +40,7 @@ TARGETS = [
     {
         'version': 'v63',
         'slug': 'abhishek6545/casmi26-apex-sota-v63-vendor-suppression',
-        'dir': 'kaggle_v63_kernel',
+        'dir': 'kernels/history/kaggle_v63_kernel',
         'message': 'Apex SOTA v63: Restored 0.478 v55 Base + Calibrated Algebraic Sigmoid Vendor Density Suppression (Soft Knee at 2.0, NP Propensity Shield, Bounded Attenuation in [0.96, 1.00]) + In-Pool Dedup on (CUSTOM, V2)',
         'json_path': 'artifacts/validation/v63_submission.json',
         'out_dir': 'artifacts/kernel_out_v63',
@@ -51,7 +51,7 @@ TARGETS = [
     {
         'version': 'v64',
         'slug': 'abhishek6545/casmi26-apex-sota-v64-donor-analog-fix',
-        'dir': 'kaggle_v64_kernel',
+        'dir': 'kernels/history/kaggle_v64_kernel',
         'message': 'Apex SOTA v64: Restored 0.478 v55 Base + Authentic Reference Library Donor Retrieval Fix (spec_map > 0, Anti-Self-Referential Rule, Quadratic Smooth Bonus in [0, 0.015]) + In-Pool Dedup on (CUSTOM, V2)',
         'json_path': 'artifacts/validation/v64_submission.json',
         'out_dir': 'artifacts/kernel_out_v64',
@@ -62,7 +62,7 @@ TARGETS = [
     {
         'version': 'v65',
         'slug': 'abhishek6545/casmi26-apex-sota-v65-depth3-continuous-fusion',
-        'dir': 'kaggle_v65_kernel',
+        'dir': 'kernels/history/kaggle_v65_kernel',
         'message': 'Apex SOTA v65: Restored 0.478 v55 Base + Clean Depth-3 Physical Cleavage & Continuous Fusion Refinement (w_fwd=0.03, tanh neural confidence w_nz=0.02, continuous E2 RRF w_e2=0.08) + In-Pool Dedup on (CUSTOM, V2)',
         'json_path': 'artifacts/validation/v65_submission.json',
         'out_dir': 'artifacts/kernel_out_v65',

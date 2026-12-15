@@ -5,7 +5,7 @@ import sys
 print('Pushing kaggle_v45_kernel...')
 for attempt in range(1, 5):
     try:
-        res = subprocess.run(['kaggle', 'kernels', 'push', '-p', 'kaggle_v45_kernel'], 
+        res = subprocess.run(['kaggle', 'kernels', 'push', '-p', 'kernels/history/kaggle_v45_kernel'], 
                              capture_output=True, text=True, check=False)
         print(f'[Attempt {attempt}] stdout: {res.stdout.strip()}')
         print(f'[Attempt {attempt}] stderr: {res.stderr.strip()}')

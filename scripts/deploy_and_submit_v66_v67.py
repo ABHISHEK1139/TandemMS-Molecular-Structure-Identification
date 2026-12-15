@@ -31,7 +31,7 @@ TARGETS = [
     {
         'version': 'v66',
         'slug': 'abhishek6545/casmi26-apex-sota-v66-canonical-tautomer-dedup',
-        'dir': 'kaggle_v66_kernel',
+        'dir': 'kernels/history/kaggle_v66_kernel',
         'message': 'Apex SOTA v66: Canonical Tautomer-Skeletal Deduplication (TautomerEnumerator().Canonicalize + RemoveStereochemistry) + Formula-Consistent Slot Reclaim on (CUSTOM, V2) + Golden Prior Balance (w_phys=0.20, w_pop=0.14, w_spec=0.05, w_np=0.03, w_e2=0.06)',
         'json_path': 'artifacts/validation/v66_submission.json',
         'out_dir': 'artifacts/kernel_out_v66',
@@ -42,7 +42,7 @@ TARGETS = [
     {
         'version': 'v67',
         'slug': 'abhishek6545/casmi26-apex-sota-v67-5gate-leader-promotion',
-        'dir': 'kaggle_v67_kernel',
+        'dir': 'kernels/history/kaggle_v67_kernel',
         'message': 'Apex SOTA v67: Strict 5-Gate Orthogonally-Gated Class-2 Leader Promotion (Class-2 lib_max < 0.85, same formula, frag margin >= 0.080, neural nr_c2==1 & nr_c1>=3, energy votes >= 70%) + Sub-Threshold Library Damping + Canonical Tautomer Dedup',
         'json_path': 'artifacts/validation/v67_submission.json',
         'out_dir': 'artifacts/kernel_out_v67',

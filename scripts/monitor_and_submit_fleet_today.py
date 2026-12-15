@@ -26,14 +26,14 @@ FLEET = {
         "desc": "Apex SOTA v80: Pure CrossModalRerankerV2.1 + Complete Base Prior + Sovereign Match Shield (Rank 1 Locked)",
         "submitted": False,
         "ref": None,
-        "kernel_dir": "kaggle_v80_kernel",
+        "kernel_dir": "kernels/history/kaggle_v80_kernel",
     },
     "v81": {
         "slug": "abhishek6545/casmi26-apex-v81-gated-leader-promotion",
         "desc": "Apex SOTA v81: Gated Neural Leader Promotion (lib_max < 0.90, rk_margin >= 1.50 std) + Sovereign Match Shield",
         "submitted": False,
         "ref": None,
-        "kernel_dir": "kaggle_v81_kernel",
+        "kernel_dir": "kernels/history/kaggle_v81_kernel",
     },
 }
 

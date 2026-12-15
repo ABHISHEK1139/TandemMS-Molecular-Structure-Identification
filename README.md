@@ -91,7 +91,10 @@ MoleculeID-MS/
 ├── src/                                             # Reusable library code (core, data, models, search, inference)
 ├── scripts/                                         # Versioned kernel builders (build_v163/v164/v165/v168/v169), swarm & audits
 ├── bundles/                                         # Compact saved model weights & standalone inference scripts (v164_ens52, choice79_v169, v25_gbdt36)
-├── kaggle_v5_kernel/ .. kaggle_v169_cpu_bounded_kernel/  # Complete versioned Kaggle submission notebooks & metadata
+├── kernels/                                         # Cleanly organized Kaggle notebooks (NOT cluttering root)
+│   ├── final_submissions/                           # Final Top-5 & Dec 14 builds (v162, v163, v164, v168_strict_cpu, v169_cpu)
+│   ├── history/                                     # Historical campaign notebooks (v5..v159, including #4 v156 & #5 v153/v154)
+│   └── notebooks/                                   # Adduct research notebooks (v25_NH4_only, v26_NEG_only)
 ├── docs/
 │   ├── TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md      # Master index linking Top 5 models & technique guides
 │   ├── RESUME_AND_RECOVERY_GUIDE.md                 # Fresh-PC clone, dataset restore & setup instructions

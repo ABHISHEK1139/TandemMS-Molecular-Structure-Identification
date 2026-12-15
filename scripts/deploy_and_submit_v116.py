@@ -19,7 +19,7 @@ from kaggle.api.kaggle_api_extended import KaggleApi
 
 COMPETITION = "enveda-CASMI26-molecule-id-mass-spectra"
 ROOT = Path(__file__).resolve().parent.parent
-KERNEL_DIR = ROOT / "kaggle_v116_kernel"
+KERNEL_DIR = ROOT / "kernels/history/kaggle_v116_kernel"
 KERNEL_SLUG = "abhishek6545/casmi26-apex-sota-v116-train-retrieval"
 SUBMISSION_MESSAGE = "Apex SOTA v116: Train-Spectrum Retrieval Frontier (1.15M train spectra cosine>=0.97 + Sovereign Shield + N-1c Network)"
 RECORD_FILE = ROOT / "artifacts" / "validation" / "v116_result.json"

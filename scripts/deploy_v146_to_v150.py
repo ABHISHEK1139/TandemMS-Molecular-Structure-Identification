@@ -15,7 +15,7 @@ OUT_PATH = ROOT / "artifacts" / "validation" / "v146_v150_submissions.json"
 TARGETS = [
     {
         "id": "v146",
-        "dir": "kaggle_v146_kernel",
+        "dir": "kernels/history/kaggle_v146_kernel",
         "slug": "abhishek6545/casmi26-sota-v146-vt-d2-s2m-isolated",
         "message": "CASMI26 SOTA v146: Isolated VT upgrade (scale-locked D2 + v2/x1 + 0.20 Spec2MolNP ct; Main v1+v80 & PC untouched)",
         "pushed": False,
@@ -27,7 +27,7 @@ TARGETS = [
     },
     {
         "id": "v147",
-        "dir": "kaggle_v147_kernel",
+        "dir": "kernels/history/kaggle_v147_kernel",
         "slug": "abhishek6545/casmi26-sota-v147-main-contrastive-only",
         "message": "CASMI26 SOTA v147: Isolated Main pure-contrastive (0.55 v1+v80 + 0.25 x1full + 0.20 Spec2MolNP ct; zero D2/FPA; PC & VT untouched)",
         "pushed": False,
@@ -39,7 +39,7 @@ TARGETS = [
     },
     {
         "id": "v148",
-        "dir": "kaggle_v148_kernel",
+        "dir": "kernels/history/kaggle_v148_kernel",
         "slug": "abhishek6545/casmi26-sota-v148-main-contrastive-d2cal",
         "message": "CASMI26 SOTA v148: Isolated Main contrastive + calibrated D2 (0.50 v1+v80 + 0.20 x1 + 0.15 s2m_ct + 0.10 D2_tan + 0.10 D2_cos; PC & VT untouched)",
         "pushed": False,
@@ -51,7 +51,7 @@ TARGETS = [
     },
     {
         "id": "v149",
-        "dir": "kaggle_v149_kernel",
+        "dir": "kernels/history/kaggle_v149_kernel",
         "slug": "abhishek6545/casmi26-sota-v149-pc-scalelocked-d2",
         "message": "CASMI26 SOTA v149: Isolated scale-locked PubChem DreamsFP D2 (drop_fold0=False, cal_factor=0.91; Main & VT untouched)",
         "pushed": False,
@@ -63,7 +63,7 @@ TARGETS = [
     },
     {
         "id": "v150",
-        "dir": "kaggle_v150_kernel",
+        "dir": "kernels/history/kaggle_v150_kernel",
         "slug": "abhishek6545/casmi26-sota-v150-clean-synergy-s2m-d2",
         "message": "CASMI26 SOTA v150: Clean synergy (v146 VT + v148 Main contrastive/D2Cal + v149 scale-locked PC on 0.509 base)",
         "pushed": False,

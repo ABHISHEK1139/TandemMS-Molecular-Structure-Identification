@@ -31,10 +31,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 # Paths to kernels
-V62_NB = REPO_ROOT / 'kaggle_v62_kernel' / 'casmi26-v62-neutral-loss.ipynb'
-V63_NB = REPO_ROOT / 'kaggle_v63_kernel' / 'casmi26-v63-vendor-suppression.ipynb'
-V64_NB = REPO_ROOT / 'kaggle_v64_kernel' / 'casmi26-v64-donor-analog-fix.ipynb'
-V65_NB = REPO_ROOT / 'kaggle_v65_kernel' / 'casmi26-v65-depth3-continuous-fusion.ipynb'
+V62_NB = REPO_ROOT / 'kernels/history/kaggle_v62_kernel' / 'casmi26-v62-neutral-loss.ipynb'
+V63_NB = REPO_ROOT / 'kernels/history/kaggle_v63_kernel' / 'casmi26-v63-vendor-suppression.ipynb'
+V64_NB = REPO_ROOT / 'kernels/history/kaggle_v64_kernel' / 'casmi26-v64-donor-analog-fix.ipynb'
+V65_NB = REPO_ROOT / 'kernels/history/kaggle_v65_kernel' / 'casmi26-v65-depth3-continuous-fusion.ipynb'
 
 # Supporting test data
 V56_DIR = REPO_ROOT / 'artifacts' / 'kernel_out_v56'
@@ -554,10 +554,10 @@ class TestObjective4InterfaceAndOfflineConformance:
         assert 'Official RDKit wheel' in c9_src, f"[{nb_name}] Cell 9 missing Official RDKit wheel stage"
 
     @pytest.mark.parametrize('meta_dir,meta_name,expected_id,expected_file', [
-        (REPO_ROOT / 'kaggle_v62_kernel', 'v62', 'abhishek6545/casmi26-apex-sota-v62-continuous-neutral-loss', 'casmi26-v62-neutral-loss.ipynb'),
-        (REPO_ROOT / 'kaggle_v63_kernel', 'v63', 'abhishek6545/casmi26-apex-sota-v63-vendor-suppression', 'casmi26-v63-vendor-suppression.ipynb'),
-        (REPO_ROOT / 'kaggle_v64_kernel', 'v64', 'abhishek6545/casmi26-apex-sota-v64-donor-analog-fix', 'casmi26-v64-donor-analog-fix.ipynb'),
-        (REPO_ROOT / 'kaggle_v65_kernel', 'v65', 'abhishek6545/casmi26-apex-sota-v65-depth3-continuous-fusion', 'casmi26-v65-depth3-continuous-fusion.ipynb'),
+        (REPO_ROOT / 'kernels/history/kaggle_v62_kernel', 'v62', 'abhishek6545/casmi26-apex-sota-v62-continuous-neutral-loss', 'casmi26-v62-neutral-loss.ipynb'),
+        (REPO_ROOT / 'kernels/history/kaggle_v63_kernel', 'v63', 'abhishek6545/casmi26-apex-sota-v63-vendor-suppression', 'casmi26-v63-vendor-suppression.ipynb'),
+        (REPO_ROOT / 'kernels/history/kaggle_v64_kernel', 'v64', 'abhishek6545/casmi26-apex-sota-v64-donor-analog-fix', 'casmi26-v64-donor-analog-fix.ipynb'),
+        (REPO_ROOT / 'kernels/history/kaggle_v65_kernel', 'v65', 'abhishek6545/casmi26-apex-sota-v65-depth3-continuous-fusion', 'casmi26-v65-depth3-continuous-fusion.ipynb'),
     ])
     def test_kernel_metadata_offline_and_gpu(self, meta_dir, meta_name, expected_id, expected_file):
         """Confirm kernel-metadata.json specifies enable_gpu: true, enable_internet: false, and correct IDs."""

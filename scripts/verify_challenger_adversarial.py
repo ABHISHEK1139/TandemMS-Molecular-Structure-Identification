@@ -340,10 +340,10 @@ def test_3_frontier_fleet_notebook_and_asset_stress() -> dict:
     print("="*80)
 
     fleet = [
-        ("v72", "kaggle_v72_kernel", "casmi26-v72.ipynb", "abhishek6545/casmi26-apex-v72-pure-v2-482", []),
-        ("v73", "kaggle_v73_kernel", "casmi26-v73.ipynb", "abhishek6545/casmi26-apex-v73-481-physical-merge", []),
-        ("v74", "kaggle_v74_kernel", "casmi26-v74.ipynb", "abhishek6545/casmi26-apex-v74-np-library-conditional", ["qwertykeypadapple/casmi26-lotus-candidates"]),
-        ("v75", "kaggle_v75_kernel", "casmi26-v75.ipynb", "abhishek6545/casmi26-apex-v75-class3-conditional", [])
+        ("v72", "kernels/history/kaggle_v72_kernel", "casmi26-v72.ipynb", "abhishek6545/casmi26-apex-v72-pure-v2-482", []),
+        ("v73", "kernels/history/kaggle_v73_kernel", "casmi26-v73.ipynb", "abhishek6545/casmi26-apex-v73-481-physical-merge", []),
+        ("v74", "kernels/history/kaggle_v74_kernel", "casmi26-v74.ipynb", "abhishek6545/casmi26-apex-v74-np-library-conditional", ["qwertykeypadapple/casmi26-lotus-candidates"]),
+        ("v75", "kernels/history/kaggle_v75_kernel", "casmi26-v75.ipynb", "abhishek6545/casmi26-apex-v75-class3-conditional", [])
     ]
 
     base_required_datasets = [

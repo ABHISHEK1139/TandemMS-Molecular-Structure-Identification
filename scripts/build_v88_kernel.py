@@ -18,11 +18,11 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kaggle_v88_kernel'
+out_dir = 'kernels/history/kaggle_v88_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # 1. Load v87 notebook as base
-src_nb_path = 'kaggle_v87_kernel/casmi26-apex-sota-v87-deep-extlib-sota.ipynb'
+src_nb_path = 'kernels/history/kaggle_v87_kernel/casmi26-apex-sota-v87-deep-extlib-sota.ipynb'
 with open(src_nb_path, encoding='utf-8') as f:
     nb = json.load(f)
 

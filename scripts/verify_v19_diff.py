@@ -2,10 +2,10 @@
 
 import json
 
-with open("kaggle_v17_kernel/casmi26-v17.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v17_kernel/casmi26-v17.ipynb", "r", encoding="utf-8") as f:
     nb17 = json.load(f)
 
-with open("kaggle_v19_kernel/casmi26-v19.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v19_kernel/casmi26-v19.ipynb", "r", encoding="utf-8") as f:
     nb19 = json.load(f)
 
 assert len(nb17["cells"]) == len(nb19["cells"]), f"Cell count mismatch: {len(nb17['cells'])} vs {len(nb19['cells'])}"

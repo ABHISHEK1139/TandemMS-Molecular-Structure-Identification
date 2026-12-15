@@ -2,7 +2,7 @@ import sys, json
 sys.stdout.reconfigure(encoding='utf-8')
 
 nb1 = json.load(open('artifacts/ref_kernels/bgunshui_0480/casmi26-480-neural-ensemble.ipynb', encoding='utf-8'))
-nb2 = json.load(open('kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb', encoding='utf-8'))
+nb2 = json.load(open('kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb', encoding='utf-8'))
 
 print(f"bgunshui cells: {len(nb1['cells'])}, v68 cells: {len(nb2['cells'])}")
 

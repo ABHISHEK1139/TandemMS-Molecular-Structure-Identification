@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KERNELS = {
     "v97": {
         "slug": "abhishek6545/casmi26-apex-sota-v97-frag25-v22",
-        "dir": str(ROOT / "kaggle_v97_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v97_kernel"),
         "message": "Apex SOTA v97: Sovereign v93 + Fixed v2.2 Reranker (MZ=20) + Dual-Gated Frag25 (w=0.75, mg=1.0, +0.034 holdout)",
         "pushed": True,
         "completed": False,
@@ -42,7 +42,7 @@ KERNELS = {
     },
     "v98": {
         "slug": "abhishek6545/casmi26-apex-sota-v98-frag25-r225",
-        "dir": str(ROOT / "kaggle_v98_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v98_kernel"),
         "message": "Apex SOTA v98: Sovereign v93 + Reranker v2.2 + Frag25 Pure R2-25 (Rank 1 strictly frozen, 0 damage, +0.032 holdout)",
         "pushed": True,
         "completed": False,
@@ -52,7 +52,7 @@ KERNELS = {
     },
     "v99": {
         "slug": "abhishek6545/casmi26-apex-sota-v99-frag25-apex",
-        "dir": str(ROOT / "kaggle_v99_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v99_kernel"),
         "message": "Apex SOTA v99: Frontier Apex Sovereign v93 + Max-Gain Frag25 (w=1.0) + TimsTOF v2.2 (+0.042 holdout, 6 rescues)",
         "pushed": False,
         "completed": False,

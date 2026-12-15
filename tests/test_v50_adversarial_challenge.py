@@ -21,7 +21,7 @@ from rdkit.Chem import rdMolDescriptors
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-NB_PATH = REPO_ROOT / 'kaggle_v50_kernel' / 'casmi26-v50-depth3-unclamped.ipynb'
+NB_PATH = REPO_ROOT / 'kernels/history/kaggle_v50_kernel' / 'casmi26-v50-depth3-unclamped.ipynb'
 
 
 def get_cell10_code():

@@ -178,7 +178,7 @@ except Exception as e:
 
 def build_v126():
     """Build v126: APRIOR + UNIQ 1.1 Core (Verified 0.498 SOTA)."""
-    target_dir = ROOT / "kaggle_v126_kernel"
+    target_dir = ROOT / "kernels/history/kaggle_v126_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v126-aprior-uniq-0498"
     title = "CASMI26 Apex SOTA v126 APRIOR UNIQ 0498"
@@ -226,7 +226,7 @@ def build_v126():
 
 def build_v127():
     """Build v127: APRIOR + UNIQ 1.1 + Calibrated MEGx NP Prior."""
-    target_dir = ROOT / "kaggle_v127_kernel"
+    target_dir = ROOT / "kernels/history/kaggle_v127_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v127-aprior-uniq-megx"
     title = "CASMI26 Apex SOTA v127 APRIOR UNIQ MEGx"
@@ -282,7 +282,7 @@ def build_v127():
 
 def build_v128():
     """Build v128: APRIOR + UNIQ 1.1 + LOTUS Phytochemical Prior."""
-    target_dir = ROOT / "kaggle_v128_kernel"
+    target_dir = ROOT / "kernels/history/kaggle_v128_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v128-aprior-uniq-lotus"
     title = "CASMI26 Apex SOTA v128 APRIOR UNIQ LOTUS"
@@ -338,7 +338,7 @@ def build_v128():
 
 def build_v129():
     """Build v129: APRIOR with tuned lambda = 0.70 + UNIQ 1.1."""
-    target_dir = ROOT / "kaggle_v129_kernel"
+    target_dir = ROOT / "kernels/history/kaggle_v129_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v129-aprior-lam07-uniq"
     title = "CASMI26 Apex SOTA v129 APRIOR lam07 UNIQ"
@@ -391,7 +391,7 @@ def build_v129():
 
 def build_v130():
     """Build v130: Grand Apex 0.498+ Zenith (0.498 Core + MEGx + LOTUS)."""
-    target_dir = ROOT / "kaggle_v130_kernel"
+    target_dir = ROOT / "kernels/history/kaggle_v130_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v130-zenith-498-apex"
     title = "CASMI26 Apex SOTA v130 Zenith 498 Apex"

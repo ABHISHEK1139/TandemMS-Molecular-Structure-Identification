@@ -32,7 +32,7 @@ TARGETS = [
     {
         "id": "v142_fixed",
         "slug": "abhishek6545/casmi26-sota-v142-spec2mol-np-full",
-        "dir": "kaggle_v142_kernel",
+        "dir": "kernels/history/kaggle_v142_kernel",
         "min_version": 2,  # MUST be >= 2 so old v1 is never submitted!
         "message": "Research SOTA v142-fixed: DreamsFP D2(dot+tan+dn) + FPA(dot+tan) + x1full + Spec2Mol-NP contrastive",
         "repushed": False,
@@ -45,7 +45,7 @@ TARGETS = [
     {
         "id": "v145_fixed",
         "slug": "abhishek6545/casmi26-sota-v145-gold-spec2mol-apex",
-        "dir": "kaggle_v145_kernel",
+        "dir": "kernels/history/kaggle_v145_kernel",
         "min_version": 1,
         "message": "Research SOTA v145-fixed: Ozertuu Gold + calibrated DreamsFP D2 + Spec2Mol-NP contrastive + x1full",
         "repushed": False,

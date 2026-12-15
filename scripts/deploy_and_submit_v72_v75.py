@@ -33,25 +33,25 @@ TARGETS = [
     {
         "version": "v72",
         "slug": "abhishek6545/casmi26-apex-v72-pure-v2-482",
-        "dir": str(ROOT / "kaggle_v72_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v72_kernel"),
         "message": "Apex SOTA v72: Pure V2 Consensus Leader Order + Sovereign Match Shield (lib_max >= 0.90) + CUSTOM (0.25/0.75) Ranks 2-25",
     },
     {
         "version": "v73",
         "slug": "abhishek6545/casmi26-apex-v73-481-physical-merge",
-        "dir": str(ROOT / "kaggle_v73_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v73_kernel"),
         "message": "Apex SOTA v73: Variant M Physical Leader Merge with Hedged Leader Pinning [p[0], v[0]] + Sovereign Match Shield (lib_max >= 0.90)",
     },
     {
         "version": "v74",
         "slug": "abhishek6545/casmi26-apex-v74-np-library-conditional",
-        "dir": str(ROOT / "kaggle_v74_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v74_kernel"),
         "message": "Apex SOTA v74: LOTUS NP-Augmented Prior + Sovereign Match Shield (lib_max >= 0.90) + In-Pool Canonical Tautomer Dedup",
     },
     {
         "version": "v75",
         "slug": "abhishek6545/casmi26-apex-v75-class3-conditional",
-        "dir": str(ROOT / "kaggle_v75_kernel"),
+        "dir": str(ROOT / "kernels/history/kaggle_v75_kernel"),
         "message": "Apex SOTA v75: Class-2/3 Conditional Weight Policy + Sovereign Match Shield (lib_max >= 0.90) + In-Pool Canonical Tautomer Dedup",
     },
 ]

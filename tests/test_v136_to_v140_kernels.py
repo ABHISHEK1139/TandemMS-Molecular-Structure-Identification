@@ -9,11 +9,11 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 KERNELS = [
-    ("v136", "kaggle_v136_kernel", "casmi26-apex-sota-v136-vt509-e180x11.ipynb", "abhishek6545/casmi26-apex-sota-v136-vt509-e180x11"),
-    ("v137", "kaggle_v137_kernel", "casmi26-apex-sota-v137-vt509-aprior-smax.ipynb", "abhishek6545/casmi26-apex-sota-v137-vt509-aprior-smax"),
-    ("v138", "kaggle_v138_kernel", "casmi26-apex-sota-v138-vt509-npf-c125.ipynb", "abhishek6545/casmi26-apex-sota-v138-vt509-npf-c125"),
-    ("v139", "kaggle_v139_kernel", "casmi26-apex-sota-v139-vt509-axv-npf.ipynb", "abhishek6545/casmi26-apex-sota-v139-vt509-axv-npf"),
-    ("v140", "kaggle_v140_kernel", "casmi26-apex-sota-v140-ozertuu-gold-apex.ipynb", "abhishek6545/casmi26-apex-sota-v140-ozertuu-gold-apex"),
+    ("v136", "kernels/history/kaggle_v136_kernel", "casmi26-apex-sota-v136-vt509-e180x11.ipynb", "abhishek6545/casmi26-apex-sota-v136-vt509-e180x11"),
+    ("v137", "kernels/history/kaggle_v137_kernel", "casmi26-apex-sota-v137-vt509-aprior-smax.ipynb", "abhishek6545/casmi26-apex-sota-v137-vt509-aprior-smax"),
+    ("v138", "kernels/history/kaggle_v138_kernel", "casmi26-apex-sota-v138-vt509-npf-c125.ipynb", "abhishek6545/casmi26-apex-sota-v138-vt509-npf-c125"),
+    ("v139", "kernels/history/kaggle_v139_kernel", "casmi26-apex-sota-v139-vt509-axv-npf.ipynb", "abhishek6545/casmi26-apex-sota-v139-vt509-axv-npf"),
+    ("v140", "kernels/history/kaggle_v140_kernel", "casmi26-apex-sota-v140-ozertuu-gold-apex.ipynb", "abhishek6545/casmi26-apex-sota-v140-ozertuu-gold-apex"),
 ]
 
 

@@ -15,11 +15,11 @@ import build_v141_to_v145_suite as b141  # noqa: E402
 
 
 KERNEL_SPECS = [
-    ("kaggle_v141_kernel", "casmi26-sota-v141-dreams-d2-x1full-vt.ipynb", False),
-    ("kaggle_v142_kernel", "casmi26-sota-v142-spec2mol-np-full.ipynb", True),
-    ("kaggle_v143_kernel", "casmi26-sota-v143-spec2mol-tail-rescue.ipynb", True),
-    ("kaggle_v144_kernel", "casmi26-sota-v144-polarity-vt-aprior.ipynb", True),
-    ("kaggle_v145_kernel", "casmi26-sota-v145-gold-spec2mol-apex.ipynb", True),
+    ("kernels/history/kaggle_v141_kernel", "casmi26-sota-v141-dreams-d2-x1full-vt.ipynb", False),
+    ("kernels/history/kaggle_v142_kernel", "casmi26-sota-v142-spec2mol-np-full.ipynb", True),
+    ("kernels/history/kaggle_v143_kernel", "casmi26-sota-v143-spec2mol-tail-rescue.ipynb", True),
+    ("kernels/history/kaggle_v144_kernel", "casmi26-sota-v144-polarity-vt-aprior.ipynb", True),
+    ("kernels/history/kaggle_v145_kernel", "casmi26-sota-v145-gold-spec2mol-apex.ipynb", True),
 ]
 
 

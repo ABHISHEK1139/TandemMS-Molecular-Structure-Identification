@@ -11,11 +11,11 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kaggle_v69_kernel'
+out_dir = 'kernels/history/kaggle_v69_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # 1. Load verified v68 baseline notebook
-src_nb_path = 'kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+src_nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
 with open(src_nb_path, encoding='utf-8') as f:
     nb = json.load(f)
 

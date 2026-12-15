@@ -22,8 +22,8 @@ import ast
 import json
 import os
 
-BASE_V29_PATH = "kaggle_v29_kernel/casmi26-v29.ipynb"
-V30_DIR = "kaggle_v30_kernel"
+BASE_V29_PATH = "kernels/history/kaggle_v29_kernel/casmi26-v29.ipynb"
+V30_DIR = "kernels/history/kaggle_v30_kernel"
 V30_NB_PATH = os.path.join(V30_DIR, "casmi26-v30.ipynb")
 V30_META_PATH = os.path.join(V30_DIR, "kernel-metadata.json")
 
@@ -130,7 +130,7 @@ with open(V30_NB_PATH, "w", encoding="utf-8") as f:
 print(f"Saved v30 notebook: {V30_NB_PATH}")
 
 # ── 5. Write v30 kernel metadata ──────────────────────────────────────────────
-with open("kaggle_v29_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v29_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     meta = json.load(f)
 
 meta["id"] = "abhishek6545/casmi26-apex-sovereign-titan-v30"

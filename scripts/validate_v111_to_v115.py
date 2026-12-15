@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 for ver in ['v111', 'v112', 'v113', 'v114', 'v115']:
-    k_dir = Path(f'kaggle_{ver}_kernel')
+    k_dir = Path(f'kernels/history/kaggle_{ver}_kernel')
     nb_files = list(k_dir.glob('*.ipynb'))
     if not nb_files:
         print(f"Missing notebook in {k_dir}")

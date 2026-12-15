@@ -2,7 +2,7 @@ import sys
 import json
 
 sys.stdout.reconfigure(encoding='utf-8')
-with open('kaggle_v86_kernel/casmi26-apex-sota-v86-top-tier-breakthrough.ipynb', encoding='utf-8') as f:
+with open('kernels/history/kaggle_v86_kernel/casmi26-apex-sota-v86-top-tier-breakthrough.ipynb', encoding='utf-8') as f:
     nb = json.load(f)
 
 for i, cell in enumerate(nb['cells']):

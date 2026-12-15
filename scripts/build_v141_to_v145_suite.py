@@ -561,7 +561,7 @@ def build_all(commit_mode: str = "fast"):
     )
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v141_kernel",
+        ROOT / "kernels/history/kaggle_v141_kernel",
         "casmi26-sota-v141-dreams-d2-x1full-vt.ipynb",
         "abhishek6545/casmi26-sota-v141-dreams-d2-x1full-vt",
         "CASMI26 SOTA v141 Dreams D2 x1full VT",
@@ -581,7 +581,7 @@ def build_all(commit_mode: str = "fast"):
     )
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v142_kernel",
+        ROOT / "kernels/history/kaggle_v142_kernel",
         "casmi26-sota-v142-spec2mol-np-full.ipynb",
         "abhishek6545/casmi26-sota-v142-spec2mol-np-full",
         "CASMI26 SOTA v142 Spec2Mol-NP Full",
@@ -601,7 +601,7 @@ def build_all(commit_mode: str = "fast"):
     )
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v143_kernel",
+        ROOT / "kernels/history/kaggle_v143_kernel",
         "casmi26-sota-v143-spec2mol-tail-rescue.ipynb",
         "abhishek6545/casmi26-sota-v143-spec2mol-tail-rescue",
         "CASMI26 SOTA v143 Spec2Mol Tail Rescue",
@@ -632,7 +632,7 @@ def build_all(commit_mode: str = "fast"):
     )
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v144_kernel",
+        ROOT / "kernels/history/kaggle_v144_kernel",
         "casmi26-sota-v144-polarity-vt-aprior.ipynb",
         "abhishek6545/casmi26-sota-v144-polarity-vt-aprior",
         "CASMI26 SOTA v144 Polarity VT APRIOR",
@@ -663,7 +663,7 @@ def build_all(commit_mode: str = "fast"):
     )
     _finalize_and_write(
         nb,
-        ROOT / "kaggle_v145_kernel",
+        ROOT / "kernels/history/kaggle_v145_kernel",
         "casmi26-sota-v145-gold-spec2mol-apex.ipynb",
         "abhishek6545/casmi26-sota-v145-gold-spec2mol-apex",
         "CASMI26 SOTA v145 Gold Spec2Mol Apex",

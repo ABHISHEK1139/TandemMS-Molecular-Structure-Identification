@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_fixed_reranker_end_to_end():
     # 1. Extract Cell 15 code from casmi26-v78.ipynb
-    nb_path = ROOT / "kaggle_v78_kernel" / "casmi26-v78.ipynb"
+    nb_path = ROOT / "kernels/history/kaggle_v78_kernel" / "casmi26-v78.ipynb"
     with open(nb_path, "r", encoding="utf-8") as f:
         nb = json.load(f)
     c15 = "".join(nb["cells"][15]["source"])

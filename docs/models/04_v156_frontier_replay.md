@@ -3,7 +3,7 @@
 - **Rank:** **#4 Best Private Leaderboard Model (`0.364` Private · `0.524` Public)**
 - **Kaggle Kernel:** `abhishek6545/casmi26-v156-frontier-0-524-replay` (`GPU`, `is_private=True`, `internet=False`)
 - **Kaggle Submissions:** `refs 59421298` / `59421303` (`2026-12-06 03:55 UTC`) — *paired `STRAT` decompositions `v158` (`ref 59604345`, `0.524` Pub / `0.364` Priv) & `v159` (`ref 59604348`, `0.523` Pub / `0.364` Priv)*
-- **Builder & Inspection Tools:** [`scripts/build_sota_submission_kernel.py`](../../scripts/build_sota_submission_kernel.py), [`scripts/inspect_frontier_notebook.py`](../../scripts/inspect_frontier_notebook.py), `kaggle_v156_kernel/`
+- **Builder & Inspection Tools:** [`scripts/build_sota_submission_kernel.py`](../../scripts/build_sota_submission_kernel.py), [`scripts/inspect_frontier_notebook.py`](../../scripts/inspect_frontier_notebook.py), `kernels/history/kaggle_v156_kernel/`
 - **Validation Receipts:** [`docs/validation/v156_v157_scored_results.json`](../validation/v156_v157_scored_results.json), [`docs/validation/v158_v159_strat_decomposition.json`](../validation/v158_v159_strat_decomposition.json), [`docs/reports/FINAL_CAMPAIGN_WRAPUP_20261209.md`](../reports/FINAL_CAMPAIGN_WRAPUP_20261209.md)
 
 ---

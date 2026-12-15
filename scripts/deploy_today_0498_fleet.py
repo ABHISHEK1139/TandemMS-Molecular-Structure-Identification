@@ -26,7 +26,7 @@ FLEET = [
     {
         "id": "v126",
         "slug": "abhishek6545/casmi26-apex-sota-v126-aprior-uniq-0498",
-        "dir": "kaggle_v126_kernel",
+        "dir": "kernels/history/kaggle_v126_kernel",
         "message": "Apex SOTA v126: APRIOR + UNIQ 1.1 Core (Verified 0.498 SOTA)",
         "pushed": True,
         "kernel_version": 1,
@@ -38,7 +38,7 @@ FLEET = [
     {
         "id": "v127",
         "slug": "abhishek6545/casmi26-apex-sota-v127-aprior-uniq-megx",
-        "dir": "kaggle_v127_kernel",
+        "dir": "kernels/history/kaggle_v127_kernel",
         "message": "Apex SOTA v127: APRIOR + UNIQ + Calibrated MEGx Secondary Metabolites (ranks 3-25)",
         "pushed": True,
         "kernel_version": 1,
@@ -50,7 +50,7 @@ FLEET = [
     {
         "id": "v128",
         "slug": "abhishek6545/casmi26-apex-sota-v128-aprior-uniq-lotus",
-        "dir": "kaggle_v128_kernel",
+        "dir": "kernels/history/kaggle_v128_kernel",
         "message": "Apex SOTA v128: APRIOR + UNIQ + LOTUS Phytochemical Prior (ranks 3-25)",
         "pushed": False,
         "kernel_version": 1,
@@ -62,7 +62,7 @@ FLEET = [
     {
         "id": "v129",
         "slug": "abhishek6545/casmi26-apex-sota-v129-aprior-lam07-uniq",
-        "dir": "kaggle_v129_kernel",
+        "dir": "kernels/history/kaggle_v129_kernel",
         "message": "Apex SOTA v129: Tuned APRIOR (lambda=0.70) + UNIQ 1.1 Dispute Resolution",
         "pushed": False,
         "kernel_version": 1,
@@ -74,7 +74,7 @@ FLEET = [
     {
         "id": "v130",
         "slug": "abhishek6545/casmi26-apex-sota-v130-zenith-498-apex",
-        "dir": "kaggle_v130_kernel",
+        "dir": "kernels/history/kaggle_v130_kernel",
         "message": "Apex SOTA v130: Grand Zenith 0.498+ (Core + MEGx + LOTUS Synergy)",
         "pushed": False,
         "kernel_version": 1,

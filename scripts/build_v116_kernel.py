@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_NB = ROOT / "artifacts" / "ref_kernels" / "gloria_0510" / "casmi26-0510-trainret-full.ipynb"
-TARGET_DIR = ROOT / "kaggle_v116_kernel"
+TARGET_DIR = ROOT / "kernels/history/kaggle_v116_kernel"
 TARGET_NB = TARGET_DIR / "casmi26-apex-sota-v116-train-retrieval.ipynb"
 METADATA_FILE = TARGET_DIR / "kernel-metadata.json"
 

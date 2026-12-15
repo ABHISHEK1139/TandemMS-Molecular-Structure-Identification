@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE_509 = ROOT / "artifacts" / "ref_kernels" / "goodpjw2008_enveda-casmi-virtual-np-e180x-1-1-lb-0-509" / "enveda-casmi-virtual-np-e180x-1-1-lb-0-509.ipynb"
 
 KERNELS = [
-    ("kaggle_v146_kernel", "casmi26-sota-v146-vt-d2-s2m-isolated.ipynb", False, False, True),
-    ("kaggle_v147_kernel", "casmi26-sota-v147-main-contrastive-only.ipynb", False, True, False),
-    ("kaggle_v148_kernel", "casmi26-sota-v148-main-contrastive-d2cal.ipynb", False, True, False),
-    ("kaggle_v149_kernel", "casmi26-sota-v149-pc-scalelocked-d2.ipynb", True, False, False),
-    ("kaggle_v150_kernel", "casmi26-sota-v150-clean-synergy-s2m-d2.ipynb", True, True, True),
+    ("kernels/history/kaggle_v146_kernel", "casmi26-sota-v146-vt-d2-s2m-isolated.ipynb", False, False, True),
+    ("kernels/history/kaggle_v147_kernel", "casmi26-sota-v147-main-contrastive-only.ipynb", False, True, False),
+    ("kernels/history/kaggle_v148_kernel", "casmi26-sota-v148-main-contrastive-d2cal.ipynb", False, True, False),
+    ("kernels/history/kaggle_v149_kernel", "casmi26-sota-v149-pc-scalelocked-d2.ipynb", True, False, False),
+    ("kernels/history/kaggle_v150_kernel", "casmi26-sota-v150-clean-synergy-s2m-d2.ipynb", True, True, True),
 ]
 
 

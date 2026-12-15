@@ -568,9 +568,9 @@ def test_scenario6_boundary_precision_cosine(tmp_path, tau_gold, sub_v, super_v)
 # ==============================================================================
 
 @pytest.mark.parametrize("kernel_dir,nb_name", [
-    ("kaggle_v90_kernel", "casmi26-apex-sota-v90-sovereign-shield.ipynb"),
-    ("kaggle_v91_kernel", "casmi26-apex-sota-v91-spectral-coherence.ipynb"),
-    ("kaggle_v92_kernel", "casmi26-apex-sota-v92-frontier-consensus.ipynb"),
+    ("kernels/history/kaggle_v90_kernel", "casmi26-apex-sota-v90-sovereign-shield.ipynb"),
+    ("kernels/history/kaggle_v91_kernel", "casmi26-apex-sota-v91-spectral-coherence.ipynb"),
+    ("kernels/history/kaggle_v92_kernel", "casmi26-apex-sota-v92-frontier-consensus.ipynb"),
 ])
 def test_scenario7_direct_notebook_cell23_execution(tmp_path, kernel_dir, nb_name):
     """Extract Cell 23 directly from generated notebook on disk and execute."""

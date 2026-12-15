@@ -26,7 +26,7 @@ def build_v97() -> tuple[Path, Path]:
         version_tag="v97",
         kernel_slug="casmi26-apex-sota-v97-frag25-v22",
         kernel_title="CASMI26 Apex SOTA v97 Frag25 v22",
-        target_dir=ROOT / "kaggle_v97_kernel",
+        target_dir=ROOT / "kernels/history/kaggle_v97_kernel",
         prior_mode="rrf3",
         lambda_rerank=0.75,
         margin_gate=1.0,

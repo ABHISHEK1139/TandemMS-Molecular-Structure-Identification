@@ -2,10 +2,10 @@
 
 import json
 
-with open("kaggle_v22_kernel/casmi26-v22.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v22_kernel/casmi26-v22.ipynb", "r", encoding="utf-8") as f:
     nb22 = json.load(f)
 
-with open("kaggle_v23_kernel/casmi26-v23.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v23_kernel/casmi26-v23.ipynb", "r", encoding="utf-8") as f:
     nb23 = json.load(f)
 
 assert len(nb22["cells"]) == len(nb23["cells"]), f"Cell count mismatch: {len(nb22['cells'])} vs {len(nb23['cells'])}"
@@ -27,9 +27,9 @@ assert changed_cells == [0, 8, 17], f"Expected ONLY cells [0, 8, 17] to change, 
 print("VERIFICATION SUCCEEDED: 100% byte-for-byte fidelity with v22 across all other 23 cells!")
 
 # Verify metadata diff
-with open("kaggle_v22_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v22_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     m22 = json.load(f)
-with open("kaggle_v23_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/history/kaggle_v23_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     m23 = json.load(f)
 
 print("\nVerifying dataset sources in metadata:")

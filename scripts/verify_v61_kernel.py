@@ -4,7 +4,7 @@ import hashlib
 import sys
 
 kernel_name = 'v61'
-kernel_path = 'kaggle_v61_kernel/casmi26-v61-calibrated-continuous-fusion.ipynb'
+kernel_path = 'kernels/history/kaggle_v61_kernel/casmi26-v61-calibrated-continuous-fusion.ipynb'
 
 print(f"=== Verifying {kernel_name}: {kernel_path} ===")
 with open(kernel_path, encoding='utf-8') as f:

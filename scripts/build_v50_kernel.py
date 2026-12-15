@@ -6,11 +6,11 @@ import ast
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kaggle_v50_kernel'
+out_dir = 'kernels/history/kaggle_v50_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # 1. Load verified v44 notebook (which scored 0.477, official best)
-src_nb_path = 'kaggle_v44_kernel/casmi26-v44-pub477-shield.ipynb'
+src_nb_path = 'kernels/history/kaggle_v44_kernel/casmi26-v44-pub477-shield.ipynb'
 with open(src_nb_path, encoding='utf-8') as f:
     nb = json.load(f)
 
