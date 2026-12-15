@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 WORKTREE = pathlib.Path(__file__).resolve().parents[1]
-MAIN = pathlib.Path(os.environ.get("CASMI_MAIN_DIR", r"C:\Users\ak612\OneDrive\Desktop\kaggle\kaggle chemistry"))
+MAIN = pathlib.Path(os.environ.get("CASMI_MAIN_DIR", pathlib.Path(__file__).resolve().parents[1]))
 ASSETS_ROOT = MAIN if (MAIN / "artifacts/mist_np_gate_20261212").exists() else WORKTREE
 
 sys.path.insert(0, str(WORKTREE))

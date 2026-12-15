@@ -16,7 +16,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-MAIN_ROOT = Path(r"C:\Users\ak612\OneDrive\Desktop\kaggle\kaggle chemistry")
+MAIN_ROOT = Path(__file__).resolve().parents[1]
 ASSETS_ROOT = ROOT if (ROOT / "artifacts" / "swarm_v165_bundle").is_dir() else MAIN_ROOT
 
 if str(ROOT) not in sys.path:

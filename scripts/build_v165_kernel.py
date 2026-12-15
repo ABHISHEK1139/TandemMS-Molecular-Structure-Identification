@@ -101,7 +101,7 @@ def ranker_spectra(mids, frame, chem, fpnet, merge):
 
 def ranker_input_code():
     # Use the exact v4b merge implementation even when v4g is the mounted package.
-    src = (MAIN_ROOT / 'artifacts/ref_datasets/v4b/code/casmi/spectra.py').read_text(encoding='utf8')
+    src = (MAIN_ROOT / 'scripts/templates/merge_spectra.py.txt').read_text(encoding='utf8')
     node = next(n for n in ast.parse(src).body if getattr(n, 'name', '') == 'merge_spectra')
     code = ast.get_source_segment(src, node) + '\n' + inspect.getsource(ranker_spectra)
     return textwrap.indent(code, '    ') + '''

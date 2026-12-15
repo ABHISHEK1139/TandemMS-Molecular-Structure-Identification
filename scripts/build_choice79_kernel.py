@@ -11,7 +11,6 @@ sys.path.insert(0, str(ROOT))
 from scripts.build_isomer_kernel import (D2_SOURCE, DEFAULT_SOURCE, MODULE_SHA, PREPARE, WEIGHTS_SHA,
                                          assemble, digest, inject_fusion, replace_once, single_logits)
 from scripts.score_iter17_np import checked
-from scripts.score_iter17_tail import CODE
 
 OUTPUT = ROOT/'artifacts/kaggle_v169_kernel'
 BUNDLE = ROOT/'artifacts/choice79_v169'
@@ -81,8 +80,8 @@ def check_bundle(folder=BUNDLE):
 
 def patch79(src):
     files = check_bundle()
-    merge = function(CODE/'casmi/spectra.py','e2481761cdfb2515e8a945751f85f6b9e885680a8e974d7ac35c78bbf279ae74','merge_spectra')
-    pack = function(ROOT/'scripts/build_v165_kernel.py','f1dbadb70546d435dac267b9157ce4dc46001f9bcd2d64a4a4c688f4b29daf04','ranker_spectra')
+    merge = function(ROOT/'scripts/templates/merge_spectra.py.txt','18ec2454c61a6e92e589dd7f63efc0cbdabfa18c0712e8920a62ac2a521ef824','merge_spectra')
+    pack = function(ROOT/'scripts/build_v165_kernel.py','36211e62c8024446d94e1395804b976d1bd26629724ae0ca11b41de709a46c85','ranker_spectra')
     helpers = (f'\nMODULE_SHA = {MODULE_SHA!r}\nWEIGHTS_SHA = {WEIGHTS_SHA!r}\n'
                f'ISO_SOURCE_SHA = {files["choice79.py"]!r}\nISO_MODEL_SHA = {files["choice79.npz"]!r}\n'+
                inspect.getsource(single_logits)+'\n'+merge+'\n'+pack+'\n')

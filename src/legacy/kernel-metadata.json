@@ -1,0 +1,27 @@
+{
+  "id": "abhishek6545/casmi26-sota-meta-ranker",
+  "title": "CASMI26 SOTA Meta-Ranker",
+  "code_file": "submission_v31.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "abhishek6545/casmi26-stage6-candidates",
+    "abhishek6545/casmi26-v25-phase3-gbdt",
+    "abhishek6545/casmi26-ms2deepscore",
+    "abhishek6545/casmi26-coverage-pubchemlite",
+    "prvsiyan/coconut-casmi26-candidates",
+    "prvsiyan/casmi26-fp-models-v6",
+    "prvsiyan/casmi26-ranker-features",
+    "prvsiyan/chebi-lipidmaps-casmi26",
+    "aidensong123/casmi26-offline-rdkit-2026033",
+    "abhishek6545/casmi26-reranker-v22",
+    "abhishek6545/casmi26-mist-ft"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ]
+}

@@ -14,7 +14,7 @@ import pathlib
 import sys
 import time
 
-MAIN = pathlib.Path(os.environ.get("CASMI_MAIN_DIR", r"C:\Users\ak612\OneDrive\Desktop\kaggle\kaggle chemistry"))
+MAIN = pathlib.Path(os.environ.get("CASMI_MAIN_DIR", pathlib.Path(__file__).resolve().parents[1]))
 _TMP = MAIN / "artifacts" / "scratch" / "tmp"
 _TMP.mkdir(parents=True, exist_ok=True)
 for _ev in ("TMP", "TEMP", "TMPDIR", "TORCHINDUCTOR_CACHE_DIR"):

@@ -131,3 +131,7 @@ def build(source=DEFAULT_SOURCE, output=DEFAULT_OUTPUT):
             with (output / filename).open('xb') as handle:
                 handle.write(value)
     return manifest
+
+
+if __name__ == "__main__":
+    build()

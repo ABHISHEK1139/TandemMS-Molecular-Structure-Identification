@@ -1,0 +1,12 @@
+*.py text eol=lf
+bundles/**/*.json text eol=lf
+kernels/**/*.ipynb text eol=lf
+docs/validation/*.json text eol=lf
+*.npz binary
+*.pt binary
+*.zlib binary
+*.parquet binary
+*.ckpt binary
+*.npy binary
+*.part[01] binary
+scripts/templates/*.txt text eol=lf

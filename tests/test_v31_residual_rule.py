@@ -15,11 +15,11 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "kaggle_submission_kernel"))
+sys.path.insert(0, str(ROOT))
 
 
 def _load():
-    return importlib.import_module("submission_script")
+    return importlib.import_module("src.legacy.submission_v31")
 
 
 def test_config_matches_validated_sweep():
@@ -46,7 +46,7 @@ def test_coverage_expansion_is_disabled_until_revalidated():
     """
     s = _load()
     assert s.CFG.USE_COVERAGE_EXPANSION is False
-    meta = json.loads((Path("kaggle_submission_kernel") / "kernel-metadata.json").read_text())
+    meta = json.loads((ROOT / "src/legacy/kernel-metadata.json").read_text())
     assert "abhishek6545/casmi26-coverage-pubchemlite" in meta["dataset_sources"], (
         "dataset may stay attached for reuse, but the flag must be False")
 

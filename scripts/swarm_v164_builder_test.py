@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 WORKTREE_ROOT = Path(__file__).resolve().parents[1]
-MAIN_ROOT = Path(r"C:\Users\ak612\OneDrive\Desktop\kaggle\kaggle chemistry")
+MAIN_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MAIN_ROOT))
 
 _bld_spec = importlib.util.spec_from_file_location("build_v164_kernel", WORKTREE_ROOT / "scripts" / "build_v164_kernel.py")

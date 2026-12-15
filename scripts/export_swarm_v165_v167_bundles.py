@@ -39,7 +39,7 @@ from sklearn.preprocessing import StandardScaler
 
 RDLogger.DisableLog("rdApp.*")
 
-MAIN_ROOT = Path(r"C:\Users\ak612\OneDrive\Desktop\kaggle\kaggle chemistry")
+MAIN_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MAIN_ROOT))
 sys.path.insert(0, str(MAIN_ROOT / "src/models"))
 sys.path.insert(0, str(MAIN_ROOT / "artifacts/scratch"))
