@@ -1,7 +1,7 @@
 # Frontier Candidates (`PENDING` at Close) — `v168` SetT79 Strict Rescue & `v169` Choice79 CPU
 
 - **`v168` SetT79 Strict Rescue CPU:** `abhishek6545/casmi26-v168-sett79-strict-cpu` (`version 4`, CPU, `ref 59890162`, submitted `2026-12-14 22:48:06 UTC`)
-- **`v169` Choice79 CPU:** `abhishek6545/casmi26-v169-choice79-cpu` (`version 2`, CPU, `ref 59885817`, submitted `2026-12-14 20:07:49 UTC`)
+- **`v169` Choice79 CPU:** `abhishek6545/casmi26-v169-choice79-cpu` (`version 2`, CPU, `ref 59885817`, submitted `2026-12-14 20:07:49 UTC` — **`COMPLETE`: `0.346` Private / `0.466` Public**, validating documented CPU-budget / source-transfer risks relative to **`v164`'s `0.391` Private**)
 - **Builder & Port Scripts:** [`scripts/build_v165_strict_rescue_kernel.py`](../../scripts/build_v165_strict_rescue_kernel.py), [`scripts/build_choice79_cpu.py`](../../scripts/build_choice79_cpu.py), [`scripts/build_cpu_ports_v164_v165_v168.py`](../../scripts/build_cpu_ports_v164_v165_v168.py)
 - **Verification & Offline Receipts:** [`docs/validation/v168_strict_rescue_20261214T192734Z.json`](../validation/v168_strict_rescue_20261214T192734Z.json), [`docs/validation/v168_submission_20261214.json`](../validation/v168_submission_20261214.json), [`docs/validation/v169_offline_lock_20261214.json`](../validation/v169_offline_lock_20261214.json), [`docs/validation/v169_cpu_verified_20261214T201102Z.json`](../validation/v169_cpu_verified_20261214T201102Z.json)
 

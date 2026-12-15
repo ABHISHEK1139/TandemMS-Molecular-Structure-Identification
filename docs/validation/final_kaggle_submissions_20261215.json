@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-15T05:12:22.711726+00:00",
+  "captured_utc": "2026-12-15T05:40:44.591308+00:00",
   "competition": "enveda-CASMI26-molecule-id-mass-spectra",
   "total_fetched": 20,
   "submissions": [
@@ -35,9 +35,9 @@
     },
     {
       "ref": 59885817,
-      "status": "SubmissionStatus.PENDING",
-      "public_score": "",
-      "private_score": "",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.466",
+      "private_score": "0.346",
       "date": "2026-12-14 20:07:49.057000",
       "description": "v169 Choice79 CPU | D2-disjoint first-choice ranking on Iter17, library and C2a locks, bounded forward scoring",
       "url": "/code/abhishek6545/casmi26-v169-choice79-cpu?scriptVersionId=382875597",

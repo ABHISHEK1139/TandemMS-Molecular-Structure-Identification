@@ -4,6 +4,8 @@
 
 **End-to-End Tandem Mass Spectrometry ($\text{MS/MS} \rightarrow \text{SMILES}$) Identification, Multi-Channel Neural + Physics Fusion & Ranked Model Playbook**
 
+**Highest Verified Kaggle Scores:** **`0.391` Private LB MRR@25** (`v164` — `+0.021` over `v162` control `0.370`) · **`0.532` Public LB MRR@25** (`v162` / `v163`)
+
 [![Private LB](https://img.shields.io/badge/Best_Private_LB-0.391_MRR%4025_(v164)-10B981?style=for-the-badge&logo=kaggle&logoColor=white)](docs/models/01_v164_iter17_swap_d2_ens52.md)
 [![Public LB](https://img.shields.io/badge/Best_Public_LB-0.532_MRR%4025_(v162%2Fv163)-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](docs/models/02_v163_iter17_swap_d2_cal.md)
 [![Total Gain](https://img.shields.io/badge/Total_Gain-%2B0.413_Public_%7C_%2B0.272_Private-6366F1?style=for-the-badge)](docs/TOP_5_MODELS_AND_TECHNIQUES_PLAYBOOK.md)
@@ -30,7 +32,7 @@ Each of our Top 5 Private Leaderboard models (and the two pre-deadline CPU front
 | **#3** | [`docs/models/03_v162_iter17_control.md`](docs/models/03_v162_iter17_control.md) | **`v162` Iter17 Control (12-Arch)** | **`0.370`** | **`0.532`** | `59848555` | [`build_iter17_kernel.py`](scripts/build_iter17_kernel.py) |
 | **#4** | [`docs/models/04_v156_frontier_replay.md`](docs/models/04_v156_frontier_replay.md) | **`v156` Frontier Replay** | **`0.364`** | `0.524` | `59421298` / `59421303` | [`build_sota_submission_kernel.py`](scripts/build_sota_submission_kernel.py) |
 | **#5** | [`docs/models/05_v153_v154_virtual_np_anchor.md`](docs/models/05_v153_v154_virtual_np_anchor.md) | **`v153` / `v154` Virtual NP Anchor** | **`0.358`** | `0.509` / `0.508` | `59316032` / `59316475` | [`build_v151_to_v155_suite.py`](scripts/build_v151_to_v155_suite.py) |
-| **Frontier** | [`docs/models/06_v168_v169_pending_cpu_frontier.md`](docs/models/06_v168_v169_pending_cpu_frontier.md) | **`v168` SetT79 Strict & `v169` Choice79** | `PENDING` | `PENDING` | `59890162` / `59885817` | [`build_v165_strict_rescue_kernel.py`](scripts/build_v165_strict_rescue_kernel.py), [`build_choice79_cpu.py`](scripts/build_choice79_cpu.py) |
+| **Frontier** | [`docs/models/06_v168_v169_pending_cpu_frontier.md`](docs/models/06_v168_v169_pending_cpu_frontier.md) | **`v168` (`PENDING`) & `v169` (`0.346`/`0.466`)** | `PENDING` / `0.346` | `PENDING` / `0.466` | `59890162` / `59885817` | [`build_v165_strict_rescue_kernel.py`](scripts/build_v165_strict_rescue_kernel.py), [`build_choice79_cpu.py`](scripts/build_choice79_cpu.py) |
 
 ---
 
@@ -48,18 +50,27 @@ Each of our Top 5 Private Leaderboard models (and the two pre-deadline CPU front
 
 Developed for **CASMI 2026** ([`enveda-CASMI26-molecule-id-mass-spectra`](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra)), **MoleculeID-MS** predicts Top-25 canonical SMILES from Bruker timsTOF MS/MS spectra (**RDKit `2026.03.3` `TautomerEnumerator().Canonicalize()` $\rightarrow$ 14-char InChIKey block, MRR@25**).
 
+| Achievement Metric | Result | Context & Evidence |
+|---|---:|---|
+| **Highest Private LB (Final Hidden)** | **0.391 MRR@25** | **`v164`** (`ref 59887635`): **`+0.021` over `v162` control (`0.370`)**, `+0.027` over `v156–v159` (`0.364`) — [`01_v164`](docs/models/01_v164_iter17_swap_d2_ens52.md) |
+| **Highest Public LB (Visible Split)** | **0.532 MRR@25** | **`v162`** (`59848555`) & **`v163`** (`59886566`), **+0.413 (`4.47x`)** over `v1` baseline (`0.119`) |
+| **timsTOF Pool Coverage Audit** | **93.94%** | Measured non-circularly across **1,154,969 timsTOF spectra** at $\pm 4.25\text{ ppm}$ — [`coverage_noncircular_timsTOF.json`](docs/validation/coverage_noncircular_timsTOF.json) |
+| **Zero-Overlap External GNPS** | **0.7195 MRR@25** | **98.0% Hit@25** on `50` unseen natural products — [`docs/experiments.md`](docs/experiments.md) |
+| **Zero-`d_max` Meta-Ranker (`v164`)** | **+0.0405 DC / +0.0666 D2** | `Ens52MetaRanker` (`39` Rank-1 rescues / `3` losses on `612` NP identities) — [`swarm_meta_ranker_bundle_20261214.json`](docs/validation/swarm_meta_ranker_bundle_20261214.json) |
+
+### Private & Public Progression Trajectory
+
 ```text
-Public / Private MRR@25 Milestones
- Public 0.532 ┤                                                               ● v162/v163 (Pub 0.532 | Priv 0.370–0.371)
- Public 0.524 ┤                                                    ●──────────┼── v156 (Pub 0.524 | Priv 0.364)
- Public 0.509 ┤                                            ●───────╯ v153 (0.509 | Priv 0.358)
-              │                                                               ● v164 (Pub 0.521 | ★ BEST PRIV 0.391 ★)
- Public 0.483 ┤                                   ● v93 (0.483)
- Public 0.451 ┤                         ● v32 (0.451)
- Public 0.314 ┤               ● v30 (0.314)
- Public 0.119 ┤     ● v1–v9 (0.119)
-              └─────┴─────────┴─────────┴─────────┴────────┴──────────────────┴──►
-                  Sep 22    Sep 29    Oct 16    Nov 11   Dec 3              Dec 15 (2026)
+Private LB MRR@25 (Hidden Split — Primary Generalization Progression)
+ 0.391 ★─────────────────── ● v164 (0.391 Private | +0.021 over control, zero d_max Ens52)
+ 0.371 │                 ●──╯ v163 (0.371 Private | 0.532 Public)
+ 0.370 │               ● v162 Control (0.370 Private | 0.532 Public)
+ 0.364 │           ●───╯ v156–v159 Frontier (0.364 Private | 0.524 Public)
+ 0.358 │       ●───╯ v153 / v154 Virtual NP Anchor (0.358 Private | 0.509 Public)
+       └───────┴───────┴───────┴─────────────────►
+            Dec 3    Dec 6   Dec 14 (2026)
+
+Public LB MRR@25: v1 (0.119) -> v30 (0.314) -> v32 (0.451) -> v55 (0.478) -> v93 (0.483) -> v153 (0.509) -> v156 (0.524) -> v162/v163 (0.532)
 ```
 
 ---
