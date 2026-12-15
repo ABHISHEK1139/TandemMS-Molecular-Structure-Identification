@@ -1,6 +1,6 @@
 # Kaggle Kernels & Submissions — Organized by Private & Public Leaderboard Score
 
-All **`165` kernel folders/notebooks** under `kernels/` are organized into **`7` directories strictly by verified Kaggle Private LB score (primary) and Public LB score (secondary)** from the synced Kaggle ledger (`185` retained submissions in [`docs/validation/all_kaggle_submissions_scored_20261215.json`](../docs/validation/all_kaggle_submissions_scored_20261215.json); `4` non-timeout `0.000` baseline drafts removed, while **`v168` CPU timeout is retained**).
+The archive contains **163 kernel directories and 167 notebooks** across seven tiers. Four directories contain an additional notebook. Each directory has a metadata file naming its entry point. The [submission ledger](../docs/validation/all_kaggle_submissions_scored_20261215.json) lists 185 runs. Ranks compare this project's submissions by private score, then public score.
 
 ---
 
@@ -14,7 +14,7 @@ All **`165` kernel folders/notebooks** under `kernels/` are organized into **`7`
 | [`04_strong_private_0.355_to_0.359/`](04_strong_private_0.355_to_0.359/) | `45` | `0.355–0.359` | `0.419–0.509` | `v138` (`0.359/0.509`), `v153` (`0.358/0.509`), `v154` (`0.358/0.508`), `v105–v121`, `v85–v100`, `v68–v75` |
 | [`05_baseline_private_0.290_to_0.354/`](05_baseline_private_0.290_to_0.354/) | `76` | `0.290–0.354` | `0.407–0.509` | `v169 Choice79 CPU` (`0.346/0.466`), `v140` (`0.353/0.509`), `v44–v67`, `v93` (`0.354/0.483`) |
 | [`06_low_and_experimental_below_0.290/`](06_low_and_experimental_below_0.290/) | `1` | `0.083–0.083` | `0.099–0.099` | `v107` Rehearsal Logistic Reranker (`0.083/0.099`) |
-| [`07_pending_and_unsubmitted/`](07_pending_and_unsubmitted/) | `17` | `TIMEOUT / N/A` | `TIMEOUT / N/A` | `v168 SetT79 Strict CPU` (`TIMEOUT`), `v118` (`ERROR`), `v23_train`, `v25_NH4_only`, `v26_NEG_only`, unsubmitted drafts |
+| [`07_pending_and_unsubmitted/`](07_pending_and_unsubmitted/) | `15` | `TIMEOUT / N/A` | `TIMEOUT / N/A` | `v168 SetT79 Strict CPU` (`TIMEOUT`), `v118` (`ERROR`), `v23_train`, `v25_NH4_only`, `v26_NEG_only`, unsubmitted drafts |
 
 ---
 

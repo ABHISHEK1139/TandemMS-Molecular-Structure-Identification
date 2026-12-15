@@ -26,7 +26,7 @@ def restore_source():
     recovered = dict(inputs, id=control.SOURCE, code_file=name)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / name).write_text(json.dumps(nb, ensure_ascii=False), encoding="utf8")
+        (work / name).write_bytes(json.dumps(nb, ensure_ascii=False).encode())
         (work / "kernel-metadata.json").write_text(json.dumps(recovered), encoding="utf8")
         # Check pinned code hashes, embedded payloads and mount identifiers.
         control.build(work, work / "check")

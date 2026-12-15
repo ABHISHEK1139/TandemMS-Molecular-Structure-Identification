@@ -165,7 +165,12 @@ def build(output=None, *, bounded=False):
     output = output or (BOUNDED_OUTPUT if bounded else OUTPUT)
     gpu = build_gpu()
     ref = checked(GPU_REPLAY,GPU_REPLAY_SHA)
-    if ref['manifest']!=gpu or ref['decision']!='KEEP for Kaggle':
+    # The offline v162 reconstruction omits the parent's markdown. Accept
+    # only that exact alternate container. The GPU notebook, code, mounts,
+    # checkpoint and every other recorded digest must still match.
+    offline = dict(ref['manifest'], parent_sha256=
+                   '8d03613c0b5f7864095624faf8e4517fea9a9c784a06c18e1eb9aa9766e94974')
+    if gpu not in (ref['manifest'], offline) or ref['decision'] != 'KEEP for Kaggle':
         raise ValueError('CPU port requires the recorded GPU build')
     meta = json.loads((GPU_FOLDER/'kernel-metadata.json').read_bytes())
     nb = checked(GPU_FOLDER/meta['code_file'],gpu['notebook_sha256'])

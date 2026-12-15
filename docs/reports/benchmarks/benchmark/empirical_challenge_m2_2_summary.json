@@ -1,0 +1,120 @@
+{
+  "d1_results": {
+    "neutral": {
+      "top1_hits": 40,
+      "total": 40,
+      "mrr": 1.0,
+      "pct": 100.0
+    },
+    "random_noise": {
+      "top1_hits": 40,
+      "total": 40,
+      "mrr": 1.0,
+      "pct": 100.0
+    },
+    "adversarial_hostile": {
+      "top1_hits": 40,
+      "total": 40,
+      "mrr": 1.0,
+      "pct": 100.0
+    },
+    "expanded_50_isobaric_decoys": {
+      "top1_hits": 40,
+      "total": 40,
+      "mrr": 1.0,
+      "pct": 100.0
+    }
+  },
+  "d2_sweep": {
+    "0.0": {
+      "delta": 0.0,
+      "elevated": 0,
+      "hit1": 2,
+      "mrr": 0.12773835469655903,
+      "slot_violations": 0
+    },
+    "0.05": {
+      "delta": 0.05,
+      "elevated": 24,
+      "hit1": 20,
+      "mrr": 0.39681372549019606,
+      "slot_violations": 0
+    },
+    "0.1": {
+      "delta": 0.1,
+      "elevated": 24,
+      "hit1": 20,
+      "mrr": 0.39681372549019606,
+      "slot_violations": 0
+    },
+    "0.2": {
+      "delta": 0.2,
+      "elevated": 24,
+      "hit1": 20,
+      "mrr": 0.39681372549019606,
+      "slot_violations": 0
+    },
+    "0.4": {
+      "delta": 0.4,
+      "elevated": 24,
+      "hit1": 20,
+      "mrr": 0.39681372549019606,
+      "slot_violations": 0
+    },
+    "0.8": {
+      "delta": 0.8,
+      "elevated": 24,
+      "hit1": 20,
+      "mrr": 0.39681372549019606,
+      "slot_violations": 0
+    }
+  },
+  "d3_results": {
+    "identical_default": 50,
+    "slot_violations": 0
+  },
+  "perf_data": [
+    {
+      "partition": "1x10000 (Monolithic single formula group)",
+      "elapsed_ms": 65.22889999905601,
+      "peak_mb": 2.6954078674316406,
+      "throughput": 153306.27988736157
+    },
+    {
+      "partition": "100x100 (100 groups of 100)",
+      "elapsed_ms": 86.84790000552312,
+      "peak_mb": 2.695384979248047,
+      "throughput": 115143.83191031731
+    },
+    {
+      "partition": "500x20 (500 groups of 20)",
+      "elapsed_ms": 68.46499999664957,
+      "peak_mb": 2.6931190490722656,
+      "throughput": 146060.0306797541
+    },
+    {
+      "partition": "5000x2 (5000 groups of 2 - maximal swaps)",
+      "elapsed_ms": 69.43660000251839,
+      "peak_mb": 2.692005157470703,
+      "throughput": 144016.26807241875
+    },
+    {
+      "partition": "10000x1 (10000 singletons - no valid swaps)",
+      "elapsed_ms": 64.58199999906356,
+      "peak_mb": 2.6923561096191406,
+      "throughput": 154841.90641579698
+    },
+    {
+      "partition": "Zipfian Heavy-Tailed",
+      "elapsed_ms": 63.9182000013534,
+      "peak_mb": 2.695384979248047,
+      "throughput": 156449.96260514628
+    },
+    {
+      "partition": "Uncapped top_n=10000",
+      "elapsed_ms": 376.5133000051719,
+      "peak_mb": 3.551860809326172,
+      "throughput": 26559.486742865753
+    }
+  ]
+}

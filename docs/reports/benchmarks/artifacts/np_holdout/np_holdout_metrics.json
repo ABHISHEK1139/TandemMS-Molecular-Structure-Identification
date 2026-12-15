@@ -1,0 +1,75 @@
+{
+  "population": "enveda-np-examples + masaryk natural-product structures",
+  "n_molecules": 200,
+  "n_spectra": 513,
+  "max_spectra_per_molecule": 4,
+  "coverage_calibration": {
+    "target_kaggle_mrr": 0.314,
+    "coverage_deficit": 0.55,
+    "inferred_from": "1 - 0.314/0.70 where 0.70 is the reference-blind conditional MRR"
+  },
+  "competition_reference": {
+    "molecules": 400,
+    "spectra": 1213,
+    "median_spectra_per_molecule": 3,
+    "median_precursor_mz": 348,
+    "positive_fraction": 0.81
+  },
+  "tiers": {
+    "DC": {
+      "n": 197,
+      "MRR@25": 0.3577111666645463,
+      "Recall@1": 0.2893401015228426,
+      "Recall@5": 0.4365482233502538,
+      "Recall@10": 0.4720812182741117,
+      "Recall@25": 0.4873096446700508,
+      "Recall@100": 0.49238578680203043,
+      "Recall@500": 0.49238578680203043,
+      "truth_in_pool": 1.0,
+      "mean_pool": 73.03553299492386,
+      "direct_hit@0.10": 0.0,
+      "direct_hit@0.70": 0.0,
+      "analog_hit@0.15": 0.0,
+      "rank_buckets": {
+        "1": 0.2893401015228426,
+        "2-5": 0.14720812182741116,
+        "6-25": 0.050761421319796954,
+        "26-100": 0.005076142131979695,
+        "101-500": 0.0,
+        ">500": 0.0,
+        "absent": 0.5076142131979695
+      }
+    },
+    "D1": {
+      "n": 200,
+      "MRR@25": 0.8963096854126266,
+      "Recall@1": 0.865,
+      "Recall@5": 0.93,
+      "Recall@10": 0.955,
+      "Recall@25": 0.97,
+      "Recall@100": 0.98,
+      "Recall@500": 0.985,
+      "truth_in_pool": 1.0,
+      "mean_pool": 72.445,
+      "direct_hit@0.10": 0.865,
+      "direct_hit@0.70": 0.795,
+      "analog_hit@0.15": 0.75,
+      "rank_buckets": {
+        "1": 0.865,
+        "2-5": 0.065,
+        "6-25": 0.04,
+        "26-100": 0.01,
+        "101-500": 0.005,
+        ">500": 0.0,
+        "absent": 0.015
+      }
+    }
+  },
+  "pool_coverage_by_tier": {
+    "DC": 0.49238578680203043,
+    "D1": 0.985
+  },
+  "kaggle_reference": 0.314,
+  "curated_coverage_source": null,
+  "pool_structures": 776699
+}

@@ -1,0 +1,83 @@
+{
+  "d2_elevation_sweep": {
+    "0.0": {
+      "delta": 0.0,
+      "mrr25": 0.12773835469655903,
+      "hit1": 2,
+      "elevated": 0,
+      "slot_violations": 0
+    },
+    "0.1": {
+      "delta": 0.1,
+      "mrr25": 0.39681372549019606,
+      "hit1": 20,
+      "elevated": 24,
+      "slot_violations": 0
+    },
+    "0.2": {
+      "delta": 0.2,
+      "mrr25": 0.39681372549019606,
+      "hit1": 20,
+      "elevated": 24,
+      "slot_violations": 0
+    },
+    "0.4": {
+      "delta": 0.4,
+      "mrr25": 0.39681372549019606,
+      "hit1": 20,
+      "elevated": 24,
+      "slot_violations": 0
+    },
+    "0.8": {
+      "delta": 0.8,
+      "mrr25": 0.39681372549019606,
+      "hit1": 20,
+      "elevated": 24,
+      "slot_violations": 0
+    }
+  },
+  "d1_vulnerability": {
+    "d1_clean_preservation": 40,
+    "d1_adversarial_demotions": 0,
+    "d1_details": []
+  },
+  "d3_preservation": {
+    "identical_under_empty": 50,
+    "slot_violations": 0
+  },
+  "performance": [
+    {
+      "name": "1x10000 (Single Giant Group)",
+      "candidates": 10000,
+      "elapsed_ms": 75.29910000448581,
+      "throughput_cands_sec": 132803.7121214499,
+      "peak_memory_mb": 2.6954078674316406
+    },
+    {
+      "name": "100x100 (100 Groups of 100)",
+      "candidates": 10000,
+      "elapsed_ms": 73.16800000262447,
+      "throughput_cands_sec": 136671.76907447667,
+      "peak_memory_mb": 2.695384979248047
+    },
+    {
+      "name": "500x20 (500 Groups of 20)",
+      "candidates": 10000,
+      "elapsed_ms": 85.47009999892907,
+      "throughput_cands_sec": 116999.98011146937,
+      "peak_memory_mb": 2.6931190490722656
+    },
+    {
+      "name": "5000x2 (Extreme Micro-Groups)",
+      "candidates": 10000,
+      "elapsed_ms": 72.06030000088504,
+      "throughput_cands_sec": 138772.66677875587,
+      "peak_memory_mb": 2.692005157470703
+    }
+  ],
+  "performance_full_uncapped": {
+    "elapsed_ms": 962.36840000347,
+    "throughput_cands_sec": 10391.031126919735,
+    "peak_memory_mb": 3.4704322814941406
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "benchmark1_exact_isomer_challenge": {
+    "total_isomer_pairs": 17725,
+    "accuracy_random": 0.5,
+    "accuracy_physics": 0.5,
+    "accuracy_stage3_gnn": 0.7439,
+    "accuracy_stage5_reranker": 0.7198,
+    "mean_margin_stage3": 0.0889,
+    "mean_margin_stage5": 0.1701
+  },
+  "benchmark2_10k_retrieval": {
+    "overall_all_queries": {
+      "uniform_random": {
+        "mrr": 0.2222,
+        "hit@1": 0.0961
+      },
+      "stage3_gnn_unpruned": {
+        "n": 200,
+        "mrr": 0.007323593073593073,
+        "hit@1": 0.005,
+        "hit@5": 0.005,
+        "hit@25": 0.03
+      },
+      "physics_mass_ordering": {
+        "n": 200,
+        "mrr": 0.6747245670995671,
+        "hit@1": 0.535,
+        "hit@5": 0.87,
+        "hit@25": 1.0
+      },
+      "stage4_hybrid": {
+        "n": 200,
+        "mrr": 0.46993783700931374,
+        "hit@1": 0.31,
+        "hit@5": 0.66,
+        "hit@25": 0.94
+      },
+      "stage5_reranker": {
+        "n": 200,
+        "mrr": 0.6726174242424243,
+        "hit@1": 0.505,
+        "hit@5": 0.915,
+        "hit@25": 1.0
+      }
+    },
+    "exact_isomer_subset": {
+      "n_isomer_queries": 130,
+      "uniform_random": {
+        "mrr": 0.1728,
+        "hit@1": 0.0596
+      },
+      "stage3_gnn_unpruned": {
+        "n": 130,
+        "mrr": 0.009926739926739925,
+        "hit@1": 0.007692307692307693,
+        "hit@5": 0.007692307692307693,
+        "hit@25": 0.03076923076923077
+      },
+      "physics_mass_ordering": {
+        "n": 130,
+        "mrr": 0.5230377955377955,
+        "hit@1": 0.3153846153846154,
+        "hit@5": 0.8076923076923077,
+        "hit@25": 1.0
+      },
+      "stage4_hybrid": {
+        "n": 130,
+        "mrr": 0.40072376262302434,
+        "hit@1": 0.24615384615384617,
+        "hit@5": 0.5846153846153846,
+        "hit@25": 0.9076923076923077
+      },
+      "stage5_reranker": {
+        "n": 130,
+        "mrr": 0.5894114219114219,
+        "hit@1": 0.38461538461538464,
+        "hit@5": 0.8846153846153846,
+        "hit@25": 1.0
+      }
+    }
+  }
+}

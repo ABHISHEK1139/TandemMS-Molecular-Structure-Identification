@@ -1,6 +1,6 @@
-# Complete Campaign Catalog — All 169 Iterations (`v1`–`v169`) & `245` Validation Receipts
+# Complete Campaign Catalog — All 169 Iterations (`v1`–`v169`) & `269` Validation Receipts
 
-While [`01`–`09`](README.md) examine our Top 5 Private Leaderboard models (`v164`, `v163`, `v162`, `v126–v134`, `v123–v125`), our Public milestones (`v156`/`v158`, `v153`/`v154`), and the final Dec 14 CPU submissions (`v168`/`v169`) in deep architectural detail, this catalog documents **all `165` score-sorted kernel directories in [`kernels/`](../../kernels/README.md)**, the **`v160–v161` MIST audit line**, the **`v165–v167` Swarm SetT79/FIORA/Class3 line**, and all validation receipts archived under [`docs/validation/`](../validation/) (including the full `189`-submission score ledger in [`all_kaggle_submissions_scored_20261215.json`](../validation/all_kaggle_submissions_scored_20261215.json)).
+While [`01`–`09`](README.md) examine our Top 5 Private Leaderboard models (`v164`, `v163`, `v162`, `v126–v134`, `v123–v125`), our Public milestones (`v156`/`v158`, `v153`/`v154`), and the final Dec 14 CPU submissions (`v168`/`v169`) in deep architectural detail, this catalog documents **all `163` score-sorted kernel directories in [`kernels/`](../../kernels/README.md)**, the **`v160–v161` MIST audit line**, the **`v165–v167` Swarm SetT79/FIORA/Class3 line**, and all validation receipts archived under [`docs/validation/`](../validation/) (including the full `185`-submission score ledger in [`all_kaggle_submissions_scored_20261215.json`](../validation/all_kaggle_submissions_scored_20261215.json)).
 
 ---
 
@@ -43,9 +43,9 @@ Recorded verbatim in [`docs/validation/v165_v167_campaign_20261214.json`](../val
 
 ---
 
-## 3. Complete Inventory of the `245` Validation Receipts & Saved Bundles
+## 3. Complete Inventory of the `269` Validation Receipts & Saved Bundles
 
-Every experiment, push audit, parity verification, and leaderboard snapshot across the repository is preserved in [`docs/validation/`](../validation/) (`245` JSON files) alongside `4` lightweight runtime bundles in `bundles/`:
+Every experiment, push audit, parity verification, and leaderboard snapshot across the repository is preserved in [`docs/validation/`](../validation/) (`269` JSON files) alongside `4` lightweight runtime bundles in `bundles/`:
 
 | Archive Category | Count | Representative Files & What They Prove |
 |---|---:|---|
@@ -59,7 +59,7 @@ Every experiment, push audit, parity verification, and leaderboard snapshot acro
 
 ## 4. Verification Status of Archived Code & Builders
 
-- All `165` score-sorted items in [`kernels/README.md`](../../kernels/README.md) (`01_rank1_to_3_private_0.370_to_0.391` .. `07_pending_and_unsubmitted`) are AST-parsed and covered by the versioned test suites in `tests/`.
+- All `163` score-sorted items in [`kernels/README.md`](../../kernels/README.md) (`01_rank1_to_3_private_0.370_to_0.391` .. `07_pending_and_unsubmitted`) are AST-parsed and covered by the versioned test suites in `tests/`.
 - For complete instructions on restoring heavy multi-GB Kaggle weights (`fp_models/`, `class3_dual_contrast_net.pt`, `spec2mol_np_best.pt`, `parquets`) on a blank PC, see [`docs/RESUME_AND_RECOVERY_GUIDE.md`](../RESUME_AND_RECOVERY_GUIDE.md).
 
 ---
@@ -96,4 +96,3 @@ To inspect exact source code, cell hyperparams, and evaluation provenance for an
 1. **Notebook & Metadata:** Look up `kaggle_v<N>_kernel` directly by score tier in [`kernels/README.md`](../../kernels/README.md) (`kernels/01_...` through `kernels/07_...`).
 2. **Builder Script:** Search `scripts/build_*v<N>*` or inspect [`docs/reports/FINAL_CAMPAIGN_WRAPUP_20261209.md`](../reports/FINAL_CAMPAIGN_WRAPUP_20261209.md) and [`docs/reports/CASMI_20261214.md`](../reports/CASMI_20261214.md).
 3. **Validation JSON Receipt:** Look up `docs/validation/*v<N>*` (or [`docs/validation/final_kaggle_submissions_20261215.json`](../validation/final_kaggle_submissions_20261215.json) for scored Public & Private results).
-

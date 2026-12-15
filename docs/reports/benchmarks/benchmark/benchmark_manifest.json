@@ -1,0 +1,36 @@
+{
+  "created": "2026-10-02T14:25:41Z",
+  "seed": 42,
+  "tiers": {
+    "D1": {
+      "n_molecules": 40,
+      "desc": "Reference-visible"
+    },
+    "D2": {
+      "n_molecules": 60,
+      "desc": "Reference-blind known structure"
+    },
+    "D3": {
+      "n_molecules": 50,
+      "desc": "Novel-like, structure removed"
+    }
+  },
+  "total_query_spectra": 533,
+  "total_holdout_molecules": 150,
+  "retained_library_spectra": 2538250,
+  "removed_spectra": 1358,
+  "pool_keys_total": 275760,
+  "pool_keys_d3_adjusted": 275760,
+  "guarantees": {
+    "d1_reference_in_library": true,
+    "d2_zero_leakage": true,
+    "d3_zero_leakage": true
+  },
+  "checksums": {
+    "holdout_queries": "2cedbaf7678cfb05b329d614896575e89386e44cc7c68b4b27791b345aad787e",
+    "holdout_truth": "315c66fd6284806867c12cd2fbc5141cab56f8eab13de43710651fba0882cf29",
+    "retained_library": "d105f670448574905588e0949d12fd9305508d6f26f982f4d32b01a1bb94dc32"
+  },
+  "d2_truth_in_pool": 60,
+  "d3_truth_in_adj_pool": 0
+}
