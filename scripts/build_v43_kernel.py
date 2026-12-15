@@ -4,11 +4,11 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kernels/history/kaggle_v43_kernel'
+out_dir = 'kernels/07_pending_and_unsubmitted/kaggle_v43_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # Load v42 notebook
-with open('kernels/history/kaggle_v42_kernel/casmi26-v42-peaks-0468.ipynb', encoding='utf-8') as f:
+with open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v42_kernel/casmi26-v42-peaks-0468.ipynb', encoding='utf-8') as f:
     nb = json.load(f)
 
 # Update Cell 2: set VARIANT = 'V2_SHIELD'

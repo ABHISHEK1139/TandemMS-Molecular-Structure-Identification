@@ -6,7 +6,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-kernel_dir = 'kernels/history/kaggle_v62_kernel'
+kernel_dir = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v62_kernel'
 primary_nb_path = os.path.join(kernel_dir, 'casmi26-v62-neutral-loss.ipynb')
 alt_nb_path = os.path.join(kernel_dir, 'casmi26-v62-continuous-neutral-loss.ipynb')
 meta_path = os.path.join(kernel_dir, 'kernel-metadata.json')

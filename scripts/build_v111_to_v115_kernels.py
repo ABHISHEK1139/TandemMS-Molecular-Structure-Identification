@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from build_sota_submission_kernel import validate_notebook_ast
 
-BASE_NB_PATH = ROOT / "kernels/history/kaggle_v105_kernel" / "casmi26-apex-sota-v105-frontier-network-0492.ipynb"
+BASE_NB_PATH = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v105_kernel" / "casmi26-apex-sota-v105-frontier-network-0492.ipynb"
 
 DATASET_SOURCES_BASE = [
     "samartalwar/casmi-2026-spectral-library-massbankharmonized",
@@ -68,7 +68,7 @@ def make_metadata(slug: str, title: str, code_file: str, extra_datasets: list[st
 
 def build_v111():
     """v111: Bipartite Molecular Networking (Test + Reference Library Scaffold Consensus)."""
-    k_dir = ROOT / "kernels/history/kaggle_v111_kernel"
+    k_dir = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v111_kernel"
     k_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v111-bipartite-network"
     title = "CASMI26 Apex SOTA v111 Bipartite Network"
@@ -217,7 +217,7 @@ except Exception as _e: print('[n1c-bipartite] exception; keeping previous answe
 
 def build_v112():
     """v112: Long-Schedule Neural Spectrum Model Ensemble."""
-    k_dir = ROOT / "kernels/history/kaggle_v112_kernel"
+    k_dir = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v112_kernel"
     k_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v112-dual-spectrum-model"
     title = "CASMI26 Apex SOTA v112 Dual Spectrum Model"
@@ -246,7 +246,7 @@ def build_v112():
 
 def build_v113():
     """v113: Hub-Damped Density-Calibrated Molecular Networking (K_max=8, p=3.5, LAM=0.38)."""
-    k_dir = ROOT / "kernels/history/kaggle_v113_kernel"
+    k_dir = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v113_kernel"
     k_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v113-hub-damped-network"
     title = "CASMI26 Apex SOTA v113 Hub Damped Network"
@@ -365,7 +365,7 @@ except Exception as _e: print('[n1c-hub] exception:', type(_e).__name__, _e)
 
 def build_v114():
     """v114: Neutral Loss Fragment Consistency Verification on Ranks 2-25."""
-    k_dir = ROOT / "kernels/history/kaggle_v114_kernel"
+    k_dir = ROOT / "kernels/03_frontier_private_0.360_to_0.364/kaggle_v114_kernel"
     k_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v114-frag-consistency"
     title = "CASMI26 Apex SOTA v114 Frag Consistency"
@@ -466,7 +466,7 @@ except Exception as _e: print('[frag-consistency] notice:', _e)
 
 def build_v115():
     """v115: Apex Grand Synergy (Bipartite Network + Hub Damping + Mass-Offset Filter + Sovereign Shield)."""
-    k_dir = ROOT / "kernels/history/kaggle_v115_kernel"
+    k_dir = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v115_kernel"
     k_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v115-apex-grand-synergy"
     title = "CASMI26 Apex SOTA v115 Apex Grand Synergy"

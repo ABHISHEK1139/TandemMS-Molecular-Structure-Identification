@@ -6,8 +6,8 @@ import pytest
 
 def test_kernel_notebooks_ast():
     for nb_path in [
-        'kernels/history/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb',
-        'kernels/history/kaggle_v67_kernel/casmi26-v67-5gate-leader-promotion.ipynb'
+        'kernels/05_baseline_private_0.290_to_0.354/kaggle_v66_kernel/casmi26-v66-canonical-tautomer-dedup.ipynb',
+        'kernels/05_baseline_private_0.290_to_0.354/kaggle_v67_kernel/casmi26-v67-5gate-leader-promotion.ipynb'
     ]:
         assert os.path.exists(nb_path), f"Missing {nb_path}"
         with open(nb_path, 'r', encoding='utf-8') as f:

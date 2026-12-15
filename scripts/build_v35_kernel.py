@@ -7,7 +7,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 os.makedirs('kaggle_v35_kernel', exist_ok=True)
 
 # Load verified v34 base notebook
-with open('kernels/history/kaggle_v34_kernel/casmi26-v34.ipynb', encoding='utf-8') as f:
+with open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v34_kernel/casmi26-v34.ipynb', encoding='utf-8') as f:
     nb = json.load(f)
 
 # Update Cell 0 header markdown

@@ -4,7 +4,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-os.makedirs('kernels/history/kaggle_v33_kernel', exist_ok=True)
+os.makedirs('kernels/07_pending_and_unsubmitted/kaggle_v33_kernel', exist_ok=True)
 
 # Load base notebook
 with open('temp_meta/saddamaditya_dualgate/forensics-lab-dual-gate-evidence-margin.ipynb', encoding='utf-8') as f:
@@ -259,7 +259,7 @@ except Exception as _e2r2_exc:
 nb['cells'][35]['source'] = [line + '\n' for line in cell_35_code.splitlines()]
 
 # Save notebook
-with open('kernels/history/kaggle_v33_kernel/casmi26-v33.ipynb', 'w', encoding='utf-8') as f:
+with open('kernels/07_pending_and_unsubmitted/kaggle_v33_kernel/casmi26-v33.ipynb', 'w', encoding='utf-8') as f:
     json.dump(nb, f, indent=1)
 
 # Build metadata
@@ -301,7 +301,7 @@ meta = {
   "machine_shape": "NvidiaTeslaT4"
 }
 
-with open('kernels/history/kaggle_v33_kernel/kernel-metadata.json', 'w', encoding='utf-8') as f:
+with open('kernels/07_pending_and_unsubmitted/kaggle_v33_kernel/kernel-metadata.json', 'w', encoding='utf-8') as f:
     json.dump(meta, f, indent=2)
 
 print('v33 kernel generated successfully in kaggle_v33_kernel/')

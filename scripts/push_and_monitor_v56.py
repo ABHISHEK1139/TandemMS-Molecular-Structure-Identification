@@ -8,7 +8,7 @@ import subprocess
 socket.setdefaulttimeout(30)
 sys.stdout.reconfigure(encoding='utf-8')
 
-KERNEL_DIR = 'kernels/history/kaggle_v56_kernel'
+KERNEL_DIR = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v56_kernel'
 KERNEL_SLUG = 'abhishek6545/casmi26-apex-sota-v56-np-calibrated-rank-fusion'
 COMP = 'enveda-CASMI26-molecule-id-mass-spectra'
 MESSAGE = (

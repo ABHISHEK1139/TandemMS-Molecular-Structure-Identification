@@ -412,11 +412,11 @@ def build_v109(out_dir: Path) -> tuple[Path, Path]:
 def build_all() -> dict[str, tuple[Path, Path]]:
     out_base = ROOT
     res = {}
-    res['v105'] = build_v105(out_base / 'kernels/history/kaggle_v105_kernel')
-    res['v106'] = build_v106(out_base / 'kernels/history/kaggle_v106_kernel')
-    res['v107'] = build_v107(out_base / 'kernels/history/kaggle_v107_kernel')
-    res['v108'] = build_v108(out_base / 'kernels/history/kaggle_v108_kernel')
-    res['v109'] = build_v109(out_base / 'kernels/history/kaggle_v109_kernel')
+    res['v105'] = build_v105(out_base / 'kernels/04_strong_private_0.355_to_0.359/kaggle_v105_kernel')
+    res['v106'] = build_v106(out_base / 'kernels/04_strong_private_0.355_to_0.359/kaggle_v106_kernel')
+    res['v107'] = build_v107(out_base / 'kernels/06_low_and_experimental_below_0.290/kaggle_v107_kernel')
+    res['v108'] = build_v108(out_base / 'kernels/04_strong_private_0.355_to_0.359/kaggle_v108_kernel')
+    res['v109'] = build_v109(out_base / 'kernels/07_pending_and_unsubmitted/kaggle_v109_kernel')
     return res
 
 

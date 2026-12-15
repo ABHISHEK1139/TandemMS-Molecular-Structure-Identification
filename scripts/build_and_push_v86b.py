@@ -6,8 +6,8 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-src_dir = 'kernels/history/kaggle_v86_kernel'
-dst_dir = 'kernels/history/kaggle_v86b_kernel'
+src_dir = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v86_kernel'
+dst_dir = 'kernels/07_pending_and_unsubmitted/kaggle_v86b_kernel'
 os.makedirs(dst_dir, exist_ok=True)
 
 src_nb = os.path.join(src_dir, 'casmi26-apex-sota-v86-top-tier-breakthrough.ipynb')

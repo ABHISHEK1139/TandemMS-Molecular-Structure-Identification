@@ -8,11 +8,11 @@ import torch
 ROOT = Path(__file__).resolve().parent.parent
 
 KERNELS = [
-    ("kernels/history/kaggle_v80_kernel", "casmi26-v80.ipynb", "abhishek6545/casmi26-apex-v80-reranker-sovereign"),
-    ("kernels/history/kaggle_v81_kernel", "casmi26-v81.ipynb", "abhishek6545/casmi26-apex-v81-gated-leader-promotion"),
-    ("kernels/history/kaggle_v82_kernel", "casmi26-v82.ipynb", "abhishek6545/casmi26-apex-v82-same-formula-tournament"),
-    ("kernels/history/kaggle_v83_kernel", "casmi26-v83.ipynb", "abhishek6545/casmi26-apex-v83-frontier-quad-synergy"),
-    ("kernels/history/kaggle_v84_kernel", "casmi26-v84.ipynb", "abhishek6545/casmi26-apex-v84-grand-sovereign-consensus"),
+    ("kernels/05_baseline_private_0.290_to_0.354/kaggle_v80_kernel", "casmi26-v80.ipynb", "abhishek6545/casmi26-apex-v80-reranker-sovereign"),
+    ("kernels/05_baseline_private_0.290_to_0.354/kaggle_v81_kernel", "casmi26-v81.ipynb", "abhishek6545/casmi26-apex-v81-gated-leader-promotion"),
+    ("kernels/05_baseline_private_0.290_to_0.354/kaggle_v82_kernel", "casmi26-v82.ipynb", "abhishek6545/casmi26-apex-v82-same-formula-tournament"),
+    ("kernels/05_baseline_private_0.290_to_0.354/kaggle_v83_kernel", "casmi26-v83.ipynb", "abhishek6545/casmi26-apex-v83-frontier-quad-synergy"),
+    ("kernels/05_baseline_private_0.290_to_0.354/kaggle_v84_kernel", "casmi26-v84.ipynb", "abhishek6545/casmi26-apex-v84-grand-sovereign-consensus"),
 ]
 
 @pytest.mark.parametrize("kernel_dir,nb_name,kernel_id", KERNELS)

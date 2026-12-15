@@ -13,7 +13,9 @@ import pytest
     ("v75", "abhishek6545/casmi26-apex-v75-class3-conditional"),
 ])
 def test_frontier_arm_invariants_and_ast(tag, kernel_id):
-    kdir = f"kernels/history/kaggle_{tag}_kernel"
+    import glob
+    matches = glob.glob(f"kernels/*/kaggle_{tag}_kernel")
+    kdir = matches[0] if matches else f"kernels/05_baseline_private_0.290_to_0.354/kaggle_{tag}_kernel"
     nb_path = os.path.join(kdir, f"casmi26-{tag}.ipynb")
     meta_path = os.path.join(kdir, "kernel-metadata.json")
 

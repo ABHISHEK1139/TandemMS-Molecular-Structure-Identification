@@ -1,7 +1,7 @@
 import json
 
-v22 = json.load(open('kernels/history/kaggle_v22_kernel/casmi26-v22.ipynb', 'r', encoding='utf-8'))
-v27 = json.load(open('kernels/history/kaggle_v27_kernel/casmi26-v27.ipynb', 'r', encoding='utf-8'))
+v22 = json.load(open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v22_kernel/casmi26-v22.ipynb', 'r', encoding='utf-8'))
+v27 = json.load(open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v27_kernel/casmi26-v27.ipynb', 'r', encoding='utf-8'))
 
 c6_22 = ''.join(v22['cells'][6]['source'])
 c6_27 = ''.join(v27['cells'][6]['source'])

@@ -20,8 +20,8 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V32_DIR = os.path.join(ROOT, 'kernels/history/kaggle_v32_kernel')
-V33B_NB = os.path.join(ROOT, 'kernels/history/kaggle_v33b_kernel', 'casmi26-v33.ipynb')
+V32_DIR = os.path.join(ROOT, 'kernels/03_frontier_private_0.360_to_0.364/kaggle_v32_kernel')
+V33B_NB = os.path.join(ROOT, 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v33b_kernel', 'casmi26-v33.ipynb')
 
 with open(os.path.join(V32_DIR, 'casmi26-v32.ipynb'), encoding='utf-8') as f:
     nb32 = json.load(f)
@@ -218,7 +218,7 @@ variants['v36'] = dict(
     cells=cells36,
     meta=dict(meta32, id='abhishek6545/casmi26-apex-sota-v36-shield',
               title='CASMI26 Apex SOTA v36 Shield-Only', code_file='casmi26-v36.ipynb'),
-    dir='kernels/history/kaggle_v36_kernel', nbname='casmi26-v36.ipynb')
+    dir='kernels/05_baseline_private_0.290_to_0.354/kaggle_v36_kernel', nbname='casmi26-v36.ipynb')
 
 cells37 = [json.loads(json.dumps(c)) for c in c32]
 cells37[35] = make_code_cell(v37_cell35)
@@ -226,7 +226,7 @@ variants['v37'] = dict(
     cells=cells37,
     meta=dict(meta32, id='abhishek6545/casmi26-apex-sota-v37-hedge',
               title='CASMI26 Apex SOTA v37 Hedge', code_file='casmi26-v37.ipynb'),
-    dir='kernels/history/kaggle_v37_kernel', nbname='casmi26-v37.ipynb')
+    dir='kernels/04_strong_private_0.355_to_0.359/kaggle_v37_kernel', nbname='casmi26-v37.ipynb')
 
 cells38 = [json.loads(json.dumps(c)) for c in c32]
 cells38[23] = json.loads(json.dumps(c33[23]))
@@ -234,7 +234,7 @@ variants['v38'] = dict(
     cells=cells38,
     meta=dict(meta32, id='abhishek6545/casmi26-apex-sota-v38-dualgate',
               title='CASMI26 Apex SOTA v38 DualGate', code_file='casmi26-v38.ipynb'),
-    dir='kernels/history/kaggle_v38_kernel', nbname='casmi26-v38.ipynb')
+    dir='kernels/04_strong_private_0.355_to_0.359/kaggle_v38_kernel', nbname='casmi26-v38.ipynb')
 
 # v40: v32 with the E2R2 top-1 insert DISABLED (submission.csv stays the E006 output).
 # Measures whether the base's engine-2 rank-2 insert earns its keep at all.
@@ -255,7 +255,7 @@ variants['v40'] = dict(
     cells=cells40,
     meta=dict(meta32, id='abhishek6545/casmi26-apex-sota-v40-noe2r2',
               title='CASMI26 Apex SOTA v40 NoE2R2', code_file='casmi26-v40.ipynb'),
-    dir='kernels/history/kaggle_v40_kernel', nbname='casmi26-v40.ipynb')
+    dir='kernels/04_strong_private_0.355_to_0.359/kaggle_v40_kernel', nbname='casmi26-v40.ipynb')
 
 # ---------------------------------------------------------------- verify + write
 for name, v in variants.items():

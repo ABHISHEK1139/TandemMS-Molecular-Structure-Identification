@@ -23,8 +23,8 @@ import ast
 import json
 import os
 
-BASE_V17_PATH = "kernels/history/kaggle_v17_kernel/casmi26-v17.ipynb"
-V21_DIR = "kernels/history/kaggle_v21_kernel"
+BASE_V17_PATH = "kernels/04_strong_private_0.355_to_0.359/kaggle_v17_kernel/casmi26-v17.ipynb"
+V21_DIR = "kernels/05_baseline_private_0.290_to_0.354/kaggle_v21_kernel"
 V21_NB_PATH = os.path.join(V21_DIR, "casmi26-v21.ipynb")
 V21_META_PATH = os.path.join(V21_DIR, "kernel-metadata.json")
 
@@ -57,7 +57,7 @@ cell_2_str = cell_2_str.replace(old_slots, new_slots, 1)
 nb["cells"][2]["source"] = [line + "\n" for line in cell_2_str.splitlines()]
 
 # ── 3. Cell 25: Adduct-Shifted Unified Library Channel ────────────────────────
-with open("kernels/history/kaggle_v19_kernel/casmi26-v19.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/05_baseline_private_0.290_to_0.354/kaggle_v19_kernel/casmi26-v19.ipynb", "r", encoding="utf-8") as f:
     nb19 = json.load(f)
 
 # Use Cell 25 from v19 which contains the verified adduct-shifted search
@@ -79,7 +79,7 @@ with open(V21_NB_PATH, "w", encoding="utf-8") as f:
 print(f"Saved v21 notebook: {V21_NB_PATH}")
 
 # ── 6. Write v21 kernel metadata ──────────────────────────────────────────────
-with open("kernels/history/kaggle_v17_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
+with open("kernels/04_strong_private_0.355_to_0.359/kaggle_v17_kernel/kernel-metadata.json", "r", encoding="utf-8") as f:
     meta = json.load(f)
 
 meta["id"] = "abhishek6545/casmi26-apex-sovereign-titan-v21"

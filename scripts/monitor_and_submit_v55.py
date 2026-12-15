@@ -13,7 +13,7 @@ print = functools.partial(print, flush=True)
 
 COMP = 'enveda-CASMI26-molecule-id-mass-spectra'
 KERNEL_SLUG = 'abhishek6545/casmi26-apex-sota-v55-orthogonal-rank-fusion'
-KERNEL_DIR = 'kernels/history/kaggle_v55_kernel'
+KERNEL_DIR = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v55_kernel'
 BASELINE_LB = 0.477
 RANK_10_THRESHOLD = 0.484
 

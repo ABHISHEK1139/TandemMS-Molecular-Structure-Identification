@@ -26,7 +26,7 @@ FLEET = [
     {
         "id": "v136",
         "slug": "abhishek6545/casmi26-apex-sota-v136-vt509-e180x11",
-        "dir": "kernels/history/kaggle_v136_kernel",
+        "dir": "kernels/04_strong_private_0.355_to_0.359/kaggle_v136_kernel",
         "message": "Apex SOTA v136: Verified 0.509 Core (47.7M Virtual NPs + NPX + E180X 1.1.0)",
         "pushed": False,
         "kernel_version": 1,
@@ -38,7 +38,7 @@ FLEET = [
     {
         "id": "v137",
         "slug": "abhishek6545/casmi26-apex-sota-v137-vt509-aprior-smax",
-        "dir": "kernels/history/kaggle_v137_kernel",
+        "dir": "kernels/04_strong_private_0.355_to_0.359/kaggle_v137_kernel",
         "message": "Apex SOTA v137: 0.509 VT + Tuned APRIOR (lam=0.70) + E270 s_max (tau=0.45) + E180X 1.1.0",
         "pushed": False,
         "kernel_version": 1,
@@ -50,7 +50,7 @@ FLEET = [
     {
         "id": "v138",
         "slug": "abhishek6545/casmi26-apex-sota-v138-vt509-npf-c125",
-        "dir": "kernels/history/kaggle_v138_kernel",
+        "dir": "kernels/04_strong_private_0.355_to_0.359/kaggle_v138_kernel",
         "message": "Apex SOTA v138: 0.509 VT + NPF Biosynthetic Family Prior + c1=1.25 + E180X 1.1.0",
         "pushed": False,
         "kernel_version": 1,
@@ -62,7 +62,7 @@ FLEET = [
     {
         "id": "v139",
         "slug": "abhishek6545/casmi26-apex-sota-v139-vt509-axv-npf",
-        "dir": "kernels/history/kaggle_v139_kernel",
+        "dir": "kernels/04_strong_private_0.355_to_0.359/kaggle_v139_kernel",
         "message": "Apex SOTA v139: Adduct-Gated Virtual Rank-1 (AXV) + NPF + APRIOR (0.65) + E180X 1.1.0",
         "pushed": False,
         "kernel_version": 1,
@@ -74,7 +74,7 @@ FLEET = [
     {
         "id": "v140",
         "slug": "abhishek6545/casmi26-apex-sota-v140-ozertuu-gold-apex",
-        "dir": "kernels/history/kaggle_v140_kernel",
+        "dir": "kernels/05_baseline_private_0.290_to_0.354/kaggle_v140_kernel",
         "message": "Apex SOTA v140: Sovereign Gold 0.515+ (Dual-Neural v1+v80 + MassSync + Tier2 + LOTUS + NPX 0.38 + E270 + E180X 1.1 + VT)",
         "pushed": False,
         "kernel_version": 1,

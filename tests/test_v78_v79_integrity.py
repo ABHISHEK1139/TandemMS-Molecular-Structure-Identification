@@ -8,8 +8,8 @@ import torch
 ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.mark.parametrize("kernel_dir,nb_name,kernel_id", [
-    (ROOT / "kernels/history/kaggle_v78_kernel", "casmi26-v78.ipynb", "abhishek6545/casmi26-apex-v78-reranker-v2-1-sota"),
-    (ROOT / "kernels/history/kaggle_v79_kernel", "casmi26-v79.ipynb", "abhishek6545/casmi26-apex-v79-frontier-synergy-sota"),
+    (ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v78_kernel", "casmi26-v78.ipynb", "abhishek6545/casmi26-apex-v78-reranker-v2-1-sota"),
+    (ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v79_kernel", "casmi26-v79.ipynb", "abhishek6545/casmi26-apex-v79-frontier-synergy-sota"),
 ])
 def test_kernel_metadata_and_cells(kernel_dir, nb_name, kernel_id):
     meta_path = kernel_dir / "kernel-metadata.json"
@@ -36,7 +36,7 @@ def test_kernel_metadata_and_cells(kernel_dir, nb_name, kernel_id):
 
 def test_v78_v79_model_bundle_compatibility():
     """Verify that cell 15 inlined models load the real checkpoint state_dict with 0 errors."""
-    nb_path = ROOT / "kernels/history/kaggle_v79_kernel" / "casmi26-v79.ipynb"
+    nb_path = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v79_kernel" / "casmi26-v79.ipynb"
     with open(nb_path, "r", encoding="utf-8") as f:
         nb = json.load(f)
 

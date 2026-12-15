@@ -11,7 +11,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kernels/history/kaggle_v70_kernel'
+out_dir = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v70_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # 1. Load authentic bgunshui 0.480 notebook

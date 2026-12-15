@@ -12,8 +12,8 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_NB = ROOT / "kernels/history/kaggle_v105_kernel" / "casmi26-apex-sota-v105-frontier-network-0492.ipynb"
-OUT_DIR = ROOT / "kernels/history/kaggle_v110_kernel"
+BASE_NB = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v105_kernel" / "casmi26-apex-sota-v105-frontier-network-0492.ipynb"
+OUT_DIR = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v110_kernel"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 OUT_NB = OUT_DIR / "casmi26-apex-sota-v110-triple-synergy.ipynb"
 

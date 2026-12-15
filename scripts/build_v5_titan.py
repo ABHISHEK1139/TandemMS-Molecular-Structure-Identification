@@ -1,6 +1,6 @@
 import json, os, copy, re
 
-os.makedirs('kernels/history/kaggle_v5_kernel', exist_ok=True)
+os.makedirs('kernels/03_frontier_private_0.360_to_0.364/kaggle_v5_kernel', exist_ok=True)
 
 # 1. Write kernel-metadata.json
 metadata = {
@@ -37,12 +37,12 @@ metadata = {
     ]
 }
 
-with open('kernels/history/kaggle_v5_kernel/kernel-metadata.json', 'w') as f:
+with open('kernels/03_frontier_private_0.360_to_0.364/kaggle_v5_kernel/kernel-metadata.json', 'w') as f:
     json.dump(metadata, f, indent=2)
 print("Wrote kaggle_v5_kernel/kernel-metadata.json")
 
 # 2. Load b423 notebook as base
-with open('kernels/history/kaggle_b423_kernel/casmi26-b423.ipynb', 'r', encoding='utf-8') as f:
+with open('kernels/04_strong_private_0.355_to_0.359/kaggle_b423_kernel/casmi26-b423.ipynb', 'r', encoding='utf-8') as f:
     nb = json.load(f)
 
 # Update Title cell (Cell 0)
@@ -115,7 +115,7 @@ cell19_src = re.sub(pool_fill_pattern, "# Final candidate check: candidate list 
 nb['cells'][19]['source'] = [cell19_src]
 
 # Save v5 notebook
-with open('kernels/history/kaggle_v5_kernel/casmi26-v5.ipynb', 'w', encoding='utf-8') as f:
+with open('kernels/03_frontier_private_0.360_to_0.364/kaggle_v5_kernel/casmi26-v5.ipynb', 'w', encoding='utf-8') as f:
     json.dump(nb, f, indent=1)
 
 print("Generated kaggle_v5_kernel/casmi26-v5.ipynb successfully!")

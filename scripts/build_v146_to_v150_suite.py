@@ -171,7 +171,7 @@ def build_all(commit_mode: str = "fast"):
     patch_vt_overlay_calibrated(nb, cfg_vt=cfg_vt_clean, vt_neural=None)
     _b141._finalize_and_write(
         nb,
-        ROOT / "kernels/history/kaggle_v146_kernel",
+        ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v146_kernel",
         "casmi26-sota-v146-vt-d2-s2m-isolated.ipynb",
         "abhishek6545/casmi26-sota-v146-vt-d2-s2m-isolated",
         "CASMI26 SOTA v146 VT D2 S2M Isolated",
@@ -185,7 +185,7 @@ def build_all(commit_mode: str = "fast"):
     _b141.patch_main_neural_cell(nb, cfg_main_contrastive, use_x1full=False)
     _b141._finalize_and_write(
         nb,
-        ROOT / "kernels/history/kaggle_v147_kernel",
+        ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v147_kernel",
         "casmi26-sota-v147-main-contrastive-only.ipynb",
         "abhishek6545/casmi26-sota-v147-main-contrastive-only",
         "CASMI26 SOTA v147 Main Contrastive Only",
@@ -199,7 +199,7 @@ def build_all(commit_mode: str = "fast"):
     _b141.patch_main_neural_cell(nb, cfg_main_hybrid, use_x1full=False)
     _b141._finalize_and_write(
         nb,
-        ROOT / "kernels/history/kaggle_v148_kernel",
+        ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v148_kernel",
         "casmi26-sota-v148-main-contrastive-d2cal.ipynb",
         "abhishek6545/casmi26-sota-v148-main-contrastive-d2cal",
         "CASMI26 SOTA v148 Main Contrastive D2Cal",
@@ -213,7 +213,7 @@ def build_all(commit_mode: str = "fast"):
     patch_pc_runner_calibrated(nb, cfg_pc_clean)
     _b141._finalize_and_write(
         nb,
-        ROOT / "kernels/history/kaggle_v149_kernel",
+        ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v149_kernel",
         "casmi26-sota-v149-pc-scalelocked-d2.ipynb",
         "abhishek6545/casmi26-sota-v149-pc-scalelocked-d2",
         "CASMI26 SOTA v149 PC ScaleLocked D2",
@@ -229,7 +229,7 @@ def build_all(commit_mode: str = "fast"):
     patch_vt_overlay_calibrated(nb, cfg_vt=cfg_vt_clean, vt_neural=None)
     _b141._finalize_and_write(
         nb,
-        ROOT / "kernels/history/kaggle_v150_kernel",
+        ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v150_kernel",
         "casmi26-sota-v150-clean-synergy-s2m-d2.ipynb",
         "abhishek6545/casmi26-sota-v150-clean-synergy-s2m-d2",
         "CASMI26 SOTA v150 Clean Synergy S2M D2",

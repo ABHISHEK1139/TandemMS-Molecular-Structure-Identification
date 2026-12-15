@@ -119,7 +119,7 @@ def extract_uniq_cell():
 
 def build_v122():
     """Build v122: 20 Train Anchors Spectral Network."""
-    target_dir = ROOT / "kernels/history/kaggle_v122_kernel"
+    target_dir = ROOT / "kernels/03_frontier_private_0.360_to_0.364/kaggle_v122_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v122-20-train-anchors"
     title = "CASMI26 Apex SOTA v122 20 Train Anchors"
@@ -179,7 +179,7 @@ def build_v122():
 
 def build_v123():
     """Build v123: FR 3-25 Learned Fragment Re-Ranker on top of 20-Train-Anchors."""
-    target_dir = ROOT / "kernels/history/kaggle_v123_kernel"
+    target_dir = ROOT / "kernels/02_zenith_private_0.367_to_0.368/kaggle_v123_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v123-fr-3-25-learned-fragment"
     title = "CASMI26 Apex SOTA v123 FR 3 25 Learned Fragment"
@@ -236,7 +236,7 @@ def build_v123():
 
 def build_v124():
     """Build v124: UNIQ Test-Set Dispute Resolution Overlay."""
-    target_dir = ROOT / "kernels/history/kaggle_v124_kernel"
+    target_dir = ROOT / "kernels/02_zenith_private_0.367_to_0.368/kaggle_v124_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v124-uniq-dispute-resolution"
     title = "CASMI26 Apex SOTA v124 UNIQ Dispute Resolution"
@@ -296,7 +296,7 @@ def build_v124():
 
 def build_v125():
     """Build v125: Grand SOTA Zenith (20 Anchors + FR 3-25 + UNIQ + Calibrated MEGx)."""
-    target_dir = ROOT / "kernels/history/kaggle_v125_kernel"
+    target_dir = ROOT / "kernels/02_zenith_private_0.367_to_0.368/kaggle_v125_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v125-grand-sota-zenith"
     title = "CASMI26 Apex SOTA v125 Grand SOTA Zenith"

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "kernels/history/kaggle_v23_train"
+OUT_DIR = ROOT / "kernels/07_pending_and_unsubmitted/kaggle_v23_train"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

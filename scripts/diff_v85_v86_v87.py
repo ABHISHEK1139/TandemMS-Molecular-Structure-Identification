@@ -1,9 +1,9 @@
 import json, os, sys
 sys.stdout.reconfigure(encoding='utf-8')
 
-nb85 = json.load(open('kernels/history/kaggle_v85_kernel/casmi26-apex-sota-v85-frontier-sota.ipynb', encoding='utf-8'))
-nb86 = json.load(open('kernels/history/kaggle_v86_kernel/casmi26-apex-sota-v86-top-tier-breakthrough.ipynb', encoding='utf-8'))
-nb87 = json.load(open('kernels/history/kaggle_v87_kernel/casmi26-apex-sota-v87-deep-extlib-sota.ipynb', encoding='utf-8'))
+nb85 = json.load(open('kernels/04_strong_private_0.355_to_0.359/kaggle_v85_kernel/casmi26-apex-sota-v85-frontier-sota.ipynb', encoding='utf-8'))
+nb86 = json.load(open('kernels/04_strong_private_0.355_to_0.359/kaggle_v86_kernel/casmi26-apex-sota-v86-top-tier-breakthrough.ipynb', encoding='utf-8'))
+nb87 = json.load(open('kernels/04_strong_private_0.355_to_0.359/kaggle_v87_kernel/casmi26-apex-sota-v87-deep-extlib-sota.ipynb', encoding='utf-8'))
 
 print("=== CELL COUNT ===")
 print(f"v85: {len(nb85['cells'])}, v86: {len(nb86['cells'])}, v87: {len(nb87['cells'])}")

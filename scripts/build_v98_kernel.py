@@ -24,7 +24,7 @@ def build_v98() -> tuple[Path, Path]:
         version_tag="v98",
         kernel_slug="casmi26-apex-sota-v98-frag25-r225",
         kernel_title="CASMI26 Apex SOTA v98 Frag25 R225",
-        target_dir=ROOT / "kernels/history/kaggle_v98_kernel",
+        target_dir=ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v98_kernel",
         prior_mode="rrf3",
         lambda_rerank=0.75,
         margin_gate=999.0,  # Rank 1 immutable

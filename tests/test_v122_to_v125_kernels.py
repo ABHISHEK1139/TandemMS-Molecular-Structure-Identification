@@ -10,10 +10,10 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 KERNELS = [
-    ("kernels/history/kaggle_v122_kernel", "casmi26-apex-sota-v122-20-train-anchors.ipynb"),
-    ("kernels/history/kaggle_v123_kernel", "casmi26-apex-sota-v123-fr-3-25-learned-fragment.ipynb"),
-    ("kernels/history/kaggle_v124_kernel", "casmi26-apex-sota-v124-uniq-dispute-resolution.ipynb"),
-    ("kernels/history/kaggle_v125_kernel", "casmi26-apex-sota-v125-grand-sota-zenith.ipynb"),
+    ("kernels/03_frontier_private_0.360_to_0.364/kaggle_v122_kernel", "casmi26-apex-sota-v122-20-train-anchors.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v123_kernel", "casmi26-apex-sota-v123-fr-3-25-learned-fragment.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v124_kernel", "casmi26-apex-sota-v124-uniq-dispute-resolution.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v125_kernel", "casmi26-apex-sota-v125-grand-sota-zenith.ipynb"),
 ]
 
 

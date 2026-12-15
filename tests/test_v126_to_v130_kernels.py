@@ -9,11 +9,11 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 KERNELS = [
-    ("kernels/history/kaggle_v126_kernel", "casmi26-apex-sota-v126-aprior-uniq-0498.ipynb"),
-    ("kernels/history/kaggle_v127_kernel", "casmi26-apex-sota-v127-aprior-uniq-megx.ipynb"),
-    ("kernels/history/kaggle_v128_kernel", "casmi26-apex-sota-v128-aprior-uniq-lotus.ipynb"),
-    ("kernels/history/kaggle_v129_kernel", "casmi26-apex-sota-v129-aprior-lam07-uniq.ipynb"),
-    ("kernels/history/kaggle_v130_kernel", "casmi26-apex-sota-v130-zenith-498-apex.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v126_kernel", "casmi26-apex-sota-v126-aprior-uniq-0498.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v127_kernel", "casmi26-apex-sota-v127-aprior-uniq-megx.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v128_kernel", "casmi26-apex-sota-v128-aprior-uniq-lotus.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v129_kernel", "casmi26-apex-sota-v129-aprior-lam07-uniq.ipynb"),
+    ("kernels/02_zenith_private_0.367_to_0.368/kaggle_v130_kernel", "casmi26-apex-sota-v130-zenith-498-apex.ipynb"),
 ]
 
 

@@ -21,11 +21,11 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-out_dir = 'kernels/history/kaggle_v86_kernel'
+out_dir = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v86_kernel'
 os.makedirs(out_dir, exist_ok=True)
 
 # 1. Load canonical v85 baseline notebook
-src_nb_path = 'kernels/history/kaggle_v85_kernel/casmi26-apex-sota-v85-frontier-sota.ipynb'
+src_nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v85_kernel/casmi26-apex-sota-v85-frontier-sota.ipynb'
 with open(src_nb_path, encoding='utf-8') as f:
     nb = json.load(f)
 

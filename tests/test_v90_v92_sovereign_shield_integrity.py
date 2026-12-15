@@ -15,9 +15,9 @@ SCRIPTS = [
 ]
 
 KERNELS = [
-    ('kernels/history/kaggle_v90_kernel', 'casmi26-apex-sota-v90-sovereign-shield.ipynb', 'abhishek6545/casmi26-apex-sota-v90-sovereign-shield'),
-    ('kernels/history/kaggle_v91_kernel', 'casmi26-apex-sota-v91-spectral-coherence.ipynb', 'abhishek6545/casmi26-apex-sota-v91-spectral-coherence'),
-    ('kernels/history/kaggle_v92_kernel', 'casmi26-apex-sota-v92-frontier-consensus.ipynb', 'abhishek6545/casmi26-apex-sota-v92-frontier-consensus'),
+    ('kernels/04_strong_private_0.355_to_0.359/kaggle_v90_kernel', 'casmi26-apex-sota-v90-sovereign-shield.ipynb', 'abhishek6545/casmi26-apex-sota-v90-sovereign-shield'),
+    ('kernels/05_baseline_private_0.290_to_0.354/kaggle_v91_kernel', 'casmi26-apex-sota-v91-spectral-coherence.ipynb', 'abhishek6545/casmi26-apex-sota-v91-spectral-coherence'),
+    ('kernels/05_baseline_private_0.290_to_0.354/kaggle_v92_kernel', 'casmi26-apex-sota-v92-frontier-consensus.ipynb', 'abhishek6545/casmi26-apex-sota-v92-frontier-consensus'),
 ]
 
 

@@ -11,8 +11,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 def test_v50_generated_files():
     # 1. Verify files exist
-    nb_path = Path('kernels/history/kaggle_v50_kernel/casmi26-v50-depth3-unclamped.ipynb')
-    meta_path = Path('kernels/history/kaggle_v50_kernel/kernel-metadata.json')
+    nb_path = Path('kernels/05_baseline_private_0.290_to_0.354/kaggle_v50_kernel/casmi26-v50-depth3-unclamped.ipynb')
+    meta_path = Path('kernels/05_baseline_private_0.290_to_0.354/kaggle_v50_kernel/kernel-metadata.json')
     assert nb_path.is_file(), f"Missing {nb_path}"
     assert meta_path.is_file(), f"Missing {meta_path}"
 

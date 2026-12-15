@@ -112,13 +112,13 @@ except Exception as e:
 '''
 
 def build_v117():
-    target_dir = ROOT / "kernels/history/kaggle_v117_kernel"
+    target_dir = ROOT / "kernels/03_frontier_private_0.360_to_0.364/kaggle_v117_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v117-megx-natural-product-prior"
     title = "CASMI26 Apex SOTA v117 MEGx Natural Product Prior"
     nb_path = target_dir / "casmi26-apex-sota-v117-megx-natural-product-prior.ipynb"
     
-    with open(ROOT / "kernels/history/kaggle_v116_kernel" / "casmi26-apex-sota-v116-train-retrieval.ipynb", "r", encoding="utf-8") as f:
+    with open(ROOT / "kernels/03_frontier_private_0.360_to_0.364/kaggle_v116_kernel" / "casmi26-apex-sota-v116-train-retrieval.ipynb", "r", encoding="utf-8") as f:
         nb = json.load(f)
         
     nb["cells"][0]["source"] = [
@@ -163,7 +163,7 @@ def build_v117():
     print("v117 built successfully.")
 
 def build_v118():
-    target_dir = ROOT / "kernels/history/kaggle_v118_kernel"
+    target_dir = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v118_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer"
     title = "CASMI26 Apex SOTA v118 RR3 Isomer Transformer"
@@ -218,7 +218,7 @@ def build_v118():
     print("v118 built successfully.")
 
 def build_v119():
-    target_dir = ROOT / "kernels/history/kaggle_v119_kernel"
+    target_dir = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v119_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v119-frigid-denovo-class3"
     title = "CASMI26 Apex SOTA v119 FRIGID DeNovo Class3"
@@ -258,7 +258,7 @@ def build_v119():
     print("v119 built successfully.")
 
 def build_v120():
-    target_dir = ROOT / "kernels/history/kaggle_v120_kernel"
+    target_dir = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v120_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v120-grand-frontier-apex"
     title = "CASMI26 Apex SOTA v120 Grand Frontier Apex"

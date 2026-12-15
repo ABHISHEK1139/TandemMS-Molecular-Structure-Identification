@@ -8,7 +8,7 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 kernel_name = 'v64'
-kernel_dir = 'kernels/history/kaggle_v64_kernel'
+kernel_dir = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v64_kernel'
 kernel_path = os.path.join(kernel_dir, 'casmi26-v64-donor-analog-fix.ipynb')
 meta_path = os.path.join(kernel_dir, 'kernel-metadata.json')
 

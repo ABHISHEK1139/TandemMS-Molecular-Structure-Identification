@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-v72_dir = ROOT / "kernels/history/kaggle_v72_kernel"
+v72_dir = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v72_kernel"
 
 # Base datasets required by all kernels
 DATASET_SOURCES = [
@@ -358,7 +358,7 @@ def _compute_reranker_scores(comp, candidates_by_mid):
 
 def build_v80():
     print("Building Apex SOTA v80 (Bug-Fixed CrossModalRerankerV2.1 + Sovereign Match Shield)...")
-    out_dir = ROOT / "kernels/history/kaggle_v80_kernel"
+    out_dir = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v80_kernel"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with open(v72_dir / "kernel-metadata.json", "r", encoding="utf-8") as f:
@@ -455,7 +455,7 @@ def build_v80():
 
 def build_v81():
     print("Building Apex SOTA v81 (Gated Neural Leader Promotion)...")
-    out_dir = ROOT / "kernels/history/kaggle_v81_kernel"
+    out_dir = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v81_kernel"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with open(v72_dir / "kernel-metadata.json", "r", encoding="utf-8") as f:
@@ -469,7 +469,7 @@ def build_v81():
     with open(out_dir / "kernel-metadata.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
 
-    with open(ROOT / "kernels/history/kaggle_v80_kernel/casmi26-v80.ipynb", "r", encoding="utf-8") as f:
+    with open(ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v80_kernel/casmi26-v80.ipynb", "r", encoding="utf-8") as f:
         nb = json.load(f)
     c15 = "".join(nb["cells"][15]["source"])
 
@@ -527,7 +527,7 @@ def build_v81():
 
 def build_v82():
     print("Building Apex SOTA v82 (Same-Formula Isomer Tournament Reranker)...")
-    out_dir = ROOT / "kernels/history/kaggle_v82_kernel"
+    out_dir = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v82_kernel"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with open(v72_dir / "kernel-metadata.json", "r", encoding="utf-8") as f:
@@ -541,7 +541,7 @@ def build_v82():
     with open(out_dir / "kernel-metadata.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
 
-    with open(ROOT / "kernels/history/kaggle_v80_kernel/casmi26-v80.ipynb", "r", encoding="utf-8") as f:
+    with open(ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v80_kernel/casmi26-v80.ipynb", "r", encoding="utf-8") as f:
         nb = json.load(f)
     c15 = "".join(nb["cells"][15]["source"])
 
@@ -606,7 +606,7 @@ def build_v82():
 
 def build_v83():
     print("Building Apex SOTA v83 (Frontier Quad Synergy SOTA)...")
-    out_dir = ROOT / "kernels/history/kaggle_v83_kernel"
+    out_dir = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v83_kernel"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with open(v72_dir / "kernel-metadata.json", "r", encoding="utf-8") as f:
@@ -621,7 +621,7 @@ def build_v83():
         json.dump(meta, f, indent=2)
 
     # Use v79 as base because it already has NL_AND_FRAG_BLOCK, but fix the collision_energy bug in neural block!
-    with open(ROOT / "kernels/history/kaggle_v80_kernel/casmi26-v80.ipynb", "r", encoding="utf-8") as f:
+    with open(ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v80_kernel/casmi26-v80.ipynb", "r", encoding="utf-8") as f:
         nb = json.load(f)
     c15 = "".join(nb["cells"][15]["source"])
 
@@ -690,7 +690,7 @@ def build_v83():
 
 def build_v84():
     print("Building Apex SOTA v84 (Grand Sovereign Consensus SOTA)...")
-    out_dir = ROOT / "kernels/history/kaggle_v84_kernel"
+    out_dir = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v84_kernel"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with open(v72_dir / "kernel-metadata.json", "r", encoding="utf-8") as f:
@@ -706,7 +706,7 @@ def build_v84():
 
     # v84 combines v81 (gated promotion) with v83 (quad synergy):
     # It takes the quad synergy scoring for ranks 2-25 AND enables gated promotion at 1.40 sigma!
-    with open(ROOT / "kernels/history/kaggle_v83_kernel/casmi26-v83.ipynb", "r", encoding="utf-8") as f:
+    with open(ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v83_kernel/casmi26-v83.ipynb", "r", encoding="utf-8") as f:
         nb = json.load(f)
     c15 = "".join(nb["cells"][15]["source"])
 

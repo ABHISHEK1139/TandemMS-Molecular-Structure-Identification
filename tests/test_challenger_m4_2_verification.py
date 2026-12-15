@@ -119,7 +119,7 @@ def test_dual_margin_clamping_presence():
     root = Path(__file__).resolve().parents[1]
 
     # 1. Base notebook (v68 foundation used by v72-v75)
-    base_nb_path = root / "kernels/history/kaggle_v68_kernel" / "casmi26-v68-neural-ensemble-sovereign.ipynb"
+    base_nb_path = root / "kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel" / "casmi26-v68-neural-ensemble-sovereign.ipynb"
     assert base_nb_path.is_file()
     nb = json.loads(base_nb_path.read_text(encoding="utf-8"))
     c10 = "".join(nb["cells"][10]["source"])

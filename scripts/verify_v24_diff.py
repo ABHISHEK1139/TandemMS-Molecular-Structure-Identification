@@ -1,10 +1,10 @@
 """Verify cell-by-cell diff between v22 and v24 notebooks."""
 import json
 
-with open("kernels/history/kaggle_v22_kernel/casmi26-v22.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/05_baseline_private_0.290_to_0.354/kaggle_v22_kernel/casmi26-v22.ipynb", "r", encoding="utf-8") as f:
     v22 = json.load(f)
 
-with open("kernels/history/kaggle_v24_kernel/casmi26-v24.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/05_baseline_private_0.290_to_0.354/kaggle_v24_kernel/casmi26-v24.ipynb", "r", encoding="utf-8") as f:
     v24 = json.load(f)
 
 assert len(v22["cells"]) == len(v24["cells"]), "Cell count mismatch!"

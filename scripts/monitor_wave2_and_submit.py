@@ -59,7 +59,7 @@ def get_kernel_status(slug):
 def try_push_v84():
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
-    p = subprocess.run(["kaggle", "kernels", "push", "-p", "kernels/history/kaggle_v84_kernel"], capture_output=True, text=True, encoding="utf-8", env=env)
+    p = subprocess.run(["kaggle", "kernels", "push", "-p", "kernels/05_baseline_private_0.290_to_0.354/kaggle_v84_kernel"], capture_output=True, text=True, encoding="utf-8", env=env)
     out = p.stdout.strip()
     print(f"[{datetime.now(timezone.utc).strftime('%H:%M:%S')}] Attempted v84 push: {out}", flush=True)
     if "successfully pushed" in out:

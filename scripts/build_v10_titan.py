@@ -2,7 +2,7 @@ import json
 import os
 import copy
 
-os.makedirs('kernels/history/kaggle_v10_kernel', exist_ok=True)
+os.makedirs('kernels/05_baseline_private_0.290_to_0.354/kaggle_v10_kernel', exist_ok=True)
 
 # 1. Write kernel-metadata.json
 metadata = {
@@ -40,12 +40,12 @@ metadata = {
     ]
 }
 
-with open('kernels/history/kaggle_v10_kernel/kernel-metadata.json', 'w') as f:
+with open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v10_kernel/kernel-metadata.json', 'w') as f:
     json.dump(metadata, f, indent=2)
 print("Wrote kaggle_v10_kernel/kernel-metadata.json")
 
 # 2. Load v9 notebook as base
-with open('kernels/history/kaggle_v9_kernel/casmi26-v9.ipynb', 'r', encoding='utf-8') as f:
+with open('kernels/04_strong_private_0.355_to_0.359/kaggle_v9_kernel/casmi26-v9.ipynb', 'r', encoding='utf-8') as f:
     nb = json.load(f)
 
 print(f"Loaded v9 notebook with {len(nb['cells'])} cells.")
@@ -339,7 +339,7 @@ print(_report)
 nb['cells'][23]['source'] = [cell23_code]
 
 # Save v10 notebook
-v10_path = 'kernels/history/kaggle_v10_kernel/casmi26-v10.ipynb'
+v10_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v10_kernel/casmi26-v10.ipynb'
 with open(v10_path, 'w', encoding='utf-8') as f:
     json.dump(nb, f, indent=1)
 

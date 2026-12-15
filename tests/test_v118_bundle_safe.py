@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_v118_notebook_cell9_ast():
     """Verify that Cell 9 in the v118 notebook contains _find_bundle_safe and parses valid AST."""
-    nb_path = ROOT / "kernels/history/kaggle_v118_kernel" / "casmi26-apex-sota-v118-rr3-isomer-transformer.ipynb"
+    nb_path = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v118_kernel" / "casmi26-apex-sota-v118-rr3-isomer-transformer.ipynb"
     assert nb_path.is_file(), f"v118 notebook not found at {nb_path}"
     with open(nb_path, "r", encoding="utf-8") as f:
         nb = json.load(f)

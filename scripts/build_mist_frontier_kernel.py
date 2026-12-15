@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = ROOT / "kernels/history/kaggle_v158_kernel/casmi26-v158-strat-prean2.ipynb"
+BASELINE = ROOT / "kernels/03_frontier_private_0.360_to_0.364/kaggle_v158_kernel/casmi26-v158-strat-prean2.ipynb"
 BASELINE_SHA256 = "63f8d0b41a11d6f7534314fce8cebfacbc2cccf7b7b06ce6da0f8eaff2559e73"
 METHOD = "same_formula_rrf60_top25_lib0825_pos_hplus8_v1"
 

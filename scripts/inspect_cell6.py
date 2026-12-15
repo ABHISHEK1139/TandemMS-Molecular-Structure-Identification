@@ -2,7 +2,7 @@ import json
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
-with open("kernels/history/kaggle_v17_kernel/casmi26-v17.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/04_strong_private_0.355_to_0.359/kaggle_v17_kernel/casmi26-v17.ipynb", "r", encoding="utf-8") as f:
     nb = json.load(f)
 
 src = "".join(nb["cells"][6]["source"])

@@ -28,7 +28,7 @@ TARGETS = [
     {
         'version': 'v68',
         'slug': 'abhishek6545/casmi26-apex-sota-v68-neural-ensemble-sovereign',
-        'dir': 'kernels/history/kaggle_v68_kernel',
+        'dir': 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel',
         'message': 'Apex SOTA v68: Upstream Neural Ensemble (0.5*z(public) + 0.5*z(ours_bgunshui)) + Canonical Tautomer Dedup + Sovereign Match Shield (Rank 1 strictly frozen)',
         'json_path': 'artifacts/validation/v68_submission.json',
         'out_dir': 'artifacts/kernel_out_v68',

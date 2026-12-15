@@ -19,7 +19,7 @@ def main():
     bundle = torch.load(bundle_path, map_location=dev, weights_only=False)
 
     # 2. Extract models from v78 notebook
-    nb_path = ROOT / "kernels/history/kaggle_v78_kernel/casmi26-v78.ipynb"
+    nb_path = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v78_kernel/casmi26-v78.ipynb"
     with open(nb_path, "r", encoding="utf-8") as f:
         nb = json.load(f)
     c15 = "".join(nb["cells"][15]["source"])

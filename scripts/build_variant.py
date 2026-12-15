@@ -47,27 +47,27 @@ def main():
     assert not (args.hedge and args.no_e2r2), 'hedge and no-e2r2 are exclusive'
     assert any([args.shield, args.hedge, args.gate, args.no_e2r2]), 'no mechanism selected'
 
-    c32 = load_cells(os.path.join('kernels/history/kaggle_v32_kernel', 'casmi26-v32.ipynb'))
-    with open(os.path.join(ROOT, 'kernels/history/kaggle_v32_kernel', 'kernel-metadata.json'), encoding='utf-8') as f:
+    c32 = load_cells(os.path.join('kernels/03_frontier_private_0.360_to_0.364/kaggle_v32_kernel', 'casmi26-v32.ipynb'))
+    with open(os.path.join(ROOT, 'kernels/03_frontier_private_0.360_to_0.364/kaggle_v32_kernel', 'kernel-metadata.json'), encoding='utf-8') as f:
         meta = json.load(f)
 
     cells = copy.deepcopy(c32)
     applied = []
 
     if args.gate:
-        cells[23] = copy.deepcopy(load_cells(os.path.join('kernels/history/kaggle_v38_kernel', 'casmi26-v38.ipynb'))[23])
+        cells[23] = copy.deepcopy(load_cells(os.path.join('kernels/04_strong_private_0.355_to_0.359/kaggle_v38_kernel', 'casmi26-v38.ipynb'))[23])
         assert 'rel > 130.0 and pop_top >= 2.5' in text(cells[23])
         applied.append('dual-gate-rel130-pop2.5')
     if args.hedge:
-        cells[35] = copy.deepcopy(load_cells(os.path.join('kernels/history/kaggle_v37_kernel', 'casmi26-v37.ipynb'))[35])
+        cells[35] = copy.deepcopy(load_cells(os.path.join('kernels/04_strong_private_0.355_to_0.359/kaggle_v37_kernel', 'casmi26-v37.ipynb'))[35])
         assert 'runner_up_inserted' in text(cells[35]) and 'shield_count' not in text(cells[35])
         applied.append('enhanced-e2r2-runner-up-hedge')
     if args.no_e2r2:
-        cells[35] = copy.deepcopy(load_cells(os.path.join('kernels/history/kaggle_v40_kernel', 'casmi26-v40.ipynb'))[35])
+        cells[35] = copy.deepcopy(load_cells(os.path.join('kernels/04_strong_private_0.355_to_0.359/kaggle_v40_kernel', 'casmi26-v40.ipynb'))[35])
         assert 'E2R2_DISABLED' in text(cells[35])
         applied.append('e2r2-disabled')
     if args.shield:
-        cells.append(copy.deepcopy(load_cells(os.path.join('kernels/history/kaggle_v36_kernel', 'casmi26-v36.ipynb'))[36]))
+        cells.append(copy.deepcopy(load_cells(os.path.join('kernels/05_baseline_private_0.290_to_0.354/kaggle_v36_kernel', 'casmi26-v36.ipynb'))[36]))
         assert 'SOVEREIGN_SHIELD_APPLIED' in text(cells[-1])
         applied.append('sovereign-shield')
 
@@ -81,7 +81,7 @@ def main():
     print('applied:', applied)
     print('cells differing from v32:', diffs)
 
-    nb = json.load(open(os.path.join(ROOT, 'kernels/history/kaggle_v32_kernel', 'casmi26-v32.ipynb'), encoding='utf-8'))
+    nb = json.load(open(os.path.join(ROOT, 'kernels/03_frontier_private_0.360_to_0.364/kaggle_v32_kernel', 'casmi26-v32.ipynb'), encoding='utf-8'))
     nb['cells'] = cells
 
     outdir = os.path.join(ROOT, 'kaggle_%s_kernel' % args.name)

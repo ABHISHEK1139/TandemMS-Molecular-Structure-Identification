@@ -308,7 +308,7 @@ def build_v136():
     nb = json.load(open(BASE_GOODPJW_509, encoding="utf-8"))
     _finalize_and_write(
         nb=nb,
-        target_dir=ROOT / "kernels/history/kaggle_v136_kernel",
+        target_dir=ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v136_kernel",
         nb_filename="casmi26-apex-sota-v136-vt509-e180x11.ipynb",
         slug="abhishek6545/casmi26-apex-sota-v136-vt509-e180x11",
         title="CASMI26 Apex SOTA v136 VT509 E180X11",
@@ -332,7 +332,7 @@ def build_v137():
 
     _finalize_and_write(
         nb=nb,
-        target_dir=ROOT / "kernels/history/kaggle_v137_kernel",
+        target_dir=ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v137_kernel",
         nb_filename="casmi26-apex-sota-v137-vt509-aprior-smax.ipynb",
         slug="abhishek6545/casmi26-apex-sota-v137-vt509-aprior-smax",
         title="CASMI26 Apex SOTA v137 VT509 APRIOR smax",
@@ -350,7 +350,7 @@ def build_v138():
 
     _finalize_and_write(
         nb=nb,
-        target_dir=ROOT / "kernels/history/kaggle_v138_kernel",
+        target_dir=ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v138_kernel",
         nb_filename="casmi26-apex-sota-v138-vt509-npf-c125.ipynb",
         slug="abhishek6545/casmi26-apex-sota-v138-vt509-npf-c125",
         title="CASMI26 Apex SOTA v138 VT509 NPF c125",
@@ -379,7 +379,7 @@ def build_v139():
 
     _finalize_and_write(
         nb=nb,
-        target_dir=ROOT / "kernels/history/kaggle_v139_kernel",
+        target_dir=ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v139_kernel",
         nb_filename="casmi26-apex-sota-v139-vt509-axv-npf.ipynb",
         slug="abhishek6545/casmi26-apex-sota-v139-vt509-axv-npf",
         title="CASMI26 Apex SOTA v139 VT509 AXV NPF",
@@ -408,7 +408,7 @@ def build_v140():
 
     _finalize_and_write(
         nb=nb,
-        target_dir=ROOT / "kernels/history/kaggle_v140_kernel",
+        target_dir=ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v140_kernel",
         nb_filename="casmi26-apex-sota-v140-ozertuu-gold-apex.ipynb",
         slug="abhishek6545/casmi26-apex-sota-v140-ozertuu-gold-apex",
         title="CASMI26 Apex SOTA v140 Ozertuu Gold Apex",

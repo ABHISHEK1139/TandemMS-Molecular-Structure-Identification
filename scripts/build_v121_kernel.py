@@ -170,7 +170,7 @@ except Exception as e:
 '''
 
 def build_v121():
-    target_dir = ROOT / "kernels/history/kaggle_v121_kernel"
+    target_dir = ROOT / "kernels/04_strong_private_0.355_to_0.359/kaggle_v121_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v121-calibrated-synergy"
     title = "CASMI26 Apex SOTA v121 Calibrated Synergy"

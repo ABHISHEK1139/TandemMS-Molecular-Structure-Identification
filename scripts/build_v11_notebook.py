@@ -181,7 +181,7 @@ def compute_in_silico_frag_scores(candidates, query_specs, tol_da=0.005, tol_ppm
 '''
 
 def main():
-    nb = json.load(open('kernels/history/kaggle_v10_kernel/casmi26-v10.ipynb', encoding='utf-8'))
+    nb = json.load(open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v10_kernel/casmi26-v10.ipynb', encoding='utf-8'))
     
     # 1. Update Title and Header Cell
     nb['cells'][0]['source'] = [
@@ -247,18 +247,18 @@ def main():
     
     nb['cells'][23]['source'] = [line + '\n' for line in new_c23.split('\n')[:-1]] + [new_c23.split('\n')[-1]]
     
-    os.makedirs('kernels/history/kaggle_v11_kernel', exist_ok=True)
-    out_nb_path = 'kernels/history/kaggle_v11_kernel/casmi26-v11.ipynb'
+    os.makedirs('kernels/05_baseline_private_0.290_to_0.354/kaggle_v11_kernel', exist_ok=True)
+    out_nb_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v11_kernel/casmi26-v11.ipynb'
     with open(out_nb_path, 'w', encoding='utf-8') as f:
         json.dump(nb, f, indent=1)
     print(f"Successfully wrote {out_nb_path} ({os.path.getsize(out_nb_path)} bytes)")
     
     # Write metadata
-    meta = json.load(open('kernels/history/kaggle_v10_kernel/kernel-metadata.json', encoding='utf-8'))
+    meta = json.load(open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v10_kernel/kernel-metadata.json', encoding='utf-8'))
     meta['id'] = 'abhishek6545/casmi26-apex-sovereign-titan-v11'
     meta['title'] = 'CASMI26 Apex Sovereign Titan v11'
     meta['code_file'] = 'casmi26-v11.ipynb'
-    with open('kernels/history/kaggle_v11_kernel/kernel-metadata.json', 'w', encoding='utf-8') as f:
+    with open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v11_kernel/kernel-metadata.json', 'w', encoding='utf-8') as f:
         json.dump(meta, f, indent=2)
     print(f"Successfully wrote kaggle_v11_kernel/kernel-metadata.json")
 

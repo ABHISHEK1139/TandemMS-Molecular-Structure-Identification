@@ -31,13 +31,13 @@ from build_sota_submission_kernel import (
     validate_notebook_ast,
 )
 
-out_dir = ROOT / 'kernels/history/kaggle_v91_kernel'
+out_dir = ROOT / 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v91_kernel'
 out_dir.mkdir(parents=True, exist_ok=True)
 
 # 1. Load canonical rajrajak99 0.487 baseline notebook (which already integrates dual outsider scoring)
 src_nb_candidates = [
     ROOT / 'artifacts' / 'ref_kernels' / 'rajrajak99_casmi26-apex-v2240-deep-extlib-v5-487' / 'casmi26-apex-v2240-deep-extlib-v5-487.ipynb',
-    ROOT / 'kernels/history/kaggle_v85_kernel' / 'casmi26-apex-sota-v85-frontier-sota.ipynb',
+    ROOT / 'kernels/04_strong_private_0.355_to_0.359/kaggle_v85_kernel' / 'casmi26-apex-sota-v85-frontier-sota.ipynb',
 ]
 src_nb_path = next(p for p in src_nb_candidates if p.is_file())
 print(f"[v91-builder] Loading base notebook from: {src_nb_path}")

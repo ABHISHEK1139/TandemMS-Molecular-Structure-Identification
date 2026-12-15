@@ -418,10 +418,10 @@ def build_kernel_variant(
     reranker_lambda: float = 0.25,
 ) -> tuple[Path, Path]:
     """Build a complete submission kernel directory with notebook and metadata."""
-    out_dir = ROOT / f"kernels/history/kaggle_{version_tag}_kernel"
+    out_dir = next(ROOT.glob(f"kernels/*/kaggle_{version_tag}_kernel"), ROOT / f"kernels/05_baseline_private_0.290_to_0.354/kaggle_{version_tag}_kernel")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    src_nb_path = ROOT / "kernels/history/kaggle_v93_kernel" / "casmi26-apex-sota-v93-extlib-rescue.ipynb"
+    src_nb_path = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v93_kernel" / "casmi26-apex-sota-v93-extlib-rescue.ipynb"
     if not src_nb_path.is_file():
         raise FileNotFoundError(f"Missing base v93 notebook: {src_nb_path}")
 

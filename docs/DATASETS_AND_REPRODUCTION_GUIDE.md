@@ -50,9 +50,11 @@ This guide lists **every Kaggle dataset, spectral library, neural checkpoint, an
 ### Method 1 — Direct Submission Replay (Exact Result, Zero Retraining)
 If you want to re-run or verify our exact **`0.391` Private (`v164`)** or **`0.532` Public (`v163`/`v162`)** submissions on Kaggle without rebuilding anything locally:
 ```powershell
-kaggle kernels push -p kernels/final_submissions/kaggle_v164_kernel
-kaggle kernels push -p kernels/final_submissions/kaggle_v163_kernel
-kaggle kernels push -p kernels/final_submissions/kaggle_v162_kernel
+kaggle kernels push -p kernels/01_rank1_to_3_private_0.370_to_0.391/kaggle_v164_kernel   # #1 Private (0.391 / 0.521)
+kaggle kernels push -p kernels/01_rank1_to_3_private_0.370_to_0.391/kaggle_v163_kernel   # #2 Private (0.371 / 0.532)
+kaggle kernels push -p kernels/01_rank1_to_3_private_0.370_to_0.391/kaggle_v162_kernel   # #3 Private (0.370 / 0.532)
+kaggle kernels push -p kernels/02_zenith_private_0.367_to_0.368/kaggle_v134_kernel       # #4 Private (0.368 / 0.499)
+kaggle kernels push -p kernels/02_zenith_private_0.367_to_0.368/kaggle_v125_kernel       # #5 Private (0.367 / 0.492)
 ```
 *(Every `kernel-metadata.json` already pins all dataset slugs, `enable_gpu: true`, `enable_internet: false`, and offline RDKit wheel loading.)*
 

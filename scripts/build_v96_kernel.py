@@ -22,7 +22,7 @@ def build_v96() -> tuple[Path, Path]:
         version_tag="v96",
         kernel_slug="casmi26-apex-sota-v96-rrf3-rerank",
         kernel_title="CASMI26 Apex SOTA v96 RRF3 Rerank",
-        target_dir=ROOT / "kernels/history/kaggle_v96_kernel",
+        target_dir=ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v96_kernel",
         prior_mode="rrf3",
         lambda_rerank=0.75,
         margin_gate=1.0,

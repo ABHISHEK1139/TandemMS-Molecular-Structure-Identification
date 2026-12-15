@@ -30,7 +30,7 @@ FLEET = [
     {
         "id": "v118b",
         "slug": "abhishek6545/casmi26-apex-sota-v118-rr3-isomer-transformer",
-        "dir": "kernels/history/kaggle_v118_kernel",
+        "dir": "kernels/05_baseline_private_0.290_to_0.354/kaggle_v118_kernel",
         "message": "Apex SOTA v118b: RR3 Graph-Transformer Isomer Reranker (fixed bundle fallback)",
         "pushed": True,
         "submitted": True,
@@ -41,7 +41,7 @@ FLEET = [
     {
         "id": "v122",
         "slug": "abhishek6545/casmi26-apex-sota-v122-20-train-anchors",
-        "dir": "kernels/history/kaggle_v122_kernel",
+        "dir": "kernels/03_frontier_private_0.360_to_0.364/kaggle_v122_kernel",
         "message": "Apex SOTA v122: 20 Train Anchors Spectral Network (L1-1.1.0 Arm D, K=20)",
         "pushed": True,
         "submitted": True,
@@ -52,7 +52,7 @@ FLEET = [
     {
         "id": "v123",
         "slug": "abhishek6545/casmi26-apex-sota-v123-fr-3-25-learned-fragment",
-        "dir": "kernels/history/kaggle_v123_kernel",
+        "dir": "kernels/02_zenith_private_0.367_to_0.368/kaggle_v123_kernel",
         "message": "Apex SOTA v123: FR 3-25 Learned Fragment Re-Ranker (ranks 1-2 locked, W=3.0)",
         "pushed": True,
         "submitted": True,
@@ -63,7 +63,7 @@ FLEET = [
     {
         "id": "v124",
         "slug": "abhishek6545/casmi26-apex-sota-v124-uniq-dispute-resolution",
-        "dir": "kernels/history/kaggle_v124_kernel",
+        "dir": "kernels/02_zenith_private_0.367_to_0.368/kaggle_v124_kernel",
         "message": "Apex SOTA v124: UNIQ Test-Set Dispute Resolution Overlay (MS/MS cosine lead)",
         "pushed": True,
         "submitted": False,
@@ -74,7 +74,7 @@ FLEET = [
     {
         "id": "v125",
         "slug": "abhishek6545/casmi26-apex-sota-v125-grand-sota-zenith",
-        "dir": "kernels/history/kaggle_v125_kernel",
+        "dir": "kernels/02_zenith_private_0.367_to_0.368/kaggle_v125_kernel",
         "message": "Apex SOTA v125: Grand SOTA Zenith (20 Anchors + FR 3-25 + UNIQ + Calibrated MEGx)",
         "pushed": True,
         "submitted": False,

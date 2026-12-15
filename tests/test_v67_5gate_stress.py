@@ -8,7 +8,7 @@ import numpy as np
 
 @pytest.fixture(scope="module")
 def v67_decision():
-    with open('kernels/history/kaggle_v67_kernel/casmi26-v67-5gate-leader-promotion.ipynb', encoding='utf-8') as f:
+    with open('kernels/05_baseline_private_0.290_to_0.354/kaggle_v67_kernel/casmi26-v67-5gate-leader-promotion.ipynb', encoding='utf-8') as f:
         nb = json.load(f)
 
     c10_src = ''.join(nb['cells'][10]['source'])

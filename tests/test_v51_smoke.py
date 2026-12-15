@@ -8,8 +8,8 @@ import numpy as np
 
 
 def test_v51_files_and_metadata():
-    nb_path = 'kernels/history/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
-    meta_path = 'kernels/history/kaggle_v51_kernel/kernel-metadata.json'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
+    meta_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v51_kernel/kernel-metadata.json'
 
     assert os.path.isfile(nb_path), f"Notebook missing: {nb_path}"
     assert os.path.isfile(meta_path), f"Metadata missing: {meta_path}"
@@ -26,7 +26,7 @@ def test_v51_files_and_metadata():
 
 
 def test_v51_ast_validation():
-    nb_path = 'kernels/history/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -40,7 +40,7 @@ def test_v51_ast_validation():
 
 
 def test_v51_cell1_invariants():
-    nb_path = 'kernels/history/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -49,7 +49,7 @@ def test_v51_cell1_invariants():
 
 
 def test_v51_cell8_invariants():
-    nb_path = 'kernels/history/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -58,7 +58,7 @@ def test_v51_cell8_invariants():
 
 
 def test_v51_cell10_depth3_and_conservative_clamp():
-    nb_path = 'kernels/history/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -91,7 +91,7 @@ def test_v51_cell10_depth3_and_conservative_clamp():
 
 
 def test_v51_cell15_sovereign_shield_and_dedup():
-    nb_path = 'kernels/history/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v51_kernel/casmi26-v51-sovereign-dedup-docprior.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 

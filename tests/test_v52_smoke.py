@@ -8,8 +8,8 @@ import numpy as np
 
 
 def test_v52_files_and_metadata():
-    nb_path = 'kernels/history/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
-    meta_path = 'kernels/history/kaggle_v52_kernel/kernel-metadata.json'
+    nb_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
+    meta_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v52_kernel/kernel-metadata.json'
 
     assert os.path.isfile(nb_path), f"Notebook missing: {nb_path}"
     assert os.path.isfile(meta_path), f"Metadata missing: {meta_path}"
@@ -25,7 +25,7 @@ def test_v52_files_and_metadata():
 
 
 def test_v52_ast_validation():
-    nb_path = 'kernels/history/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
+    nb_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -39,7 +39,7 @@ def test_v52_ast_validation():
 
 
 def test_v52_cell1_invariants():
-    nb_path = 'kernels/history/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
+    nb_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -48,7 +48,7 @@ def test_v52_cell1_invariants():
 
 
 def test_v52_cell8_invariants():
-    nb_path = 'kernels/history/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
+    nb_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -57,7 +57,7 @@ def test_v52_cell8_invariants():
 
 
 def test_v52_cell10_depth3_and_conservative_clamp():
-    nb_path = 'kernels/history/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
+    nb_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -90,7 +90,7 @@ def test_v52_cell10_depth3_and_conservative_clamp():
 
 
 def test_v52_cell15_sovereign_shield_formula_alignment_and_dedup():
-    nb_path = 'kernels/history/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
+    nb_path = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v52_kernel/casmi26-v52-top-competitor-consensus.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 

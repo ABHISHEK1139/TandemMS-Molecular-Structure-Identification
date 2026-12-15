@@ -24,7 +24,7 @@ def main():
     api = KaggleApi()
     api.authenticate()
 
-    kernel_dir = ROOT / "kernels/history/kaggle_v30_kernel"
+    kernel_dir = ROOT / "kernels/07_pending_and_unsubmitted/kaggle_v30_kernel"
     kernel_slug = "abhishek6545/casmi26-apex-sovereign-titan-v30"
     competition = "enveda-CASMI26-molecule-id-mass-spectra"
     version_num = 1

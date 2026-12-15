@@ -1,9 +1,9 @@
-# Model #4 — `v156` Frontier Replay Champion (`0.364` Private / `0.524` Public LB)
+# Frontier Replay — `v156` / `v158` (`0.364` Private / `0.524` Public LB · #6 Private / #2 Distinct Public)
 
-- **Rank:** **#4 Best Private Leaderboard Model (`0.364` Private · `0.524` Public)**
+- **Rank:** **#6 Private Leaderboard (`0.364` Private) · #2 Distinct Public Leaderboard (`0.524` Public)** (behind `#1` `v164` `0.391`, `#2` `v163` `0.371`, `#3` `v162` `0.370`, `#4` `v126–v134` `0.368`, and `#5` `v123–v125` `0.367` on Private LB)
 - **Kaggle Kernel:** `abhishek6545/casmi26-v156-frontier-0-524-replay` (`GPU`, `is_private=True`, `internet=False`)
 - **Kaggle Submissions:** `refs 59421298` / `59421303` (`2026-12-06 03:55 UTC`) — *paired `STRAT` decompositions `v158` (`ref 59604345`, `0.524` Pub / `0.364` Priv) & `v159` (`ref 59604348`, `0.523` Pub / `0.364` Priv)*
-- **Builder & Inspection Tools:** [`scripts/build_sota_submission_kernel.py`](../../scripts/build_sota_submission_kernel.py), [`scripts/inspect_frontier_notebook.py`](../../scripts/inspect_frontier_notebook.py), `kernels/history/kaggle_v156_kernel/`
+- **Builder & Inspection Tools:** [`scripts/build_sota_submission_kernel.py`](../../scripts/build_sota_submission_kernel.py), [`scripts/inspect_frontier_notebook.py`](../../scripts/inspect_frontier_notebook.py), `kernels/03_frontier_private_0.360_to_0.364/kaggle_v156_kernel/`
 - **Validation Receipts:** [`docs/validation/v156_v157_scored_results.json`](../validation/v156_v157_scored_results.json), [`docs/validation/v158_v159_strat_decomposition.json`](../validation/v158_v159_strat_decomposition.json), [`docs/reports/FINAL_CAMPAIGN_WRAPUP_20261209.md`](../reports/FINAL_CAMPAIGN_WRAPUP_20261209.md)
 
 ---

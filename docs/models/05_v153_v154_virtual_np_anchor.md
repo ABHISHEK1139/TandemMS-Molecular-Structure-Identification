@@ -1,6 +1,6 @@
-# Model #5 — `v153` / `v154` Clean Virtual NP + `TrainRet` / `RR8` Anchor (`0.358` Private / `0.509` Public LB)
+# Public `0.509` Anchor — `v153` / `v154` Clean Virtual NP + `TrainRet` / `RR8` (`0.358` Private / `0.509` Public LB)
 
-- **Rank:** **#5 Best Private Leaderboard Model Line (`0.358` Private · `0.509` / `0.508` Public)**
+- **Rank:** **Clean Custom-Backbone Anchor (`0.358` Private · `0.509` / `0.508` Public)** (alongside `v138` `0.359`/`0.509`, `v148` `0.358`/`0.498`, `v151` `0.358`/`0.503`)
 - **Kaggle Kernels:** `abhishek6545/casmi26-sota-v153-trainret-mp4-monotonic` (`v153`) & `abhishek6545/casmi26-sota-v154-rr8-lock1-alpha050` (`v154`)
 - **Kaggle Submissions:** `v153 ref 59316032` (`0.509` Public / `0.358` Private) & `v154 ref 59316475` (`0.508` Public / `0.358` Private), `2026-12-03`
 - **Builder & Guard Files:** [`scripts/build_v151_to_v155_suite.py`](../../scripts/build_v151_to_v155_suite.py), [`scripts/build_sota_submission_kernel.py`](../../scripts/build_sota_submission_kernel.py), [`tests/test_v151_to_v155_kernels.py`](../../tests/test_v151_to_v155_kernels.py), [`tests/test_v31_residual_rule.py`](../../tests/test_v31_residual_rule.py)

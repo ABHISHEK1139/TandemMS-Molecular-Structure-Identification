@@ -14,7 +14,7 @@ print("=" * 80)
 kernels = [
     {
         'version': 'v62',
-        'dir': 'kernels/history/kaggle_v62_kernel',
+        'dir': 'kernels/04_strong_private_0.355_to_0.359/kaggle_v62_kernel',
         'notebooks': ['casmi26-v62-neutral-loss.ipynb', 'casmi26-v62-continuous-neutral-loss.ipynb'],
         'meta_id': 'abhishek6545/casmi26-apex-sota-v62-continuous-neutral-loss',
         'meta_code': 'casmi26-v62-neutral-loss.ipynb',
@@ -22,7 +22,7 @@ kernels = [
     },
     {
         'version': 'v63',
-        'dir': 'kernels/history/kaggle_v63_kernel',
+        'dir': 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v63_kernel',
         'notebooks': ['casmi26-v63-vendor-suppression.ipynb'],
         'meta_id': 'abhishek6545/casmi26-apex-sota-v63-vendor-suppression',
         'meta_code': 'casmi26-v63-vendor-suppression.ipynb',
@@ -30,7 +30,7 @@ kernels = [
     },
     {
         'version': 'v64',
-        'dir': 'kernels/history/kaggle_v64_kernel',
+        'dir': 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v64_kernel',
         'notebooks': ['casmi26-v64-donor-analog-fix.ipynb'],
         'meta_id': 'abhishek6545/casmi26-apex-sota-v64-donor-analog-fix',
         'meta_code': 'casmi26-v64-donor-analog-fix.ipynb',
@@ -38,7 +38,7 @@ kernels = [
     },
     {
         'version': 'v65',
-        'dir': 'kernels/history/kaggle_v65_kernel',
+        'dir': 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v65_kernel',
         'notebooks': ['casmi26-v65-depth3-continuous-fusion.ipynb'],
         'meta_id': 'abhishek6545/casmi26-apex-sota-v65-depth3-continuous-fusion',
         'meta_code': 'casmi26-v65-depth3-continuous-fusion.ipynb',

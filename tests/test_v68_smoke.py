@@ -8,8 +8,8 @@ import numpy as np
 
 
 def test_v68_files_and_metadata():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
-    meta_path = 'kernels/history/kaggle_v68_kernel/kernel-metadata.json'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    meta_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/kernel-metadata.json'
 
     assert os.path.isfile(nb_path), f"Notebook missing: {nb_path}"
     assert os.path.isfile(meta_path), f"Metadata missing: {meta_path}"
@@ -27,7 +27,7 @@ def test_v68_files_and_metadata():
 
 
 def test_v68_ast_validation():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -43,7 +43,7 @@ def test_v68_ast_validation():
 
 
 def test_v68_cell1_invariants():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -52,7 +52,7 @@ def test_v68_cell1_invariants():
 
 
 def test_v68_cell8_invariants():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -61,7 +61,7 @@ def test_v68_cell8_invariants():
 
 
 def test_v68_cell9_safe_bundle():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -71,7 +71,7 @@ def test_v68_cell9_safe_bundle():
 
 
 def test_v68_cell10_depth3_and_conservative_clamp():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -97,7 +97,7 @@ def test_v68_cell10_depth3_and_conservative_clamp():
 
 
 def test_v68_cell11_neural_ensemble():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 
@@ -114,7 +114,7 @@ def test_v68_cell11_neural_ensemble():
 
 
 def test_v68_cell15_sovereign_shield_and_canonical_dedup():
-    nb_path = 'kernels/history/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
+    nb_path = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v68_kernel/casmi26-v68-neural-ensemble-sovereign.ipynb'
     with open(nb_path, encoding='utf-8') as f:
         nb = json.load(f)
 

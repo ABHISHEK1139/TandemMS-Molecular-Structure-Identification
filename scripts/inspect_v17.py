@@ -1,6 +1,6 @@
 import json
 
-with open("kernels/history/kaggle_v17_kernel/casmi26-v17.ipynb", "r", encoding="utf-8") as f:
+with open("kernels/04_strong_private_0.355_to_0.359/kaggle_v17_kernel/casmi26-v17.ipynb", "r", encoding="utf-8") as f:
     nb = json.load(f)
 
 import sys

@@ -9,11 +9,11 @@ import os
 import sys
 
 def build_v89():
-    out_dir = 'kernels/history/kaggle_v89_kernel'
+    out_dir = 'kernels/07_pending_and_unsubmitted/kaggle_v89_kernel'
     os.makedirs(out_dir, exist_ok=True)
     
     # Base on v88 notebook
-    src_nb = 'kernels/history/kaggle_v88_kernel/casmi26-apex-sota-v88-stepped-ce-sota.ipynb'
+    src_nb = 'kernels/07_pending_and_unsubmitted/kaggle_v88_kernel/casmi26-apex-sota-v88-stepped-ce-sota.ipynb'
     with open(src_nb, encoding='utf-8') as f:
         nb = json.load(f)
         

@@ -9,11 +9,11 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 KERNELS = [
-    ("v131", "kernels/history/kaggle_v131_kernel", "casmi26-apex-sota-v131-aprior-uniq-smax045.ipynb", "abhishek6545/casmi26-apex-sota-v131-aprior-uniq-smax045"),
-    ("v132", "kernels/history/kaggle_v132_kernel", "casmi26-apex-sota-v132-aprior-smax045-uniq.ipynb", "abhishek6545/casmi26-apex-sota-v132-aprior-smax045-uniq"),
-    ("v133", "kernels/history/kaggle_v133_kernel", "casmi26-apex-sota-v133-aprior-uniq-smax050.ipynb", "abhishek6545/casmi26-apex-sota-v133-aprior-uniq-smax050"),
-    ("v134", "kernels/history/kaggle_v134_kernel", "casmi26-apex-sota-v134-aprior-uniq-smax040.ipynb", "abhishek6545/casmi26-apex-sota-v134-aprior-uniq-smax040"),
-    ("v135", "kernels/history/kaggle_v135_kernel", "casmi26-apex-sota-v135-zenith-500-apex.ipynb", "abhishek6545/casmi26-apex-sota-v135-zenith-500-apex"),
+    ("v131", "kernels/02_zenith_private_0.367_to_0.368/kaggle_v131_kernel", "casmi26-apex-sota-v131-aprior-uniq-smax045.ipynb", "abhishek6545/casmi26-apex-sota-v131-aprior-uniq-smax045"),
+    ("v132", "kernels/02_zenith_private_0.367_to_0.368/kaggle_v132_kernel", "casmi26-apex-sota-v132-aprior-smax045-uniq.ipynb", "abhishek6545/casmi26-apex-sota-v132-aprior-smax045-uniq"),
+    ("v133", "kernels/02_zenith_private_0.367_to_0.368/kaggle_v133_kernel", "casmi26-apex-sota-v133-aprior-uniq-smax050.ipynb", "abhishek6545/casmi26-apex-sota-v133-aprior-uniq-smax050"),
+    ("v134", "kernels/02_zenith_private_0.367_to_0.368/kaggle_v134_kernel", "casmi26-apex-sota-v134-aprior-uniq-smax040.ipynb", "abhishek6545/casmi26-apex-sota-v134-aprior-uniq-smax040"),
+    ("v135", "kernels/07_pending_and_unsubmitted/kaggle_v135_kernel", "casmi26-apex-sota-v135-zenith-500-apex.ipynb", "abhishek6545/casmi26-apex-sota-v135-zenith-500-apex"),
 ]
 
 @pytest.mark.parametrize("kid,kdir,kfile,kslug", KERNELS)

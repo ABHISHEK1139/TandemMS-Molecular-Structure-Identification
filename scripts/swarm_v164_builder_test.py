@@ -22,7 +22,7 @@ _bld_spec.loader.exec_module(_bld)
 
 def main():
     # 1. Build v164 kernel into MAIN_ROOT/artifacts/kaggle_v164_kernel
-    out_dir = MAIN_ROOT / "artifacts" / "kernels/final_submissions/kaggle_v164_kernel"
+    out_dir = MAIN_ROOT / "artifacts" / "kaggle_v164_kernel"
     _bld.build(output=out_dir)
 
     meta = json.loads((out_dir / "kernel-metadata.json").read_text(encoding="utf-8"))

@@ -335,7 +335,7 @@ def prepare_base_with_aprior_lam07():
 
 def build_v131():
     """Build v131: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 s_max (tau=0.45)."""
-    target_dir = ROOT / "kernels/history/kaggle_v131_kernel"
+    target_dir = ROOT / "kernels/02_zenith_private_0.367_to_0.368/kaggle_v131_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v131-aprior-uniq-smax045"
     title = "CASMI26 Apex SOTA v131 APRIOR UNIQ smax045"
@@ -388,7 +388,7 @@ def build_v131():
 
 def build_v132():
     """Build v132: Tuned APRIOR (lam=0.70) + E270 s_max (tau=0.45) BEFORE UNIQ 1.1."""
-    target_dir = ROOT / "kernels/history/kaggle_v132_kernel"
+    target_dir = ROOT / "kernels/02_zenith_private_0.367_to_0.368/kaggle_v132_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v132-aprior-smax045-uniq"
     title = "CASMI26 Apex SOTA v132 APRIOR smax045 UNIQ"
@@ -451,7 +451,7 @@ def build_v132():
 
 def build_v133():
     """Build v133: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 High-Precision (tau=0.50)."""
-    target_dir = ROOT / "kernels/history/kaggle_v133_kernel"
+    target_dir = ROOT / "kernels/02_zenith_private_0.367_to_0.368/kaggle_v133_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v133-aprior-uniq-smax050"
     title = "CASMI26 Apex SOTA v133 APRIOR UNIQ smax050"
@@ -502,7 +502,7 @@ def build_v133():
 
 def build_v134():
     """Build v134: Tuned APRIOR (lam=0.70) + UNIQ 1.1 + E270 Relaxed (tau=0.40)."""
-    target_dir = ROOT / "kernels/history/kaggle_v134_kernel"
+    target_dir = ROOT / "kernels/02_zenith_private_0.367_to_0.368/kaggle_v134_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v134-aprior-uniq-smax040"
     title = "CASMI26 Apex SOTA v134 APRIOR UNIQ smax040"
@@ -553,7 +553,7 @@ def build_v134():
 
 def build_v135():
     """Build v135: Grand Zenith 0.500+ (APRIOR lam=0.70 + MEGx + LOTUS + E270 s_max + UNIQ 1.1)."""
-    target_dir = ROOT / "kernels/history/kaggle_v135_kernel"
+    target_dir = ROOT / "kernels/07_pending_and_unsubmitted/kaggle_v135_kernel"
     target_dir.mkdir(parents=True, exist_ok=True)
     slug = "abhishek6545/casmi26-apex-sota-v135-zenith-500-apex"
     title = "CASMI26 Apex SOTA v135 Zenith 500 Apex"

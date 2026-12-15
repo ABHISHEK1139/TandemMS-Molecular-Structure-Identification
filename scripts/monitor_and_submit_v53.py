@@ -15,7 +15,7 @@ print = functools.partial(print, flush=True)
 
 COMP = 'enveda-CASMI26-molecule-id-mass-spectra'
 KERNEL_SLUG = 'abhishek6545/casmi26-apex-sota-v53-class2-adduct-shifted-analog'
-KERNEL_DIR = 'kernels/history/kaggle_v53_kernel'
+KERNEL_DIR = 'kernels/05_baseline_private_0.290_to_0.354/kaggle_v53_kernel'
 BASELINE_LB = 0.477
 RANK_10_THRESHOLD = 0.484
 

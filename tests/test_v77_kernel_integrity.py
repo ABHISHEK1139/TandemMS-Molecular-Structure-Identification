@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 def test_v77_kernel_metadata():
-    meta_path = ROOT / "kernels/history/kaggle_v77_kernel" / "kernel-metadata.json"
+    meta_path = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v77_kernel" / "kernel-metadata.json"
     assert meta_path.is_file(), "kernel-metadata.json does not exist"
     with open(meta_path, "r", encoding="utf-8") as f:
         meta = json.load(f)
@@ -19,7 +19,7 @@ def test_v77_kernel_metadata():
     assert "metric/rdkit-2026-3-3-wheel" in meta["dataset_sources"]
 
 def test_v77_notebook_cells_compile():
-    nb_path = ROOT / "kernels/history/kaggle_v77_kernel" / "casmi26-v77.ipynb"
+    nb_path = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v77_kernel" / "casmi26-v77.ipynb"
     assert nb_path.is_file(), "casmi26-v77.ipynb does not exist"
     with open(nb_path, "r", encoding="utf-8") as f:
         nb = json.load(f)
@@ -45,7 +45,7 @@ def test_v77_notebook_cells_compile():
                 assert False, f"Syntax error in cell {idx}: {e}"
 
 def test_cell15_three_way_mechanisms():
-    nb_path = ROOT / "kernels/history/kaggle_v77_kernel" / "casmi26-v77.ipynb"
+    nb_path = ROOT / "kernels/05_baseline_private_0.290_to_0.354/kaggle_v77_kernel" / "casmi26-v77.ipynb"
     with open(nb_path, "r", encoding="utf-8") as f:
         nb = json.load(f)
 

@@ -124,7 +124,7 @@ if prog.get('current_stage') == 'sub1_monitoring':
 if prog.get('current_stage') == 'sub2_push':
     log("\n--- STAGE 2: Deploying Apex SOTA v87 (Deep ExtLib v5 + Prior Resonance) ---")
     time.sleep(10)
-    k87_dir = 'kernels/history/kaggle_v87_kernel'
+    k87_dir = 'kernels/04_strong_private_0.355_to_0.359/kaggle_v87_kernel'
     log(f"Pushing kernel from {k87_dir}...")
     res = subprocess.run(['kaggle', 'kernels', 'push', '-p', k87_dir], capture_output=True, text=True)
     log(f"Push stdout: {res.stdout.strip()}")
@@ -150,7 +150,7 @@ if prog.get('current_stage') == 'sub2_push':
 if prog.get('current_stage') == 'sub3_push':
     log("\n--- STAGE 3: Deploying Apex SOTA v88 (Stepped-CE Normalization + Calibrated Centering) ---")
     time.sleep(10)
-    k88_dir = 'kernels/history/kaggle_v88_kernel'
+    k88_dir = 'kernels/07_pending_and_unsubmitted/kaggle_v88_kernel'
     log(f"Pushing kernel from {k88_dir}...")
     res = subprocess.run(['kaggle', 'kernels', 'push', '-p', k88_dir], capture_output=True, text=True)
     log(f"Push stdout: {res.stdout.strip()}")
